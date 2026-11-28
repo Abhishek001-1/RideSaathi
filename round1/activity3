@@ -1,0 +1,35 @@
+Describe the impact if your idea worked: who benefits and roughly how many, what changes for them, how you'd know it worked, and the main risk.
+
+What your answer should cover
+Who benefits. The people whose day changes, and roughly how many.
+What changes. What changes for them compared with how they manage today.
+How you'd know it worked. A measurable signal, ideally with a target.
+The main risk. The biggest risk or limit, stated honestly.
+How your submission is evaluated
+An AI check reads your answer when you submit. If it passes, Round 1 is complete.
+It checks that this is a real description of your idea's impact.
+Scoring weighs who benefits and what changes most, then how you'd measure it, then the main risk.
+Up to 25 points toward your Round 1 total.
+Between 50 and 500 words.
+
+Response : 
+Who benefits, and roughly how many:
+People who live or travel in a city whose language they don't speak: students, new joiners, migrant workers and travellers. The Economic Survey 2016-17 estimated about 90 lakh people move between states every year, and many land in Bengaluru, Hyderabad, Chennai, Pune and Delhi-NCR. Women and people riding alone at night gain the most. Drivers benefit too: fewer cancelled pickups, fewer arguments, and they never have to switch to a language they don't know.
+
+What changes compared with today:
+Language friction between drivers and passengers is a recurring flashpoint, especially in Bengaluru, and has even led to proposals that drivers must speak Kannada. It shows up in two places:
+- Booked rides (Ola, Uber, Rapido): fares are fixed, but drivers usually call rather than text to find the pickup point. Uber's chat can translate text, but calls are not translated, so both sides get frustrated and one cancels.
+- Street autos: there is no app in between, so destination, route and fare are all negotiated by talking, which leads to wrong drop-offs and disputes.
+Generic translators need tapping, typing and passing the phone back and forth, which doesn't work in a moving auto. Our app listens hands-free and keeps landmarks and amounts exactly as spoken. It always speaks to the driver politely in their own language ("anna", "bhaiya"), showing respect instead of imposing the passenger's language. Each ride also shows the passenger 2-3 local phrases they just used, so they slowly need the app less. A safe word quietly shares live location if something feels wrong.
+
+How we'd know it worked:
+A 4-week Bengaluru pilot with 300 passengers who moved to the city in the last 6 months:
+- Pickups: at least 30% fewer cancellations and faster pickups after a driver's call, compared with the same users' rides without the app in the first two weeks.
+- Correct drop-off: at least 90% of street-auto rides end at the intended place.
+- Translation accuracy: at least 85% of sentences confirmed correct.
+- Disputes: at least a 50% drop in self-reported fare or route arguments.
+- Drivers: at least 70% of surveyed drivers say the ride was easier, not harder.
+- Retention: at least 40% still use it weekly in week 4.
+
+The main risk:
+Speech recognition in a noisy auto with accents and code-mixed speech. One wrong landmark or amount can make things worse than no app at all, so the app never guesses: it asks to repeat and confirms every amount. Two further limits, stated honestly: phones don't let other apps hear Ola or Uber calls, so pickup help works through a translated message or the speakerphone; and translation can't fix rudeness. Some disputes are about attitude, not words

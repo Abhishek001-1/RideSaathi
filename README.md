@@ -1,1 +1,165 @@
 # RideSaathi
+
+**A voice-first, multilingual companion for auto and cab rides in India.**
+
+A Hindi speaker in Bengaluru, a Kannada speaker in Delhi, a Tamil speaker in Hyderabad: when the passenger and
+driver don't share a language, destinations get lost, fares get disputed, and riding alone at night feels
+unsafe. The passenger holds the phone and speaks naturally. RideSaathi translates each finished sentence for the
+other person, by voice or on screen. It keeps landmarks and rupee amounts exactly as spoken.
+
+It does not book rides or show prices. It only helps two people understand each other.
+
+---
+
+## Quick start
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:3000**. No keys and no `.env` file are needed.
+
+> Use Chrome or Edge for built-in speech recognition. Mic and location work on `localhost` (or HTTPS).
+
+**No microphone?** On the home screen tap **"▶ Demo ride (Hindi passenger ⇄ Kannada driver)"**. It plays a
+scripted Bengaluru ride covering a destination, two-way conversation, an unclear line (horn noise), a fare check
+and "Stop here". Switch to 🎧 **Voice** to hear it.
+
+### Optional keys
+
+Copy `.env.example` to `.env` and set:
+
+| Variable | What it switches on | Without it |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Free-form, code-mixed translation with Claude (`claude-opus-5-5`, low effort for speed) | Phrasebook translation still works: quick phrases, destination cards, nav turns, demo ride. Free-form lines show "Translation key not set" |
+| `STT_API_KEY` | Server speech-to-text (any Whisper-compatible endpoint) for browsers without built-in recognition. It also auto-detects the language | Browser speech recognition is used |
+
+---
+
+## What it does (the Round 1 flow)
+
+| Step | What happens |
+|---|---|
+| **Setup** | Pick your language from large buttons written in each script. GPS pre-selects the driver language from the nearest city (Bengaluru → Kannada, Chennai → Tamil, …). Add a trusted contact and a safe word (default *"blue umbrella"*). Choose Voice or Text output |
+| **Destination** | Tap the big mic and say *"Mujhe Koramangala Forum Mall ke paas jaana hai"*. The app shows **You said / Driver will hear**, with Speak or Say again |
+| **Driver Card** | On Speak, the app says it aloud in the driver's language and shows a full-screen card in the driver's script |
+| **Conversation** | Chat bubbles labelled *You* / *Driver*, each with the translation in large text and the original in small text. Continuous listening, where a **1.2 s pause ends a sentence**. A Voice/Text toggle sits at the top and works mid-ride |
+| **Quick phrases** | Stop here · Go slowly · How much? · Wait 5 minutes · Why this way? Each one speaks in the driver's language and works offline |
+| **Navigation** | A mocked shared route announces each turn to the driver in their language **100 m ahead** |
+| **Safety** | Say the safe word or **hold the shield for 2 s**. The app silently shares a live-location link. It never translates the safe word to the driver. Only a small green dot appears |
+| **After the ride** | Shows 2–3 local phrases you used, so you slowly need the app less |
+
+### When things go wrong
+
+| Situation | Behaviour |
+|---|---|
+| Traffic, horns, rain | Browser noise suppression. Low-confidence speech is **never guessed**. You see "Couldn't hear clearly" with an **Ask to repeat** button that says *"Please say that again"* in the driver's language |
+| Accents | No accent setting, and the app never asks anyone to change how they speak |
+| Code-mixed speech | Treated as the speaker's main language. English place names and numbers are kept as spoken |
+| Wrong language detected | Tap any bubble and choose **Re-translate as…** |
+| Who is speaking | Detected from the script of the sentence (e.g. Kannada script means the driver). The speaker chip can also be tapped to switch |
+| Money | Any amount the driver says appears in large digits with **"Driver said ₹250. Correct?"**. Answering No asks again |
+| A number changed in translation | Confidence drops and the bubble gets an **amber border** with a warning |
+| Overlapping speech | Marked "overlapping speech" with Ask to repeat |
+| No internet | Quick phrases fall back to a cached copy. The last Driver Card is kept on the device |
+| No voice for a language on the device | The app warns you and you show the screen instead |
+
+---
+
+## Architecture
+
+```
+┌──────────── browser (React + TS) ────────────┐        ┌──────── FastAPI (Python) ────────┐
+│ Web Speech API  ─ 1.2 s pause → sentence      │  /api  │ rides service                    │
+│ speechSynthesis ─ per-language voices          │ ─────► │  ├ safe word → silent SOS        │
+│ geolocation     ─ city → driver language, SOS  │ nginx  │  ├ speaker by script             │
+│ localStorage    ─ profile, phrase cache        │        │  ├ unclear → never guess         │
+└───────────────────────────────────────────────┘        │  └ amounts → confirm             │
+                                                          │ translation service              │
+                                                          │  1. offline phrasebook (exact)   │
+                                                          │  2. Claude (structured JSON)     │
+                                                          │  3. "key not set"                │
+                                                          │  + guards: numbers / landmarks   │
+                                                          │ SQLite (rides, messages, SOS)    │
+                                                          └──────────────────────────────────┘
+```
+
+```
+backend/app/
+  core/            config (env, safe defaults), logging, error mapping
+  data/            languages & cities, phrasebook (6 languages), demo script, mock route
+  services/
+    translation/   provider chain: offline phrasebook → Claude, plus safety guards
+    text_analysis  script detection, Hinglish, amounts, safe word, stop requests
+    rides          conversation logic        sos  locale  profiles  stt
+  api/routes/      meta, translate, profile, rides, safety, demo
+  db/              SQLAlchemy models + session
+backend/tests/     pytest: API flows, analysis, translation guards (no keys needed)
+
+frontend/src/
+  hooks/           useSpeechRecognition, useSpeechSynthesis, useRideConversation,
+                   useDemoPlayer, useAudioRecorder, useGeolocation, useLongPress
+  components/      ChatBubble, DriverCard, QuickPhrases, SafetyShield, NavPanel, …
+  pages/           Onboarding, Home, Ride, Summary, History, SosLog
+```
+
+Languages: **Hindi, English, Kannada, Tamil, Telugu, Bengali**.
+
+### API
+
+Interactive docs: http://localhost:3000/api/docs
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/status` | Which providers are configured, plus "key not set" notices |
+| GET | `/api/locale?lat&lng` | Nearest city → driver language |
+| GET | `/api/phrases?passenger&driver` | Quick phrases |
+| POST | `/api/translate` | Stateless translation (`context`: destination / conversation) |
+| POST | `/api/stt` | Optional server speech-to-text |
+| GET/PUT | `/api/profile` | Language, output mode, trusted contact, safe word |
+| POST | `/api/rides` · GET `/api/rides/{id}` | Ride sessions |
+| POST | `/api/rides/{id}/messages` | One finished sentence or quick phrase |
+| POST | `/api/rides/{id}/messages/{mid}/retranslate` · `/amount` | Fix language · confirm fare |
+| POST | `/api/rides/{id}/end` · GET `/summary` | End ride · learned phrases |
+| POST/GET | `/api/sos` | Raise an alert · SOS log |
+
+Requests carry an anonymous `X-Device-Id` generated on the phone. No login is needed, and rides are visible only to
+the device that created them.
+
+---
+
+## Local development
+
+```bash
+# backend
+cd backend
+python -m venv .venv && .venv/Scripts/activate      # or: source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+uvicorn app.main:app --reload --port 8000
+
+# frontend (proxies /api to :8000)
+cd frontend
+npm install
+npm run dev      # http://localhost:5173
+```
+
+## Prototype limits (stated honestly)
+
+- **SOS delivery is simulated.** Alerts and their location links are written to the SOS log screen. An SMS or
+  WhatsApp gateway plugs into `services/sos.py::_deliver`.
+- **Navigation uses a mocked shared route.** Reading a route from the passenger's maps app comes in the full build.
+- **Browser speech recognition** listens in one language at a time. The app switches to the other person after
+  each sentence, and the speaker chip lets you correct it. With `STT_API_KEY` set, the server detects the
+  language automatically.
+- The browser can't tell whether earphones are connected. In Voice mode, translations play through the current
+  audio output.
+- Phones don't let other apps hear Ola/Uber calls, so pickup help works through the speakerphone.
+
+## Hackathon checklist
+
+- [x] Public GitHub repo with `docker-compose.yml`. `docker compose up --build` starts everything
+- [x] App served on **port 3000** (`3000:80`). It shows the app, not a default server page
+- [x] Starts and shows its main screen **with no secret keys**. Features that need a key say "key not set"
+- [x] `.env.example` with placeholders, and the app starts without a `.env` file
+- [x] Original code written during the hackathon (backend + frontend, well over 300 lines)

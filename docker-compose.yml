@@ -1,0 +1,37 @@
+# Start everything with:  docker compose up --build
+# Then open http://localhost:3000
+#
+# No keys are needed. Add ANTHROPIC_API_KEY (and optionally STT_API_KEY) to a
+# .env file next to this one to switch on free-form translation.
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      ENVIRONMENT: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: sqlite:////app/data/ridesaathi.db
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT:-low}
+      STT_API_KEY: ${STT_API_KEY:-}
+      STT_API_URL: ${STT_API_URL:-https://api.openai.com/v1/audio/transcriptions}
+      STT_MODEL: ${STT_MODEL:-whisper-1}
+    volumes:
+      - ridesaathi-data:/app/data
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  ridesaathi-data:

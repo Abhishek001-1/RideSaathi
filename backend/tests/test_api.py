@@ -1,0 +1,135 @@
+from tests.conftest import DEVICE
+
+
+def test_health_and_status_without_keys(client):
+    assert client.get("/api/health").json() == {"status": "ok"}
+    status = client.get("/api/status").json()
+    assert status["llm_enabled"] is False
+    assert status["translation_provider"] == "offline"
+    assert any("key not set" in n for n in status["notices"])
+
+
+def test_device_header_required(client):
+    assert client.get("/api/rides").status_code == 400
+
+
+def test_locale_picks_city_language(client):
+    r = client.get("/api/locale", params={"lat": 12.93, "lng": 77.62}).json()
+    assert r["city"] == "Bengaluru" and r["driver_lang"] == "kn"
+    far = client.get("/api/locale", params={"lat": 51.5, "lng": -0.12}).json()
+    assert far["driver_lang"] is None
+
+
+def test_quick_phrases(client):
+    phrases = client.get("/api/phrases", params={"passenger": "hi", "driver": "ta"}).json()
+    assert [p["key"] for p in phrases][0] == "stop_here"
+    assert phrases[0]["text"] == "அண்ணா, இங்கே நிறுத்துங்கள்."
+
+
+def test_destination_offline_keeps_landmark(client):
+    r = client.post(
+        "/api/translate",
+        json={
+            "text": "Mujhe Koramangala Forum Mall ke paas jaana hai.",
+            "source_lang": "hi",
+            "target_lang": "kn",
+            "context": "destination",
+        },
+    ).json()
+    assert r["translation"] == "ಅಣ್ಣ, Koramangala Forum Mall ಹತ್ತಿರ ಹೋಗಿ."
+    assert r["landmarks"] == ["Koramangala Forum Mall"]
+
+
+def test_freeform_without_key_reports_key_not_set(client):
+    r = client.post(
+        "/api/translate",
+        json={"text": "Traffic is very heavy today", "source_lang": "en", "target_lang": "kn"},
+    ).json()
+    assert r["translation"] is None
+    assert r["provider"] == "none"
+    assert "key not set" in r["notice"]
+
+
+def test_quick_phrase_stop_ends_ride(client, ride):
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "quick_phrase", "phrase_key": "stop_here"},
+        headers=DEVICE,
+    ).json()
+    assert r["message"]["translation"] == "ಅಣ್ಣ, ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ."
+    assert r["speak_lang"] == "kn"
+    assert r["ride_ended"] is True
+    again = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "quick_phrase", "phrase_key": "go_slowly"},
+        headers=DEVICE,
+    )
+    assert again.status_code == 409
+
+
+def test_safe_word_triggers_silent_sos(client, ride):
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "text": "blue umbrella", "lat": 12.97, "lng": 77.59},
+        headers=DEVICE,
+    ).json()
+    assert r["sos_triggered"] is True
+    assert r["message"] is None and r["speak_text"] is None
+    log = client.get("/api/sos", headers=DEVICE).json()
+    assert len(log) == 1
+    assert log[0]["trigger"] == "safe_word"
+    assert log[0]["share_url"].startswith("https://maps.google.com/?q=12.97")
+    assert log[0]["contact_name"] == "Asha"
+    detail = client.get(f"/api/rides/{ride['id']}", headers=DEVICE).json()
+    assert detail["messages"] == []
+
+
+def test_unclear_speech_offers_repeat(client, ride):
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "driver", "text": "", "lang": "kn"},
+        headers=DEVICE,
+    ).json()
+    assert r["message"]["unclear"] is True
+    assert r["repeat_prompt"] == "ಅಣ್ಣ, ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ."
+
+
+def test_speaker_identified_by_script(client, ride):
+    # Recogniser claimed passenger, but the sentence is in Kannada script.
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "text": "ಅಣ್ಣ, ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ."},
+        headers=DEVICE,
+    ).json()
+    assert r["message"]["speaker"] == "driver"
+    assert r["message"]["translation"] == "भैया, यहीं रोक दीजिए।"
+
+
+def test_demo_ride_amount_confirmation_and_summary(client, profile):
+    ride = client.post(
+        "/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn", "is_demo": True}, headers=DEVICE
+    ).json()
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "driver", "lang": "kn", "text": "ಸರಿ. ₹250 ಆಯ್ತು.", "translation": "ठीक है। ₹250 हुए।"},
+        headers=DEVICE,
+    ).json()
+    msg = r["message"]
+    assert msg["amounts"] == [250.0]
+    confirmed = client.post(
+        f"/api/rides/{ride['id']}/messages/{msg['id']}/amount", json={"confirmed": True}, headers=DEVICE
+    ).json()
+    assert confirmed["amount_confirmed"] is True
+    summary = client.get(f"/api/rides/{ride['id']}/summary", headers=DEVICE).json()
+    assert len(summary["learned_phrases"]) == 3
+
+
+def test_rides_are_private_per_device(client, ride):
+    other = {"X-Device-Id": "someone-else-999"}
+    assert client.get(f"/api/rides/{ride['id']}", headers=other).status_code == 404
+
+
+def test_navigation_route_translated(client):
+    route = client.get("/api/navigation/route", params={"driver": "kn", "passenger": "hi"}).json()
+    assert route["steps"][1]["driver_text"] == "ಮುಂದೆ ಬಲಕ್ಕೆ ತಿರುಗಿ."
+    assert route["announce_ahead_m"] == 100

@@ -1,0 +1,149 @@
+"""Claude-backed translator for free-form, code-mixed ride conversation."""
+
+from __future__ import annotations
+
+import json
+import logging
+
+import anthropic
+
+from app.core.config import Settings
+from app.data.languages import LANGUAGES
+from app.services.translation.base import TranslationRequest, TranslationResult
+
+logger = logging.getLogger(__name__)
+
+# Kept byte-stable so it can be prompt-cached across requests.
+SYSTEM_PROMPT = """You are RideSaathi, a live interpreter inside an auto-rickshaw or cab in India.
+A passenger and a driver who do not share a language are talking. You translate one finished sentence at a time.
+
+Rules:
+- Translate the meaning naturally, as a local person would say it in the target language and script.
+- Keep it short: under 12 words where possible. Be polite.
+- When the passenger speaks to the driver, address the driver with the local polite form of address for the target language (for example "anna" in Kannada or Tamil, "bhaiya" in Hindi, "dada" in Bengali), written in the target script.
+- Keep place names, landmarks, road names, shop names, numbers and money amounts exactly as spoken. Never replace a landmark with a different place. Write amounts with digits and the ₹ sign (for example ₹250).
+- Speech is often code-mixed (Hindi + English, Kannada + English, ...). Treat a code-mixed sentence as the speaker's main language.
+- If the sentence is garbled, cut off, or you cannot tell what was meant, do not guess: set "unclear" to true and leave "translation" empty.
+- "confidence" is your honest estimate from 0 to 1 that the translation is correct and complete.
+- "detected_language" is the ISO 639-1 code of the language actually spoken (one of: hi, en, kn, ta, te, bn).
+- List every landmark you kept in "landmarks" and every money amount (as a number of rupees) in "amounts".
+Return only the JSON object."""
+
+OUTPUT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "translation": {"type": "string"},
+        "detected_language": {"type": "string", "enum": ["hi", "en", "kn", "ta", "te", "bn"]},
+        "confidence": {"type": "number"},
+        "unclear": {"type": "boolean"},
+        "landmarks": {"type": "array", "items": {"type": "string"}},
+        "amounts": {"type": "array", "items": {"type": "number"}},
+    },
+    "required": ["translation", "detected_language", "confidence", "unclear", "landmarks", "amounts"],
+    "additionalProperties": False,
+}
+
+
+def _build_user_message(request: TranslationRequest) -> str:
+    src = LANGUAGES[request.source_lang]
+    tgt = LANGUAGES[request.target_lang]
+    listener = "driver" if request.speaker == "passenger" else "passenger"
+    lines = []
+    if request.history:
+        lines.append("Recent conversation (for context only, do not translate):")
+        lines.extend(f"- {who}: {said}" for who, said in request.history)
+        lines.append("")
+    purpose = {
+        "destination": "The passenger is telling the driver where to go. Phrase it as a polite request to go there.",
+        "phrase": "This is a short ride phrase.",
+        "conversation": "This is one sentence of the ongoing conversation.",
+    }[request.context]
+    lines += [
+        purpose,
+        f"Speaker: {request.speaker} (expected language: {src.name}).",
+        f"Translate for the {listener} into {tgt.name} ({tgt.native} script).",
+        "",
+        "Sentence:",
+        request.text,
+    ]
+    return "\n".join(lines)
+
+
+class AnthropicProvider:
+    name = "claude"
+
+    def __init__(self, settings: Settings) -> None:
+        self._settings = settings
+        self._client: anthropic.AsyncAnthropic | None = None
+        if settings.llm_enabled:
+            self._client = anthropic.AsyncAnthropic(
+                api_key=settings.anthropic_api_key,
+                timeout=settings.translation_timeout_seconds,
+                max_retries=1,
+            )
+
+    @property
+    def available(self) -> bool:
+        return self._client is not None
+
+    async def translate(self, request: TranslationRequest) -> TranslationResult | None:
+        if self._client is None:
+            return None
+        try:
+            response = await self._client.beta.messages.create(
+                model=self._settings.anthropic_model,
+                max_tokens=4096,
+                system=[{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
+                messages=[{"role": "user", "content": _build_user_message(request)}],
+                output_config={
+                    "effort": self._settings.anthropic_effort,
+                    "format": {"type": "json_schema", "schema": OUTPUT_SCHEMA},
+                },
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+            )
+        except anthropic.AuthenticationError:
+            logger.error("Claude rejected the API key")
+            return self._failure(request, "Translation key is invalid.")
+        except anthropic.RateLimitError:
+            logger.warning("Claude rate limit hit")
+            return self._failure(request, "Translation is busy. Try again in a moment.")
+        except anthropic.APIStatusError as exc:
+            logger.warning("Claude API error status=%s request_id=%s", exc.status_code, exc.request_id)
+            return self._failure(request, "Translation service error.")
+        except anthropic.APIConnectionError:
+            logger.warning("Claude unreachable")
+            return self._failure(request, "No connection to translation service.")
+
+        if response.stop_reason == "refusal":
+            return self._failure(request, "This sentence could not be translated.")
+
+        text = next((b.text for b in response.content if b.type == "text"), "")
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            logger.warning("Claude returned non-JSON output request_id=%s", response._request_id)
+            return self._failure(request, "Translation could not be read.")
+
+        unclear = bool(data.get("unclear")) or not str(data.get("translation", "")).strip()
+        return TranslationResult(
+            translation=None if unclear else data["translation"].strip(),
+            source_lang=request.source_lang,
+            target_lang=request.target_lang,
+            provider=self.name,
+            confidence=max(0.0, min(1.0, float(data.get("confidence", 0.0)))),
+            detected_lang=data.get("detected_language"),
+            unclear=unclear,
+            landmarks=[str(x) for x in data.get("landmarks", [])],
+            amounts=[float(x) for x in data.get("amounts", [])],
+        )
+
+    def _failure(self, request: TranslationRequest, notice: str) -> TranslationResult:
+        return TranslationResult(
+            translation=None,
+            source_lang=request.source_lang,
+            target_lang=request.target_lang,
+            provider=self.name,
+            confidence=0.0,
+            notice=notice,
+        )

@@ -1,0 +1,50 @@
+"""FastAPI application entrypoint."""
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app import __version__
+from app.api.router import api_router
+from app.core.config import get_settings
+from app.core.errors import register_error_handlers
+from app.core.logging import configure_logging
+from app.db.session import init_db
+
+settings = get_settings()
+configure_logging(settings.log_level)
+logger = logging.getLogger("ridesaathi")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    init_db()
+    logger.info(
+        "RideSaathi %s started (translation=%s, stt=%s)",
+        __version__,
+        "claude" if settings.llm_enabled else "offline",
+        "server" if settings.stt_enabled else "browser",
+    )
+    yield
+
+
+app = FastAPI(
+    title="RideSaathi API",
+    version=__version__,
+    description="Voice-first multilingual ride companion.",
+    lifespan=lifespan,
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT"],
+    allow_headers=["Content-Type", "X-Device-Id"],
+)
+register_error_handlers(app)
+app.include_router(api_router)

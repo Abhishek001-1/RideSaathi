@@ -1,0 +1,94 @@
+"""Translation orchestration: provider chain plus safety guards.
+
+Order: offline phrasebook (exact, instant) → Claude (free-form) → "key not set".
+After translation, deterministic guards lower the confidence when numbers or
+landmarks were changed, so the UI shows an amber border instead of trusting a
+possibly wrong amount or place.
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+from app.core.config import Settings, get_settings
+from app.data.languages import LANGUAGES
+from app.services import text_analysis as ta
+from app.services.translation.anthropic_provider import AnthropicProvider
+from app.services.translation.base import TranslationRequest, TranslationResult
+from app.services.translation.offline_provider import OfflineProvider
+
+KEY_NOT_SET_NOTICE = "Translation key not set. Quick phrases and the demo ride still work."
+
+
+class TranslationService:
+    def __init__(self, settings: Settings) -> None:
+        self.settings = settings
+        self.offline = OfflineProvider()
+        self.llm = AnthropicProvider(settings)
+
+    @property
+    def llm_available(self) -> bool:
+        return self.llm.available
+
+    async def translate(self, request: TranslationRequest) -> TranslationResult:
+        if request.source_lang not in LANGUAGES or request.target_lang not in LANGUAGES:
+            raise ValueError("Unsupported language")
+
+        detected, _ = ta.detect_language(request.text, hint=request.source_lang)
+
+        if request.source_lang == request.target_lang:
+            result = TranslationResult(
+                translation=request.text,
+                source_lang=request.source_lang,
+                target_lang=request.target_lang,
+                provider="passthrough",
+                confidence=1.0,
+            )
+        else:
+            result = await self.offline.translate(request)
+            if result is None:
+                result = await self.llm.translate(request) if self.llm.available else None
+            if result is None:
+                result = TranslationResult(
+                    translation=None,
+                    source_lang=request.source_lang,
+                    target_lang=request.target_lang,
+                    provider="none",
+                    confidence=0.0,
+                    notice=KEY_NOT_SET_NOTICE,
+                )
+
+        result.detected_lang = result.detected_lang or detected
+        self._apply_guards(request, result)
+        return result
+
+    def _apply_guards(self, request: TranslationRequest, result: TranslationResult) -> None:
+        source_amounts = ta.extract_amounts(request.text)
+        if result.translation:
+            target_amounts = ta.extract_amounts(result.translation)
+            merged = list(dict.fromkeys([*result.amounts, *source_amounts, *target_amounts]))
+            result.amounts = merged
+
+            # Never let a number silently change.
+            if not ta.numbers_preserved(request.text, result.translation):
+                result.confidence = min(result.confidence, 0.4)
+                result.notice = result.notice or "A number may have changed. Please check."
+
+            # Latin-script landmarks must survive in Latin or be listed by the model.
+            if result.provider == AnthropicProvider.name:
+                for place in ta.latin_place_names(request.text):
+                    kept = place.lower() in result.translation.lower() or any(
+                        place.lower() in lm.lower() for lm in result.landmarks
+                    )
+                    if not kept:
+                        result.confidence = min(result.confidence, 0.55)
+                        break
+        else:
+            result.amounts = list(dict.fromkeys([*result.amounts, *source_amounts]))
+
+        result.confidence = round(result.confidence, 2)
+
+
+@lru_cache
+def get_translation_service() -> TranslationService:
+    return TranslationService(get_settings())

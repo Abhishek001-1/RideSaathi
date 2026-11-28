@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+
+# RideSaathi
+node_modules/
+frontend/dist/
+backend/data/
+*.db
+*.db-wal
+*.db-shm

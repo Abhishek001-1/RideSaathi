@@ -1,0 +1,122 @@
+import { getDeviceId } from "../utils/device";
+import type {
+  AppStatus,
+  DemoScript,
+  LangCode,
+  Language,
+  Locale,
+  Message,
+  MessageInput,
+  MessageResult,
+  NavRoute,
+  Profile,
+  QuickPhrase,
+  Ride,
+  RideDetail,
+  RideSummary,
+  SosEvent,
+  TranslateResult,
+} from "./types";
+
+const BASE = "/api";
+const DEFAULT_TIMEOUT_MS = 25_000;
+
+/** The server answered with an error. */
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    public code: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+/** The server could not be reached (offline, timeout). */
+export class NetworkError extends Error {}
+
+async function request<T>(path: string, init: RequestInit = {}, timeoutMs = DEFAULT_TIMEOUT_MS): Promise<T> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const headers = new Headers(init.headers);
+  headers.set("X-Device-Id", getDeviceId());
+  if (init.body && !(init.body instanceof FormData)) headers.set("Content-Type", "application/json");
+
+  let response: Response;
+  try {
+    response = await fetch(BASE + path, { ...init, headers, signal: controller.signal });
+  } catch {
+    throw new NetworkError("Can't reach RideSaathi. Check your internet.");
+  } finally {
+    window.clearTimeout(timer);
+  }
+
+  if (!response.ok) {
+    let code = "http_error";
+    let message = `Request failed (${response.status})`;
+    try {
+      const body = await response.json();
+      if (body?.error) ({ code, message } = body.error);
+      else if (typeof body?.detail === "string") message = body.detail;
+    } catch {
+      /* non-JSON error body */
+    }
+    throw new ApiError(response.status, code, message);
+  }
+  return (await response.json()) as T;
+}
+
+const json = (body: unknown) => JSON.stringify(body);
+
+export const api = {
+  status: () => request<AppStatus>("/status"),
+  languages: () => request<Language[]>("/languages"),
+  locale: (lat: number, lng: number) => request<Locale>(`/locale?lat=${lat}&lng=${lng}`),
+  phrases: (passenger: LangCode, driver: LangCode) =>
+    request<QuickPhrase[]>(`/phrases?passenger=${passenger}&driver=${driver}`),
+
+  translate: (body: {
+    text: string;
+    source_lang: LangCode;
+    target_lang: LangCode;
+    context?: "destination" | "conversation" | "phrase";
+    speaker?: "passenger" | "driver";
+  }) => request<TranslateResult>("/translate", { method: "POST", body: json(body) }),
+
+  stt: (audio: Blob, lang?: LangCode) => {
+    const form = new FormData();
+    form.append("audio", audio, "clip.webm");
+    if (lang) form.append("lang", lang);
+    return request<{ text: string; lang: LangCode | null }>("/stt", { method: "POST", body: form }, 40_000);
+  },
+
+  getProfile: () => request<Profile>("/profile"),
+  saveProfile: (profile: Profile) => request<Profile>("/profile", { method: "PUT", body: json(profile) }),
+
+  createRide: (body: Partial<Ride> & Pick<Ride, "passenger_lang" | "driver_lang">) =>
+    request<Ride>("/rides", { method: "POST", body: json(body) }),
+  listRides: () => request<Ride[]>("/rides"),
+  getRide: (id: string) => request<RideDetail>(`/rides/${id}`),
+  postMessage: (rideId: string, body: MessageInput) =>
+    request<MessageResult>(`/rides/${rideId}/messages`, { method: "POST", body: json(body) }),
+  retranslate: (rideId: string, messageId: string, sourceLang: LangCode) =>
+    request<Message>(`/rides/${rideId}/messages/${messageId}/retranslate`, {
+      method: "POST",
+      body: json({ source_lang: sourceLang }),
+    }),
+  confirmAmount: (rideId: string, messageId: string, confirmed: boolean) =>
+    request<Message>(`/rides/${rideId}/messages/${messageId}/amount`, {
+      method: "POST",
+      body: json({ confirmed }),
+    }),
+  endRide: (rideId: string) => request<Ride>(`/rides/${rideId}/end`, { method: "POST" }),
+  summary: (rideId: string) => request<RideSummary>(`/rides/${rideId}/summary`),
+
+  raiseSos: (body: { trigger: "safe_word" | "long_press"; ride_id?: string; lat?: number; lng?: number }) =>
+    request<SosEvent>("/sos", { method: "POST", body: json(body) }),
+  sosLog: () => request<SosEvent[]>("/sos"),
+
+  demoScript: () => request<DemoScript>("/demo/script"),
+  route: (driver: LangCode, passenger: LangCode) =>
+    request<NavRoute>(`/navigation/route?driver=${driver}&passenger=${passenger}`),
+};

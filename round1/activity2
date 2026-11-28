@@ -1,0 +1,58 @@
+Write the prompt you would give an AI app builder to create a working prototype of your idea: the users, the voice flow step by step, what it says back, and how it handles noise, accents and mixed languages.
+
+What your prompt should cover
+Your users. Who they are, and the languages and accents they speak in.
+The voice flow, step by step. What people say at each step, and what the product says or shows back.
+When things go wrong. Noise, accents, mixed languages and misheard input, and what the product does in each case.
+Enough detail to build. Specific enough that two builders would produce nearly the same prototype.
+How your submission is evaluated
+An AI check reads your prompt when you submit. If it passes, Activity 2 is complete and Activity 3 unlocks on 20 Nov.
+It checks that this is a real prompt someone could give an AI app builder.
+Scoring weighs the voice flow most, then how you handle things going wrong and how buildable it is.
+Up to 50 points toward your Round 1 total.
+Between 80 and 800 words.
+
+Response : 
+Build a mobile-first web app prototype called "RideSaathi": a voice-first translator for auto and cab rides in India. The passenger holds the phone. It does not book rides or show prices; it only helps two people understand each other.
+
+YOUR USERS AND THEIR LANGUAGES:
+Passengers: students, professionals, migrant workers and travellers in a city whose language they don't speak, often alone or at night. Drivers: local auto/cab drivers who mainly speak the regional language. Support Hindi, English, Kannada, Tamil, Telugu and Bengali. Expect regional accents and code-mixed speech (e.g., "Bhaiya, MG Road metro ke paas drop karna").
+
+SETUP (first launch only):
+1. Passenger picks their language from large buttons written in each script.
+2. App reads GPS and pre-selects the driver language (e.g., Bengaluru→Kannada, Chennai→Tamil). Passenger can change it.
+3. Passenger adds one trusted contact and a safe word (default: "blue umbrella").
+4. Passenger picks a starting output: Voice or Text.
+
+THE VOICE FLOW, STEP BY STEP:
+1. Home screen shows one large mic button: "Tap and say where you're going." Passenger says, e.g., "Mujhe Koramangala Forum Mall ke paas jaana hai."
+2. Before speaking, the app shows two lines: "You said: (their words)" and "Driver will hear: Please go near Forum Mall, Koramangala." Buttons: Speak / Say again. Landmark names are kept exactly as spoken.
+3. On Speak, the app says it aloud in Kannada and shows a full-screen Driver Card with the same sentence in Kannada script to show the driver.
+4. Ride screen opens in conversation mode. It shows chat bubbles labelled "You" or "Driver", each with the translation in large text and the original transcript in small grey text. The app listens continuously, treats a 1.2-second pause as the end of a sentence, identifies the speaker by detected language, and translates each finished sentence.
+   - Output is the passenger's choice. A Voice / Text toggle is always visible at the top and can be switched at any time mid-ride.
+   - Voice: the driver's speech plays to the passenger (earphones if connected, otherwise the speaker); the passenger's speech plays to the driver through the speaker.
+   - Text: nothing is spoken automatically. Translations appear as bubbles, each with a play button to speak that one message aloud.
+5. Navigation (optional): if the passenger shares a route from their own maps app, the app reads each upcoming turn to the driver in their language, 100 m ahead ("Turn left at the next signal"). Otherwise the passenger gives directions by voice.
+6. Quick-phrase buttons are always visible: Stop here, Go slowly, How much?, Wait 5 minutes, Why are we going this way? Tapping one speaks it in the driver's language.
+7. When the passenger says or taps "Stop here", the app tells the driver and ends the conversation.
+
+EMERGENCY SAFETY:
+If the passenger says the safe word, or long-presses the shield icon for 2 seconds, the app silently shares a live-location link with the trusted contact. It never translates the safe word to the driver, shows only a small green dot, and confirms quietly through earphones if connected.
+
+WHAT THE PRODUCT SAYS OR SHOWS BACK:
+- Spoken output stays under 12 words, polite, using local forms of address ("anna" in Kannada/Tamil, "bhaiya" in Hindi).
+- Place names, numbers and amounts stay unchanged ("MG Road", "₹200").
+- Low-confidence translations get an amber border.
+
+NOISE, ACCENTS, MIXED LANGUAGES AND MISHEARD INPUT:
+- Traffic, horns or rain: apply noise suppression and ignore non-speech sounds. If speech is unclear, never guess. Show "Couldn't hear clearly" with an "Ask to repeat" button that says "Please say that again" in the driver's language.
+- Accents: no accent setting. Never ask anyone to change how they speak.
+- Mixed languages: treat a code-mixed sentence as the speaker's main language. Keep English place names and numbers as spoken.
+- Wrong language detected: the passenger can tap any bubble and choose "Re-translate as..." another language.
+- Unclear landmark: keep it exactly as the passenger said it rather than guessing a different place; if inaudible, ask the passenger to repeat it.
+- Money: whenever the driver says an amount, show it in large digits and ask the passenger: "Driver said ₹250. Correct?"
+- Both people talking at once: transcribe the clearer voice, mark "Overlapping speech" and offer "Ask to repeat."
+- No internet: fall back to the quick phrases and the last Driver Card, stored offline.
+
+PROTOTYPE SCOPE:
+Use browser speech recognition and text-to-speech, an LLM API for translation, a mocked shared route for the navigation demo, and simulated SOS (written to a log screen). Add a "Demo ride" button that plays a scripted Hindi-speaking passenger and Kannada-speaking driver conversation for testing without a real ride.
