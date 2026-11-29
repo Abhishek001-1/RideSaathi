@@ -10,6 +10,12 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+def _key_set(value: str) -> bool:
+    """True for a real key; empty values and `.env.example` placeholders count as unset."""
+    v = value.strip()
+    return bool(v) and not v.lower().startswith("your-")
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
@@ -27,6 +33,14 @@ class Settings(BaseSettings):
     anthropic_model: str = "claude-opus-5-5"
     anthropic_effort: str = "low"
     translation_timeout_seconds: float = 20.0
+
+    # --- Translation (Gemini, used when no Claude key is set) -----------------
+    gemini_api_key: str = ""
+    # "-latest" aliases track Google's current models. Lite is fast and less
+    # often overloaded. Fallbacks (comma-separated) are tried in order when a
+    # model is busy, slow or over its free quota.
+    gemini_model: str = "gemini-flash-lite-latest"
+    gemini_fallback_model: str = "gemini-flash-lite-latest,gemini-flash-latest,gemini-2.5-flash-lite"
 
     # --- Server-side speech-to-text (optional) ------------------------------
     # Any Whisper-compatible `/audio/transcriptions` endpoint.
@@ -47,11 +61,21 @@ class Settings(BaseSettings):
 
     @property
     def llm_enabled(self) -> bool:
-        return bool(self.anthropic_api_key.strip())
+        return _key_set(self.anthropic_api_key)
+
+    @property
+    def gemini_enabled(self) -> bool:
+        return _key_set(self.gemini_api_key)
+
+    @property
+    def translation_provider(self) -> str:
+        if self.llm_enabled:
+            return "claude"
+        return "gemini" if self.gemini_enabled else "offline"
 
     @property
     def stt_enabled(self) -> bool:
-        return bool(self.stt_api_key.strip())
+        return _key_set(self.stt_api_key)
 
 
 @lru_cache

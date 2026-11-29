@@ -24,7 +24,7 @@ async def lifespan(_: FastAPI):
     logger.info(
         "RideSaathi %s started (translation=%s, stt=%s)",
         __version__,
-        "claude" if settings.llm_enabled else "offline",
+        settings.translation_provider,
         "server" if settings.stt_enabled else "browser",
     )
     yield

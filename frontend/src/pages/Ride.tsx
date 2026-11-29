@@ -34,7 +34,9 @@ export function Ride() {
 
   const [mode, setMode] = useState<OutputMode>(profile?.output_mode ?? "text");
   const [turn, setTurn] = useState<Speaker>("passenger");
-  const [micOn, setMicOn] = useState(false);
+  // Hands-free by default: the mic is on as soon as the ride opens and stays on.
+  // It pauses itself while the app speaks; the mic button pauses/resumes it.
+  const [micOn, setMicOn] = useState(!demo);
   const [sos, setSos] = useState<SosState>("none");
   const warnedVoice = useRef<Set<string>>(new Set());
   const listRef = useRef<HTMLDivElement>(null);
@@ -259,7 +261,11 @@ export function Ride() {
 
       <div className="chat" ref={listRef} aria-live="polite">
         {conv.messages.length === 0 && (
-          <p className="muted center">Tap the mic. Each pause of about a second ends a sentence and translates it.</p>
+          <p className="muted center">
+            {micOn
+              ? "Just talk. Each pause of about a second sends the sentence. The speaker switches automatically after each one."
+              : "Tap the mic to start listening."}
+          </p>
         )}
         {conv.messages.map((m) => (
           <ChatBubble
@@ -299,14 +305,21 @@ export function Ride() {
                 onClick={() => setTurn(other(turn))}
                 aria-label="Switch who is speaking"
               >
-                <span className="small muted">{micOn ? t("listening", passengerLang) : "Next speaker"}</span>
+                <span className="small muted">
+                  {!micOn ? "Paused · tap mic" : tts.speaking ? "Speaking…" : conv.sending ? "Translating…" : `${t("listening", passengerLang)}…`}
+                </span>
                 <strong>
                   {listeningFor} · <span lang={turnLang}>{nativeName(turnLang)}</span>
                 </strong>
                 <span className="small muted">tap to switch ⇄</span>
               </button>
               {stt.supported ? (
-                <MicButton active={micOn} onClick={() => setMicOn((v) => !v)} label="Continuous listening" size="md" />
+                <MicButton
+                  active={micOn}
+                  onClick={() => setMicOn((v) => !v)}
+                  label={micOn ? "Pause listening" : "Resume listening"}
+                  size="md"
+                />
               ) : canUseRecorder ? (
                 <MicButton active={recorder.recording} onClick={() => void toggleRecorder()} label="Record" size="md" />
               ) : (

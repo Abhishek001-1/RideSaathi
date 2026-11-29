@@ -54,7 +54,10 @@ def _build_user_message(request: TranslationRequest) -> str:
         lines.extend(f"- {who}: {said}" for who, said in request.history)
         lines.append("")
     purpose = {
-        "destination": "The passenger is telling the driver where to go. Phrase it as a polite request to go there.",
+        "destination": (
+            "The passenger is usually telling the driver where to go: if so, phrase it as a polite request to go there. "
+            "If the sentence is not about a destination, just translate it as said. That is not a reason to mark it unclear."
+        ),
         "phrase": "This is a short ride phrase.",
         "conversation": "This is one sentence of the ongoing conversation.",
     }[request.context]

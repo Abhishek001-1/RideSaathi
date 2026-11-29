@@ -7,6 +7,7 @@ import pytest
 # Isolated DB and no keys, before the app is imported.
 os.environ["DATABASE_URL"] = "sqlite:///./data/test_ridesaathi.db"
 os.environ["ANTHROPIC_API_KEY"] = ""
+os.environ["GEMINI_API_KEY"] = ""
 os.environ["STT_API_KEY"] = ""
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

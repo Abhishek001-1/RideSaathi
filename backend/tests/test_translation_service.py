@@ -68,3 +68,50 @@ def test_phrasebook_is_used_before_claude():
     result = _run(service, text="Please stop here.", source_lang="en", target_lang="ta")
     assert result.provider == "offline"
     assert fake.calls == []
+
+
+def test_gemini_used_when_no_claude_key(monkeypatch):
+    import httpx
+
+    payload = {"translation": "ಅಣ್ಣ, ನಾನು ಮನೆಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ.", "detected_language": "hi", "confidence": 0.9,
+               "unclear": False, "landmarks": [], "amounts": []}
+    calls = []
+
+    async def fake_post(self, url, **kw):
+        calls.append((url, kw))
+        body = {"candidates": [{"content": {"parts": [{"text": json.dumps(payload)}]}}]}
+        return httpx.Response(200, json=body)
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    service = TranslationService(Settings(anthropic_api_key="", gemini_api_key="g-key", database_url="sqlite://"))
+    assert service.llm_available
+    result = _run(service, text="main ghar ja rahi hun", source_lang="hi", target_lang="kn")
+    assert result.provider == "gemini"
+    assert result.translation == payload["translation"]
+    url, kw = calls[0]
+    assert "gemini-flash-lite-latest:generateContent" in url
+    assert kw["headers"]["x-goog-api-key"] == "g-key"
+
+
+def test_gemini_rate_limit_shows_notice(monkeypatch):
+    import httpx
+
+    seen = []
+
+    async def fake_post(self, url, **kw):
+        seen.append(url)
+        return httpx.Response(429, json={"error": {"status": "RESOURCE_EXHAUSTED"}})
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    service = TranslationService(Settings(anthropic_api_key="", gemini_api_key="g-key", database_url="sqlite://"))
+    result = _run(service, text="main ghar ja rahi hun", source_lang="hi", target_lang="kn")
+    assert result.translation is None
+    assert "limit" in result.notice
+    assert len(seen) == 3  # primary, then each distinct fallback model
+
+
+def test_example_placeholder_keys_count_as_unset():
+    s = Settings(anthropic_api_key="your-anthropic-api-key", gemini_api_key="real",
+                 stt_api_key="your-whisper-compatible-api-key", database_url="sqlite://")
+    assert not s.llm_enabled and not s.stt_enabled
+    assert s.translation_provider == "gemini"

@@ -1,6 +1,6 @@
 """Translation orchestration: provider chain plus safety guards.
 
-Order: offline phrasebook (exact, instant) → Claude (free-form) → "key not set".
+Order: offline phrasebook (exact, instant) → Claude → Gemini (free-form) → "key not set".
 After translation, deterministic guards lower the confidence when numbers or
 landmarks were changed, so the UI shows an amber border instead of trusting a
 possibly wrong amount or place.
@@ -14,6 +14,7 @@ from app.core.config import Settings, get_settings
 from app.data.languages import LANGUAGES
 from app.services import text_analysis as ta
 from app.services.translation.anthropic_provider import AnthropicProvider
+from app.services.translation.gemini_provider import GeminiProvider
 from app.services.translation.base import TranslationRequest, TranslationResult
 from app.services.translation.offline_provider import OfflineProvider
 
@@ -25,10 +26,11 @@ class TranslationService:
         self.settings = settings
         self.offline = OfflineProvider()
         self.llm = AnthropicProvider(settings)
+        self.gemini = GeminiProvider(settings)
 
     @property
     def llm_available(self) -> bool:
-        return self.llm.available
+        return self.llm.available or self.gemini.available
 
     async def translate(self, request: TranslationRequest) -> TranslationResult:
         if request.source_lang not in LANGUAGES or request.target_lang not in LANGUAGES:
@@ -48,6 +50,8 @@ class TranslationService:
             result = await self.offline.translate(request)
             if result is None:
                 result = await self.llm.translate(request) if self.llm.available else None
+            if result is None and self.gemini.available:
+                result = await self.gemini.translate(request)
             if result is None:
                 result = TranslationResult(
                     translation=None,
@@ -75,7 +79,7 @@ class TranslationService:
                 result.notice = result.notice or "A number may have changed. Please check."
 
             # Latin-script landmarks must survive in Latin or be listed by the model.
-            if result.provider == AnthropicProvider.name:
+            if result.provider in (AnthropicProvider.name, GeminiProvider.name):
                 for place in ta.latin_place_names(request.text):
                     kept = place.lower() in result.translation.lower() or any(
                         place.lower() in lm.lower() for lm in result.landmarks
