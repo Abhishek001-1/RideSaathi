@@ -133,3 +133,51 @@ def test_navigation_route_translated(client):
     route = client.get("/api/navigation/route", params={"driver": "kn", "passenger": "hi"}).json()
     assert route["steps"][1]["driver_text"] == "ಮುಂದೆ ಬಲಕ್ಕೆ ತಿರುಗಿ."
     assert route["announce_ahead_m"] == 100
+
+
+def test_resume_undoes_stop_here(client, ride):
+    client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "quick_phrase", "phrase_key": "stop_here"},
+        headers=DEVICE,
+    )
+    r = client.post(f"/api/rides/{ride['id']}/resume", headers=DEVICE)
+    assert r.status_code == 200
+    assert r.json()["status"] == "active" and r.json()["ended_at"] is None
+    ok = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "quick_phrase", "phrase_key": "go_slowly"},
+        headers=DEVICE,
+    )
+    assert ok.status_code == 200
+
+
+def test_safe_word_during_driver_turn_still_triggers_sos(client, ride):
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "driver", "text": "blue umbrella", "lang": "kn"},
+        headers=DEVICE,
+    ).json()
+    assert r["sos_triggered"] is True
+    assert r["message"] is None
+
+
+def test_spoken_safe_word_variant_triggers_sos(client, profile):
+    body = {**profile, "safe_word_variants": ["ब्लू अम्ब्रेला", "  "]}
+    body.pop("device_id", None)
+    saved = client.put("/api/profile", json=body, headers=DEVICE).json()
+    assert saved["safe_word_variants"] == ["ब्लू अम्ब्रेला"]
+    assert saved["speak_to_driver"] is True
+    ride = client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE).json()
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "text": "भैया ब्लू अम्ब्रेला", "lang": "hi"},
+        headers=DEVICE,
+    ).json()
+    assert r["sos_triggered"] is True
+
+
+def test_test_sos_is_logged(client, profile):
+    r = client.post("/api/sos", json={"trigger": "test"}, headers=DEVICE)
+    assert r.status_code == 201
+    assert r.json()["trigger"] == "test"

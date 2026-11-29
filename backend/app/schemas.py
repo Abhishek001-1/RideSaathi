@@ -92,6 +92,13 @@ class ProfileIn(BaseModel):
     safe_word: str = Field(default="blue umbrella", min_length=2, max_length=80)
     contact_name: str = Field(default="", max_length=80)
     contact_phone: str = Field(default="", max_length=20, pattern=r"^[0-9+\-\s()]*$")
+    safe_word_variants: list[str] = Field(default_factory=list, max_length=6)
+    speak_to_driver: bool = True
+
+    @field_validator("safe_word_variants")
+    @classmethod
+    def _clean_variants(cls, v: list[str]) -> list[str]:
+        return [s.strip()[:80] for s in v if s and s.strip()]
 
 
 class ProfileOut(ProfileIn):
@@ -204,7 +211,7 @@ class RideSummaryOut(BaseModel):
 
 
 class SosIn(BaseModel):
-    trigger: Literal["safe_word", "long_press"]
+    trigger: Literal["safe_word", "long_press", "test"]
     ride_id: str | None = None
     lat: float | None = Field(default=None, ge=-90, le=90)
     lng: float | None = Field(default=None, ge=-180, le=180)

@@ -3,23 +3,28 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { ApiError, api } from "../api/client";
 import type { LangCode, Message, OutputMode, QuickPhrase, RouteStep, Speaker } from "../api/types";
 import { ChatBubble } from "../components/ChatBubble";
+import { DriverCard } from "../components/DriverCard";
 import { MicButton } from "../components/MicButton";
 import { NavPanel } from "../components/NavPanel";
 import { Notice } from "../components/Notice";
 import { OutputToggle } from "../components/OutputToggle";
 import { QuickPhrases } from "../components/QuickPhrases";
-import { SafetyShield } from "../components/SafetyShield";
+import { SafetyShield, type SosState } from "../components/SafetyShield";
+import { Sheet } from "../components/Sheet";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import { useDemoPlayer } from "../hooks/useDemoPlayer";
 import { useWatchPosition } from "../hooks/useGeolocation";
 import { useRideConversation } from "../hooks/useRideConversation";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
+import { useWakeLock } from "../hooks/useWakeLock";
 import { useApp } from "../state/AppContext";
-import { containsSafeWord, localeOf, nativeName, t } from "../utils/languages";
+import { containsAnySafeWord, localeOf, nativeName, t } from "../utils/languages";
 
-type SosState = "none" | "sent" | "failed";
+type SosTriggerKind = "safe_word" | "long_press";
 const other = (s: Speaker): Speaker => (s === "passenger" ? "driver" : "passenger");
+/** Vibration the passenger can feel but the driver won't notice. */
+const buzz = (pattern: number | number[]) => navigator.vibrate?.(pattern);
 
 export function Ride() {
   const { id = "" } = useParams();
@@ -31,6 +36,7 @@ export function Ride() {
   const tts = useSpeechSynthesis();
   const recorder = useAudioRecorder();
   const { positionRef } = useWatchPosition(!conv.ended);
+  useWakeLock(!conv.ended);
 
   const [mode, setMode] = useState<OutputMode>(profile?.output_mode ?? "text");
   const [turn, setTurn] = useState<Speaker>("passenger");
@@ -38,6 +44,9 @@ export function Ride() {
   // It pauses itself while the app speaks; the mic button pauses/resumes it.
   const [micOn, setMicOn] = useState(!demo);
   const [sos, setSos] = useState<SosState>("none");
+  const [endSheet, setEndSheet] = useState(false);
+  const [driverCard, setDriverCard] = useState<{ text: string; subtitle: string } | null>(null);
+  const lastSosTrigger = useRef<SosTriggerKind>("long_press");
   const warnedVoice = useRef<Set<string>>(new Set());
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -46,38 +55,50 @@ export function Ride() {
   const driverLang: LangCode = ride?.driver_lang ?? profile?.driver_lang ?? "en";
   const turnLang = turn === "passenger" ? passengerLang : driverLang;
   const safeWord = profile?.safe_word ?? "";
+  const safeVariants = profile?.safe_word_variants ?? [];
+  const speakToDriver = profile?.speak_to_driver ?? true;
+  const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, passengerLang, vars);
 
   // --- Output ------------------------------------------------------------------
 
-  /** Speak if Voice mode is on, or when forced (quick phrases, turn-by-turn, play button). */
+  /**
+   * Voice mode speaks everything. Text mode keeps the driver's words on screen only,
+   * but still speaks the passenger's words to the driver unless they turned that off.
+   * `force` is for quick phrases, turn-by-turn and the ▶ button.
+   */
   const speakOut = useCallback(
     (text: string, lang: LangCode, force = false) =>
       new Promise<void>((resolve) => {
-        if (!force && mode !== "voice") return resolve();
+        const toDriver = lang === driverLang && lang !== passengerLang;
+        if (!force && mode !== "voice" && !(toDriver && speakToDriver)) return resolve();
         const { hasVoice } = tts.speak(text, localeOf(lang), { onEnd: resolve });
         if (!hasVoice && !warnedVoice.current.has(lang)) {
           warnedVoice.current.add(lang);
           notify(`No ${nativeName(lang)} voice on this device. Show the screen instead.`, "warn");
         }
       }),
-    [mode, notify, tts],
+    [driverLang, mode, notify, passengerLang, speakToDriver, tts],
   );
 
   // --- Safety ------------------------------------------------------------------
 
   const triggerSos = useCallback(
-    async (trigger: "safe_word" | "long_press") => {
-      const pos = positionRef.current;
+    async (trigger: SosTriggerKind) => {
+      lastSosTrigger.current = trigger;
+      setSos("sending");
       for (let attempt = 0; attempt < 3; attempt += 1) {
+        const pos = positionRef.current;
         try {
           await api.raiseSos({ trigger, ride_id: id, lat: pos?.lat, lng: pos?.lng });
           setSos("sent"); // Only a small green dot. Nothing the driver would notice.
+          buzz([30, 80, 30]);
           return;
         } catch {
           await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
         }
       }
       setSos("failed");
+      buzz([400, 150, 400]);
     },
     [id, positionRef],
   );
@@ -87,7 +108,9 @@ export function Ride() {
   const handleText = useCallback(
     async (text: string, opts: { lang?: LangCode; confidence?: number; speaker?: Speaker }) => {
       const speaker = opts.speaker ?? turn;
-      if (speaker === "passenger" && containsSafeWord(text, safeWord)) {
+      // Checked whoever's turn it is: in an emergency the passenger may speak while
+      // the app is listening for the driver.
+      if (containsAnySafeWord(text, safeWord, safeVariants)) {
         void triggerSos("safe_word");
         return;
       }
@@ -104,6 +127,7 @@ export function Ride() {
         if (!result) return;
         if (result.sos_triggered) {
           setSos("sent");
+          buzz([30, 80, 30]);
           return;
         }
         const m = result.message;
@@ -115,7 +139,7 @@ export function Ride() {
         notify(e instanceof ApiError ? e.message : "No connection. Use quick phrases.", "error");
       }
     },
-    [conv, notify, positionRef, safeWord, speakOut, triggerSos, turn],
+    [conv, notify, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
   );
 
   const onUtterance = useCallback(
@@ -126,11 +150,11 @@ export function Ride() {
   const stt = useSpeechRecognition({
     locale: localeOf(turnLang),
     onUtterance,
-    hideInterim: (text) => containsSafeWord(text, safeWord),
+    hideInterim: (text) => containsAnySafeWord(text, safeWord, safeVariants),
   });
 
   // The mic pauses while the app is speaking so it doesn't hear itself.
-  const shouldListen = micOn && !tts.speaking && !conv.ended && !demo && stt.supported;
+  const shouldListen = micOn && !tts.speaking && !conv.ended && !demo && stt.supported && !endSheet;
   useEffect(() => {
     if (shouldListen) stt.start();
     else stt.stop();
@@ -170,7 +194,7 @@ export function Ride() {
   const askRepeat = async (m: Message) => {
     if (m.speaker === "passenger") {
       setTurn("passenger");
-      notify(t("sayAgain", passengerLang));
+      notify(ui("sayAgain"));
       return;
     }
     try {
@@ -200,6 +224,21 @@ export function Ride() {
     void speakOut(step.driver_text, driverLang, true);
   };
 
+  const endRide = async () => {
+    setEndSheet(false);
+    tts.cancel();
+    await conv.end();
+    navigate(`/summary/${id}`);
+  };
+
+  const undoEnd = async () => {
+    try {
+      await conv.resume();
+    } catch {
+      notify("Couldn't reopen the ride.", "error");
+    }
+  };
+
   const demoPlayer = useDemoPlayer({
     enabled: demo && !!ride && !conv.ended,
     send: conv.send,
@@ -221,31 +260,54 @@ export function Ride() {
   }
   if (!ride) return <main className="page center muted">Loading ride…</main>;
 
-  const listeningFor = turn === "passenger" ? t("you", passengerLang) : t("driver", passengerLang);
   const canUseRecorder = !stt.supported && recorder.supported && status?.stt_enabled;
+  const statusText = !micOn
+    ? ui("paused")
+    : tts.speaking
+      ? `${ui("speaking")}…`
+      : conv.sending
+        ? `${ui("translating")}…`
+        : `${ui("listening")}…`;
 
   return (
     <main className="page ride">
       <header className="ride-top">
-        <button type="button" className="link" onClick={() => navigate("/")} aria-label="Home">
+        <button
+          type="button"
+          className="link"
+          onClick={() => (conv.ended ? navigate("/") : setEndSheet(true))}
+          aria-label="Back"
+        >
           ←
         </button>
         <OutputToggle value={mode} onChange={setMode} />
-        <SafetyShield onTrigger={() => void triggerSos("long_press")} active={sos === "sent"} />
-        {sos === "failed" && <span className="sos-dot sos-dot-failed" title="Alert not sent. Check connection." />}
+        <SafetyShield
+          onTrigger={() => void triggerSos("long_press")}
+          onRetry={() => void triggerSos(lastSosTrigger.current)}
+          state={sos}
+        />
       </header>
 
-      {ride.destination_text && (
+      <div className="dest-row">
         <div className="dest">
-          📍 <span lang={passengerLang}>{ride.destination_text}</span>
+          {ride.destination_text && (
+            <>
+              📍 <span lang={passengerLang}>{ride.destination_text}</span>
+            </>
+          )}
         </div>
-      )}
+        {!conv.ended && (
+          <button type="button" className="btn btn-small btn-end" onClick={() => setEndSheet(true)}>
+            {ui("endRide")}
+          </button>
+        )}
+      </div>
 
       {demo && (
         <div className="demo-bar">
           <span>
             Demo ride {Math.min(demoPlayer.index + 1, demoPlayer.total)}/{demoPlayer.total}
-            {mode === "text" && " · switch to 🎧 Voice to hear it"}
+            {mode === "text" && " · switch to 🎧 Voice to hear both sides"}
           </span>
           {demoPlayer.playing && (
             <button type="button" className="link" onClick={() => demoPlayer.setPaused(!demoPlayer.paused)}>
@@ -261,11 +323,7 @@ export function Ride() {
 
       <div className="chat" ref={listRef} aria-live="polite">
         {conv.messages.length === 0 && (
-          <p className="muted center">
-            {micOn
-              ? "Just talk. Each pause of about a second sends the sentence. The speaker switches automatically after each one."
-              : "Tap the mic to start listening."}
-          </p>
+          <p className="muted center">{micOn ? ui("emptyChat") : ui("tapMicToStart")}</p>
         )}
         {conv.messages.map((m) => (
           <ChatBubble
@@ -273,6 +331,11 @@ export function Ride() {
             message={m}
             passengerLang={passengerLang}
             onPlay={(msg) => msg.translation && void speakOut(msg.translation, msg.target_lang, true)}
+            onShowDriver={(msg) => {
+              if (!msg.translation) return;
+              setDriverCard({ text: msg.translation, subtitle: msg.original_text });
+              void speakOut(msg.translation, driverLang, true);
+            }}
             onAskRepeat={askRepeat}
             onRetranslate={(msg, lang) => void conv.retranslate(msg, lang).catch(() => notify("Couldn't re-translate.", "error"))}
             onConfirmAmount={confirmAmount}
@@ -288,10 +351,17 @@ export function Ride() {
 
       {conv.ended ? (
         <section className="ended">
-          <strong>Ride ended</strong>
-          <Link to={`/summary/${ride.id}`} className="btn btn-primary">
-            See phrases you used
-          </Link>
+          <strong>{ui("rideEnded")}</strong>
+          <div className="row">
+            {conv.endedNow && !demo && (
+              <button type="button" className="btn" onClick={() => void undoEnd()}>
+                ↶ {ui("undo")}
+              </button>
+            )}
+            <Link to={`/summary/${ride.id}`} className="btn btn-primary">
+              {ui("seePhrases")}
+            </Link>
+          </div>
         </section>
       ) : (
         <footer className="ride-bottom">
@@ -299,20 +369,29 @@ export function Ride() {
 
           {!demo && (
             <div className="talk">
-              <button
-                type="button"
-                className={`turn turn-${turn}`}
-                onClick={() => setTurn(other(turn))}
-                aria-label="Switch who is speaking"
-              >
-                <span className="small muted">
-                  {!micOn ? "Paused · tap mic" : tts.speaking ? "Speaking…" : conv.sending ? "Translating…" : `${t("listening", passengerLang)}…`}
-                </span>
-                <strong>
-                  {listeningFor} · <span lang={turnLang}>{nativeName(turnLang)}</span>
-                </strong>
-                <span className="small muted">tap to switch ⇄</span>
-              </button>
+              <div className="turn-box">
+                <div className="turn-status small muted" aria-live="polite">
+                  {statusText}
+                </div>
+                <div className="turn-seg" role="radiogroup" aria-label={ui("whoSpeaks")}>
+                  {(["passenger", "driver"] as const).map((s) => {
+                    const lang = s === "passenger" ? passengerLang : driverLang;
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        role="radio"
+                        aria-checked={turn === s}
+                        className={`turn-opt turn-${s} ${turn === s ? "on" : ""}`}
+                        onClick={() => setTurn(s)}
+                      >
+                        <strong>{ui(s === "passenger" ? "you" : "driver")}</strong>
+                        <span lang={lang}>{nativeName(lang)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               {stt.supported ? (
                 <MicButton
                   active={micOn}
@@ -333,6 +412,35 @@ export function Ride() {
             <Notice tone="warn">This browser has no speech recognition. Use Chrome or Edge, or the quick phrases.</Notice>
           )}
         </footer>
+      )}
+
+      {endSheet && (
+        <Sheet title={ui("endRideQ")} onClose={() => setEndSheet(false)}>
+          <button type="button" className="btn btn-primary" onClick={() => void endRide()}>
+            {ui("endRide")}
+          </button>
+          <button type="button" className="btn" onClick={() => navigate("/")}>
+            {ui("leaveOpen")}
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={() => setEndSheet(false)}>
+            {ui("keepRiding")}
+          </button>
+        </Sheet>
+      )}
+
+      {/* Overlay, so the conversation and route keep their state underneath. */}
+      {driverCard && (
+        <DriverCard
+          text={driverCard.text}
+          lang={driverLang}
+          uiLang={passengerLang}
+          subtitle={driverCard.subtitle}
+          onReplay={() => void speakOut(driverCard.text, driverLang, true)}
+          onClose={() => {
+            tts.cancel();
+            setDriverCard(null);
+          }}
+        />
       )}
     </main>
   );

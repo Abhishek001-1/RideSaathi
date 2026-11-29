@@ -1,6 +1,7 @@
 export type LangCode = "hi" | "en" | "kn" | "ta" | "te" | "bn";
 export type Speaker = "passenger" | "driver";
 export type OutputMode = "voice" | "text";
+export type SosTrigger = "safe_word" | "long_press" | "test";
 
 export interface Language {
   code: LangCode;
@@ -39,6 +40,10 @@ export interface Profile {
   safe_word: string;
   contact_name: string;
   contact_phone: string;
+  /** How speech recognition wrote the safe word when the passenger said it aloud. */
+  safe_word_variants?: string[];
+  /** In Text mode, still speak the passenger's own words to the driver. Default true. */
+  speak_to_driver?: boolean;
 }
 
 export interface TranslateResult {
@@ -130,7 +135,7 @@ export interface RideSummary {
 export interface SosEvent {
   id: string;
   ride_id: string | null;
-  trigger: "safe_word" | "long_press";
+  trigger: SosTrigger;
   lat: number | null;
   lng: number | null;
   share_url: string;

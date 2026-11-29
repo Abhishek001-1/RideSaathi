@@ -29,6 +29,11 @@ class Profile(Base):
     driver_lang: Mapped[str] = mapped_column(String(8), default="kn")
     output_mode: Mapped[str] = mapped_column(String(8), default="text")
     safe_word: Mapped[str] = mapped_column(String(80), default="blue umbrella")
+    # How speech recognition wrote the safe word when the passenger said it aloud
+    # (e.g. "ब्लू अम्ब्रेला" for "blue umbrella" in Hindi recognition).
+    safe_word_variants: Mapped[list] = mapped_column(JSON, default=list)
+    # In Text mode, still speak the passenger's own words to the driver.
+    speak_to_driver: Mapped[bool] = mapped_column(Boolean, default=True)
     contact_name: Mapped[str] = mapped_column(String(80), default="")
     contact_phone: Mapped[str] = mapped_column(String(20), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

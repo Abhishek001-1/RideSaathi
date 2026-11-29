@@ -6,6 +6,8 @@ interface Props {
   message: Message;
   passengerLang: LangCode;
   onPlay: (m: Message) => void;
+  /** Show the passenger's translated line full-screen to the driver. */
+  onShowDriver: (m: Message) => void;
   onAskRepeat: (m: Message) => void;
   onRetranslate: (m: Message, lang: LangCode) => void;
   onConfirmAmount: (m: Message, ok: boolean) => void;
@@ -13,11 +15,21 @@ interface Props {
 
 const formatAmount = (n: number) => `₹${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
-export function ChatBubble({ message: m, passengerLang, onPlay, onAskRepeat, onRetranslate, onConfirmAmount }: Props) {
+export function ChatBubble({
+  message: m,
+  passengerLang,
+  onPlay,
+  onShowDriver,
+  onAskRepeat,
+  onRetranslate,
+  onConfirmAmount,
+}: Props) {
   const [menu, setMenu] = useState(false);
   const mine = m.speaker === "passenger";
   const who = mine ? t("you", passengerLang) : t("driver", passengerLang);
   const askAmount = m.speaker === "driver" && m.amounts.length > 0 && m.amount_confirmed === null;
+  // Tapping your own translated line is the common action: show it to the driver.
+  const canShowDriver = mine && !!m.translation;
 
   if (m.unclear) {
     return (
@@ -38,14 +50,14 @@ export function ChatBubble({ message: m, passengerLang, onPlay, onAskRepeat, onR
   return (
     <div className={`bubble-row ${mine ? "mine" : "theirs"}`}>
       <div
-        className={`bubble ${m.low_confidence ? "bubble-amber" : ""} ${!m.translation ? "bubble-untranslated" : ""}`}
-        onClick={() => m.original_text && setMenu((v) => !v)}
+        className={`bubble ${canShowDriver ? "bubble-tappable" : ""} ${m.low_confidence ? "bubble-amber" : ""} ${!m.translation ? "bubble-untranslated" : ""}`}
+        onClick={canShowDriver ? () => onShowDriver(m) : undefined}
       >
         <div className="bubble-who">
           {who}
-          {m.kind === "quick_phrase" && <span className="tag">quick</span>}
-          {m.kind === "destination" && <span className="tag">destination</span>}
-          {m.overlapping && <span className="tag tag-warn">overlapping speech</span>}
+          {m.kind === "quick_phrase" && <span aria-hidden="true">⚡</span>}
+          {m.kind === "destination" && <span aria-hidden="true">📍</span>}
+          {m.overlapping && <span className="tag tag-warn">{t("overlapping", passengerLang)}</span>}
         </div>
 
         {/* Large text: what the reader of this bubble needs. The passenger reads the
@@ -63,34 +75,50 @@ export function ChatBubble({ message: m, passengerLang, onPlay, onAskRepeat, onR
         {askAmount && (
           <div className="amount" onClick={(e) => e.stopPropagation()}>
             <div className="amount-big">{formatAmount(m.amounts[0])}</div>
-            <div className="amount-q">Driver said {formatAmount(m.amounts[0])}. Correct?</div>
+            <div className="amount-q">{t("driverSaidAmount", passengerLang, { amount: formatAmount(m.amounts[0]) })}</div>
             <div className="row">
               <button type="button" className="btn btn-small btn-primary" onClick={() => onConfirmAmount(m, true)}>
-                ✓ Yes
+                ✓ {t("yes", passengerLang)}
               </button>
               <button type="button" className="btn btn-small" onClick={() => onConfirmAmount(m, false)}>
-                ✗ No, ask again
+                ✗ {t("noAskAgain", passengerLang)}
               </button>
             </div>
           </div>
         )}
         {m.amounts.length > 0 && m.amount_confirmed !== null && (
           <div className={`amount-done ${m.amount_confirmed ? "ok" : "no"}`}>
-            {formatAmount(m.amounts[0])} {m.amount_confirmed ? "confirmed" : "not confirmed"}
+            {formatAmount(m.amounts[0])} {t(m.amount_confirmed ? "confirmed" : "notConfirmed", passengerLang)}
           </div>
         )}
 
         <div className="bubble-actions" onClick={(e) => e.stopPropagation()}>
+          {canShowDriver && (
+            <button type="button" className="chip chip-small" onClick={() => onShowDriver(m)}>
+              ⛶ {t("showDriver", passengerLang)}
+            </button>
+          )}
           {m.translation && (
             <button type="button" className="icon-btn" aria-label="Play aloud" onClick={() => onPlay(m)}>
               ▶︎
+            </button>
+          )}
+          {m.original_text && (
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="More: re-translate"
+              aria-expanded={menu}
+              onClick={() => setMenu((v) => !v)}
+            >
+              ⋯
             </button>
           )}
         </div>
 
         {menu && (
           <div className="retranslate" onClick={(e) => e.stopPropagation()}>
-            <div className="retranslate-title">Wrong language? Re-translate as…</div>
+            <div className="retranslate-title">{t("wrongLang", passengerLang)}</div>
             <div className="chips">
               {LANGUAGES.filter((l) => l.code !== m.source_lang).map((l) => (
                 <button

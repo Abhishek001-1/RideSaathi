@@ -81,6 +81,16 @@ def end_ride(db: Session, ride: Ride) -> Ride:
     return ride
 
 
+def resume_ride(db: Session, ride: Ride) -> Ride:
+    """Undo an end (e.g. "Stop here" tapped by mistake)."""
+    if ride.status != "active":
+        ride.status = "active"
+        ride.ended_at = None
+        db.commit()
+        db.refresh(ride)
+    return ride
+
+
 def _next_seq(db: Session, ride_id: str) -> int:
     current = db.scalar(select(func.max(Message.seq)).where(Message.ride_id == ride_id))
     return (current or 0) + 1
@@ -127,8 +137,10 @@ async def post_message(
     profile = db.get(Profile, ride.device_id)
 
     # 1. Safe word: silent SOS, nothing is stored or sent to the driver.
-    if data.speaker == "passenger" and data.kind == "speech" and profile:
-        if ta.contains_safe_word(text, profile.safe_word):
+    # Checked whoever's turn it is: in an emergency the passenger may speak while
+    # the app is listening for the driver.
+    if data.kind == "speech" and profile:
+        if any(ta.contains_safe_word(text, w) for w in [profile.safe_word, *(profile.safe_word_variants or [])]):
             sos_service.raise_sos(
                 db, ride.device_id, trigger="safe_word", ride_id=ride.id, lat=data.lat, lng=data.lng
             )

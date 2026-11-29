@@ -4,6 +4,12 @@ import type { SosEvent } from "../api/types";
 import { Notice } from "../components/Notice";
 import { TopBar } from "../components/TopBar";
 
+const TRIGGER_LABEL: Record<string, string> = {
+  safe_word: "🗣 Safe word",
+  long_press: "🛡 Shield held",
+  test: "🧪 Test alert",
+};
+
 /** Prototype SOS delivery is simulated: every alert is recorded here. */
 export function SosLog() {
   const [events, setEvents] = useState<SosEvent[] | null>(null);
@@ -26,7 +32,7 @@ export function SosLog() {
         {events?.map((e) => (
           <li key={e.id} className="card">
             <div className="row-between">
-              <strong>{e.trigger === "safe_word" ? "🗣 Safe word" : "🛡 Shield held"}</strong>
+              <strong>{TRIGGER_LABEL[e.trigger] ?? e.trigger}</strong>
               <span className="muted small">{new Date(e.created_at).toLocaleString()}</span>
             </div>
             <div className="small">

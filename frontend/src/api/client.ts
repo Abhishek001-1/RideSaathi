@@ -15,6 +15,7 @@ import type {
   RideDetail,
   RideSummary,
   SosEvent,
+  SosTrigger,
   TranslateResult,
 } from "./types";
 
@@ -110,9 +111,10 @@ export const api = {
       body: json({ confirmed }),
     }),
   endRide: (rideId: string) => request<Ride>(`/rides/${rideId}/end`, { method: "POST" }),
+  resumeRide: (rideId: string) => request<Ride>(`/rides/${rideId}/resume`, { method: "POST" }),
   summary: (rideId: string) => request<RideSummary>(`/rides/${rideId}/summary`),
 
-  raiseSos: (body: { trigger: "safe_word" | "long_press"; ride_id?: string; lat?: number; lng?: number }) =>
+  raiseSos: (body: { trigger: SosTrigger; ride_id?: string; lat?: number; lng?: number }) =>
     request<SosEvent>("/sos", { method: "POST", body: json(body) }),
   sosLog: () => request<SosEvent[]>("/sos"),
 

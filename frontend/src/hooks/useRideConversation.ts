@@ -11,6 +11,8 @@ export function useRideConversation(rideId: string) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [ended, setEnded] = useState(false);
+  /** The ride ended during this visit (e.g. "Stop here"), so it can be undone. */
+  const [endedNow, setEndedNow] = useState(false);
   const localSeq = useRef(100_000);
 
   useEffect(() => {
@@ -55,7 +57,10 @@ export function useRideConversation(rideId: string) {
       try {
         const result = await api.postMessage(rideId, input);
         if (result.message) upsert(result.message);
-        if (result.ride_ended) setEnded(true);
+        if (result.ride_ended) {
+          setEnded(true);
+          setEndedNow(true);
+        }
         return result;
       } catch (e) {
         if (e instanceof ApiError && e.code === "ride_ended") setEnded(true);
@@ -118,5 +123,25 @@ export function useRideConversation(rideId: string) {
     setEnded(true);
   }, [rideId]);
 
-  return { ride, messages, phrases, loadError, sending, ended, send, sendPhrase, retranslate, confirmAmount, end };
+  const resume = useCallback(async () => {
+    await api.resumeRide(rideId);
+    setEnded(false);
+    setEndedNow(false);
+  }, [rideId]);
+
+  return {
+    ride,
+    messages,
+    phrases,
+    loadError,
+    sending,
+    ended,
+    endedNow,
+    send,
+    sendPhrase,
+    retranslate,
+    confirmAmount,
+    end,
+    resume,
+  };
 }

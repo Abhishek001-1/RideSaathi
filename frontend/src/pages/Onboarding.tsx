@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import type { LangCode, OutputMode, Profile } from "../api/types";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
 import { OutputToggle } from "../components/OutputToggle";
+import { SafeWordTest } from "../components/SafeWordTest";
 import { getPosition } from "../hooks/useGeolocation";
+import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
-import { nativeName } from "../utils/languages";
+import { localeOf, nativeName, t } from "../utils/languages";
 
 type Step = 0 | 1 | 2 | 3;
 
@@ -15,6 +17,7 @@ type Step = 0 | 1 | 2 | 3;
 export function Onboarding({ editing = false }: { editing?: boolean }) {
   const { profile, saveProfile, notify } = useApp();
   const navigate = useNavigate();
+  const tts = useSpeechSynthesis();
   const [step, setStep] = useState<Step>(0);
   const [passenger, setPassenger] = useState<LangCode | null>(profile?.passenger_lang ?? null);
   const [driver, setDriver] = useState<LangCode | null>(profile?.driver_lang ?? null);
@@ -23,28 +26,39 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const [contactName, setContactName] = useState(profile?.contact_name ?? "");
   const [contactPhone, setContactPhone] = useState(profile?.contact_phone ?? "");
   const [safeWord, setSafeWord] = useState(profile?.safe_word ?? "blue umbrella");
+  const [variants, setVariants] = useState<string[]>(profile?.safe_word_variants ?? []);
   const [mode, setMode] = useState<OutputMode>(profile?.output_mode ?? "text");
+  const [speakToDriver, setSpeakToDriver] = useState(profile?.speak_to_driver ?? true);
   const [saving, setSaving] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const autoDetected = useRef(false);
 
-  // Step 2: read GPS and pre-select the driver's language.
-  useEffect(() => {
-    if (step !== 1 || driver) return;
-    let cancelled = false;
+  // Screens after the first are shown in the passenger's language.
+  const uiLang: LangCode = passenger ?? "en";
+  const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, uiLang, vars);
+
+  /** Read GPS and pre-select the driver's language from the nearest city. */
+  const detect = useCallback(async () => {
     setLocating(true);
-    getPosition()
-      .then(async (pos) => {
-        if (!pos || cancelled) return;
-        const loc = await api.locale(pos.lat, pos.lng);
-        if (cancelled) return;
-        setCity(loc.city);
-        if (loc.driver_lang && loc.driver_lang !== passenger) setDriver(loc.driver_lang);
-      })
-      .catch(() => undefined)
-      .finally(() => !cancelled && setLocating(false));
-    return () => {
-      cancelled = true;
-    };
-  }, [step, driver, passenger]);
+    try {
+      const pos = await getPosition();
+      if (!pos) return;
+      const loc = await api.locale(pos.lat, pos.lng);
+      setCity(loc.city);
+      if (loc.driver_lang && loc.driver_lang !== passenger) setDriver(loc.driver_lang);
+    } catch {
+      /* the passenger picks by hand */
+    } finally {
+      setLocating(false);
+    }
+  }, [passenger]);
+
+  // Step 2: detect automatically once on first launch.
+  useEffect(() => {
+    if (step !== 1 || driver || autoDetected.current) return;
+    autoDetected.current = true;
+    void detect();
+  }, [step, driver, detect]);
 
   const phoneValid = /^[0-9+\-\s()]{0,20}$/.test(contactPhone);
   const canNext =
@@ -53,22 +67,48 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     (step === 2 && safeWord.trim().length >= 2 && phoneValid) ||
     step === 3;
 
+  const buildProfile = (): Profile | null =>
+    passenger && driver
+      ? {
+          passenger_lang: passenger,
+          driver_lang: driver,
+          output_mode: mode,
+          safe_word: safeWord.trim(),
+          safe_word_variants: variants,
+          speak_to_driver: speakToDriver,
+          contact_name: contactName.trim(),
+          contact_phone: contactPhone.trim(),
+        }
+      : null;
+
   const finish = async () => {
-    if (!passenger || !driver) return;
+    const p = buildProfile();
+    if (!p) return;
     setSaving(true);
-    const p: Profile = {
-      passenger_lang: passenger,
-      driver_lang: driver,
-      output_mode: mode,
-      safe_word: safeWord.trim(),
-      contact_name: contactName.trim(),
-      contact_phone: contactPhone.trim(),
-    };
     await saveProfile(p);
     setSaving(false);
     notify(editing ? "Settings saved" : "You're all set");
     navigate("/");
   };
+
+  /** Save the contact first (the server reads it), then log a test alert. */
+  const sendTestAlert = async () => {
+    const p = buildProfile();
+    if (!p) return;
+    setTesting(true);
+    try {
+      await saveProfile(p);
+      const pos = await getPosition(5000);
+      await api.raiseSos({ trigger: "test", lat: pos?.lat, lng: pos?.lng });
+      notify(ui("testAlertSent"));
+    } catch {
+      notify("Couldn't send the test alert. Check your connection.", "error");
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const missingDriverVoice = driver && tts.voicesReady && !tts.hasVoiceFor(localeOf(driver));
 
   return (
     <main className="page onboarding">
@@ -80,39 +120,42 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
 
       {step === 0 && (
         <section>
-          <h1>Your language</h1>
-          <p className="muted">The language you speak and read.</p>
+          <h1>{ui("yourLanguage")}</h1>
+          <p className="muted">{ui("yourLanguageHint")}</p>
           <LanguageGrid value={passenger} onChange={setPassenger} />
         </section>
       )}
 
       {step === 1 && (
         <section>
-          <h1>Driver's language</h1>
+          <h1>{ui("driverLanguage")}</h1>
           <p className="muted">
             {locating
-              ? "Finding your city…"
-              : city
-                ? `You're near ${city}. We picked ${driver ? nativeName(driver) : "the local language"}. Change it if needed.`
-                : "Pick the language drivers speak where you are."}
+              ? ui("findingCity")
+              : city && driver
+                ? ui("nearCity", { city, lang: nativeName(driver) })
+                : ui("pickDriverLang")}
           </p>
           <LanguageGrid value={driver} onChange={setDriver} exclude={passenger ?? undefined} />
+          {!locating && (
+            <button type="button" className="link" onClick={() => void detect()}>
+              📍 {ui("useMyLocation")}
+            </button>
+          )}
+          {missingDriverVoice && <Notice tone="warn">{ui("noVoiceWarn", { lang: nativeName(driver) })}</Notice>}
         </section>
       )}
 
-      {step === 2 && (
+      {step === 2 && passenger && driver && (
         <section className="form">
-          <h1>Safety</h1>
-          <p className="muted">
-            If you feel unsafe, say your safe word or hold the shield for 2 seconds. We quietly share your live
-            location with this person. The safe word is never translated to the driver.
-          </p>
+          <h1>{ui("safety")}</h1>
+          <p className="muted">{ui("safetyHint")}</p>
           <label>
-            Trusted contact name
+            {ui("contactName")}
             <input value={contactName} onChange={(e) => setContactName(e.target.value)} maxLength={80} placeholder="e.g. Asha" />
           </label>
           <label>
-            Phone number
+            {ui("phone")}
             <input
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
@@ -123,39 +166,66 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
             />
           </label>
           <label>
-            Safe word
-            <input value={safeWord} onChange={(e) => setSafeWord(e.target.value)} maxLength={80} />
+            {ui("safeWord")}
+            <input
+              value={safeWord}
+              onChange={(e) => {
+                setSafeWord(e.target.value);
+                setVariants([]); // Recorded variants belong to the old word.
+              }}
+              maxLength={80}
+            />
           </label>
-          {!contactPhone && <Notice tone="warn">Without a contact, SOS alerts are only saved in the SOS log.</Notice>}
+          <SafeWordTest
+            key={safeWord.trim()}
+            safeWord={safeWord}
+            passengerLang={passenger}
+            driverLang={driver}
+            variants={variants}
+            onChange={setVariants}
+          />
+          {!contactPhone && <Notice tone="warn">{ui("noContactWarn")}</Notice>}
+          <div className="row-between">
+            <button type="button" className="btn btn-small" disabled={testing || !phoneValid} onClick={() => void sendTestAlert()}>
+              🛡 {ui("sendTestAlert")}
+            </button>
+            {editing && (
+              <Link to="/sos" className="link small">
+                SOS log
+              </Link>
+            )}
+          </div>
         </section>
       )}
 
       {step === 3 && (
-        <section>
-          <h1>How should we talk to you?</h1>
+        <section className="form">
+          <h1>{ui("howTalk")}</h1>
           <OutputToggle value={mode} onChange={setMode} />
-          <p className="muted">
-            {mode === "voice"
-              ? "Voice: translations are spoken. Use earphones so the driver's translation plays privately."
-              : "Text: read translations on screen. Tap ▶ on any message to play it aloud."}
-          </p>
-          <p className="muted small">You can switch any time during a ride.</p>
+          <p className="muted">{mode === "voice" ? ui("voiceModeHint") : ui("textModeHint")}</p>
+          {mode === "text" && (
+            <label className="check">
+              <input type="checkbox" checked={speakToDriver} onChange={(e) => setSpeakToDriver(e.target.checked)} />
+              <span>🔊 {ui("speakToDriverOpt")}</span>
+            </label>
+          )}
+          <p className="muted small">{ui("switchAnytime")}</p>
         </section>
       )}
 
       <div className="footer-actions">
         {step > 0 && (
           <button type="button" className="btn" onClick={() => setStep((s) => (s - 1) as Step)}>
-            Back
+            {ui("back")}
           </button>
         )}
         {step < 3 ? (
           <button type="button" className="btn btn-primary" disabled={!canNext} onClick={() => setStep((s) => (s + 1) as Step)}>
-            Next
+            {ui("next")}
           </button>
         ) : (
           <button type="button" className="btn btn-primary" disabled={saving} onClick={finish}>
-            {editing ? "Save" : "Start"}
+            {editing ? ui("save") : ui("start")}
           </button>
         )}
       </div>

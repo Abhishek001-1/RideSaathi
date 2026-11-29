@@ -85,6 +85,12 @@ def end_ride(ride_id: str, db: DbSession, device_id: DeviceId) -> RideOut:
     return RideOut.model_validate(ride_service.end_ride(db, ride))
 
 
+@router.post("/{ride_id}/resume", response_model=RideOut)
+def resume_ride(ride_id: str, db: DbSession, device_id: DeviceId) -> RideOut:
+    ride = ride_service.get_ride(db, device_id, ride_id)
+    return RideOut.model_validate(ride_service.resume_ride(db, ride))
+
+
 @router.get("/{ride_id}/summary", response_model=RideSummaryOut)
 def ride_summary(ride_id: str, db: DbSession, device_id: DeviceId) -> RideSummaryOut:
     return ride_service.ride_summary(ride_service.get_ride(db, device_id, ride_id))

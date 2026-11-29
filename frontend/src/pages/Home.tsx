@@ -1,12 +1,15 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ApiError, api } from "../api/client";
-import type { TranslateResult } from "../api/types";
+import type { LangCode, QuickPhrase, TranslateResult } from "../api/types";
 import { DriverCard } from "../components/DriverCard";
+import { LanguageGrid } from "../components/LanguageGrid";
 import { MicButton } from "../components/MicButton";
 import { Notice } from "../components/Notice";
+import { Sheet } from "../components/Sheet";
 import { TopBar } from "../components/TopBar";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
+import { useOnline } from "../hooks/useOnline";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
@@ -19,21 +22,46 @@ interface Pending {
   error: string | null;
 }
 
+interface Card {
+  text: string;
+  rideId: string;
+  subtitle?: string;
+}
+
 /** Destination flow: speak → "You said / Driver will hear" → Speak → Driver Card → ride. */
 export function Home() {
-  const { profile, status, apiReachable, notify } = useApp();
+  const { profile, saveProfile, status, apiReachable, notify } = useApp();
   const navigate = useNavigate();
+  const online = useOnline();
   const tts = useSpeechSynthesis();
   const recorder = useAudioRecorder();
   const [pending, setPending] = useState<Pending | null>(null);
   const [translating, setTranslating] = useState(false);
   const [typed, setTyped] = useState("");
-  const [card, setCard] = useState<{ text: string; rideId: string } | null>(null);
+  const [card, setCard] = useState<Card | null>(null);
   const [starting, setStarting] = useState(false);
+  const [pickDriverLang, setPickDriverLang] = useState(false);
 
   const p = profile!;
+  const ui = (key: Parameters<typeof t>[0]) => t(key, p.passenger_lang);
   const passengerLocale = localeOf(p.passenger_lang);
   const driverLocale = localeOf(p.driver_lang);
+  const offline = !online || !apiReachable;
+  const phraseKey = KEYS.phrases(p.passenger_lang, p.driver_lang);
+  const [phrases, setPhrases] = useState<QuickPhrase[]>(() => storage.get<QuickPhrase[]>(phraseKey, []));
+
+  // Cache quick phrases now, so they work offline even before the first ride.
+  useEffect(() => {
+    setPhrases(storage.get<QuickPhrase[]>(phraseKey, []));
+    if (offline) return;
+    api
+      .phrases(p.passenger_lang, p.driver_lang)
+      .then((fresh) => {
+        setPhrases(fresh);
+        storage.set(phraseKey, fresh);
+      })
+      .catch(() => undefined);
+  }, [offline, p.driver_lang, p.passenger_lang, phraseKey]);
 
   const translateDestination = useCallback(
     async (text: string) => {
@@ -115,17 +143,23 @@ export function Home() {
         lang: p.passenger_lang,
         translation,
       });
-      storage.set(KEYS.lastDriverCard, { text: translation, lang: p.driver_lang });
+      storage.set(KEYS.lastDriverCard, { text: translation, lang: p.driver_lang, subtitle: pending.said });
       const { hasVoice } = tts.speak(translation, driverLocale);
       if (!hasVoice) notify(`No ${nativeName(p.driver_lang)} voice on this device. Show the screen to the driver.`, "warn");
-      setCard({ text: translation, rideId: ride.id });
+      setCard({ text: translation, rideId: ride.id, subtitle: pending.said });
     } catch (e) {
       notify(e instanceof ApiError ? e.message : "No connection. Showing the card offline.", "error");
       // Offline: still show the card so the passenger can show the driver.
-      setCard({ text: translation, rideId: "" });
+      setCard({ text: translation, rideId: "", subtitle: pending.said });
     } finally {
       setStarting(false);
     }
+  };
+
+  /** Offline quick phrase: full-screen card in the driver's script, spoken aloud. */
+  const showPhrase = (phrase: QuickPhrase) => {
+    tts.speak(phrase.text, driverLocale);
+    setCard({ text: phrase.text, rideId: "", subtitle: phrase.passenger_text });
   };
 
   const startDemo = async () => {
@@ -153,11 +187,17 @@ export function Home() {
       });
       navigate(`/ride/${ride.id}`);
     } catch {
-      notify("Can't start a ride offline. Quick phrases still work on the last Driver Card.", "error");
+      notify("Can't start a ride offline. Use the quick phrases below.", "error");
     }
   };
 
-  const lastCard = storage.get<{ text: string; lang: string } | null>(KEYS.lastDriverCard, null);
+  const changeDriverLang = async (code: LangCode) => {
+    setPickDriverLang(false);
+    setPending(null);
+    await saveProfile({ ...p, driver_lang: code });
+  };
+
+  const lastCard = storage.get<{ text: string; lang: string; subtitle?: string } | null>(KEYS.lastDriverCard, null);
   const listening = stt.listening || recorder.recording;
   const micAvailable = stt.supported || (recorder.supported && status?.stt_enabled);
 
@@ -166,14 +206,15 @@ export function Home() {
       <DriverCard
         text={card.text}
         lang={p.driver_lang}
-        subtitle={pending?.said}
+        uiLang={p.passenger_lang}
+        subtitle={card.subtitle}
         onReplay={() => tts.speak(card.text, driverLocale)}
         onClose={() => {
           tts.cancel();
           if (card.rideId) navigate(`/ride/${card.rideId}`);
           else setCard(null);
         }}
-        closeLabel={card.rideId ? "Start conversation" : "Close"}
+        closeLabel={card.rideId ? ui("startConversation") : ui("close")}
       />
     );
   }
@@ -183,39 +224,56 @@ export function Home() {
       <TopBar
         right={
           <>
-            <Link to="/history" className="link">History</Link>
-            <Link to="/sos" className="link">SOS log</Link>
-            <Link to="/settings" className="link" aria-label="Settings">⚙︎</Link>
+            <Link to="/history" className="link">{ui("history")}</Link>
+            <Link to="/settings" className="link link-icon" aria-label="Settings">⚙︎</Link>
           </>
         }
       />
 
-      {!apiReachable && (
-        <Notice tone="error">
-          Offline. Showing your last Driver Card. Quick phrases need one ride started online.
-        </Notice>
-      )}
+      {offline && <Notice tone="error">{ui("offlinePhrases")}</Notice>}
       {status?.notices.map((n) => (
         <Notice key={n} tone="warn">
           {n}
         </Notice>
       ))}
 
-      <div className="pair">
+      <button
+        type="button"
+        className="pair"
+        onClick={() => setPickDriverLang(true)}
+        aria-label={`${ui("driverLanguage")}: ${nativeName(p.driver_lang)}. Tap to change.`}
+      >
         <span lang={p.passenger_lang}>{nativeName(p.passenger_lang)}</span>
         <span aria-hidden="true">⇄</span>
-        <span lang={p.driver_lang}>{nativeName(p.driver_lang)}</span>
-      </div>
+        <span lang={p.driver_lang} className="pair-driver">
+          {nativeName(p.driver_lang)} <span aria-hidden="true">✎</span>
+        </span>
+      </button>
+
+      {offline && phrases.length > 0 && (
+        <section className="offline-phrases" aria-label="Quick phrases">
+          {phrases.map((ph) => (
+            <button
+              key={ph.key}
+              type="button"
+              className={`quick-btn ${ph.key === "stop_here" ? "quick-stop" : ""}`}
+              onClick={() => showPhrase(ph)}
+            >
+              {ph.label}
+            </button>
+          ))}
+        </section>
+      )}
 
       <section className="hero">
         <MicButton
           active={listening}
           onClick={toggleMic}
-          label={t("tapToSpeak", p.passenger_lang)}
+          label={ui("tapToSpeak")}
           disabled={!micAvailable || translating}
         />
-        <p className="hero-hint" lang={p.passenger_lang}>
-          {translating ? "…" : listening ? `${t("listening", p.passenger_lang)}…` : t("tapToSpeak", p.passenger_lang)}
+        <p className="hero-hint" lang={p.passenger_lang} aria-live="polite">
+          {translating ? `${ui("translating")}…` : listening ? `${ui("listening")}…` : ui("tapToSpeak")}
         </p>
         {stt.interim && <p className="interim">{stt.interim}</p>}
         {stt.error === "not-allowed" && <Notice tone="error">Microphone permission is blocked. Allow it in the browser, or type below.</Notice>}
@@ -233,24 +291,25 @@ export function Home() {
         <input
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
-          placeholder="…or type: Take me to MG Road metro"
+          placeholder={ui("typeHint")}
           maxLength={300}
           lang={p.passenger_lang}
+          aria-label={ui("typeHint")}
         />
         <button type="submit" className="btn" disabled={!typed.trim() || translating}>
-          Go
+          {ui("translate")}
         </button>
       </form>
 
       {pending && (
         <section className="confirm">
           <div className="confirm-line">
-            <span className="label">{t("youSaid", p.passenger_lang)}</span>
+            <span className="label">{ui("youSaid")}</span>
             <span lang={p.passenger_lang}>{pending.said || "—"}</span>
           </div>
           {pending.result?.translation ? (
             <div className={`confirm-line big ${pending.result.low_confidence ? "amber" : ""}`}>
-              <span className="label">{t("driverHears", p.passenger_lang)}</span>
+              <span className="label">{ui("driverHears")}</span>
               <span lang={p.driver_lang}>{pending.result.translation}</span>
             </div>
           ) : (
@@ -268,32 +327,40 @@ export function Home() {
               disabled={!pending.result?.translation || starting}
               onClick={speakToDriver}
             >
-              🔊 {t("speak", p.passenger_lang)}
+              🔊 {ui("speak")}
             </button>
             <button type="button" className="btn" onClick={() => { setPending(null); void toggleMic(); }}>
-              🎙 {t("sayAgain", p.passenger_lang)}
+              🎙 {ui("sayAgain")}
             </button>
           </div>
         </section>
       )}
 
       <section className="home-actions">
-        <button type="button" className="btn btn-outline" onClick={startWithoutDestination}>
-          💬 Start conversation without destination
-        </button>
-        <button type="button" className="btn btn-outline" onClick={startDemo}>
-          ▶ Demo ride (Hindi passenger ⇄ Kannada driver)
+        <button type="button" className="btn btn-outline" onClick={startWithoutDestination} disabled={offline}>
+          💬 {ui("startNoDest")}
         </button>
         {lastCard && (
           <button
             type="button"
             className="btn btn-ghost"
-            onClick={() => setCard({ text: lastCard.text, rideId: "" })}
+            onClick={() => setCard({ text: lastCard.text, rideId: "", subtitle: lastCard.subtitle })}
           >
-            Show last Driver Card
+            {ui("showLastCard")}
+          </button>
+        )}
+        {!offline && (
+          <button type="button" className="link demo-link" onClick={startDemo}>
+            ▶ Try a demo ride (Hindi ⇄ Kannada)
           </button>
         )}
       </section>
+
+      {pickDriverLang && (
+        <Sheet title={ui("driverLanguage")} onClose={() => setPickDriverLang(false)}>
+          <LanguageGrid value={p.driver_lang} onChange={(c) => void changeDriverLang(c)} exclude={p.passenger_lang} />
+        </Sheet>
+      )}
     </main>
   );
 }

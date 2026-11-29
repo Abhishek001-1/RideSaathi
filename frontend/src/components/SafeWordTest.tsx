@@ -1,0 +1,116 @@
+import { useCallback, useEffect, useState } from "react";
+import type { LangCode } from "../api/types";
+import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
+import { containsAnySafeWord, localeOf, nativeName, normalize, t } from "../utils/languages";
+import { MicButton } from "./MicButton";
+
+type Stage = "idle" | "listen-p" | "confirm-p" | "listen-d" | "confirm-d" | "done";
+
+interface Props {
+  safeWord: string;
+  passengerLang: LangCode;
+  driverLang: LangCode;
+  variants: string[];
+  onChange: (variants: string[]) => void;
+}
+
+/** Variants shorter than this could match ordinary speech and raise false alarms. */
+const MIN_VARIANT_CHARS = 4;
+
+/**
+ * The passenger says the safe word aloud, once as recognised in their language and once
+ * in the driver's (the mic alternates between the two during a ride). Each transcript the
+ * typed safe word wouldn't already match is stored, after the passenger confirms it.
+ */
+export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, onChange }: Props) {
+  const [stage, setStage] = useState<Stage>(variants.length ? "done" : "idle");
+  const [heard, setHeard] = useState("");
+  const listeningDriver = stage === "listen-d" || stage === "confirm-d";
+  const locale = localeOf(listeningDriver ? driverLang : passengerLang);
+
+  const onUtterance = useCallback(
+    (u: Utterance) => {
+      setHeard(u.text);
+      setStage((s) => (s === "listen-p" ? "confirm-p" : s === "listen-d" ? "confirm-d" : s));
+    },
+    [],
+  );
+  const stt = useSpeechRecognition({ locale, onUtterance });
+
+  const listening = stage === "listen-p" || stage === "listen-d";
+  useEffect(() => {
+    if (listening) stt.start();
+    else stt.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listening, locale]);
+
+  if (!stt.supported || safeWord.trim().length < 2) return null;
+
+  const accept = () => {
+    const clean = heard.trim();
+    const useful =
+      normalize(clean).replace(/\s/g, "").length >= MIN_VARIANT_CHARS && !containsAnySafeWord(clean, safeWord, variants);
+    if (useful) onChange([...variants, clean].slice(-6));
+    setHeard("");
+    setStage(stage === "confirm-p" ? "listen-d" : "done");
+  };
+
+  const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, passengerLang, vars);
+
+  return (
+    <div className="safeword-test">
+      {stage === "idle" && (
+        <button type="button" className="btn btn-outline" onClick={() => setStage("listen-p")}>
+          🎙 {ui("testSafeWord")}
+        </button>
+      )}
+
+      {listening && (
+        <div className="safeword-listen">
+          <MicButton active onClick={() => setStage(variants.length ? "done" : "idle")} label="Stop" size="md" />
+          <div>
+            <strong>
+              {stage === "listen-p" ? ui("testSafeWord") : ui("testSafeWordAgain", { lang: nativeName(driverLang) })}
+            </strong>
+            <div className="muted small">{stt.interim || `${ui("listening")}…`}</div>
+          </div>
+        </div>
+      )}
+
+      {(stage === "confirm-p" || stage === "confirm-d") && (
+        <div className="safeword-confirm">
+          <div className="muted small">{ui("weHeard")}</div>
+          <div className="safeword-heard">{heard}</div>
+          <div className="row">
+            <button type="button" className="btn btn-small btn-primary" onClick={accept}>
+              ✓ {ui("yes")}
+            </button>
+            <button
+              type="button"
+              className="btn btn-small"
+              onClick={() => setStage(stage === "confirm-p" ? "listen-p" : "listen-d")}
+            >
+              🔁 {ui("tryAgain")}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {stage === "done" && (
+        <div className="row-between">
+          <span className="ok-text">✓ {ui("safeWordLearned")}</span>
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              onChange([]);
+              setStage("listen-p");
+            }}
+          >
+            🔁
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

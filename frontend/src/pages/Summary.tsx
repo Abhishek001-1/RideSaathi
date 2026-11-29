@@ -26,8 +26,10 @@ export function Summary() {
         <>
           <h1>Ride complete 🎉</h1>
           <p className="muted">
-            {summary.message_count} messages translated. Learn these {nativeName(summary.ride.driver_lang)} phrases
-            for next time:
+            {summary.message_count} messages translated.
+            {summary.learned_phrases.length > 0
+              ? ` Learn these ${nativeName(summary.ride.driver_lang)} phrases for next time:`
+              : " Use a quick phrase next time and we'll help you learn it."}
           </p>
           <ul className="learn">
             {summary.learned_phrases.map((p) => (

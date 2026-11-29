@@ -3,7 +3,7 @@
 from collections.abc import Iterator
 from pathlib import Path
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -43,6 +43,29 @@ def init_db() -> None:
     from app.db import models  # noqa: F401  (register tables)
 
     Base.metadata.create_all(bind=engine)
+    _add_missing_columns()
+
+
+# Columns added after the first release, with the SQL default for existing rows.
+_ADDED_COLUMNS: dict[str, dict[str, str]] = {
+    "profiles": {
+        "safe_word_variants": "JSON NOT NULL DEFAULT '[]'",
+        "speak_to_driver": "BOOLEAN NOT NULL DEFAULT 1",
+    },
+}
+
+
+def _add_missing_columns() -> None:
+    """Tiny forward-only migration so an existing database keeps working after an upgrade."""
+    inspector = inspect(engine)
+    with engine.begin() as conn:
+        for table, columns in _ADDED_COLUMNS.items():
+            if not inspector.has_table(table):
+                continue
+            existing = {c["name"] for c in inspector.get_columns(table)}
+            for name, ddl in columns.items():
+                if name not in existing:
+                    conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))
 
 
 def get_db() -> Iterator[Session]:

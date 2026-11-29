@@ -64,5 +64,5 @@ export function useSpeechSynthesis() {
     setSpeaking(false);
   }, []);
 
-  return { supported: synth() !== null, speak, cancel, speaking, hasVoiceFor };
+  return { supported: synth() !== null, speak, cancel, speaking, hasVoiceFor, voicesReady: voices.length > 0 };
 }

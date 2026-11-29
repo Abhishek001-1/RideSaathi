@@ -16,7 +16,14 @@ export function History() {
 
   return (
     <main className="page">
-      <TopBar title="Your rides" />
+      <TopBar
+        title="Your rides"
+        right={
+          <Link to="/sos" className="link">
+            SOS log
+          </Link>
+        }
+      />
       {error && <Notice tone="error">{error}</Notice>}
       {rides?.length === 0 && <p className="muted">No rides yet.</p>}
       <ul className="list">
