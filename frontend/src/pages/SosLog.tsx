@@ -21,7 +21,7 @@ export function SosLog() {
 
   return (
     <main className="page">
-      <TopBar title="SOS log" />
+      <TopBar back title="SOS log" />
       <Notice>
         Prototype: alerts are logged here instead of sent by SMS. In the full app your trusted contact gets this
         link.

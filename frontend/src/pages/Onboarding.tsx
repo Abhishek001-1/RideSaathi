@@ -120,6 +120,13 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
 
       {step === 0 && (
         <section>
+          <div className="welcome">
+            <img src="/favicon.svg" alt="" width={44} height={44} />
+            <div>
+              <div className="welcome-name">RideSaathi</div>
+              <div className="muted small">Speak your language. Your driver hears theirs.</div>
+            </div>
+          </div>
           <h1>{ui("yourLanguage")}</h1>
           <p className="muted">{ui("yourLanguageHint")}</p>
           <LanguageGrid value={passenger} onChange={setPassenger} />
@@ -201,7 +208,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
       {step === 3 && (
         <section className="form">
           <h1>{ui("howTalk")}</h1>
-          <OutputToggle value={mode} onChange={setMode} />
+          <OutputToggle value={mode} onChange={setMode} lang={uiLang} />
           <p className="muted">{mode === "voice" ? ui("voiceModeHint") : ui("textModeHint")}</p>
           {mode === "text" && (
             <label className="check">

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { LangCode, QuickPhrase, TranslateResult } from "../api/types";
 import { DriverCard } from "../components/DriverCard";
+import { Icon } from "../components/Icon";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { MicButton } from "../components/MicButton";
 import { Notice } from "../components/Notice";
@@ -13,6 +14,7 @@ import { useOnline } from "../hooks/useOnline";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
+import { startDemoRide } from "../utils/demo";
 import { localeOf, nativeName, t } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
 
@@ -164,15 +166,7 @@ export function Home() {
 
   const startDemo = async () => {
     try {
-      const script = await api.demoScript();
-      const ride = await api.createRide({
-        passenger_lang: script.passenger_lang,
-        driver_lang: script.driver_lang,
-        output_mode: p.output_mode,
-        destination_text: script.destination,
-        is_demo: true,
-      });
-      navigate(`/ride/${ride.id}?demo=1`);
+      navigate(await startDemoRide(p.output_mode));
     } catch {
       notify("Demo needs the RideSaathi server. Is it running?", "error");
     }
@@ -224,18 +218,17 @@ export function Home() {
       <TopBar
         right={
           <>
-            <Link to="/history" className="link">{ui("history")}</Link>
-            <Link to="/settings" className="link link-icon" aria-label="Settings">⚙︎</Link>
+            <Link to="/history" className="icon-btn icon-btn-ghost" aria-label={ui("rideHistory")} title={ui("rideHistory")}>
+              <Icon name="history" size={22} />
+            </Link>
+            <Link to="/settings" className="icon-btn icon-btn-ghost" aria-label={ui("settings")} title={ui("settings")}>
+              <Icon name="settings" size={22} />
+            </Link>
           </>
         }
       />
 
       {offline && <Notice tone="error">{ui("offlinePhrases")}</Notice>}
-      {status?.notices.map((n) => (
-        <Notice key={n} tone="warn">
-          {n}
-        </Notice>
-      ))}
 
       <button
         type="button"
@@ -246,7 +239,10 @@ export function Home() {
         <span lang={p.passenger_lang}>{nativeName(p.passenger_lang)}</span>
         <span aria-hidden="true">⇄</span>
         <span lang={p.driver_lang} className="pair-driver">
-          {nativeName(p.driver_lang)} <span aria-hidden="true">✎</span>
+          {nativeName(p.driver_lang)}
+        </span>
+        <span className="pair-edit">
+          <Icon name="edit" size={16} />
         </span>
       </button>
 
@@ -265,7 +261,7 @@ export function Home() {
         </section>
       )}
 
-      <section className="hero">
+      <section className={`hero ${pending ? "hero-compact" : ""}`}>
         <MicButton
           active={listening}
           onClick={toggleMic}
@@ -296,8 +292,14 @@ export function Home() {
           lang={p.passenger_lang}
           aria-label={ui("typeHint")}
         />
-        <button type="submit" className="btn" disabled={!typed.trim() || translating}>
-          {ui("translate")}
+        <button
+          type="submit"
+          className="type-go"
+          disabled={!typed.trim() || translating}
+          aria-label={ui("translate")}
+          title={ui("translate")}
+        >
+          <Icon name="arrowRight" size={22} />
         </button>
       </form>
 
@@ -327,10 +329,10 @@ export function Home() {
               disabled={!pending.result?.translation || starting}
               onClick={speakToDriver}
             >
-              🔊 {ui("speak")}
+              <Icon name="volume" size={18} /> {ui("speak")}
             </button>
             <button type="button" className="btn" onClick={() => { setPending(null); void toggleMic(); }}>
-              🎙 {ui("sayAgain")}
+              <Icon name="mic" size={18} /> {ui("sayAgain")}
             </button>
           </div>
         </section>
@@ -338,7 +340,7 @@ export function Home() {
 
       <section className="home-actions">
         <button type="button" className="btn btn-outline" onClick={startWithoutDestination} disabled={offline}>
-          💬 {ui("startNoDest")}
+          <Icon name="message" size={18} /> {ui("startNoDest")}
         </button>
         {lastCard && (
           <button
@@ -351,7 +353,7 @@ export function Home() {
         )}
         {!offline && (
           <button type="button" className="link demo-link" onClick={startDemo}>
-            ▶ Try a demo ride (Hindi ⇄ Kannada)
+            <Icon name="playCircle" size={18} /> Try a demo ride (Hindi ⇄ Kannada)
           </button>
         )}
       </section>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api/client";
 import type { LangCode, NavRoute, RouteStep } from "../api/types";
+import { Icon } from "./Icon";
 
 interface Props {
   driverLang: LangCode;
@@ -69,8 +70,12 @@ export function NavPanel({ driverLang, passengerLang, onAnnounce }: Props) {
   if (!route) {
     return (
       <div className="nav nav-empty">
-        <button type="button" className="btn btn-small" onClick={load}>
-          🧭 Use shared route (demo)
+        <button type="button" className="nav-start" onClick={load}>
+          <Icon name="route" size={18} />
+          <span>
+            <strong>Turn-by-turn for the driver</strong>
+            <span className="muted small"> · sample route</span>
+          </span>
         </button>
         {error && <span className="muted small">{error}</span>}
       </div>
@@ -85,7 +90,9 @@ export function NavPanel({ driverLang, passengerLang, onAnnounce }: Props) {
   return (
     <div className="nav">
       <div className="nav-top">
-        <strong>🧭 {route.destination}</strong>
+        <strong className="nav-dest">
+          <Icon name="route" size={16} /> {route.destination}
+        </strong>
         <button type="button" className="link" onClick={() => setRunning((r) => !r)} disabled={pct >= 100}>
           {running ? "Pause" : pct >= 100 ? "Arrived" : "Resume"}
         </button>

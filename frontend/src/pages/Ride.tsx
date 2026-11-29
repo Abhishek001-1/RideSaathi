@@ -4,6 +4,7 @@ import { ApiError, api } from "../api/client";
 import type { LangCode, Message, OutputMode, QuickPhrase, RouteStep, Speaker } from "../api/types";
 import { ChatBubble } from "../components/ChatBubble";
 import { DriverCard } from "../components/DriverCard";
+import { Icon } from "../components/Icon";
 import { MicButton } from "../components/MicButton";
 import { NavPanel } from "../components/NavPanel";
 import { Notice } from "../components/Notice";
@@ -274,13 +275,22 @@ export function Ride() {
       <header className="ride-top">
         <button
           type="button"
-          className="link"
+          className="icon-btn icon-btn-ghost"
           onClick={() => (conv.ended ? navigate("/") : setEndSheet(true))}
           aria-label="Back"
         >
-          ←
+          <Icon name="back" size={22} />
         </button>
-        <OutputToggle value={mode} onChange={setMode} />
+        <div className="ride-title">
+          {ride.destination_text ? (
+            <>
+              <Icon name="pin" size={18} className="ride-title-icon" />
+              <span lang={passengerLang}>{ride.destination_text}</span>
+            </>
+          ) : (
+            <span>{ui("conversation")}</span>
+          )}
+        </div>
         <SafetyShield
           onTrigger={() => void triggerSos("long_press")}
           onRetry={() => void triggerSos(lastSosTrigger.current)}
@@ -288,17 +298,11 @@ export function Ride() {
         />
       </header>
 
-      <div className="dest-row">
-        <div className="dest">
-          {ride.destination_text && (
-            <>
-              📍 <span lang={passengerLang}>{ride.destination_text}</span>
-            </>
-          )}
-        </div>
+      <div className="ride-controls">
+        <OutputToggle value={mode} onChange={setMode} lang={passengerLang} />
         {!conv.ended && (
           <button type="button" className="btn btn-small btn-end" onClick={() => setEndSheet(true)}>
-            {ui("endRide")}
+            <Icon name="close" size={16} /> {ui("endRide")}
           </button>
         )}
       </div>
@@ -323,7 +327,13 @@ export function Ride() {
 
       <div className="chat" ref={listRef} aria-live="polite">
         {conv.messages.length === 0 && (
-          <p className="muted center">{micOn ? ui("emptyChat") : ui("tapMicToStart")}</p>
+          <div className="chat-empty">
+            <span className="chat-empty-icon">
+              <Icon name="mic" size={30} />
+            </span>
+            <p>{micOn ? ui("emptyChat") : ui("tapMicToStart")}</p>
+            <p className="muted small">{ui("tapBubbleHint")}</p>
+          </div>
         )}
         {conv.messages.map((m) => (
           <ChatBubble
@@ -355,7 +365,7 @@ export function Ride() {
           <div className="row">
             {conv.endedNow && !demo && (
               <button type="button" className="btn" onClick={() => void undoEnd()}>
-                ↶ {ui("undo")}
+                <Icon name="repeat" size={16} /> {ui("undo")}
               </button>
             )}
             <Link to={`/summary/${ride.id}`} className="btn btn-primary">
@@ -370,7 +380,8 @@ export function Ride() {
           {!demo && (
             <div className="talk">
               <div className="turn-box">
-                <div className="turn-status small muted" aria-live="polite">
+                <div className={`turn-status small ${micOn ? "live" : ""}`} aria-live="polite">
+                  <span className="live-dot" aria-hidden="true" />
                   {statusText}
                 </div>
                 <div className="turn-seg" role="radiogroup" aria-label={ui("whoSpeaks")}>

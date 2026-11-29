@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { LangCode } from "../api/types";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { containsAnySafeWord, localeOf, nativeName, normalize, t } from "../utils/languages";
+import { Icon } from "./Icon";
 import { MicButton } from "./MicButton";
 
 type Stage = "idle" | "listen-p" | "confirm-p" | "listen-d" | "confirm-d" | "done";
@@ -61,7 +62,7 @@ export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, on
     <div className="safeword-test">
       {stage === "idle" && (
         <button type="button" className="btn btn-outline" onClick={() => setStage("listen-p")}>
-          🎙 {ui("testSafeWord")}
+          <Icon name="mic" size={18} /> {ui("testSafeWord")}
         </button>
       )}
 
@@ -90,7 +91,7 @@ export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, on
               className="btn btn-small"
               onClick={() => setStage(stage === "confirm-p" ? "listen-p" : "listen-d")}
             >
-              🔁 {ui("tryAgain")}
+              <Icon name="repeat" size={16} /> {ui("tryAgain")}
             </button>
           </div>
         </div>
@@ -101,13 +102,14 @@ export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, on
           <span className="ok-text">✓ {ui("safeWordLearned")}</span>
           <button
             type="button"
-            className="link"
+            className="icon-btn icon-btn-ghost"
+            aria-label={ui("tryAgain")}
             onClick={() => {
               onChange([]);
               setStage("listen-p");
             }}
           >
-            🔁
+            <Icon name="repeat" size={18} />
           </button>
         </div>
       )}

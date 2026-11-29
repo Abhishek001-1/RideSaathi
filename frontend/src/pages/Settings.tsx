@@ -1,0 +1,245 @@
+import { useState, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { api } from "../api/client";
+import type { LangCode, Profile } from "../api/types";
+import { Icon, type IconName } from "../components/Icon";
+import { LanguageGrid } from "../components/LanguageGrid";
+import { Notice } from "../components/Notice";
+import { OutputToggle } from "../components/OutputToggle";
+import { SafeWordTest } from "../components/SafeWordTest";
+import { Sheet } from "../components/Sheet";
+import { Switch } from "../components/Switch";
+import { TopBar } from "../components/TopBar";
+import { getPosition } from "../hooks/useGeolocation";
+import { useApp } from "../state/AppContext";
+import { startDemoRide } from "../utils/demo";
+import { nativeName, t } from "../utils/languages";
+
+type LangField = "passenger_lang" | "driver_lang";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="settings-section">
+      <h2 className="section-title">{title}</h2>
+      <div className="card settings-card">{children}</div>
+    </section>
+  );
+}
+
+function Row({
+  icon,
+  label,
+  value,
+  onClick,
+  to,
+}: {
+  icon: IconName;
+  label: string;
+  value?: ReactNode;
+  onClick?: () => void;
+  to?: string;
+}) {
+  const body = (
+    <>
+      <span className="row-icon">
+        <Icon name={icon} />
+      </span>
+      <span className="row-label">{label}</span>
+      {value && <span className="row-value">{value}</span>}
+      <Icon name="forward" size={18} className="row-chevron" />
+    </>
+  );
+  return to ? (
+    <Link to={to} className="list-row">
+      {body}
+    </Link>
+  ) : (
+    <button type="button" className="list-row" onClick={onClick}>
+      {body}
+    </button>
+  );
+}
+
+/** All settings on one screen. Edits go into a draft; a Save bar appears when something changed. */
+export function Settings() {
+  const { profile, saveProfile, status, notify } = useApp();
+  const navigate = useNavigate();
+  const saved = profile!;
+  const [draft, setDraft] = useState<Profile>({
+    ...saved,
+    safe_word_variants: saved.safe_word_variants ?? [],
+    speak_to_driver: saved.speak_to_driver ?? true,
+  });
+  const [picking, setPicking] = useState<LangField | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [testing, setTesting] = useState(false);
+
+  const lang = draft.passenger_lang;
+  const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, lang, vars);
+  const set = (patch: Partial<Profile>) => setDraft((d) => ({ ...d, ...patch }));
+  const normalized = (p: Profile) =>
+    JSON.stringify({ ...p, safe_word_variants: p.safe_word_variants ?? [], speak_to_driver: p.speak_to_driver ?? true, device_id: undefined });
+  const dirty = normalized(draft) !== normalized(saved);
+  const phoneValid = /^[0-9+\-\s()]{0,20}$/.test(draft.contact_phone);
+  const valid = phoneValid && draft.safe_word.trim().length >= 2;
+
+  const pickLanguage = (field: LangField, code: LangCode) => {
+    setPicking(null);
+    // Picking the other side's language swaps the pair instead of making them equal.
+    const otherField: LangField = field === "passenger_lang" ? "driver_lang" : "passenger_lang";
+    if (draft[otherField] === code) set({ [field]: code, [otherField]: draft[field] } as Partial<Profile>);
+    else set({ [field]: code } as Partial<Profile>);
+  };
+
+  const cleaned = (): Profile => ({
+    ...draft,
+    safe_word: draft.safe_word.trim(),
+    contact_name: draft.contact_name.trim(),
+    contact_phone: draft.contact_phone.trim(),
+  });
+
+  const save = async () => {
+    setSaving(true);
+    await saveProfile(cleaned());
+    setSaving(false);
+    notify(ui("saved"));
+  };
+
+  /** The server reads the contact from the saved profile, so save first. */
+  const sendTestAlert = async () => {
+    setTesting(true);
+    try {
+      await saveProfile(cleaned());
+      const pos = await getPosition(5000);
+      await api.raiseSos({ trigger: "test", lat: pos?.lat, lng: pos?.lng });
+      notify(ui("testAlertSent"));
+    } catch {
+      notify("Couldn't send the test alert. Check your connection.", "error");
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const openDemo = async () => {
+    try {
+      navigate(await startDemoRide(draft.output_mode));
+    } catch {
+      notify("Demo needs the RideSaathi server. Is it running?", "error");
+    }
+  };
+
+  return (
+    <main className={`page settings ${dirty ? "has-savebar" : ""}`}>
+      <TopBar back title={ui("settings")} />
+
+      <Section title={ui("languages")}>
+        <Row
+          icon="user"
+          label={ui("yourLanguage")}
+          value={<span lang={draft.passenger_lang}>{nativeName(draft.passenger_lang)}</span>}
+          onClick={() => setPicking("passenger_lang")}
+        />
+        <Row
+          icon="globe"
+          label={ui("driverLanguage")}
+          value={<span lang={draft.driver_lang}>{nativeName(draft.driver_lang)}</span>}
+          onClick={() => setPicking("driver_lang")}
+        />
+      </Section>
+
+      <Section title={ui("outputSection")}>
+        <div className="settings-pad">
+          <OutputToggle value={draft.output_mode} onChange={(m) => set({ output_mode: m })} lang={lang} />
+          <p className="muted small">{draft.output_mode === "voice" ? ui("voiceModeHint") : ui("textModeHint")}</p>
+        </div>
+        {draft.output_mode === "text" && (
+          <Switch checked={draft.speak_to_driver ?? true} onChange={(v) => set({ speak_to_driver: v })}>
+            {ui("speakToDriverOpt")}
+          </Switch>
+        )}
+      </Section>
+
+      <Section title={ui("safety")}>
+        <div className="settings-pad form">
+          <p className="muted small">{ui("safetyHint")}</p>
+          <label>
+            {ui("contactName")}
+            <input value={draft.contact_name} onChange={(e) => set({ contact_name: e.target.value })} maxLength={80} placeholder="e.g. Asha" />
+          </label>
+          <label>
+            {ui("phone")}
+            <input
+              value={draft.contact_phone}
+              onChange={(e) => set({ contact_phone: e.target.value })}
+              inputMode="tel"
+              maxLength={20}
+              placeholder="+91 98xxxxxxxx"
+              aria-invalid={!phoneValid}
+            />
+          </label>
+          {!draft.contact_phone && <Notice tone="warn">{ui("noContactWarn")}</Notice>}
+          <label>
+            {ui("safeWord")}
+            <input
+              value={draft.safe_word}
+              onChange={(e) => set({ safe_word: e.target.value, safe_word_variants: [] })}
+              maxLength={80}
+            />
+          </label>
+          <SafeWordTest
+            key={draft.safe_word.trim()}
+            safeWord={draft.safe_word}
+            passengerLang={draft.passenger_lang}
+            driverLang={draft.driver_lang}
+            variants={draft.safe_word_variants ?? []}
+            onChange={(v) => set({ safe_word_variants: v })}
+          />
+          <button type="button" className="btn btn-outline" disabled={testing || !valid} onClick={() => void sendTestAlert()}>
+            <Icon name="shield" size={18} /> {ui("sendTestAlert")}
+          </button>
+        </div>
+        <Row icon="info" label={ui("sosLog")} to="/sos" />
+      </Section>
+
+      <Section title={ui("more")}>
+        <Row icon="history" label={ui("rideHistory")} to="/history" />
+        <Row icon="playCircle" label={ui("demoRide")} value="हिन्दी ⇄ ಕನ್ನಡ" onClick={() => void openDemo()} />
+      </Section>
+
+      <Section title={ui("appStatus")}>
+        <div className="settings-pad">
+          {status?.notices.length ? (
+            <ul className="status-list">
+              {status.notices.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted small">{status ? ui("allWorking") : "…"}</p>
+          )}
+          {status && <p className="muted small">RideSaathi {status.version}</p>}
+        </div>
+      </Section>
+
+      {dirty && (
+        <div className="savebar" role="region" aria-label={ui("unsaved")}>
+          <span className="small">{ui("unsaved")}</span>
+          <div className="row">
+            <button type="button" className="btn btn-small" onClick={() => setDraft({ ...saved })}>
+              {ui("cancel")}
+            </button>
+            <button type="button" className="btn btn-small btn-primary" disabled={!valid || saving} onClick={() => void save()}>
+              <Icon name="check" size={18} /> {ui("save")}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {picking && (
+        <Sheet title={ui(picking === "passenger_lang" ? "yourLanguage" : "driverLanguage")} onClose={() => setPicking(null)}>
+          <LanguageGrid value={draft[picking]} onChange={(c) => pickLanguage(picking, c)} />
+        </Sheet>
+      )}
+    </main>
+  );
+}

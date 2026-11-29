@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { LangCode, Message } from "../api/types";
 import { LANGUAGES, nativeName, t } from "../utils/languages";
+import { Icon } from "./Icon";
 
 interface Props {
   message: Message;
@@ -40,7 +41,7 @@ export function ChatBubble({
           {m.original_text && <div className="bubble-orig">{m.original_text}</div>}
           {m.notice && m.notice !== "Couldn't hear clearly" && <div className="bubble-notice">{m.notice}</div>}
           <button type="button" className="btn btn-small" onClick={() => onAskRepeat(m)}>
-            🔁 {t("askRepeat", passengerLang)}
+            <Icon name="repeat" size={16} /> {t("askRepeat", passengerLang)}
           </button>
         </div>
       </div>
@@ -94,24 +95,30 @@ export function ChatBubble({
 
         <div className="bubble-actions" onClick={(e) => e.stopPropagation()}>
           {canShowDriver && (
-            <button type="button" className="chip chip-small" onClick={() => onShowDriver(m)}>
-              ⛶ {t("showDriver", passengerLang)}
+            <button
+              type="button"
+              className="bubble-btn"
+              aria-label={t("showDriver", passengerLang)}
+              title={t("showDriver", passengerLang)}
+              onClick={() => onShowDriver(m)}
+            >
+              <Icon name="expand" size={18} />
             </button>
           )}
           {m.translation && (
-            <button type="button" className="icon-btn" aria-label="Play aloud" onClick={() => onPlay(m)}>
-              ▶︎
+            <button type="button" className="bubble-btn" aria-label="Play aloud" title="Play aloud" onClick={() => onPlay(m)}>
+              <Icon name="play" size={18} />
             </button>
           )}
           {m.original_text && (
             <button
               type="button"
-              className="icon-btn"
+              className="bubble-btn"
               aria-label="More: re-translate"
               aria-expanded={menu}
               onClick={() => setMenu((v) => !v)}
             >
-              ⋯
+              <Icon name="more" size={18} />
             </button>
           )}
         </div>

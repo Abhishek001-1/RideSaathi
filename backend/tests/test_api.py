@@ -181,3 +181,31 @@ def test_test_sos_is_logged(client, profile):
     r = client.post("/api/sos", json={"trigger": "test"}, headers=DEVICE)
     assert r.status_code == 201
     assert r.json()["trigger"] == "test"
+
+
+
+def test_concurrent_first_profile_saves_do_not_fail(client):
+    """A save that lost the insert race for a new device updates the row instead of failing."""
+    from app.db.models import Profile
+    from app.db.session import SessionLocal
+    from app.schemas import ProfileIn
+    from app.services.profiles import upsert_profile
+
+    first, second = SessionLocal(), SessionLocal()
+    try:
+        upsert_profile(first, "race", ProfileIn(passenger_lang="hi", driver_lang="kn"))
+        # The second request looked before the first committed, so it believes there is no row.
+        real_get = second.get
+        calls = {"n": 0}
+
+        def stale_get(model, key, *a, **kw):
+            calls["n"] += 1
+            return None if calls["n"] == 1 else real_get(model, key, *a, **kw)
+
+        second.get = stale_get  # type: ignore[method-assign]
+        saved = upsert_profile(second, "race", ProfileIn(passenger_lang="ta", driver_lang="kn"))
+        assert saved.passenger_lang == "ta"
+        assert real_get(Profile, "race").passenger_lang == "ta"
+    finally:
+        first.close()
+        second.close()

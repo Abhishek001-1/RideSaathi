@@ -1,6 +1,7 @@
 import type { LangCode } from "../api/types";
 import { useWakeLock } from "../hooks/useWakeLock";
 import { t } from "../utils/languages";
+import { Icon } from "./Icon";
 
 interface Props {
   text: string;
@@ -27,7 +28,7 @@ export function DriverCard({ text, lang, uiLang, subtitle, onReplay, onClose, cl
       <div className="driver-card-actions">
         {onReplay && (
           <button type="button" className="btn btn-light" onClick={onReplay}>
-            🔊 {t("playAgain", uiLang)}
+            <Icon name="volume" size={18} /> {t("playAgain", uiLang)}
           </button>
         )}
         <button type="button" className="btn btn-primary" onClick={onClose}>

@@ -1,6 +1,14 @@
-import type { OutputMode } from "../api/types";
+import type { LangCode, OutputMode } from "../api/types";
+import { t } from "../utils/languages";
+import { Icon } from "./Icon";
 
-export function OutputToggle({ value, onChange }: { value: OutputMode; onChange: (m: OutputMode) => void }) {
+interface Props {
+  value: OutputMode;
+  onChange: (m: OutputMode) => void;
+  lang: LangCode;
+}
+
+export function OutputToggle({ value, onChange, lang }: Props) {
   return (
     <div className="seg" role="radiogroup" aria-label="Output mode">
       {(["voice", "text"] as const).map((mode) => (
@@ -12,7 +20,8 @@ export function OutputToggle({ value, onChange }: { value: OutputMode; onChange:
           className={value === mode ? "on" : ""}
           onClick={() => onChange(mode)}
         >
-          {mode === "voice" ? "🎧 Voice" : "💬 Text"}
+          <Icon name={mode === "voice" ? "headphones" : "message"} size={18} />
+          {t(mode, lang)}
         </button>
       ))}
     </div>
