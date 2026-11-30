@@ -1516,3 +1516,12 @@ input[aria-invalid="true"] {
   opacity: 0.55;
   cursor: default;
 }
+
+.bubble-overlap {
+  margin-top: 8px;
+}
+.mine .bubble-overlap .btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+  border-color: rgba(255, 255, 255, 0.5);
+}

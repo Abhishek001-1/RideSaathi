@@ -1,9 +1,9 @@
 """Scripted demo ride: Hindi-speaking passenger, Kannada-speaking driver, Bengaluru.
 
 Every line carries its pre-written translation so the demo runs end to end
-without an API key or a microphone. It also exercises the edge cases: an
-unclear line (horn noise), a fare amount that needs confirming and the
-"Stop here" quick phrase that ends the ride.
+without an API key or a microphone. It also exercises the edge cases: both
+people talking at once, an unclear line (horn noise), a fare amount that needs
+confirming and the "Stop here" quick phrase that ends the ride.
 """
 
 from typing import Final, TypedDict
@@ -18,6 +18,7 @@ class DemoLine(TypedDict, total=False):
     phrase_key: str
     amount: int
     pause_ms: int
+    overlapping: bool  # both spoke at once; the clearer voice is kept
 
 
 DEMO_RIDE: Final[dict] = {
@@ -65,6 +66,16 @@ DEMO_RIDE: Final[dict] = {
             text="नहीं, मॉल के गेट तक चलिए।",
             translation="ಇಲ್ಲ, ಮಾಲ್ ಗೇಟ್ ವರೆಗೂ ಹೋಗಿ.",
             pause_ms=1500,
+        ),
+        # The driver answers while the passenger is still talking.
+        DemoLine(
+            speaker="driver",
+            lang="kn",
+            kind="speech",
+            text="ಸರಿ ಸರಿ, ಗೇಟ್ ಹತ್ತಿರ ಬಿಡ್ತೀನಿ.",
+            translation="ठीक है, गेट के पास छोड़ दूँगा।",
+            overlapping=True,
+            pause_ms=900,
         ),
         DemoLine(speaker="driver", lang="kn", kind="unclear", text="", translation="", pause_ms=1500),
         DemoLine(

@@ -71,7 +71,18 @@ export function ChatBubble({
             {m.original_text}
           </div>
         )}
-        {m.notice && <div className="bubble-notice">{m.notice}</div>}
+        {m.notice && !(m.overlapping && m.notice === "Overlapping speech") && (
+          <div className="bubble-notice">{m.notice}</div>
+        )}
+
+        {/* Both spoke at once: only the clearer voice was kept, so offer a repeat. */}
+        {m.overlapping && (
+          <div className="bubble-overlap" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="btn btn-small" onClick={() => onAskRepeat(m)}>
+              <Icon name="repeat" size={16} /> {t("askRepeat", passengerLang)}
+            </button>
+          </div>
+        )}
 
         {/* An amount the passenger said, in large digits so the driver can read it too. */}
         {mine && m.amounts.length > 0 && (

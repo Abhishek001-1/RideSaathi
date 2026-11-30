@@ -22,7 +22,7 @@ Open **http://localhost:3000**. No keys and no `.env` file are needed.
 > Use Chrome or Edge for built-in speech recognition. Mic and location work on `localhost` (or HTTPS).
 
 **No microphone?** On the home screen tap **"▶ Demo ride (Hindi passenger ⇄ Kannada driver)"**. It plays a
-scripted Bengaluru ride covering a destination, two-way conversation, an unclear line (horn noise), a fare check
+scripted Bengaluru ride covering a destination, two-way conversation, both people talking at once, an unclear line (horn noise), a fare check
 and "Stop here". Switch to 🎧 **Voice** to hear it.
 
 ### Optional keys
@@ -63,7 +63,7 @@ Copy `.env.example` to `.env` and set:
 | Who is speaking | Detected from the script of the sentence (e.g. Kannada script means the driver). The **You \| Driver** switch corrects it |
 | Money | Any amount the driver says appears in large digits with **"Driver said ₹250. Correct?"**. Answering No asks again. Amounts the passenger says also show in large digits, so the driver can read the offer |
 | A number changed in translation | Confidence drops and the bubble gets an **amber border** with a warning |
-| Overlapping speech | Marked "overlapping speech" with Ask to repeat |
+| Overlapping speech | When one transcript holds both people's scripts (e.g. Devanagari and Kannada in the same sentence), the app keeps only the clearer voice's words, translates those, marks the bubble **overlapping speech** and offers **Ask to repeat**. English mixed with one Indian script is normal code-mixing and is not flagged. Browser speech recognition usually transcribes one voice, so this shows most with server speech-to-text; the demo ride includes an example |
 | No internet | The app is installable and its screens load offline. Home shows the quick phrases (cached in advance) as full-screen cards for the driver. The last Driver Card is kept on the device |
 | No voice for a language on the device | The app warns you and you show the screen instead |
 
@@ -160,7 +160,9 @@ npm run dev      # http://localhost:5173
   language automatically.
 - The browser can't tell whether earphones are connected. In Voice mode, translations play through the current
   audio output.
-- Phones don't let other apps hear Ola/Uber calls, so pickup help works through the speakerphone.
+- **Phone calls can't be translated.** Android and iOS don't let other apps hear a call (including masked Ola/Uber
+  calls), and on most phones the call also takes the microphone, so RideSaathi can't listen even on speakerphone.
+  For pickup, ask the driver to use the ride app's text chat instead; Uber's chat can translate text.
 
 ## Hackathon checklist
 

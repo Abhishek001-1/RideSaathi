@@ -162,11 +162,21 @@ async def post_message(
             return MessageResult(message=None, sos_triggered=True)
 
     speaker = data.speaker
-    if data.kind == "speech" and text and data.lang is None:
+    lang_hint = data.lang
+    overlapping = data.overlapping
+    # 2. Both talking at once: keep the clearer voice and say so (never a blend of two people).
+    if data.kind == "speech" and text:
+        clearer, cleaned = ta.split_overlap(text, ride.passenger_lang, ride.driver_lang)
+        if clearer and cleaned:
+            overlapping = True
+            text = cleaned
+            lang_hint = clearer
+            speaker = "passenger" if clearer == ride.passenger_lang else "driver"
+    if data.kind == "speech" and text and lang_hint is None:
         speaker = _resolve_speaker(ride, data.speaker, text)
     source_lang, target_lang = _languages_for(ride, speaker)
-    if data.lang and data.kind == "speech":
-        source_lang = data.lang
+    if lang_hint and data.kind == "speech":
+        source_lang = lang_hint
         if source_lang == target_lang:  # The listener's language was heard: swap roles.
             speaker = "driver" if speaker == "passenger" else "passenger"
             source_lang, target_lang = _languages_for(ride, speaker)
@@ -180,7 +190,7 @@ async def post_message(
         original_text=text,
         source_lang=source_lang,
         target_lang=target_lang,
-        overlapping=data.overlapping,
+        overlapping=overlapping,
         amounts=[],
     )
     result = MessageResult(message=None)

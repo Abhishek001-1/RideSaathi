@@ -63,6 +63,7 @@ export function useDemoPlayer({ enabled, send, speak, onLine }: Deps) {
             kind: line.kind === "destination" ? "destination" : "speech",
             text: line.text,
             translation: line.translation,
+            overlapping: line.overlapping,
           });
         }
       } catch {

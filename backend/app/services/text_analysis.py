@@ -62,6 +62,31 @@ def script_counts(text: str) -> dict[str, int]:
     return counts
 
 
+# Overlap needs at least this many letters from each script, and the quieter
+# voice must be at least this share of the two.
+_OVERLAP_MIN_LETTERS = 3
+_OVERLAP_MIN_SHARE = 0.2
+
+
+def split_overlap(text: str, lang_a: str, lang_b: str) -> tuple[str | None, str]:
+    """Detect both people talking at once: one transcript in both of their scripts.
+
+    Returns (language of the clearer voice, the transcript with only that voice's
+    words), or (None, text) when it is not an overlap. Mixing English (Latin) with
+    one Indian script is ordinary code-mixed speech and never counts, so this only
+    applies when both people use different non-Latin scripts.
+    """
+    if "en" in (lang_a, lang_b) or lang_a == lang_b:
+        return None, text
+    counts = script_counts(text)
+    a, b = counts.get(lang_a, 0), counts.get(lang_b, 0)
+    if min(a, b) < _OVERLAP_MIN_LETTERS or min(a, b) / (a + b) < _OVERLAP_MIN_SHARE:
+        return None, text
+    clearer, quieter = (lang_a, lang_b) if a >= b else (lang_b, lang_a)
+    kept = [w for w in text.split() if not script_counts(w).get(quieter)]
+    return clearer, " ".join(kept).strip()
+
+
 def detect_language(text: str, hint: str | None = None) -> tuple[str | None, float]:
     """Return (language code, confidence) for a sentence.
 

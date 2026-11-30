@@ -158,6 +158,8 @@ export interface SosEvent {
 }
 
 export interface DemoLine {
+  /** Both people spoke at once (the clearer voice is kept). */
+  overlapping?: boolean;
   speaker: Speaker;
   lang: LangCode;
   text?: string;

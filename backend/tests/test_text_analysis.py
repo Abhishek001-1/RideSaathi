@@ -46,3 +46,22 @@ def test_stop_request():
 def test_place_names_skip_sentence_start():
     assert ta.latin_place_names("Traffic is heavy near Forum Mall") == ["Forum Mall"]
     assert ta.latin_place_names("MG Road metro please") == ["MG Road"]
+
+
+def test_overlap_keeps_the_clearer_voice():
+    from app.services.text_analysis import split_overlap
+
+    clearer, kept = split_overlap("नहीं मॉल के गेट तक चलिए ಸರಿ ಸರಿ", "hi", "kn")
+    assert clearer == "hi"
+    assert kept == "नहीं मॉल के गेट तक चलिए"
+
+
+def test_code_mixing_is_not_overlap():
+    from app.services.text_analysis import split_overlap
+
+    # English place names inside Hindi: normal speech.
+    assert split_overlap("मुझे Forum Mall जाना है", "hi", "kn")[0] is None
+    # A passenger who speaks English: Latin + one Indian script is never overlap.
+    assert split_overlap("go slowly ಸರಿ ಸರಿ ಅಣ್ಣ", "en", "kn")[0] is None
+    # A stray character or two from the other script is noise, not a second voice.
+    assert split_overlap("ठीक है, गेट के पास छोड़ दूँगा ಸ", "hi", "kn")[0] is None

@@ -290,3 +290,22 @@ def test_tapped_reply_is_sent_with_its_ready_translation(client, ride):
     assert r["speak_lang"] == "kn"
     assert r["message"]["provider"] == "suggested"
     assert r["message"]["kind"] == "reply"
+
+
+def test_overlapping_speech_is_marked_and_offers_repeat(client, ride):
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "lang": "hi", "text": "नहीं मॉल के गेट तक चलिए ಸರಿ ಸರಿ"},
+        headers=DEVICE,
+    ).json()
+    m = r["message"]
+    assert m["overlapping"] is True
+    assert m["original_text"] == "नहीं मॉल के गेट तक चलिए"
+    assert m["speaker"] == "passenger" and m["source_lang"] == "hi"
+    assert r["repeat_prompt"] == "भैया, फिर से बोलिए।"
+    assert m["suggestions"] == []
+
+
+def test_demo_script_includes_overlapping_line(client):
+    lines = client.get("/api/demo/script").json()["lines"]
+    assert any(l.get("overlapping") for l in lines)
