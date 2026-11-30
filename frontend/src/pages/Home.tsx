@@ -45,7 +45,7 @@ export function Home() {
   const [pickDriverLang, setPickDriverLang] = useState(false);
 
   const p = profile!;
-  const ui = (key: Parameters<typeof t>[0]) => t(key, p.passenger_lang);
+  const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, p.passenger_lang, vars);
   const passengerLocale = localeOf(p.passenger_lang);
   const driverLocale = localeOf(p.driver_lang);
   const offline = !online || !apiReachable;
@@ -75,9 +75,9 @@ export function Home() {
           target_lang: p.driver_lang,
           context: "destination",
         });
-        setPending({ said: text, result, error: result.unclear ? "Couldn't understand clearly. Please say it again." : null });
+        setPending({ said: text, result, error: result.unclear ? t("couldntHear", p.passenger_lang) : null });
       } catch (e) {
-        setPending({ said: text, result: null, error: e instanceof ApiError ? e.message : "No connection." });
+        setPending({ said: text, result: null, error: e instanceof ApiError ? e.message : t("noConnection", p.passenger_lang) });
       } finally {
         setTranslating(false);
       }
@@ -89,7 +89,7 @@ export function Home() {
     (u: Utterance) => {
       stt.stop();
       if (u.confidence > 0 && u.confidence < 0.45) {
-        setPending({ said: u.text, result: null, error: "Couldn't hear clearly. Please say it again." });
+        setPending({ said: u.text, result: null, error: t("couldntHear", p.passenger_lang) });
         return;
       }
       void translateDestination(u.text);
@@ -116,7 +116,7 @@ export function Home() {
       try {
         const r = await api.stt(blob, p.passenger_lang);
         if (r.text) void translateDestination(r.text);
-        else setPending({ said: "", result: null, error: "Couldn't hear clearly. Please say it again." });
+        else setPending({ said: "", result: null, error: t("couldntHear", p.passenger_lang) });
       } catch (e) {
         notify(e instanceof ApiError ? e.message : "Speech service unreachable.", "error");
       }
@@ -147,10 +147,10 @@ export function Home() {
       });
       storage.set(KEYS.lastDriverCard, { text: translation, lang: p.driver_lang, subtitle: pending.said });
       const { hasVoice } = tts.speak(translation, driverLocale);
-      if (!hasVoice) notify(`No ${nativeName(p.driver_lang)} voice on this device. Show the screen to the driver.`, "warn");
+      if (!hasVoice) notify(ui("noVoiceToast", { lang: nativeName(p.driver_lang) }), "warn");
       setCard({ text: translation, rideId: ride.id, subtitle: pending.said });
     } catch (e) {
-      notify(e instanceof ApiError ? e.message : "No connection. Showing the card offline.", "error");
+      notify(e instanceof ApiError ? e.message : ui("noConnection"), "error");
       // Offline: still show the card so the passenger can show the driver.
       setCard({ text: translation, rideId: "", subtitle: pending.said });
     } finally {
@@ -181,7 +181,7 @@ export function Home() {
       });
       navigate(`/ride/${ride.id}`);
     } catch {
-      notify("Can't start a ride offline. Use the quick phrases below.", "error");
+      notify(ui("cantStartOffline"), "error");
     }
   };
 
@@ -189,6 +189,9 @@ export function Home() {
     setPickDriverLang(false);
     setPending(null);
     await saveProfile({ ...p, driver_lang: code });
+    if (code !== p.driver_lang && (p.safe_word_variants ?? []).length > 0) {
+      notify(ui("safeWordRetest", { lang: nativeName(code) }), "warn");
+    }
   };
 
   const lastCard = storage.get<{ text: string; lang: string; subtitle?: string } | null>(KEYS.lastDriverCard, null);
@@ -272,8 +275,8 @@ export function Home() {
           {translating ? `${ui("translating")}…` : listening ? `${ui("listening")}…` : ui("tapToSpeak")}
         </p>
         {stt.interim && <p className="interim">{stt.interim}</p>}
-        {stt.error === "not-allowed" && <Notice tone="error">Microphone permission is blocked. Allow it in the browser, or type below.</Notice>}
-        {!micAvailable && <Notice tone="warn">Voice input isn't supported in this browser. Use Chrome or Edge, or type below.</Notice>}
+        {stt.error === "not-allowed" && <Notice tone="error">{ui("micBlocked")}</Notice>}
+        {!micAvailable && <Notice tone="warn">{ui("noSpeechSupport")}</Notice>}
         {recorder.error && <Notice tone="error">{recorder.error}</Notice>}
       </section>
 

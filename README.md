@@ -40,14 +40,16 @@ Copy `.env.example` to `.env` and set:
 
 | Step | What happens |
 |---|---|
-| **Setup** | Pick your language from large buttons written in each script. GPS pre-selects the driver language from the nearest city (Bengaluru → Kannada, Chennai → Tamil, …). Add a trusted contact and a safe word (default *"blue umbrella"*). Choose Voice or Text output |
+| **Setup** | Pick your language from large buttons written in each script; every later screen is in that language. GPS pre-selects the driver language from the nearest city (Bengaluru → Kannada, Chennai → Tamil, …) and warns if the phone has no voice for it. Add a trusted contact and a safe word (default *"blue umbrella"*), **say the safe word once to test it**, and send a test alert. Choose Voice or Text output. Everything can be changed later on the **Settings** screen |
 | **Destination** | Tap the big mic and say *"Mujhe Koramangala Forum Mall ke paas jaana hai"*. The app shows **You said / Driver will hear**, with Speak or Say again |
 | **Driver Card** | On Speak, the app says it aloud in the driver's language and shows a full-screen card in the driver's script |
-| **Conversation** | Chat bubbles labelled *You* / *Driver*, each with the translation in large text and the original in small text. Continuous listening, where a **1.2 s pause ends a sentence**. A Voice/Text toggle sits at the top and works mid-ride |
+| **Conversation** | Start with **Introduce yourself to the driver** (a polite card in their language). Chat bubbles labelled *You* / *Driver*, each with the translation in large text and the original in small text; tap your own bubble to show it full-screen to the driver. Continuous listening, where a **1.2 s pause ends a sentence**, with a **You \| Driver** switch to correct who is speaking. A Voice/Text toggle sits at the top and works mid-ride. **Voice** speaks everything; **Text** keeps the driver's words on screen but still speaks yours to the driver (can be turned off) |
 | **Quick phrases** | Stop here · Go slowly · How much? · Wait 5 minutes · Why this way? Each one speaks in the driver's language and works offline |
 | **Navigation** | A mocked shared route announces each turn to the driver in their language **100 m ahead** |
-| **Safety** | Say the safe word or **hold the shield for 2 s**. The app silently shares a live-location link. It never translates the safe word to the driver. Only a small green dot appears |
+| **Safety** | Say the safe word (checked whoever's turn it is) or **hold the shield for 2 s**. The app silently shares a location link and **refreshes it every 30 s** until the ride ends. It never translates the safe word to the driver. Only a small green dot appears, plus a short vibration; tap the dot to choose **I'm safe, cancel the alert**. A red dot means it failed: tap to retry |
+| **Ending** | **End ride**, or say/tap *Stop here*. Ending by mistake? **Undo** reopens the ride |
 | **After the ride** | Shows 2–3 local phrases you used, so you slowly need the app less |
+| **Privacy** | Delete one ride or the whole history (History, or Settings → Privacy) |
 
 ### When things go wrong
 
@@ -57,11 +59,11 @@ Copy `.env.example` to `.env` and set:
 | Accents | No accent setting, and the app never asks anyone to change how they speak |
 | Code-mixed speech | Treated as the speaker's main language. English place names and numbers are kept as spoken |
 | Wrong language detected | Tap any bubble and choose **Re-translate as…** |
-| Who is speaking | Detected from the script of the sentence (e.g. Kannada script means the driver). The speaker chip can also be tapped to switch |
-| Money | Any amount the driver says appears in large digits with **"Driver said ₹250. Correct?"**. Answering No asks again |
+| Who is speaking | Detected from the script of the sentence (e.g. Kannada script means the driver). The **You \| Driver** switch corrects it |
+| Money | Any amount the driver says appears in large digits with **"Driver said ₹250. Correct?"**. Answering No asks again. Amounts the passenger says also show in large digits, so the driver can read the offer |
 | A number changed in translation | Confidence drops and the bubble gets an **amber border** with a warning |
 | Overlapping speech | Marked "overlapping speech" with Ask to repeat |
-| No internet | Quick phrases fall back to a cached copy. The last Driver Card is kept on the device |
+| No internet | The app is installable and its screens load offline. Home shows the quick phrases (cached in advance) as full-screen cards for the driver. The last Driver Card is kept on the device |
 | No voice for a language on the device | The app warns you and you show the screen instead |
 
 ---
@@ -100,7 +102,7 @@ frontend/src/
   hooks/           useSpeechRecognition, useSpeechSynthesis, useRideConversation,
                    useDemoPlayer, useAudioRecorder, useGeolocation, useLongPress
   components/      ChatBubble, DriverCard, QuickPhrases, SafetyShield, NavPanel, …
-  pages/           Onboarding, Home, Ride, Summary, History, SosLog
+  pages/           Onboarding, Home, Ride, Settings, Summary, History, SosLog
 ```
 
 Languages: **Hindi, English, Kannada, Tamil, Telugu, Bengali**.
@@ -118,10 +120,12 @@ Interactive docs: http://localhost:3000/api/docs
 | POST | `/api/stt` | Optional server speech-to-text |
 | GET/PUT | `/api/profile` | Language, output mode, trusted contact, safe word |
 | POST | `/api/rides` · GET `/api/rides/{id}` | Ride sessions |
+| DELETE | `/api/rides/{id}` · `/api/rides` | Delete one ride · all rides for this device |
 | POST | `/api/rides/{id}/messages` | One finished sentence or quick phrase |
 | POST | `/api/rides/{id}/messages/{mid}/retranslate` · `/amount` | Fix language · confirm fare |
-| POST | `/api/rides/{id}/end` · GET `/summary` | End ride · learned phrases |
-| POST/GET | `/api/sos` | Raise an alert · SOS log |
+| POST | `/api/rides/{id}/end` · `/resume` · GET `/summary` | End ride · undo the end · learned phrases |
+| POST/GET | `/api/sos` | Raise an alert (`safe_word`, `long_press`, `test`) · SOS log |
+| POST | `/api/sos/{id}/location` · `/cancel` | Refresh the shared location · "I'm safe" |
 
 Requests carry an anonymous `X-Device-Id` generated on the phone. No login is needed, and rides are visible only to
 the device that created them.
@@ -134,7 +138,7 @@ the device that created them.
 # backend
 cd backend
 python -m venv .venv && .venv/Scripts/activate      # or: source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt pytest
 pytest
 uvicorn app.main:app --reload --port 8000
 
@@ -146,11 +150,12 @@ npm run dev      # http://localhost:5173
 
 ## Prototype limits (stated honestly)
 
-- **SOS delivery is simulated.** Alerts and their location links are written to the SOS log screen. An SMS or
-  WhatsApp gateway plugs into `services/sos.py::_deliver`.
+- **SOS delivery is simulated.** Alerts, their location updates and "I'm safe" cancellations are written to the
+  SOS log screen. An SMS or WhatsApp gateway plugs into `services/sos.py` (`_deliver`, `update_location`,
+  `cancel_sos`).
 - **Navigation uses a mocked shared route.** Reading a route from the passenger's maps app comes in the full build.
 - **Browser speech recognition** listens in one language at a time. The app switches to the other person after
-  each sentence, and the speaker chip lets you correct it. With `STT_API_KEY` set, the server detects the
+  each sentence, and the You | Driver switch lets you correct it. With `STT_API_KEY` set, the server detects the
   language automatically.
 - The browser can't tell whether earphones are connected. In Voice mode, translations play through the current
   audio output.

@@ -209,3 +209,46 @@ def test_concurrent_first_profile_saves_do_not_fail(client):
     finally:
         first.close()
         second.close()
+
+
+
+def test_sos_live_location_and_cancel(client, profile):
+    sos = client.post("/api/sos", json={"trigger": "long_press", "lat": 12.9, "lng": 77.5}, headers=DEVICE).json()
+    moved = client.post(f"/api/sos/{sos['id']}/location", json={"lat": 12.95, "lng": 77.6}, headers=DEVICE)
+    assert moved.status_code == 200
+    assert moved.json()["share_url"] == "https://maps.google.com/?q=12.950000,77.600000"
+    assert moved.json()["location_updated_at"] is not None
+    cancelled = client.post(f"/api/sos/{sos['id']}/cancel", headers=DEVICE).json()
+    assert cancelled["cancelled_at"] is not None
+    late = client.post(f"/api/sos/{sos['id']}/location", json={"lat": 1, "lng": 1}, headers=DEVICE)
+    assert late.status_code == 409
+    other = client.post(f"/api/sos/{sos['id']}/cancel", headers={"X-Device-Id": "someone-else-123"})
+    assert other.status_code == 404
+
+
+def test_delete_ride_and_clear_history(client, ride):
+    client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "quick_phrase", "phrase_key": "go_slowly"},
+        headers=DEVICE,
+    )
+    assert client.delete(f"/api/rides/{ride['id']}", headers=DEVICE).status_code == 204
+    assert client.get(f"/api/rides/{ride['id']}", headers=DEVICE).status_code == 404
+    client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE)
+    client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE)
+    assert client.delete("/api/rides", headers=DEVICE).status_code == 204
+    assert client.get("/api/rides", headers=DEVICE).json() == []
+
+
+def test_intro_phrase_is_offered_and_not_a_learned_phrase(client, ride):
+    phrases = client.get("/api/phrases?passenger=hi&driver=kn").json()
+    intro = next(p for p in phrases if p["key"] == "intro")
+    assert "ನಮಸ್ಕಾರ" in intro["text"]
+    client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "quick_phrase", "phrase_key": "intro"},
+        headers=DEVICE,
+    )
+    client.post(f"/api/rides/{ride['id']}/end", headers=DEVICE)
+    summary = client.get(f"/api/rides/{ride['id']}/summary", headers=DEVICE).json()
+    assert "intro" not in [p["key"] for p in summary["learned_phrases"]]

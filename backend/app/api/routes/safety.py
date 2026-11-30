@@ -3,7 +3,7 @@
 from fastapi import APIRouter, status
 
 from app.api.deps import DbSession, DeviceId
-from app.schemas import SosIn, SosOut
+from app.schemas import SosIn, SosLocationIn, SosOut
 from app.services import sos as sos_service
 
 router = APIRouter(prefix="/sos", tags=["safety"])
@@ -20,3 +20,14 @@ def raise_sos(body: SosIn, db: DbSession, device_id: DeviceId) -> SosOut:
 @router.get("", response_model=list[SosOut])
 def sos_log(db: DbSession, device_id: DeviceId) -> list[SosOut]:
     return [SosOut.model_validate(e) for e in sos_service.list_sos(db, device_id)]
+
+
+@router.post("/{sos_id}/location", response_model=SosOut)
+def update_location(sos_id: str, body: SosLocationIn, db: DbSession, device_id: DeviceId) -> SosOut:
+    event = sos_service.get_sos(db, device_id, sos_id)
+    return SosOut.model_validate(sos_service.update_location(db, event, body.lat, body.lng))
+
+
+@router.post("/{sos_id}/cancel", response_model=SosOut)
+def cancel(sos_id: str, db: DbSession, device_id: DeviceId) -> SosOut:
+    return SosOut.model_validate(sos_service.cancel_sos(db, sos_service.get_sos(db, device_id, sos_id)))

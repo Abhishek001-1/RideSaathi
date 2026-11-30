@@ -64,6 +64,7 @@ async function request<T>(path: string, init: RequestInit = {}, timeoutMs = DEFA
     }
     throw new ApiError(response.status, code, message);
   }
+  if (response.status === 204) return undefined as T;
   return (await response.json()) as T;
 }
 
@@ -112,11 +113,16 @@ export const api = {
     }),
   endRide: (rideId: string) => request<Ride>(`/rides/${rideId}/end`, { method: "POST" }),
   resumeRide: (rideId: string) => request<Ride>(`/rides/${rideId}/resume`, { method: "POST" }),
+  deleteRide: (rideId: string) => request<void>(`/rides/${rideId}`, { method: "DELETE" }),
+  deleteAllRides: () => request<void>("/rides", { method: "DELETE" }),
   summary: (rideId: string) => request<RideSummary>(`/rides/${rideId}/summary`),
 
   raiseSos: (body: { trigger: SosTrigger; ride_id?: string; lat?: number; lng?: number }) =>
     request<SosEvent>("/sos", { method: "POST", body: json(body) }),
   sosLog: () => request<SosEvent[]>("/sos"),
+  updateSosLocation: (id: string, lat: number, lng: number) =>
+    request<SosEvent>(`/sos/${id}/location`, { method: "POST", body: json({ lat, lng }) }),
+  cancelSos: (id: string) => request<SosEvent>(`/sos/${id}/cancel`, { method: "POST" }),
 
   demoScript: () => request<DemoScript>("/demo/script"),
   route: (driver: LangCode, passenger: LangCode) =>

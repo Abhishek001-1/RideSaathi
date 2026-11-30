@@ -99,3 +99,7 @@ class SosEvent(Base):
     contact_phone: Mapped[str] = mapped_column(String(20), default="")
     delivery: Mapped[str] = mapped_column(String(16), default="simulated")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    # Live location: the latest position sent while the ride continues.
+    location_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # The passenger marked themselves safe (false alarm or resolved).
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

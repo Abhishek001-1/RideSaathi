@@ -11,7 +11,7 @@ from typing import Final
 Phrase = dict[str, str]
 
 # Quick-phrase buttons shown on the ride screen, in display order.
-QUICK_PHRASE_KEYS: Final = ("stop_here", "go_slowly", "how_much", "wait_5", "why_route")
+QUICK_PHRASE_KEYS: Final = ("stop_here", "go_slowly", "how_much", "wait_5", "why_route", "intro")
 
 PHRASES: Final[dict[str, Phrase]] = {
     "stop_here": {
@@ -53,6 +53,15 @@ PHRASES: Final[dict[str, Phrase]] = {
         "ta": "அண்ணா, ஏன் இந்த வழியில் போகிறோம்?",
         "te": "అన్నా, ఈ దారిలో ఎందుకు వెళ్తున్నాం?",
         "bn": "দাদা, এই রাস্তা দিয়ে কেন যাচ্ছি?",
+    },
+    # First thing to show a new driver: why the passenger is holding a phone up.
+    "intro": {
+        "en": "Hello! I don't speak your language, so this phone translates for us. Please speak normally, one sentence at a time.",
+        "hi": "नमस्ते भैया! मुझे आपकी भाषा नहीं आती, इसलिए यह फ़ोन हमारे लिए अनुवाद करेगा। कृपया आराम से, एक-एक वाक्य बोलिए।",
+        "kn": "ನಮಸ್ಕಾರ ಅಣ್ಣ! ನನಗೆ ನಿಮ್ಮ ಭಾಷೆ ಬರುವುದಿಲ್ಲ, ಈ ಫೋನ್ ನಮಗಾಗಿ ಅನುವಾದ ಮಾಡುತ್ತದೆ. ದಯವಿಟ್ಟು ಸಹಜವಾಗಿ, ಒಂದೊಂದೇ ವಾಕ್ಯ ಮಾತನಾಡಿ.",
+        "ta": "வணக்கம் அண்ணா! எனக்கு உங்கள் மொழி தெரியாது, இந்த போன் நமக்காக மொழிபெயர்க்கும். தயவுசெய்து இயல்பாக, ஒவ்வொரு வாக்கியமாகப் பேசுங்கள்.",
+        "te": "నమస్కారం అన్నా! నాకు మీ భాష రాదు, ఈ ఫోన్ మన కోసం అనువదిస్తుంది. దయచేసి మామూలుగా, ఒక్కో వాక్యం మాట్లాడండి.",
+        "bn": "নমস্কার দাদা! আমি আপনার ভাষা জানি না, তাই এই ফোন আমাদের জন্য অনুবাদ করবে। দয়া করে স্বাভাবিকভাবে, একটা একটা বাক্য বলুন।",
     },
     "repeat": {
         "en": "Please say that again.",
@@ -110,6 +119,7 @@ PHRASE_LABELS: Final[dict[str, Phrase]] = {
     "go_slowly": {"en": "Go slowly", "hi": "धीरे चलिए", "kn": "ನಿಧಾನವಾಗಿ", "ta": "மெதுவாக", "te": "నెమ్మదిగా", "bn": "আস্তে চলুন"},
     "how_much": {"en": "How much?", "hi": "कितना हुआ?", "kn": "ಎಷ್ಟು?", "ta": "எவ்வளவு?", "te": "ఎంత?", "bn": "কত হলো?"},
     "wait_5": {"en": "Wait 5 minutes", "hi": "5 मिनट रुकिए", "kn": "5 ನಿಮಿಷ ಕಾಯಿರಿ", "ta": "5 நிமிடம் காத்திரு", "te": "5 నిమిషాలు ఆగండి", "bn": "5 মিনিট দাঁড়ান"},
+    "intro": {"en": "Introduce me", "hi": "मेरा परिचय दें", "kn": "ನನ್ನ ಪರಿಚಯ", "ta": "என்னை அறிமுகம் செய்", "te": "నా పరిచయం", "bn": "আমার পরিচয় দিন"},
     "why_route": {"en": "Why this way?", "hi": "इस रास्ते से क्यों?", "kn": "ಈ ದಾರಿ ಯಾಕೆ?", "ta": "ஏன் இந்த வழி?", "te": "ఈ దారి ఎందుకు?", "bn": "এই রাস্তা কেন?"},
 }
 

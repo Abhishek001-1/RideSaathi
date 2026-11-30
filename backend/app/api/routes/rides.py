@@ -29,6 +29,17 @@ def list_rides(db: DbSession, device_id: DeviceId) -> list[RideOut]:
     return [RideOut.model_validate(r) for r in ride_service.list_rides(db, device_id)]
 
 
+@router.delete("", status_code=status.HTTP_204_NO_CONTENT)
+def delete_all_rides(db: DbSession, device_id: DeviceId) -> None:
+    """Privacy: remove every ride and conversation recorded for this device."""
+    ride_service.delete_all_rides(db, device_id)
+
+
+@router.delete("/{ride_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_ride(ride_id: str, db: DbSession, device_id: DeviceId) -> None:
+    ride_service.delete_ride(db, ride_service.get_ride(db, device_id, ride_id))
+
+
 @router.get("/{ride_id}", response_model=RideDetailOut)
 def get_ride(ride_id: str, db: DbSession, device_id: DeviceId, settings: AppSettings) -> RideDetailOut:
     ride = ride_service.get_ride(db, device_id, ride_id)

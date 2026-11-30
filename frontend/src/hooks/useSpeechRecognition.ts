@@ -72,6 +72,9 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
   const confRef = useRef<number[]>([]);
   const interimRef = useRef("");
   const timerRef = useRef<number | null>(null);
+  // Results before this index were already delivered (the recogniser keeps running between sentences).
+  const baseIndexRef = useRef(0);
+  const resultCountRef = useRef(0);
   const onUtteranceRef = useRef(onUtterance);
   const hideRef = useRef(hideInterim);
   onUtteranceRef.current = onUtterance;
@@ -86,6 +89,10 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
     clearTimer();
     const text = [...finalRef.current, interimRef.current].join(" ").replace(/\s+/g, " ").trim();
     const confs = confRef.current.filter((c) => c > 0);
+    // If the sentence included words the browser had not finalised yet, it would deliver
+    // them again later, so restart. Otherwise keep listening: restarting after every
+    // sentence plays a system beep on many Android phones.
+    const unfinalised = interimRef.current.trim().length > 0;
     finalRef.current = [];
     confRef.current = [];
     interimRef.current = "";
@@ -94,8 +101,11 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
       const confidence = confs.length ? confs.reduce((a, b) => a + b, 0) / confs.length : 0;
       onUtteranceRef.current({ text, confidence, locale });
     }
-    // Restart so the browser's result list starts empty for the next sentence.
-    recRef.current?.abort();
+    if (unfinalised) {
+      recRef.current?.abort(); // onend restarts it with an empty result list
+    } else {
+      baseIndexRef.current = resultCountRef.current;
+    }
   }, [locale]);
 
   const startRecognizer = useCallback(() => {
@@ -112,7 +122,8 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
 
     rec.onresult = (event) => {
       let interimText = "";
-      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+      resultCountRef.current = event.results.length;
+      for (let i = Math.max(event.resultIndex, baseIndexRef.current); i < event.results.length; i += 1) {
         const result = event.results[i];
         const alt = result[0];
         if (result.isFinal) {
@@ -144,6 +155,9 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
 
     rec.onend = () => {
       if (recRef.current !== rec) return;
+      // A new session starts with an empty result list.
+      baseIndexRef.current = 0;
+      resultCountRef.current = 0;
       if (wantRef.current) {
         try {
           rec.start();
@@ -157,6 +171,8 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
     };
 
     recRef.current = rec;
+    baseIndexRef.current = 0;
+    resultCountRef.current = 0;
     try {
       rec.start();
       setListening(true);

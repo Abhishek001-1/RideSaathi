@@ -52,6 +52,10 @@ _ADDED_COLUMNS: dict[str, dict[str, str]] = {
         "safe_word_variants": "JSON NOT NULL DEFAULT '[]'",
         "speak_to_driver": "BOOLEAN NOT NULL DEFAULT 1",
     },
+    "sos_events": {
+        "location_updated_at": "DATETIME",
+        "cancelled_at": "DATETIME",
+    },
 }
 
 

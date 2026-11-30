@@ -143,6 +143,8 @@ export interface SosEvent {
   contact_phone: string;
   delivery: string;
   created_at: string;
+  location_updated_at: string | null;
+  cancelled_at: string | null;
 }
 
 export interface DemoLine {

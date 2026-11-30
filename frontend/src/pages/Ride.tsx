@@ -46,6 +46,9 @@ export function Ride() {
   const [micOn, setMicOn] = useState(!demo);
   const [sos, setSos] = useState<SosState>("none");
   const [endSheet, setEndSheet] = useState(false);
+  const [sosSheet, setSosSheet] = useState(false);
+  /** The alert being kept live (its location is refreshed every 30 s). */
+  const [sosEventId, setSosEventId] = useState<string | null>(null);
   const [driverCard, setDriverCard] = useState<{ text: string; subtitle: string } | null>(null);
   const lastSosTrigger = useRef<SosTriggerKind>("long_press");
   const warnedVoice = useRef<Set<string>>(new Set());
@@ -75,7 +78,7 @@ export function Ride() {
         const { hasVoice } = tts.speak(text, localeOf(lang), { onEnd: resolve });
         if (!hasVoice && !warnedVoice.current.has(lang)) {
           warnedVoice.current.add(lang);
-          notify(`No ${nativeName(lang)} voice on this device. Show the screen instead.`, "warn");
+          notify(t("noVoiceToast", passengerLang, { lang: nativeName(lang) }), "warn");
         }
       }),
     [driverLang, mode, notify, passengerLang, speakToDriver, tts],
@@ -90,7 +93,8 @@ export function Ride() {
       for (let attempt = 0; attempt < 3; attempt += 1) {
         const pos = positionRef.current;
         try {
-          await api.raiseSos({ trigger, ride_id: id, lat: pos?.lat, lng: pos?.lng });
+          const event = await api.raiseSos({ trigger, ride_id: id, lat: pos?.lat, lng: pos?.lng });
+          setSosEventId(event.id);
           setSos("sent"); // Only a small green dot. Nothing the driver would notice.
           buzz([30, 80, 30]);
           return;
@@ -103,6 +107,31 @@ export function Ride() {
     },
     [id, positionRef],
   );
+
+  // Live location: while an alert is active and the ride continues, refresh the shared position.
+  useEffect(() => {
+    if (sos !== "sent" || !sosEventId || conv.ended) return;
+    const timer = window.setInterval(() => {
+      const pos = positionRef.current;
+      if (!pos) return;
+      api.updateSosLocation(sosEventId, pos.lat, pos.lng).catch((e) => {
+        if (e instanceof ApiError && e.status === 409) setSosEventId(null); // cancelled elsewhere
+      });
+    }, 30_000);
+    return () => window.clearInterval(timer);
+  }, [sos, sosEventId, conv.ended, positionRef]);
+
+  const cancelSos = async () => {
+    setSosSheet(false);
+    try {
+      if (sosEventId) await api.cancelSos(sosEventId);
+      setSos("none");
+      setSosEventId(null);
+      notify(ui("alertCancelled"));
+    } catch {
+      notify(ui("couldntSend"), "error");
+    }
+  };
 
   // --- Input -------------------------------------------------------------------
 
@@ -128,6 +157,11 @@ export function Ride() {
         if (!result) return;
         if (result.sos_triggered) {
           setSos("sent");
+          // The server raised it; pick up its id so the location stays live.
+          api
+            .sosLog()
+            .then((log) => log[0] && setSosEventId(log[0].id))
+            .catch(() => undefined);
           buzz([30, 80, 30]);
           return;
         }
@@ -137,7 +171,7 @@ export function Ride() {
           await speakOut(result.speak_text, result.speak_lang);
         }
       } catch (e) {
-        notify(e instanceof ApiError ? e.message : "No connection. Use quick phrases.", "error");
+        notify(e instanceof ApiError ? e.message : t("noConnection", passengerLang), "error");
       }
     },
     [conv, notify, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
@@ -188,7 +222,7 @@ export function Ride() {
       if (out) await speakOut(out.text, out.lang, true);
       setTurn("driver");
     } catch (e) {
-      notify(e instanceof ApiError ? e.message : "Couldn't send.", "error");
+      notify(e instanceof ApiError ? e.message : ui("couldntSend"), "error");
     }
   };
 
@@ -203,7 +237,7 @@ export function Ride() {
       if (r?.speak_text) await speakOut(r.speak_text, driverLang, true);
       setTurn("driver");
     } catch {
-      notify("Couldn't send.", "error");
+      notify(ui("couldntSend"), "error");
     }
   };
 
@@ -216,7 +250,7 @@ export function Ride() {
         setTurn("driver");
       }
     } catch {
-      notify("Couldn't save.", "error");
+      notify(ui("couldntSend"), "error");
     }
   };
 
@@ -236,7 +270,7 @@ export function Ride() {
     try {
       await conv.resume();
     } catch {
-      notify("Couldn't reopen the ride.", "error");
+      notify(ui("couldntSend"), "error");
     }
   };
 
@@ -261,6 +295,7 @@ export function Ride() {
   }
   if (!ride) return <main className="page center muted">Loading ride…</main>;
 
+  const introPhrase = conv.phrases.find((p) => p.key === "intro");
   const canUseRecorder = !stt.supported && recorder.supported && status?.stt_enabled;
   const statusText = !micOn
     ? ui("paused")
@@ -294,6 +329,7 @@ export function Ride() {
         <SafetyShield
           onTrigger={() => void triggerSos("long_press")}
           onRetry={() => void triggerSos(lastSosTrigger.current)}
+          onOpenSent={() => setSosSheet(true)}
           state={sos}
         />
       </header>
@@ -333,6 +369,11 @@ export function Ride() {
             </span>
             <p>{micOn ? ui("emptyChat") : ui("tapMicToStart")}</p>
             <p className="muted small">{ui("tapBubbleHint")}</p>
+            {introPhrase && !demo && (
+              <button type="button" className="btn btn-outline btn-intro" onClick={() => void onPhrase(introPhrase)}>
+                <Icon name="user" size={18} /> {ui("introduceDriver")}
+              </button>
+            )}
           </div>
         )}
         {conv.messages.map((m) => (
@@ -347,7 +388,7 @@ export function Ride() {
               void speakOut(msg.translation, driverLang, true);
             }}
             onAskRepeat={askRepeat}
-            onRetranslate={(msg, lang) => void conv.retranslate(msg, lang).catch(() => notify("Couldn't re-translate.", "error"))}
+            onRetranslate={(msg, lang) => void conv.retranslate(msg, lang).catch(() => notify(ui("couldntSend"), "error"))}
             onConfirmAmount={confirmAmount}
           />
         ))}
@@ -375,7 +416,7 @@ export function Ride() {
         </section>
       ) : (
         <footer className="ride-bottom">
-          <QuickPhrases phrases={conv.phrases} onPick={onPhrase} disabled={demoPlayer.playing} />
+          <QuickPhrases phrases={conv.phrases.filter((p) => p.key !== "intro")} onPick={onPhrase} disabled={demoPlayer.playing} />
 
           {!demo && (
             <div className="talk">
@@ -417,10 +458,10 @@ export function Ride() {
               )}
             </div>
           )}
-          {stt.error === "not-allowed" && <Notice tone="error">Microphone blocked. Allow it in your browser settings.</Notice>}
-          {stt.error === "network" && <Notice tone="warn">Speech recognition needs internet. Quick phrases still work.</Notice>}
+          {stt.error === "not-allowed" && <Notice tone="error">{ui("micBlocked")}</Notice>}
+          {stt.error === "network" && <Notice tone="warn">{ui("speechNeedsNet")}</Notice>}
           {!stt.supported && !canUseRecorder && !demo && (
-            <Notice tone="warn">This browser has no speech recognition. Use Chrome or Edge, or the quick phrases.</Notice>
+            <Notice tone="warn">{ui("noSpeechSupport")}</Notice>
           )}
         </footer>
       )}
@@ -435,6 +476,22 @@ export function Ride() {
           </button>
           <button type="button" className="btn btn-ghost" onClick={() => setEndSheet(false)}>
             {ui("keepRiding")}
+          </button>
+        </Sheet>
+      )}
+
+      {sosSheet && (
+        <Sheet title={ui("sosSent")} onClose={() => setSosSheet(false)}>
+          <p className="muted">
+            {profile?.contact_name || profile?.contact_phone
+              ? ui("sosLive", { name: profile.contact_name || profile.contact_phone })
+              : ui("sosLiveNoContact")}
+          </p>
+          <button type="button" className="btn btn-primary" onClick={() => void cancelSos()}>
+            <Icon name="check" size={18} /> {ui("imSafe")}
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={() => setSosSheet(false)}>
+            {ui("keepSharing")}
           </button>
         </Sheet>
       )}

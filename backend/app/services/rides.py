@@ -81,6 +81,19 @@ def end_ride(db: Session, ride: Ride) -> Ride:
     return ride
 
 
+def delete_ride(db: Session, ride: Ride) -> None:
+    db.delete(ride)  # Messages go with it (cascade).
+    db.commit()
+
+
+def delete_all_rides(db: Session, device_id: str) -> int:
+    rides = list(db.scalars(select(Ride).where(Ride.device_id == device_id)))
+    for ride in rides:
+        db.delete(ride)
+    db.commit()
+    return len(rides)
+
+
 def resume_ride(db: Session, ride: Ride) -> Ride:
     """Undo an end (e.g. "Stop here" tapped by mistake)."""
     if ride.status != "active":
@@ -296,7 +309,7 @@ def confirm_amount(db: Session, ride: Ride, message_id: str, confirmed: bool, se
 
 
 def ride_summary(ride: Ride) -> RideSummaryOut:
-    used = [m.phrase_key for m in ride.messages if m.phrase_key in PHRASE_LABELS]
+    used = [m.phrase_key for m in ride.messages if m.phrase_key in PHRASE_LABELS and m.phrase_key != "intro"]
     keys = list(dict.fromkeys([*used, *LEARNED_PHRASES_KEYS]))[:3]
     learned = [
         LearnedPhrase(

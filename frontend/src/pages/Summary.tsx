@@ -2,21 +2,26 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import type { RideSummary } from "../api/types";
+import { Icon } from "../components/Icon";
 import { Notice } from "../components/Notice";
 import { TopBar } from "../components/TopBar";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
-import { localeOf, nativeName } from "../utils/languages";
+import { useApp } from "../state/AppContext";
+import { localeOf, nativeName, t } from "../utils/languages";
 
 /** After a ride: 2–3 local phrases you used, so you slowly need the app less. */
 export function Summary() {
   const { id = "" } = useParams();
+  const { profile } = useApp();
   const [summary, setSummary] = useState<RideSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const tts = useSpeechSynthesis();
+  const lang = summary?.ride.passenger_lang ?? profile?.passenger_lang ?? "en";
+  const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, lang, vars);
 
   useEffect(() => {
-    api.summary(id).then(setSummary).catch(() => setError("Can't load the ride summary."));
-  }, [id]);
+    api.summary(id).then(setSummary).catch(() => setError(t("noConnection", profile?.passenger_lang ?? "en")));
+  }, [id, profile?.passenger_lang]);
 
   return (
     <main className="page">
@@ -24,12 +29,15 @@ export function Summary() {
       {error && <Notice tone="error">{error}</Notice>}
       {summary && (
         <>
-          <h1>Ride complete 🎉</h1>
+          <div className="summary-head">
+            <span className="chat-empty-icon">
+              <Icon name="check" size={30} />
+            </span>
+            <h1>{ui("rideComplete")}</h1>
+          </div>
           <p className="muted">
-            {summary.message_count} messages translated.
-            {summary.learned_phrases.length > 0
-              ? ` Learn these ${nativeName(summary.ride.driver_lang)} phrases for next time:`
-              : " Use a quick phrase next time and we'll help you learn it."}
+            {ui("messagesTranslated", { n: String(summary.message_count) })}{" "}
+            {summary.learned_phrases.length > 0 && ui("learnThese", { lang: nativeName(summary.ride.driver_lang) })}
           </p>
           <ul className="learn">
             {summary.learned_phrases.map((p) => (
@@ -46,17 +54,17 @@ export function Summary() {
                   aria-label="Listen"
                   onClick={() => tts.speak(p.driver_text, localeOf(summary.ride.driver_lang), { rate: 0.8 })}
                 >
-                  ▶︎
+                  <Icon name="play" size={18} />
                 </button>
               </li>
             ))}
           </ul>
           <div className="row">
             <Link to={`/ride/${id}`} className="btn">
-              View conversation
+              {ui("viewConversation")}
             </Link>
             <Link to="/" className="btn btn-primary">
-              New ride
+              {ui("newRide")}
             </Link>
           </div>
         </>

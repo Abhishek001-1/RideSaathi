@@ -230,4 +230,11 @@ class SosOut(BaseModel):
     contact_phone: str
     delivery: str
     created_at: datetime
+    location_updated_at: datetime | None = None
+    cancelled_at: datetime | None = None
+
+
+class SosLocationIn(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
 

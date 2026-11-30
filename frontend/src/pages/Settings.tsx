@@ -73,6 +73,7 @@ export function Settings() {
   const [picking, setPicking] = useState<LangField | null>(null);
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
 
   const lang = draft.passenger_lang;
   const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, lang, vars);
@@ -117,6 +118,16 @@ export function Settings() {
       notify("Couldn't send the test alert. Check your connection.", "error");
     } finally {
       setTesting(false);
+    }
+  };
+
+  const clearHistory = async () => {
+    setConfirmClear(false);
+    try {
+      await api.deleteAllRides();
+      notify(ui("deleted"));
+    } catch {
+      notify(ui("noConnection"), "error");
     }
   };
 
@@ -206,6 +217,18 @@ export function Settings() {
         <Row icon="playCircle" label={ui("demoRide")} value="हिन्दी ⇄ ಕನ್ನಡ" onClick={() => void openDemo()} />
       </Section>
 
+      <Section title={ui("privacy")}>
+        <div className="settings-pad">
+          <p className="muted small">{ui("privacyNote")}</p>
+        </div>
+        <button type="button" className="list-row list-row-danger" onClick={() => setConfirmClear(true)}>
+          <span className="row-icon">
+            <Icon name="trash" />
+          </span>
+          <span className="row-label">{ui("clearHistory")}</span>
+        </button>
+      </Section>
+
       <Section title={ui("appStatus")}>
         <div className="settings-pad">
           {status?.notices.length ? (
@@ -233,6 +256,17 @@ export function Settings() {
             </button>
           </div>
         </div>
+      )}
+
+      {confirmClear && (
+        <Sheet title={ui("clearHistoryQ")} onClose={() => setConfirmClear(false)}>
+          <button type="button" className="btn btn-danger" onClick={() => void clearHistory()}>
+            <Icon name="trash" size={18} /> {ui("delete")}
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={() => setConfirmClear(false)}>
+            {ui("cancel")}
+          </button>
+        </Sheet>
       )}
 
       {picking && (
