@@ -1,7 +1,9 @@
 """FastAPI application entrypoint."""
 
 import logging
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,6 +14,7 @@ from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 from app.db.session import init_db
+from app.web import mount_frontend
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -48,3 +51,8 @@ app.add_middleware(
 )
 register_error_handlers(app)
 app.include_router(api_router)
+
+# Single-container hosting: also serve the built frontend (docker-compose uses nginx).
+_static_dir = os.environ.get("STATIC_DIR", "").strip()
+if _static_dir and Path(_static_dir, "index.html").is_file():
+    mount_frontend(app, Path(_static_dir))

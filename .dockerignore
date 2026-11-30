@@ -1,0 +1,13 @@
+# Used by deploy/render.Dockerfile (build context = repo root). Never ship secrets or local builds.
+.env
+**/.env
+.git
+**/node_modules
+**/dist
+data
+backend/data
+**/__pycache__
+**/.pytest_cache
+**/.venv
+backend/env
+round1

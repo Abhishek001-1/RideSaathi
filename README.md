@@ -149,6 +149,10 @@ npm install
 npm run dev      # http://localhost:5173
 ```
 
+## Hosting the live demo (optional)
+
+`docker compose` is the main way to run the app. For free single-container hosts, [`deploy/render.Dockerfile`](deploy/render.Dockerfile) builds one image where FastAPI also serves the built app (switched on by `STATIC_DIR`). On Render: **New → Blueprint → this repo**. It reads [`render.yaml`](render.yaml) and asks for `GEMINI_API_KEY` (optional). The free plan sleeps when idle, so the first visit takes about a minute, and ride history resets on restart. The microphone needs HTTPS, which Render provides.
+
 ## Prototype limits (stated honestly)
 
 - **SOS delivery is simulated.** Alerts, their location updates and "I'm safe" cancellations are written to the

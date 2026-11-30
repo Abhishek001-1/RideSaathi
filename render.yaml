@@ -1,0 +1,17 @@
+# Render blueprint for the live demo (Dashboard -> New -> Blueprint -> this repo).
+# Local setup is docker-compose.yml; this is only for hosting.
+services:
+  - type: web
+    name: ridesaathi
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/render.Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Free key from aistudio.google.com. Render asks for it when the blueprint is created.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
