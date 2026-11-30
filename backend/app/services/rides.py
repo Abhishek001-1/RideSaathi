@@ -30,9 +30,11 @@ from app.schemas import (
     RideOut,
     RideSummaryOut,
 )
+from app.services import replies
 from app.services import sos as sos_service
 from app.services import text_analysis as ta
 from app.services.translation import TranslationRequest, TranslationService
+from app.services.translation.base import ReplySuggestion
 
 HISTORY_TURNS = 4
 
@@ -183,6 +185,7 @@ async def post_message(
     )
     result = MessageResult(message=None)
 
+    proposed: list[ReplySuggestion] = []
     stt_unclear = data.stt_confidence is not None and 0 < data.stt_confidence < settings.unclear_stt_threshold
 
     if data.kind == "quick_phrase":
@@ -199,11 +202,12 @@ async def post_message(
         message.unclear = True
         message.notice = "Couldn't hear clearly"
 
-    elif data.translation is not None and (ride.is_demo or data.kind == "destination"):
-        # Demo script lines, or the destination card the passenger already confirmed.
+    elif data.translation is not None and (ride.is_demo or data.kind in ("destination", "reply")):
+        # Demo script lines, the destination card the passenger already confirmed,
+        # or a suggested reply (already translated and number-checked when offered).
         message.translation = data.translation
         message.confidence = 1.0
-        message.provider = "script" if ride.is_demo else "confirmed"
+        message.provider = "script" if ride.is_demo else ("suggested" if data.kind == "reply" else "confirmed")
         message.amounts = ta.extract_amounts(data.translation) or ta.extract_amounts(text)
 
     else:
@@ -215,8 +219,10 @@ async def post_message(
                 context="destination" if data.kind == "destination" else "conversation",
                 speaker=speaker,  # type: ignore[arg-type]
                 history=_history(ride),
+                suggest_replies=speaker == "driver",
             )
         )
+        proposed = tr.suggestions
         message.translation = tr.translation
         message.confidence = tr.confidence
         message.provider = tr.provider
@@ -228,6 +234,16 @@ async def post_message(
 
     if message.overlapping and not message.notice:
         message.notice = "Overlapping speech"
+
+    if speaker == "driver" and not message.unclear and not message.overlapping:
+        message.suggestions = replies.for_driver_message(
+            original=message.original_text,
+            translation=message.translation,
+            amounts=message.amounts,
+            passenger_lang=ride.passenger_lang,
+            driver_lang=ride.driver_lang,
+            proposed=proposed,
+        )
 
     if speaker == "passenger" and data.kind == "speech" and ta.is_stop_request(text):
         result.ride_ended = True
@@ -280,6 +296,7 @@ async def retranslate(
             source_lang=source_lang,
             target_lang=target_lang,
             speaker=speaker,  # type: ignore[arg-type]
+            suggest_replies=speaker == "driver",
         )
     )
     message.speaker = speaker
@@ -291,6 +308,18 @@ async def retranslate(
     message.unclear = tr.unclear
     message.amounts = tr.amounts
     message.notice = tr.notice
+    message.suggestions = (
+        replies.for_driver_message(
+            original=message.original_text,
+            translation=tr.translation if not tr.unclear else None,
+            amounts=tr.amounts,
+            passenger_lang=ride.passenger_lang,
+            driver_lang=ride.driver_lang,
+            proposed=tr.suggestions,
+        )
+        if speaker == "driver"
+        else []
+    )
     db.commit()
     db.refresh(message)
     return to_message_out(message, settings)

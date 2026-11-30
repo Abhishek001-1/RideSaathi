@@ -100,6 +100,7 @@ export function useRideConversation(rideId: string) {
           amounts: [],
           amount_confirmed: null,
           notice: "Offline",
+          suggestions: [],
           created_at: new Date().toISOString(),
         });
         return { text: phrase.text, lang: ride.driver_lang };

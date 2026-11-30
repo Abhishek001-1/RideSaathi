@@ -9,7 +9,7 @@ import anthropic
 
 from app.core.config import Settings
 from app.data.languages import LANGUAGES
-from app.services.translation.base import TranslationRequest, TranslationResult
+from app.services.translation.base import ReplySuggestion, TranslationRequest, TranslationResult
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +27,7 @@ Rules:
 - "confidence" is your honest estimate from 0 to 1 that the translation is correct and complete.
 - "detected_language" is the ISO 639-1 code of the language actually spoken (one of: hi, en, kn, ta, te, bn).
 - List every landmark you kept in "landmarks" and every money amount (as a number of rupees) in "amounts".
+- "suggested_replies": only when the request asks for replies, give up to 3 short replies the passenger would most likely say back to the driver, most likely first, and different from each other (for example agree, decline, or ask something useful). Each has "passenger_text" in the passenger's language and script, and "driver_text", the same reply translated for the driver following the rules above (polite form of address, places and amounts exactly as in "passenger_text"). Otherwise, or when "unclear" is true, return an empty list.
 Return only the JSON object."""
 
 OUTPUT_SCHEMA = {
@@ -38,8 +39,30 @@ OUTPUT_SCHEMA = {
         "unclear": {"type": "boolean"},
         "landmarks": {"type": "array", "items": {"type": "string"}},
         "amounts": {"type": "array", "items": {"type": "number"}},
+        # No maxItems: structured outputs don't support array-length limits, so the
+        # prompt asks for up to 3 and the replies service caps the list.
+        "suggested_replies": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "passenger_text": {"type": "string"},
+                    "driver_text": {"type": "string"},
+                },
+                "required": ["passenger_text", "driver_text"],
+                "additionalProperties": False,
+            },
+        },
     },
-    "required": ["translation", "detected_language", "confidence", "unclear", "landmarks", "amounts"],
+    "required": [
+        "translation",
+        "detected_language",
+        "confidence",
+        "unclear",
+        "landmarks",
+        "amounts",
+        "suggested_replies",
+    ],
     "additionalProperties": False,
 }
 
@@ -65,11 +88,28 @@ def _build_user_message(request: TranslationRequest) -> str:
         purpose,
         f"Speaker: {request.speaker} (expected language: {src.name}).",
         f"Translate for the {listener} into {tgt.name} ({tgt.native} script).",
+        (
+            f"Also suggest replies the passenger could say back: passenger_text in {tgt.name}, "
+            f"driver_text in {src.name}."
+            if request.suggest_replies
+            else "Do not suggest replies: return an empty suggested_replies list."
+        ),
         "",
         "Sentence:",
         request.text,
     ]
     return "\n".join(lines)
+
+
+def parse_suggestions(raw: object) -> list[ReplySuggestion]:
+    """Shared by the Claude and Gemini providers; the replies service filters further."""
+    if not isinstance(raw, list):
+        return []
+    return [
+        ReplySuggestion(str(item.get("passenger_text", "")).strip(), str(item.get("driver_text", "")).strip())
+        for item in raw
+        if isinstance(item, dict)
+    ]
 
 
 class AnthropicProvider:
@@ -139,6 +179,7 @@ class AnthropicProvider:
             unclear=unclear,
             landmarks=[str(x) for x in data.get("landmarks", [])],
             amounts=[float(x) for x in data.get("amounts", [])],
+            suggestions=[] if unclear else parse_suggestions(data.get("suggested_replies")),
         )
 
     def _failure(self, request: TranslationRequest, notice: str) -> TranslationResult:

@@ -1475,3 +1475,44 @@ input[aria-invalid="true"] {
   color: var(--ok);
   font-weight: 600;
 }
+
+/* --- Suggested replies after the driver speaks ------------------------------------ */
+.replies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 4px;
+}
+.replies-label {
+  width: 100%;
+  display: inline-flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding-right: 10px; /* keep clear of the chat's scrollbar */
+}
+.reply-chip {
+  border: 1.5px solid var(--mine);
+  background: var(--primary-soft);
+  color: var(--text);
+  border-radius: 18px 18px 4px 18px;
+  padding: 10px 14px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  max-width: 86%;
+}
+.reply-chip:active {
+  transform: scale(0.98);
+}
+.reply-chip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

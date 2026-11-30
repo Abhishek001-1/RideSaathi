@@ -18,6 +18,16 @@ class TranslationRequest:
     speaker: Speaker = "passenger"
     # Recent turns (oldest first) so pronouns and short replies translate well.
     history: tuple[tuple[str, str], ...] = ()
+    # Ask the model for replies the passenger could say back (driver sentences only).
+    suggest_replies: bool = False
+
+
+@dataclass(frozen=True)
+class ReplySuggestion:
+    """A reply in the passenger's language and, ready to speak, in the driver's."""
+
+    passenger_text: str
+    driver_text: str
 
 
 @dataclass
@@ -32,6 +42,7 @@ class TranslationResult:
     landmarks: list[str] = field(default_factory=list)
     amounts: list[float] = field(default_factory=list)
     notice: str | None = None
+    suggestions: list[ReplySuggestion] = field(default_factory=list)
 
 
 class TranslationProvider(Protocol):

@@ -12,7 +12,7 @@ import logging
 import httpx
 
 from app.core.config import Settings
-from app.services.translation.anthropic_provider import SYSTEM_PROMPT, _build_user_message
+from app.services.translation.anthropic_provider import SYSTEM_PROMPT, _build_user_message, parse_suggestions
 from app.services.translation.base import TranslationRequest, TranslationResult
 
 logger = logging.getLogger(__name__)
@@ -29,8 +29,27 @@ RESPONSE_SCHEMA = {
         "unclear": {"type": "BOOLEAN"},
         "landmarks": {"type": "ARRAY", "items": {"type": "STRING"}},
         "amounts": {"type": "ARRAY", "items": {"type": "NUMBER"}},
+        "suggested_replies": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "passenger_text": {"type": "STRING"},
+                    "driver_text": {"type": "STRING"},
+                },
+                "required": ["passenger_text", "driver_text"],
+            },
+        },
     },
-    "required": ["translation", "detected_language", "confidence", "unclear", "landmarks", "amounts"],
+    "required": [
+        "translation",
+        "detected_language",
+        "confidence",
+        "unclear",
+        "landmarks",
+        "amounts",
+        "suggested_replies",
+    ],
 }
 
 
@@ -115,6 +134,7 @@ class GeminiProvider:
             unclear=unclear,
             landmarks=[str(x) for x in data.get("landmarks", [])],
             amounts=[float(x) for x in data.get("amounts", []) if isinstance(x, (int, float))],
+            suggestions=[] if unclear else parse_suggestions(data.get("suggested_replies")),
         )
 
     def _failure(self, request: TranslationRequest, notice: str) -> TranslationResult:

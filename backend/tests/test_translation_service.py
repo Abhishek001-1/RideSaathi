@@ -115,3 +115,54 @@ def test_example_placeholder_keys_count_as_unset():
                  stt_api_key="your-whisper-compatible-api-key", database_url="sqlite://")
     assert not s.llm_enabled and not s.stt_enabled
     assert s.translation_provider == "gemini"
+
+
+def test_driver_sentence_asks_for_replies_and_parses_them():
+    service, fake = _service_with(
+        {"translation": "आगे बहुत ट्रैफिक है। सोनी सिग्नल के पास उतरेंगे?", "detected_language": "kn",
+         "confidence": 0.9, "unclear": False, "landmarks": ["Sony Signal"], "amounts": [],
+         "suggested_replies": [
+             {"passenger_text": "हाँ, ठीक है।", "driver_text": "ಹೌದು ಅಣ್ಣ, ಸರಿ."},
+             {"passenger_text": "नहीं, मॉल के गेट तक चलिए।", "driver_text": "ಇಲ್ಲ ಅಣ್ಣ, ಮಾಲ್ ಗೇಟ್ ವರೆಗೂ ಹೋಗಿ."},
+         ]}
+    )
+    result = _run(service, text="ಮುಂದೆ ತುಂಬಾ ಟ್ರಾಫಿಕ್ ಇದೆ. ಸೋನಿ ಸಿಗ್ನಲ್ ಹತ್ತಿರ ಇಳೀತೀರಾ?",
+                  source_lang="kn", target_lang="hi", speaker="driver", suggest_replies=True)
+    assert [s.passenger_text for s in result.suggestions] == ["हाँ, ठीक है।", "नहीं, मॉल के गेट तक चलिए।"]
+    prompt = fake.calls[0]["messages"][0]["content"]
+    assert "Also suggest replies" in prompt
+
+
+def test_passenger_sentence_does_not_ask_for_replies():
+    service, fake = _service_with(
+        {"translation": "ಅಣ್ಣ, ನಿಧಾನವಾಗಿ ಹೋಗಿ.", "detected_language": "en", "confidence": 0.9,
+         "unclear": False, "landmarks": [], "amounts": [], "suggested_replies": []}
+    )
+    _run(service, text="Go slow please", source_lang="en", target_lang="kn")
+    assert "Do not suggest replies" in fake.calls[0]["messages"][0]["content"]
+
+
+def test_reply_schema_is_valid_for_structured_outputs():
+    """Every object needs additionalProperties false; array length limits aren't supported."""
+    from app.services.translation.anthropic_provider import OUTPUT_SCHEMA
+
+    def walk(node):
+        if isinstance(node, dict):
+            assert "maxItems" not in node and "minItems" not in node
+            if node.get("type") == "object":
+                assert node.get("additionalProperties") is False
+                assert set(node["required"]) == set(node["properties"])
+            for v in node.values():
+                walk(v)
+
+    walk(OUTPUT_SCHEMA)
+
+
+def test_unclear_result_has_no_suggestions():
+    service, _ = _service_with(
+        {"translation": "", "detected_language": "kn", "confidence": 0.1, "unclear": True,
+         "landmarks": [], "amounts": [], "suggested_replies": [{"passenger_text": "x", "driver_text": "y"}]}
+    )
+    result = _run(service, text="ಅದು... ಹೂಂ", source_lang="kn", target_lang="hi", speaker="driver",
+                  suggest_replies=True)
+    assert result.suggestions == []

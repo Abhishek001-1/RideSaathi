@@ -80,6 +80,8 @@ class Message(Base):
     amounts: Mapped[list] = mapped_column(JSON, default=list)
     amount_confirmed: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     notice: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    # Replies the passenger can tap after a driver message: [{key, passenger_text, driver_text}].
+    suggestions: Mapped[list] = mapped_column(JSON, default=list)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
     ride: Mapped[Ride] = relationship(back_populates="messages")

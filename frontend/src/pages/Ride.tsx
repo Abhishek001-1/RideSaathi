@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ApiError, api } from "../api/client";
-import type { LangCode, Message, OutputMode, QuickPhrase, RouteStep, Speaker } from "../api/types";
+import type { LangCode, Message, OutputMode, QuickPhrase, ReplySuggestion, RouteStep, Speaker } from "../api/types";
 import { ChatBubble } from "../components/ChatBubble";
 import { DriverCard } from "../components/DriverCard";
 import { Icon } from "../components/Icon";
@@ -226,6 +226,18 @@ export function Ride() {
     }
   };
 
+  /** A suggested reply: spoken to the driver at once, then added to the chat. */
+  const onReply = async (s: ReplySuggestion) => {
+    void speakOut(s.driver_text, driverLang, true);
+    setTurn("driver");
+    try {
+      if (s.key) await conv.send({ speaker: "passenger", kind: "quick_phrase", phrase_key: s.key });
+      else await conv.send({ speaker: "passenger", kind: "reply", text: s.passenger_text, translation: s.driver_text });
+    } catch (e) {
+      notify(e instanceof ApiError ? e.message : ui("couldntSend"), "error");
+    }
+  };
+
   const askRepeat = async (m: Message) => {
     if (m.speaker === "passenger") {
       setTurn("passenger");
@@ -296,6 +308,10 @@ export function Ride() {
   if (!ride) return <main className="page center muted">Loading ride…</main>;
 
   const introPhrase = conv.phrases.find((p) => p.key === "intro");
+  // Replies are offered only under the newest message, when the driver said it.
+  const lastMessage = conv.messages[conv.messages.length - 1];
+  const replies =
+    !conv.ended && lastMessage?.speaker === "driver" && !lastMessage.unclear ? lastMessage.suggestions ?? [] : [];
   const canUseRecorder = !stt.supported && recorder.supported && status?.stt_enabled;
   const statusText = !micOn
     ? ui("paused")
@@ -392,6 +408,26 @@ export function Ride() {
             onConfirmAmount={confirmAmount}
           />
         ))}
+        {replies.length > 0 && !stt.interim && !conv.sending && (
+          <div className="replies" role="group" aria-label={ui("suggestedReplies")}>
+            <span className="replies-label">
+              <Icon name="message" size={14} /> {ui("suggestedReplies")}
+            </span>
+            {replies.map((s) => (
+              <button
+                key={s.passenger_text}
+                type="button"
+                className="reply-chip"
+                lang={passengerLang}
+                title={s.driver_text}
+                disabled={demoPlayer.playing}
+                onClick={() => void onReply(s)}
+              >
+                {s.passenger_text}
+              </button>
+            ))}
+          </div>
+        )}
         {stt.interim && (
           <div className={`bubble-row ${turn === "passenger" ? "mine" : "theirs"}`}>
             <div className="bubble bubble-interim">{stt.interim}</div>

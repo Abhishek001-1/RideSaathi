@@ -252,3 +252,41 @@ def test_intro_phrase_is_offered_and_not_a_learned_phrase(client, ride):
     client.post(f"/api/rides/{ride['id']}/end", headers=DEVICE)
     summary = client.get(f"/api/rides/{ride['id']}/summary", headers=DEVICE).json()
     assert "intro" not in [p["key"] for p in summary["learned_phrases"]]
+
+
+def _demo_ride(client):
+    return client.post(
+        "/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn", "is_demo": True}, headers=DEVICE
+    ).json()
+
+
+def test_driver_message_gets_reply_suggestions_and_passenger_message_does_not(client, profile):
+    ride = _demo_ride(client)
+    driver = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "driver", "lang": "kn", "text": "ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ ಆಗುತ್ತೆ", "translation": "₹250 होगा।"},
+        headers=DEVICE,
+    ).json()["message"]
+    assert [s["key"] for s in driver["suggestions"]] == ["yes_ok", "too_much", "repeat"]
+    passenger = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "lang": "hi", "text": "ठीक है", "translation": "ಸರಿ ಅಣ್ಣ."},
+        headers=DEVICE,
+    ).json()["message"]
+    assert passenger["suggestions"] == []
+    # Suggestions survive a reload.
+    detail = client.get(f"/api/rides/{ride['id']}", headers=DEVICE).json()
+    assert detail["messages"][0]["suggestions"][1]["key"] == "too_much"
+
+
+def test_tapped_reply_is_sent_with_its_ready_translation(client, ride):
+    r = client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "reply", "text": "नहीं, मॉल के गेट तक चलिए।",
+              "translation": "ಇಲ್ಲ ಅಣ್ಣ, ಮಾಲ್ ಗೇಟ್ ವರೆಗೂ ಹೋಗಿ."},
+        headers=DEVICE,
+    ).json()
+    assert r["speak_text"] == "ಇಲ್ಲ ಅಣ್ಣ, ಮಾಲ್ ಗೇಟ್ ವರೆಗೂ ಹೋಗಿ."
+    assert r["speak_lang"] == "kn"
+    assert r["message"]["provider"] == "suggested"
+    assert r["message"]["kind"] == "reply"

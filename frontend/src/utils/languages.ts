@@ -317,6 +317,7 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     te: "డ్రైవర్‌కు చూపించడానికి మీ సందేశంపై నొక్కండి.",
     bn: "চালককে দেখাতে আপনার মেসেজে ট্যাপ করুন।",
   },
+  suggestedReplies: { en: "Reply", hi: "जवाब दें", kn: "ಉತ್ತರಿಸಿ", ta: "பதில்", te: "జవాబు", bn: "উত্তর দিন" },
   conversation: { en: "Conversation", hi: "बातचीत", kn: "ಮಾತುಕತೆ", ta: "உரையாடல்", te: "సంభాషణ", bn: "কথোপকথন" },
   voice: { en: "Voice", hi: "आवाज़", kn: "ಧ್ವನಿ", ta: "குரல்", te: "వాయిస్", bn: "ভয়েস" },
   text: { en: "Text", hi: "टेक्स्ट", kn: "ಪಠ್ಯ", ta: "உரை", te: "టెక్స్ట్", bn: "টেক্সট" },

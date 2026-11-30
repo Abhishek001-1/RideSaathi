@@ -73,11 +73,20 @@ export interface Ride {
   ended_at: string | null;
 }
 
+/** A reply the passenger can tap after the driver speaks. */
+export interface ReplySuggestion {
+  /** Phrasebook key when it comes from the phrasebook (sent as a quick phrase). */
+  key: string | null;
+  passenger_text: string;
+  /** Ready to speak to the driver. */
+  driver_text: string;
+}
+
 export interface Message {
   id: string;
   seq: number;
   speaker: Speaker;
-  kind: "speech" | "quick_phrase" | "destination" | "nav";
+  kind: "speech" | "quick_phrase" | "destination" | "nav" | "reply";
   phrase_key: string | null;
   original_text: string;
   source_lang: LangCode;
@@ -91,6 +100,7 @@ export interface Message {
   amounts: number[];
   amount_confirmed: boolean | null;
   notice: string | null;
+  suggestions: ReplySuggestion[];
   created_at: string;
 }
 

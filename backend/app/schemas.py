@@ -123,7 +123,8 @@ class MessageCreate(BaseModel):
     text: str = Field(default="", max_length=1000)
     # Language the recogniser was listening in; detection may override it.
     lang: LangCode | None = None
-    kind: Literal["speech", "quick_phrase", "destination", "nav"] = "speech"
+    # "reply": a suggested reply the passenger tapped; `translation` carries its driver text.
+    kind: Literal["speech", "quick_phrase", "destination", "nav", "reply"] = "speech"
     phrase_key: str | None = Field(default=None, max_length=32)
     stt_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
     overlapping: bool = False
@@ -140,6 +141,13 @@ class RetranslateIn(BaseModel):
 
 class AmountConfirmIn(BaseModel):
     confirmed: bool
+
+
+class ReplySuggestionOut(BaseModel):
+    # Phrasebook key when the reply comes from the phrasebook (sent as a quick phrase).
+    key: str | None = None
+    passenger_text: str
+    driver_text: str
 
 
 class MessageOut(BaseModel):
@@ -162,6 +170,7 @@ class MessageOut(BaseModel):
     amounts: list[float]
     amount_confirmed: bool | None
     notice: str | None
+    suggestions: list[ReplySuggestionOut] = []
     created_at: datetime
 
 
