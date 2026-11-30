@@ -34,7 +34,7 @@ export function useSpeechSynthesis() {
   const hasVoiceFor = useCallback((locale: string) => Boolean(findVoice(voices, locale)), [voices]);
 
   const speak = useCallback(
-    (text: string, locale: string, opts: { rate?: number; onEnd?: () => void } = {}): SpeakResult => {
+    (text: string, locale: string, opts: { rate?: number; volume?: number; onEnd?: () => void } = {}): SpeakResult => {
       const s = synth();
       if (!s || !text) {
         opts.onEnd?.();
@@ -46,6 +46,7 @@ export function useSpeechSynthesis() {
       if (voice) utterance.voice = voice;
       utterance.lang = locale;
       utterance.rate = opts.rate ?? 0.95;
+      if (opts.volume !== undefined) utterance.volume = opts.volume;
       const done = () => {
         setSpeaking(false);
         opts.onEnd?.();

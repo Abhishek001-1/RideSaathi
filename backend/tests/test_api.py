@@ -167,7 +167,7 @@ def test_spoken_safe_word_variant_triggers_sos(client, profile):
     body.pop("device_id", None)
     saved = client.put("/api/profile", json=body, headers=DEVICE).json()
     assert saved["safe_word_variants"] == ["ब्लू अम्ब्रेला"]
-    assert saved["speak_to_driver"] is True
+    assert saved["speak_to_driver"] is False
     ride = client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE).json()
     r = client.post(
         f"/api/rides/{ride['id']}/messages",

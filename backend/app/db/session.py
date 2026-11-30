@@ -50,7 +50,7 @@ def init_db() -> None:
 _ADDED_COLUMNS: dict[str, dict[str, str]] = {
     "profiles": {
         "safe_word_variants": "JSON NOT NULL DEFAULT '[]'",
-        "speak_to_driver": "BOOLEAN NOT NULL DEFAULT 1",
+        "speak_to_driver": "BOOLEAN NOT NULL DEFAULT 0",
     },
     "messages": {
         "suggestions": "JSON NOT NULL DEFAULT '[]'",

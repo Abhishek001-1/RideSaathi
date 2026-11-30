@@ -6,12 +6,14 @@ import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
 import { OutputToggle } from "../components/OutputToggle";
 import { SafeWordTest } from "../components/SafeWordTest";
+import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
 import { localeOf, nativeName, t } from "../utils/languages";
 
-type Step = 0 | 1 | 2 | 3;
+type Step = 0 | 1 | 2 | 3 | 4;
+const LAST: Step = 4;
 
 /** First launch: your language → driver language (from GPS) → trusted contact & safe word → output. */
 export function Onboarding({ editing = false }: { editing?: boolean }) {
@@ -28,7 +30,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const [safeWord, setSafeWord] = useState(profile?.safe_word ?? "blue umbrella");
   const [variants, setVariants] = useState<string[]>(profile?.safe_word_variants ?? []);
   const [mode, setMode] = useState<OutputMode>(profile?.output_mode ?? "text");
-  const [speakToDriver, setSpeakToDriver] = useState(profile?.speak_to_driver ?? true);
+  const [speakToDriver, setSpeakToDriver] = useState(profile?.speak_to_driver ?? false);
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
   const autoDetected = useRef(false);
@@ -65,7 +67,8 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     (step === 0 && passenger) ||
     (step === 1 && driver && driver !== passenger) ||
     (step === 2 && safeWord.trim().length >= 2 && phoneValid) ||
-    step === 3;
+    step === 3 ||
+    step === 4;
 
   const buildProfile = (): Profile | null =>
     passenger && driver
@@ -112,8 +115,8 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
 
   return (
     <main className="page onboarding">
-      <div className="steps" aria-label={`Step ${step + 1} of 4`}>
-        {[0, 1, 2, 3].map((i) => (
+      <div className="steps" aria-label={`Step ${step + 1} of ${LAST + 1}`}>
+        {[0, 1, 2, 3, 4].map((i) => (
           <span key={i} className={i <= step ? "on" : ""} />
         ))}
       </div>
@@ -205,7 +208,14 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
         </section>
       )}
 
-      {step === 3 && (
+      {step === 3 && passenger && (
+        <section className="form">
+          <h1>{ui("yourVoice")}</h1>
+          <VoiceEnroll lang={passenger} />
+        </section>
+      )}
+
+      {step === 4 && (
         <section className="form">
           <h1>{ui("howTalk")}</h1>
           <OutputToggle value={mode} onChange={setMode} lang={uiLang} />
@@ -226,7 +236,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
             {ui("back")}
           </button>
         )}
-        {step < 3 ? (
+        {step < LAST ? (
           <button type="button" className="btn btn-primary" disabled={!canNext} onClick={() => setStep((s) => (s + 1) as Step)}>
             {ui("next")}
           </button>

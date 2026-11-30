@@ -40,14 +40,14 @@ Copy `.env.example` to `.env` and set:
 
 | Step | What happens |
 |---|---|
-| **Setup** | Pick your language from large buttons written in each script; every later screen is in that language. GPS pre-selects the driver language from the nearest city (Bengaluru → Kannada, Chennai → Tamil, …) and warns if the phone has no voice for it. Add a trusted contact and a safe word (default *"blue umbrella"*), **say the safe word once to test it**, and send a test alert. Choose Voice or Text output. Everything can be changed later on the **Settings** screen |
+| **Setup** | Pick your language from large buttons written in each script; every later screen is in that language. GPS pre-selects the driver language from the nearest city (Bengaluru → Kannada, Chennai → Tamil, …) and warns if the phone has no voice for it. Add a trusted contact and a safe word (default *"blue umbrella"*), **say the safe word once to test it**, and send a test alert. **Teach it your voice** (about 8 s of speech; the voiceprint stays on the phone). Choose Voice or Text output. Everything can be changed later on the **Settings** screen |
 | **Destination** | Tap the big mic and say *"Mujhe Koramangala Forum Mall ke paas jaana hai"*. The app shows **You said / Driver will hear**, with Speak or Say again |
 | **Driver Card** | On Speak, the app says it aloud in the driver's language and shows a full-screen card in the driver's script |
-| **Conversation** | Start with **Introduce yourself to the driver** (a polite card in their language). Chat bubbles labelled *You* / *Driver*, each with the translation in large text and the original in small text; tap your own bubble to show it full-screen to the driver. Continuous listening, where a **1.2 s pause ends a sentence**, with a **You \| Driver** switch to correct who is speaking. A Voice/Text toggle sits at the top and works mid-ride. **Voice** speaks everything; **Text** keeps the driver's words on screen but still speaks yours to the driver (can be turned off) |
+| **Conversation** | Start with **Introduce yourself to the driver** (a polite card in their language). Chat bubbles labelled *You* / *Driver*, each with the translation in large text and the original in small text; tap your own bubble to show it full-screen to the driver. Continuous listening, where a **1.2 s pause ends a sentence**, **Who is speaking is decided by voice**: the phone's owner is always *You*, any other voice is the *Driver* (see below). A **You \| Driver** switch corrects it. A Voice/Text toggle sits at the top and works mid-ride. **Voice** speaks everything; **Text** speaks nothing automatically, with a ▶ on every bubble (an option in Settings also speaks your words to the driver) |
 | **Reply suggestions** | After the driver speaks, 2–3 tap-to-reply buttons appear under their message, in your language (e.g. *Yes, okay* · *No, up to the mall gate* · *How long will it take?*). The AI suggests them in the same request as the translation, using the ride so far; tapping one speaks it to the driver at once. A reply whose numbers would change in translation is dropped. Offline or without a key, phrasebook replies are offered based on what the driver said (a fare → *That's too much*, a question → *Yes* / *No*) |
 | **Quick phrases** | Stop here · Go slowly · How much? · Wait 5 minutes · Why this way? Each one speaks in the driver's language and works offline |
 | **Navigation** | A mocked shared route announces each turn to the driver in their language **100 m ahead** |
-| **Safety** | Say the safe word (checked whoever's turn it is) or **hold the shield for 2 s**. The app silently shares a location link and **refreshes it every 30 s** until the ride ends. It never translates the safe word to the driver. Only a small green dot appears, plus a short vibration; tap the dot to choose **I'm safe, cancel the alert**. A red dot means it failed: tap to retry |
+| **Safety** | Say the safe word (checked whoever's turn it is) or **hold the shield for 2 s**. The app silently shares a location link and **refreshes it every 30 s** until the ride ends. It never translates the safe word to the driver. Only a small green dot appears, plus a short vibration, and a quiet spoken confirmation **only when earphones seem connected** (never on the speaker). Tap the dot to **send the location yourself by SMS or WhatsApp** to your trusted contact, or choose **I'm safe, cancel the alert**. A red dot means it failed: tap to retry |
 | **Ending** | **End ride**, or say/tap *Stop here*. Ending by mistake? **Undo** reopens the ride |
 | **After the ride** | Shows 2–3 local phrases you used, so you slowly need the app less |
 | **Privacy** | Delete one ride or the whole history (History, or Settings → Privacy) |
@@ -56,11 +56,11 @@ Copy `.env.example` to `.env` and set:
 
 | Situation | Behaviour |
 |---|---|
-| Traffic, horns, rain | Browser noise suppression. Low-confidence speech is **never guessed**. You see "Couldn't hear clearly" with an **Ask to repeat** button that says *"Please say that again"* in the driver's language |
+| Traffic, horns, rain | The microphone stream is noise-suppressed (and passed to speech recognition where the browser accepts it: Chrome desktop, Edge). "Sentences" with no actual speech in them (engine hum, rain, road noise) are dropped. Low-confidence speech is **never guessed**. You see "Couldn't hear clearly" with an **Ask to repeat** button that says *"Please say that again"* in the driver's language |
 | Accents | No accent setting, and the app never asks anyone to change how they speak |
 | Code-mixed speech | Treated as the speaker's main language. English place names and numbers are kept as spoken |
 | Wrong language detected | Tap any bubble and choose **Re-translate as…** |
-| Who is speaking | Detected from the script of the sentence (e.g. Kannada script means the driver). The **You \| Driver** switch corrects it |
+| Who is speaking | **By voice.** After the one-time voice setup, each sentence is compared with the owner's voiceprint (pitch and voice shape, computed on the phone, no network). The driver's voice is learned during the first exchange. A clear match overrules the turn order; if the other person was recognised in the wrong language, the app asks them to repeat instead of translating it. Close calls (two similar voices) are left to the turn order and the **You \| Driver** switch. Without voice setup, the speaker alternates after each sentence |
 | Money | Any amount the driver says appears in large digits with **"Driver said ₹250. Correct?"**. Answering No asks again. Amounts the passenger says also show in large digits, so the driver can read the offer |
 | A number changed in translation | Confidence drops and the bubble gets an **amber border** with a warning |
 | Overlapping speech | When one transcript holds both people's scripts (e.g. Devanagari and Kannada in the same sentence), the app keeps only the clearer voice's words, translates those, marks the bubble **overlapping speech** and offers **Ask to repeat**. English mixed with one Indian script is normal code-mixing and is not flagged. Browser speech recognition usually transcribes one voice, so this shows most with server speech-to-text; the demo ride includes an example |
@@ -155,11 +155,14 @@ npm run dev      # http://localhost:5173
   SOS log screen. An SMS or WhatsApp gateway plugs into `services/sos.py` (`_deliver`, `update_location`,
   `cancel_sos`).
 - **Navigation uses a mocked shared route.** Reading a route from the passenger's maps app comes in the full build.
-- **Browser speech recognition** listens in one language at a time. The app switches to the other person after
-  each sentence, and the You | Driver switch lets you correct it. With `STT_API_KEY` set, the server detects the
-  language automatically.
-- The browser can't tell whether earphones are connected. In Voice mode, translations play through the current
-  audio output.
+- **Browser speech recognition** listens in one language at a time. Voice ID tells who spoke, but a sentence
+  heard in the wrong language has to be repeated (it is never guessed). With `STT_API_KEY` set, the server detects
+  the language automatically.
+- **Voice ID is a lightweight on-phone heuristic**, not biometric security. It separates clearly different voices
+  well and holds back on similar ones. On Android, Chrome can't hand its microphone to speech recognition; if the
+  phone can't run both at once, voice ID switches itself off for that ride and says so.
+- The browser can't report the audio route. Earphones are detected from device names (after microphone
+  permission), erring towards "not connected".
 - **Phone calls can't be translated.** Android and iOS don't let other apps hear a call (including masked Ola/Uber
   calls), and on most phones the call also takes the microphone, so RideSaathi can't listen even on speakerphone.
   For pickup, ask the driver to use the ride app's text chat instead; Uber's chat can translate text.

@@ -33,7 +33,7 @@ class Profile(Base):
     # (e.g. "ब्लू अम्ब्रेला" for "blue umbrella" in Hindi recognition).
     safe_word_variants: Mapped[list] = mapped_column(JSON, default=list)
     # In Text mode, still speak the passenger's own words to the driver.
-    speak_to_driver: Mapped[bool] = mapped_column(Boolean, default=True)
+    speak_to_driver: Mapped[bool] = mapped_column(Boolean, default=False)
     contact_name: Mapped[str] = mapped_column(String(80), default="")
     contact_phone: Mapped[str] = mapped_column(String(20), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

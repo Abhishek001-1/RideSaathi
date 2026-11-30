@@ -25,7 +25,8 @@ interface Recognizer {
   onresult: ((e: SpeechResultEvent) => void) | null;
   onerror: ((e: SpeechErrorEvent) => void) | null;
   onend: (() => void) | null;
-  start(): void;
+  /** Chrome desktop / Edge 135+ accept a MediaStreamTrack; older browsers ignore the argument. */
+  start(audioTrack?: MediaStreamTrack): void;
   stop(): void;
   abort(): void;
 }
@@ -54,6 +55,8 @@ interface Options {
   onUtterance: (u: Utterance) => void;
   /** Interim text is withheld when this returns true (e.g. it contains the safe word). */
   hideInterim?: (text: string) => boolean;
+  /** Our own (noise-suppressed) microphone track, used where the browser accepts one. */
+  audioTrack?: MediaStreamTrack | null;
 }
 
 /**
@@ -61,7 +64,7 @@ interface Options {
  * The browser recogniser is restarted after every sentence (and whenever it
  * stops on its own) so each sentence is delivered exactly once.
  */
-export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hideInterim }: Options) {
+export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hideInterim, audioTrack = null }: Options) {
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState("");
   const [error, setError] = useState<RecognitionError>(null);
@@ -79,6 +82,22 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
   const hideRef = useRef(hideInterim);
   onUtteranceRef.current = onUtterance;
   hideRef.current = hideInterim;
+  const trackRef = useRef(audioTrack);
+  trackRef.current = audioTrack;
+
+  /** Start on our noise-suppressed track when possible, else the browser's own microphone. */
+  const begin = (rec: Recognizer) => {
+    const track = trackRef.current;
+    if (track && track.readyState === "live") {
+      try {
+        rec.start(track);
+        return;
+      } catch {
+        /* this browser wants its own microphone */
+      }
+    }
+    rec.start();
+  };
 
   const clearTimer = () => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
@@ -160,7 +179,7 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
       resultCountRef.current = 0;
       if (wantRef.current) {
         try {
-          rec.start();
+          begin(rec);
           return;
         } catch {
           /* fall through: will be recreated */
@@ -174,7 +193,7 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
     baseIndexRef.current = 0;
     resultCountRef.current = 0;
     try {
-      rec.start();
+      begin(rec);
       setListening(true);
       setError(null);
     } catch {
@@ -199,6 +218,16 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
     rec?.abort();
     setListening(false);
   }, []);
+
+  // Our microphone track arrived (or went away): restart so recognition uses it.
+  useEffect(() => {
+    if (!wantRef.current || !recRef.current) return;
+    const rec = recRef.current;
+    recRef.current = null;
+    rec.abort();
+    startRecognizer();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [audioTrack]);
 
   // Language changed while listening: restart in the new language.
   useEffect(() => {

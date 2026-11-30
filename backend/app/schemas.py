@@ -93,7 +93,8 @@ class ProfileIn(BaseModel):
     contact_name: str = Field(default="", max_length=80)
     contact_phone: str = Field(default="", max_length=20, pattern=r"^[0-9+\-\s()]*$")
     safe_word_variants: list[str] = Field(default_factory=list, max_length=6)
-    speak_to_driver: bool = True
+    # Text mode: speak the passenger's words to the driver too. Off by default (spec: nothing spoken automatically).
+    speak_to_driver: bool = False
 
     @field_validator("safe_word_variants")
     @classmethod

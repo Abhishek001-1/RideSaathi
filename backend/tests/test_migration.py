@@ -19,4 +19,4 @@ def test_missing_profile_columns_are_added(tmp_path, monkeypatch):
     assert {"safe_word_variants", "speak_to_driver"} <= cols
     with engine.connect() as conn:
         row = conn.execute(text("SELECT safe_word_variants, speak_to_driver FROM profiles")).one()
-    assert row == ("[]", 1)
+    assert row == ("[]", 0)

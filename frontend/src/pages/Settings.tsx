@@ -10,6 +10,7 @@ import { SafeWordTest } from "../components/SafeWordTest";
 import { Sheet } from "../components/Sheet";
 import { Switch } from "../components/Switch";
 import { TopBar } from "../components/TopBar";
+import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { useApp } from "../state/AppContext";
 import { startDemoRide } from "../utils/demo";
@@ -68,7 +69,7 @@ export function Settings() {
   const [draft, setDraft] = useState<Profile>({
     ...saved,
     safe_word_variants: saved.safe_word_variants ?? [],
-    speak_to_driver: saved.speak_to_driver ?? true,
+    speak_to_driver: saved.speak_to_driver ?? false,
   });
   const [picking, setPicking] = useState<LangField | null>(null);
   const [saving, setSaving] = useState(false);
@@ -79,7 +80,7 @@ export function Settings() {
   const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, lang, vars);
   const set = (patch: Partial<Profile>) => setDraft((d) => ({ ...d, ...patch }));
   const normalized = (p: Profile) =>
-    JSON.stringify({ ...p, safe_word_variants: p.safe_word_variants ?? [], speak_to_driver: p.speak_to_driver ?? true, device_id: undefined });
+    JSON.stringify({ ...p, safe_word_variants: p.safe_word_variants ?? [], speak_to_driver: p.speak_to_driver ?? false, device_id: undefined });
   const dirty = normalized(draft) !== normalized(saved);
   const phoneValid = /^[0-9+\-\s()]{0,20}$/.test(draft.contact_phone);
   const valid = phoneValid && draft.safe_word.trim().length >= 2;
@@ -164,10 +165,16 @@ export function Settings() {
           <p className="muted small">{draft.output_mode === "voice" ? ui("voiceModeHint") : ui("textModeHint")}</p>
         </div>
         {draft.output_mode === "text" && (
-          <Switch checked={draft.speak_to_driver ?? true} onChange={(v) => set({ speak_to_driver: v })}>
+          <Switch checked={draft.speak_to_driver ?? false} onChange={(v) => set({ speak_to_driver: v })}>
             {ui("speakToDriverOpt")}
           </Switch>
         )}
+      </Section>
+
+      <Section title={ui("yourVoice")}>
+        <div className="settings-pad">
+          <VoiceEnroll lang={draft.passenger_lang} />
+        </div>
       </Section>
 
       <Section title={ui("safety")}>

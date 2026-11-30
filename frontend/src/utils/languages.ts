@@ -317,6 +317,75 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     te: "డ్రైవర్‌కు చూపించడానికి మీ సందేశంపై నొక్కండి.",
     bn: "চালককে দেখাতে আপনার মেসেজে ট্যাপ করুন।",
   },
+  // --- Voice ID ---
+  yourVoice: { en: "Your voice", hi: "आपकी आवाज़", kn: "ನಿಮ್ಮ ಧ್ವನಿ", ta: "உங்கள் குரல்", te: "మీ గొంతు", bn: "আপনার কণ্ঠস্বর" },
+  voiceIntro: {
+    en: "Teach RideSaathi your voice, so on this phone it knows when you are speaking and when it's the driver. Your voice stays on this phone.",
+    hi: "RideSaathi को अपनी आवाज़ सिखाइए, ताकि इस फ़ोन पर उसे पता रहे कि कब आप बोल रहे हैं और कब ड्राइवर। आपकी आवाज़ इसी फ़ोन में रहती है।",
+    kn: "RideSaathi ಗೆ ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಕಲಿಸಿ, ಆಗ ಈ ಫೋನ್‌ನಲ್ಲಿ ನೀವು ಮಾತನಾಡುತ್ತಿದ್ದೀರಾ ಅಥವಾ ಚಾಲಕರೇ ಎಂದು ಅದಕ್ಕೆ ತಿಳಿಯುತ್ತದೆ. ನಿಮ್ಮ ಧ್ವನಿ ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.",
+    ta: "RideSaathi-க்கு உங்கள் குரலைக் கற்றுக்கொடுங்கள்; அப்போது இந்த போனில் நீங்கள் பேசுகிறீர்களா, ஓட்டுநரா என்று அதற்குத் தெரியும். உங்கள் குரல் இந்த போனிலேயே இருக்கும்.",
+    te: "RideSaathiకి మీ గొంతు నేర్పండి, అప్పుడు ఈ ఫోన్‌లో మీరు మాట్లాడుతున్నారా లేదా డ్రైవరా అని దానికి తెలుస్తుంది. మీ గొంతు ఈ ఫోన్‌లోనే ఉంటుంది.",
+    bn: "RideSaathi-কে আপনার কণ্ঠস্বর শেখান, তাহলে এই ফোনে কখন আপনি বলছেন আর কখন চালক, তা বুঝতে পারবে। আপনার কণ্ঠস্বর এই ফোনেই থাকে।",
+  },
+  voiceSpeak: {
+    en: "Tap and speak naturally for about 8 seconds, for example about where you usually travel.",
+    hi: "टैप करें और लगभग 8 सेकंड आराम से बोलें, जैसे आप आमतौर पर कहाँ जाते हैं।",
+    kn: "ಟ್ಯಾಪ್ ಮಾಡಿ ಸುಮಾರು 8 ಸೆಕೆಂಡು ಸಹಜವಾಗಿ ಮಾತನಾಡಿ, ಉದಾಹರಣೆಗೆ ನೀವು ಸಾಮಾನ್ಯವಾಗಿ ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತೀರಿ ಎಂದು.",
+    ta: "தட்டி, சுமார் 8 விநாடிகள் இயல்பாகப் பேசுங்கள், உதாரணமாக நீங்கள் வழக்கமாக எங்கே போவீர்கள் என்று.",
+    te: "నొక్కి, సుమారు 8 సెకన్లు మామూలుగా మాట్లాడండి, ఉదాహరణకు మీరు సాధారణంగా ఎక్కడికి వెళ్తారో.",
+    bn: "ট্যাপ করে প্রায় 8 সেকেন্ড স্বাভাবিকভাবে কথা বলুন, যেমন আপনি সাধারণত কোথায় যান।",
+  },
+  voiceKeepTalking: { en: "Keep talking…", hi: "बोलते रहिए…", kn: "ಮಾತನಾಡುತ್ತಿರಿ…", ta: "பேசிக்கொண்டே இருங்கள்…", te: "మాట్లాడుతూ ఉండండి…", bn: "বলতে থাকুন…" },
+  voiceSaved: {
+    en: "Voice saved. RideSaathi will recognise you.",
+    hi: "आवाज़ सेव हो गई। RideSaathi आपको पहचान लेगा।",
+    kn: "ಧ್ವನಿ ಉಳಿಸಲಾಗಿದೆ. RideSaathi ನಿಮ್ಮನ್ನು ಗುರುತಿಸುತ್ತದೆ.",
+    ta: "குரல் சேமிக்கப்பட்டது. RideSaathi உங்களை அடையாளம் காணும்.",
+    te: "గొంతు సేవ్ అయింది. RideSaathi మిమ్మల్ని గుర్తిస్తుంది.",
+    bn: "কণ্ঠস্বর সেভ হয়েছে। RideSaathi আপনাকে চিনতে পারবে।",
+  },
+  voiceRedo: { en: "Record again", hi: "फिर से रिकॉर्ड करें", kn: "ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ", ta: "மீண்டும் பதிவு செய்", te: "మళ్ళీ రికార్డ్ చేయండి", bn: "আবার রেকর্ড করুন" },
+  voiceDelete: { en: "Delete my voice", hi: "मेरी आवाज़ मिटाएँ", kn: "ನನ್ನ ಧ್ವನಿ ಅಳಿಸಿ", ta: "என் குரலை நீக்கு", te: "నా గొంతు తొలగించు", bn: "আমার কণ্ঠস্বর মুছুন" },
+  voiceTooQuiet: {
+    en: "Couldn't hear enough speech. Try again somewhere a little quieter.",
+    hi: "पर्याप्त आवाज़ नहीं सुनाई दी। थोड़ी शांत जगह पर फिर कोशिश करें।",
+    kn: "ಸಾಕಷ್ಟು ಮಾತು ಕೇಳಿಸಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಶಾಂತವಾದ ಜಾಗದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    ta: "போதுமான பேச்சு கேட்கவில்லை. சற்று அமைதியான இடத்தில் மீண்டும் முயலுங்கள்.",
+    te: "సరిపడా మాట వినిపించలేదు. కొంచెం నిశ్శబ్దమైన చోట మళ్ళీ ప్రయత్నించండి.",
+    bn: "যথেষ্ট কথা শোনা যায়নি। একটু শান্ত জায়গায় আবার চেষ্টা করুন।",
+  },
+  voiceMicFailed: { en: "Couldn't open the microphone.", hi: "माइक्रोफ़ोन नहीं खुल सका।", kn: "ಮೈಕ್ರೋಫೋನ್ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ.", ta: "மைக்ரோஃபோனைத் திறக்க முடியவில்லை.", te: "మైక్రోఫోన్ తెరవలేకపోయాం.", bn: "মাইক্রোফোন খোলা গেল না।" },
+  voiceIdOn: { en: "voice ID on", hi: "आवाज़ पहचान चालू", kn: "ಧ್ವನಿ ಗುರುತು ಆನ್", ta: "குரல் அடையாளம் இயக்கத்தில்", te: "గొంతు గుర్తింపు ఆన్", bn: "কণ্ঠ শনাক্তকরণ চালু" },
+  voiceConflict: {
+    en: "Voice ID is off for this ride: this phone can't share the microphone with speech recognition.",
+    hi: "इस सफ़र में आवाज़ पहचान बंद है: यह फ़ोन माइक्रोफ़ोन को आवाज़ पहचानने वाले सिस्टम के साथ साझा नहीं कर सकता।",
+    kn: "ಈ ಸವಾರಿಗೆ ಧ್ವನಿ ಗುರುತು ಆಫ್ ಆಗಿದೆ: ಈ ಫೋನ್ ಮೈಕ್ರೋಫೋನ್ ಅನ್ನು ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆಯೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಆಗದು.",
+    ta: "இந்தப் பயணத்தில் குரல் அடையாளம் முடக்கப்பட்டது: இந்த போன் மைக்ரோஃபோனைப் பேச்சு அறிதலுடன் பகிர முடியாது.",
+    te: "ఈ ప్రయాణంలో గొంతు గుర్తింపు ఆఫ్: ఈ ఫోన్ మైక్రోఫోన్‌ను మాట గుర్తింపుతో పంచుకోలేదు.",
+    bn: "এই যাত্রায় কণ্ঠ শনাক্তকরণ বন্ধ: এই ফোন মাইক্রোফোন কথা চেনার সাথে ভাগ করতে পারে না।",
+  },
+  youSpokeRepeat: {
+    en: "That sounded like you. Please say it again.",
+    hi: "यह आपकी आवाज़ लगी। कृपया फिर से बोलें।",
+    kn: "ಇದು ನಿಮ್ಮ ಧ್ವನಿಯಂತೆ ಇತ್ತು. ದಯವಿಟ್ಟು ಮತ್ತೆ ಹೇಳಿ.",
+    ta: "இது உங்கள் குரல் போல இருந்தது. மீண்டும் சொல்லுங்கள்.",
+    te: "ఇది మీ గొంతులా అనిపించింది. దయచేసి మళ్ళీ చెప్పండి.",
+    bn: "এটা আপনার কণ্ঠস্বরের মতো শোনাল। আবার বলুন।",
+  },
+
+  // --- SOS: send it yourself ---
+  sosAlsoSend: { en: "Also send it yourself:", hi: "खुद भी भेजें:", kn: "ನೀವೂ ಕಳುಹಿಸಿ:", ta: "நீங்களும் அனுப்புங்கள்:", te: "మీరు కూడా పంపండి:", bn: "নিজেও পাঠান:" },
+  shareSms: { en: "Send by SMS", hi: "SMS से भेजें", kn: "SMS ಮೂಲಕ ಕಳುಹಿಸಿ", ta: "SMS மூலம் அனுப்பு", te: "SMS ద్వారా పంపండి", bn: "SMS-এ পাঠান" },
+  shareWhatsApp: { en: "Send on WhatsApp", hi: "WhatsApp पर भेजें", kn: "WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ", ta: "WhatsApp-இல் அனுப்பு", te: "WhatsAppలో పంపండి", bn: "WhatsApp-এ পাঠান" },
+  sosMessage: {
+    en: "I may need help. My location: {link}",
+    hi: "मुझे मदद की ज़रूरत हो सकती है। मेरी लोकेशन: {link}",
+    kn: "ನನಗೆ ಸಹಾಯ ಬೇಕಾಗಬಹುದು. ನನ್ನ ಸ್ಥಳ: {link}",
+    ta: "எனக்கு உதவி தேவைப்படலாம். என் இருப்பிடம்: {link}",
+    te: "నాకు సహాయం అవసరం కావచ్చు. నా లొకేషన్: {link}",
+    bn: "আমার সাহায্য লাগতে পারে। আমার লোকেশন: {link}",
+  },
+
   suggestedReplies: { en: "Reply", hi: "जवाब दें", kn: "ಉತ್ತರಿಸಿ", ta: "பதில்", te: "జవాబు", bn: "উত্তর দিন" },
   conversation: { en: "Conversation", hi: "बातचीत", kn: "ಮಾತುಕತೆ", ta: "உரையாடல்", te: "సంభాషణ", bn: "কথোপকথন" },
   voice: { en: "Voice", hi: "आवाज़", kn: "ಧ್ವನಿ", ta: "குரல்", te: "వాయిస్", bn: "ভয়েস" },
@@ -556,6 +625,36 @@ export function t(key: UIKey, lang: LangCode, vars?: Record<string, string>): st
   let s = UI[key][lang] ?? UI[key].en ?? String(key);
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(v);
   return s;
+}
+
+const SCRIPT_RANGES: Partial<Record<LangCode, [number, number]>> = {
+  hi: [0x0900, 0x097f],
+  bn: [0x0980, 0x09ff],
+  ta: [0x0b80, 0x0bff],
+  te: [0x0c00, 0x0c7f],
+  kn: [0x0c80, 0x0cff],
+};
+
+/**
+ * Does this transcript look like it was written in `lang`? Used when the voice says
+ * the other person spoke: a transcript in the wrong script was recognised in the wrong
+ * language and must not be translated as if it made sense.
+ */
+export function textInLanguage(text: string, lang: LangCode): boolean {
+  let latin = 0;
+  let target = 0;
+  let otherIndic = 0;
+  const range = SCRIPT_RANGES[lang];
+  for (const ch of text) {
+    const cp = ch.codePointAt(0) ?? 0;
+    if (/[a-z]/i.test(ch)) latin += 1;
+    else if (range && cp >= range[0] && cp <= range[1]) target += 1;
+    else if (Object.values(SCRIPT_RANGES).some(([lo, hi]) => cp >= lo && cp <= hi)) otherIndic += 1;
+  }
+  if (lang === "en") return latin > 0 && otherIndic === 0;
+  if (target > 0) return target >= otherIndic;
+  // Some recognisers return Hindi romanised (Hinglish).
+  return lang === "hi" && latin > 0 && otherIndic === 0;
 }
 
 /** The typed safe word, plus how speech recognition wrote it when the passenger said it aloud. */

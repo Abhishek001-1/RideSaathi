@@ -1525,3 +1525,51 @@ input[aria-invalid="true"] {
   color: inherit;
   border-color: rgba(255, 255, 255, 0.5);
 }
+
+/* --- Voice ID ----------------------------------------------------------------------- */
+.voice-enroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.voice-rec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.voice-rec-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.meter {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.meter div {
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.1s linear;
+}
+.voice-saved {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.voice-saved .ok-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.voice-id-tag {
+  color: var(--primary);
+  font-weight: 600;
+}
+.sos-share {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

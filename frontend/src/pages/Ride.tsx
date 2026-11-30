@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { LangCode, Message, OutputMode, QuickPhrase, ReplySuggestion, RouteStep, Speaker } from "../api/types";
@@ -16,11 +16,15 @@ import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import { useDemoPlayer } from "../hooks/useDemoPlayer";
 import { useWatchPosition } from "../hooks/useGeolocation";
 import { useRideConversation } from "../hooks/useRideConversation";
-import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
+import { speechRecognitionSupported, useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useWakeLock } from "../hooks/useWakeLock";
+import { useVoiceMonitor } from "../hooks/useVoiceMonitor";
+import { addOther, classify, MIN_SPEECH_FRAMES, type OtherVoice } from "../audio/voiceprint";
+import { loadVoiceProfile } from "../components/VoiceEnroll";
+import { earphonesLikely, whatsappNumber } from "../utils/audioRoute";
 import { useApp } from "../state/AppContext";
-import { containsAnySafeWord, localeOf, nativeName, t } from "../utils/languages";
+import { containsAnySafeWord, localeOf, nativeName, t, textInLanguage } from "../utils/languages";
 
 type SosTriggerKind = "safe_word" | "long_press";
 const other = (s: Speaker): Speaker => (s === "passenger" ? "driver" : "passenger");
@@ -60,15 +64,15 @@ export function Ride() {
   const turnLang = turn === "passenger" ? passengerLang : driverLang;
   const safeWord = profile?.safe_word ?? "";
   const safeVariants = profile?.safe_word_variants ?? [];
-  const speakToDriver = profile?.speak_to_driver ?? true;
+  const speakToDriver = profile?.speak_to_driver ?? false;
   const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, passengerLang, vars);
 
   // --- Output ------------------------------------------------------------------
 
   /**
-   * Voice mode speaks everything. Text mode keeps the driver's words on screen only,
-   * but still speaks the passenger's words to the driver unless they turned that off.
-   * `force` is for quick phrases, turn-by-turn and the ▶ button.
+   * Voice mode speaks everything. Text mode speaks nothing automatically (translations
+   * stay on screen), unless the passenger turned on "speak my words to the driver".
+   * `force` is for quick phrases, replies, turn-by-turn and the ▶ button.
    */
   const speakOut = useCallback(
     (text: string, lang: LangCode, force = false) =>
@@ -97,6 +101,10 @@ export function Ride() {
           setSosEventId(event.id);
           setSos("sent"); // Only a small green dot. Nothing the driver would notice.
           buzz([30, 80, 30]);
+          // A quiet spoken confirmation, only when earphones seem connected (never on the speaker).
+          void earphonesLikely().then((yes) => {
+            if (yes) tts.speak(t("sosSent", passengerLang), localeOf(passengerLang), { volume: 0.35 });
+          });
           return;
         } catch {
           await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
@@ -105,7 +113,7 @@ export function Ride() {
       setSos("failed");
       buzz([400, 150, 400]);
     },
-    [id, positionRef],
+    [id, passengerLang, positionRef, tts],
   );
 
   // Live location: while an alert is active and the ride continues, refresh the shared position.
@@ -177,19 +185,108 @@ export function Ride() {
     [conv, notify, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
   );
 
+  // --- Voice: noise-suppressed mic, "is this speech?", and "whose voice is it?" ---
+  // The voiceprint lives on this phone only. Its owner is always the passenger.
+  const voiceProfile = useMemo(() => loadVoiceProfile(), []);
+  const [voiceOff, setVoiceOff] = useState(false);
+  const sttSupported = speechRecognitionSupported();
+  // The mic pauses while the app is speaking so it doesn't hear itself.
+  const shouldListen = micOn && !tts.speaking && !conv.ended && !demo && sttSupported && !endSheet;
+  // Chrome on Android can't hand its microphone to speech recognition, so there the
+  // analysis runs only for passengers who set up voice ID (and is watched for conflicts).
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const voice = useVoiceMonitor(
+    micOn && !conv.ended && !demo && sttSupported && !voiceOff && (!isAndroid || voiceProfile !== null),
+    shouldListen,
+  );
+  const driverVoice = useRef<OtherVoice | null>(null);
+  const lastHeardAt = useRef(performance.now());
+
   const onUtterance = useCallback(
-    (u: Utterance) => void handleText(u.text, { lang: turnLang, confidence: u.confidence }),
-    [handleText, turnLang],
+    (u: Utterance) => {
+      lastHeardAt.current = performance.now();
+      const seg = voice.state === "on" ? voice.takeSegment() : null;
+      // The safe word counts whoever's voice it is.
+      if (containsAnySafeWord(u.text, safeWord, safeVariants)) {
+        void triggerSos("safe_word");
+        return;
+      }
+      // Words "heard" in engine, rain or road noise with no actual speech: ignore.
+      if (seg && voice.warm() && seg.speechFrames < MIN_SPEECH_FRAMES) return;
+
+      let speaker: Speaker = turn;
+      let lang = turnLang;
+      if (voiceProfile && seg?.sample) {
+        const d = classify(voiceProfile, driverVoice.current, seg.sample);
+        // Learn the driver's voice: confident driver sentences, and sentences on the driver's
+        // turn that don't sound like the owner.
+        if ((d.speaker === "driver" && d.confident) || (turn === "driver" && d.speaker !== "passenger")) {
+          driverVoice.current = addOther(driverVoice.current, seg.sample);
+        }
+        if (d.confident && d.speaker && d.speaker !== turn) {
+          const whoLang = d.speaker === "passenger" ? passengerLang : driverLang;
+          if (textInLanguage(u.text, whoLang)) {
+            speaker = d.speaker;
+            lang = whoLang;
+          } else {
+            // It was the other person, recognised in the wrong language: never translate
+            // that. Ask them to repeat, and listen in their language next.
+            setTurn(d.speaker);
+            if (d.speaker === "passenger") notify(ui("youSpokeRepeat"));
+            else void handleText("", { speaker: "driver", lang: driverLang });
+            return;
+          }
+        }
+      }
+      void handleText(u.text, { lang, confidence: u.confidence, speaker });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [handleText, turn, turnLang, voice.state, voiceProfile, safeWord, safeVariants, passengerLang, driverLang],
   );
 
   const stt = useSpeechRecognition({
     locale: localeOf(turnLang),
     onUtterance,
     hideInterim: (text) => containsAnySafeWord(text, safeWord, safeVariants),
+    audioTrack: voice.track,
   });
 
-  // The mic pauses while the app is speaking so it doesn't hear itself.
-  const shouldListen = micOn && !tts.speaking && !conv.ended && !demo && stt.supported && !endSheet;
+  useEffect(() => {
+    if (stt.interim) lastHeardAt.current = performance.now();
+  }, [stt.interim]);
+
+  // Start each listening stretch clean (drop the app's own voice and pauses).
+  useEffect(() => {
+    if (shouldListen) {
+      voice.discard();
+      lastHeardAt.current = performance.now();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shouldListen]);
+
+  // Safety net for phones that can't share the microphone: if our analysis hears speech
+  // but recognition has heard nothing, or recognition reports a capture error, switch the
+  // analysis off for this ride and give the microphone back to recognition.
+  useEffect(() => {
+    if (voice.state !== "on") return;
+    const timer = window.setInterval(() => {
+      const silentRecognizer = performance.now() - lastHeardAt.current > 9000;
+      if (shouldListen && silentRecognizer && voice.recentSpeechSeconds(9000) >= 2.5) {
+        setVoiceOff(true);
+        notify(ui("voiceConflict"), "warn");
+      }
+    }, 3000);
+    return () => window.clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voice.state, shouldListen]);
+  useEffect(() => {
+    if (stt.error === "audio-capture" && voice.state !== "off" && !voiceOff) {
+      setVoiceOff(true);
+      notify(ui("voiceConflict"), "warn");
+      window.setTimeout(() => stt.start(), 400);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stt.error]);
   useEffect(() => {
     if (shouldListen) stt.start();
     else stt.stop();
@@ -308,6 +405,19 @@ export function Ride() {
   if (!ride) return <main className="page center muted">Loading ride…</main>;
 
   const introPhrase = conv.phrases.find((p) => p.key === "intro");
+  // SOS: a message with the current location that the passenger can send themselves.
+  const sosShare = (() => {
+    const phone = profile?.contact_phone?.trim();
+    if (!phone || !sosSheet) return null;
+    const pos = positionRef.current;
+    const link = pos ? `https://maps.google.com/?q=${pos.lat.toFixed(6)},${pos.lng.toFixed(6)}` : "";
+    const body = ui("sosMessage", { link }).trim();
+    const wa = whatsappNumber(phone);
+    return {
+      sms: `sms:${phone.replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(body)}`,
+      whatsapp: wa ? `https://wa.me/${wa}?text=${encodeURIComponent(body)}` : null,
+    };
+  })();
   // Replies are offered only under the newest message, when the driver said it.
   const lastMessage = conv.messages[conv.messages.length - 1];
   const replies =
@@ -460,6 +570,7 @@ export function Ride() {
                 <div className={`turn-status small ${micOn ? "live" : ""}`} aria-live="polite">
                   <span className="live-dot" aria-hidden="true" />
                   {statusText}
+                  {voiceProfile && voice.state === "on" && <span className="voice-id-tag">· {ui("voiceIdOn")}</span>}
                 </div>
                 <div className="turn-seg" role="radiogroup" aria-label={ui("whoSpeaks")}>
                   {(["passenger", "driver"] as const).map((s) => {
@@ -523,6 +634,21 @@ export function Ride() {
               ? ui("sosLive", { name: profile.contact_name || profile.contact_phone })
               : ui("sosLiveNoContact")}
           </p>
+          {sosShare && (
+            <div className="sos-share">
+              <span className="small muted">{ui("sosAlsoSend")}</span>
+              <div className="row">
+                <a className="btn btn-small" href={sosShare.sms}>
+                  <Icon name="message" size={16} /> {ui("shareSms")}
+                </a>
+                {sosShare.whatsapp && (
+                  <a className="btn btn-small" href={sosShare.whatsapp} target="_blank" rel="noreferrer">
+                    <Icon name="message" size={16} /> {ui("shareWhatsApp")}
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
           <button type="button" className="btn btn-primary" onClick={() => void cancelSos()}>
             <Icon name="check" size={18} /> {ui("imSafe")}
           </button>

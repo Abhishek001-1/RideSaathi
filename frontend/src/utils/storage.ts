@@ -29,4 +29,6 @@ export const KEYS = {
   profile: "rs.profile",
   phrases: (p: string, d: string) => `rs.phrases.${p}.${d}`,
   lastDriverCard: "rs.lastDriverCard",
+  /** The owner's voiceprint. Kept on this device only; never sent to the server. */
+  voiceprint: "rs.voiceprint",
 } as const;
