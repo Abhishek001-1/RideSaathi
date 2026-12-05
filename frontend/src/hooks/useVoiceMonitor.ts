@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FeatureExtractor, isSpeechFrame, summarize, type FrameFeatures, type VoiceSample } from "../audio/voiceprint";
+import { FeatureExtractor, isSpeechFrame, isWhisperFrame, summarize, type FrameFeatures, type VoiceSample } from "../audio/voiceprint";
 
 const FRAME_SIZE = 2048;
 const HOP_MS = 32;
 /** A speech frame must also be this much louder than the background (dB). */
 const ABOVE_NOISE_DB = 8;
+/** Whispers are quieter, so they need to stand out less (they still need the speech band). */
+const WHISPER_ABOVE_NOISE_DB = 6;
+/** Frames quieter than this (dBFS) are never speech. */
+const MIN_SPEECH_DB = -55;
+const MIN_WHISPER_DB = -60;
 
 export type MonitorState = "off" | "starting" | "on" | "failed";
 
@@ -13,6 +18,8 @@ export interface Segment {
   sample: VoiceSample | null;
   /** Frames that looked like someone speaking. */
   speechFrames: number;
+  /** Frames that looked like someone whispering (no pitch, so not in `sample`). */
+  whisperFrames: number;
   /** Frames analysed (speech or not). */
   frames: number;
 }
@@ -33,6 +40,7 @@ export function useVoiceMonitor(enabled: boolean, collecting: boolean) {
   const [level, setLevel] = useState(0);
 
   const speechRef = useRef<FrameFeatures[]>([]);
+  const whisperRef = useRef(0);
   const allFramesRef = useRef(0);
   const speechTimesRef = useRef<number[]>([]);
   const startedAtRef = useRef(0);
@@ -86,11 +94,16 @@ export function useVoiceMonitor(enabled: boolean, collecting: boolean) {
           if (levelTick % 4 === 0) setLevel(Math.max(0, Math.min(1, (f.rmsDb + 60) / 50)));
           if (!collectingRef.current) return;
           allFramesRef.current += 1;
-          if (isSpeechFrame(f) && f.rmsDb > noiseDb + ABOVE_NOISE_DB && f.rmsDb > -55) {
+          if (isSpeechFrame(f) && f.rmsDb > noiseDb + ABOVE_NOISE_DB && f.rmsDb > MIN_SPEECH_DB) {
             speechRef.current.push(f);
             const now = performance.now();
             speechTimesRef.current.push(now);
             while (speechTimesRef.current.length && now - speechTimesRef.current[0] > 10_000) speechTimesRef.current.shift();
+          } else if (isWhisperFrame(f) && f.rmsDb > noiseDb + WHISPER_ABOVE_NOISE_DB && f.rmsDb > MIN_WHISPER_DB) {
+            // Counted only for "was anyone speaking?". Kept out of the voice summary (it has no
+            // pitch, and its spectrum would skew who-is-speaking) and out of speechTimes (the
+            // recogniser may legitimately miss a whisper; that is not a microphone conflict).
+            whisperRef.current += 1;
           }
         }, HOP_MS);
         setTrack(stream.getAudioTracks()[0] ?? null);
@@ -106,6 +119,7 @@ export function useVoiceMonitor(enabled: boolean, collecting: boolean) {
       stream?.getTracks().forEach((t) => t.stop());
       void ctx?.close().catch(() => undefined);
       speechRef.current = [];
+      whisperRef.current = 0;
       allFramesRef.current = 0;
       speechTimesRef.current = [];
       setTrack(null);
@@ -116,8 +130,14 @@ export function useVoiceMonitor(enabled: boolean, collecting: boolean) {
   /** Speech heard since the last call, summarised; clears the buffer. */
   const takeSegment = useCallback((): Segment => {
     const frames = speechRef.current;
-    const seg = { sample: summarize(frames), speechFrames: frames.length, frames: allFramesRef.current };
+    const seg = {
+      sample: summarize(frames),
+      speechFrames: frames.length,
+      whisperFrames: whisperRef.current,
+      frames: allFramesRef.current,
+    };
     speechRef.current = [];
+    whisperRef.current = 0;
     allFramesRef.current = 0;
     return seg;
   }, []);
@@ -128,6 +148,7 @@ export function useVoiceMonitor(enabled: boolean, collecting: boolean) {
   /** Drop anything collected so far (e.g. the app's own voice). */
   const discard = useCallback(() => {
     speechRef.current = [];
+    whisperRef.current = 0;
     allFramesRef.current = 0;
   }, []);
 

@@ -386,6 +386,8 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     bn: "আমার সাহায্য লাগতে পারে। আমার লোকেশন: {link}",
   },
 
+  typeMessage: { en: "Type a message…", hi: "संदेश लिखें…", kn: "ಸಂದೇಶ ಟೈಪ್ ಮಾಡಿ…", ta: "செய்தியைத் தட்டச்சு செய்யுங்கள்…", te: "సందేశం టైప్ చేయండి…", bn: "বার্তা লিখুন…" },
+  send: { en: "Send", hi: "भेजें", kn: "ಕಳುಹಿಸಿ", ta: "அனுப்பு", te: "పంపండి", bn: "পাঠান" },
   suggestedReplies: { en: "Reply", hi: "जवाब दें", kn: "ಉತ್ತರಿಸಿ", ta: "பதில்", te: "జవాబు", bn: "উত্তর দিন" },
   conversation: { en: "Conversation", hi: "बातचीत", kn: "ಮಾತುಕತೆ", ta: "உரையாடல்", te: "సంభాషణ", bn: "কথোপকথন" },
   voice: { en: "Voice", hi: "आवाज़", kn: "ಧ್ವನಿ", ta: "குரல்", te: "వాయిస్", bn: "ভয়েস" },

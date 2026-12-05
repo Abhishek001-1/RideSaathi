@@ -40,6 +40,15 @@ export const MIN_SPEECH_BAND = 0.35;
 /** A frame of someone speaking: periodic (pitched) and with its energy where vowels are. */
 export const isSpeechFrame = (f: FrameFeatures) => f.f0 !== null && f.speechBand >= MIN_SPEECH_BAND;
 
+/**
+ * Whispered speech has no pitch (the vocal cords don't vibrate), so it never passes
+ * `isSpeechFrame`. A whisper still shapes its breath noise with the mouth, so much of
+ * its energy stays in the speech band, unlike engine hum and wind (mostly below 300 Hz).
+ * The caller must also require the frame to stand out from the background level.
+ */
+export const MIN_WHISPER_BAND = 0.3;
+export const isWhisperFrame = (f: FrameFeatures) => f.f0 === null && f.speechBand >= MIN_WHISPER_BAND;
+
 /** One sentence (or one enrolment chunk) summarised. */
 export interface VoiceSample {
   mfcc: number[];
@@ -294,7 +303,7 @@ export const OWNER_ACCEPT = 2.2;
 export const OWNER_REJECT = 3.2;
 /** Sentences shorter than this (voiced frames, ~0.4 s) are too short to judge. */
 export const MIN_FRAMES = 10;
-/** A "sentence" with fewer voiced frames than this (~0.15 s) was noise, not speech. */
+/** A "sentence" with fewer voiced or whispered frames than this (~0.15 s) was noise, not speech. */
 export const MIN_SPEECH_FRAMES = 5;
 
 export interface VoiceDecision {

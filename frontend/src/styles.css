@@ -893,6 +893,25 @@ input[aria-invalid="true"] {
   gap: 12px;
   align-items: center;
 }
+.compose {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.compose input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+.compose .icon-btn {
+  width: 48px;
+  height: 48px;
+}
+.compose .icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 .turn-box {
   flex: 1;
   min-width: 0;

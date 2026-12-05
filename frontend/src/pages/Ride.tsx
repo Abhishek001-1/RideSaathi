@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { LangCode, Message, OutputMode, QuickPhrase, ReplySuggestion, RouteStep, Speaker } from "../api/types";
@@ -212,7 +212,9 @@ export function Ride() {
         return;
       }
       // Words "heard" in engine, rain or road noise with no actual speech: ignore.
-      if (seg && voice.warm() && seg.speechFrames < MIN_SPEECH_FRAMES) return;
+      // Whispered frames count as speech here. A whisper has no pitch, so it gets no voice
+      // sample, and the turn order (and the You | Driver switch) decide who said it.
+      if (seg && voice.warm() && seg.speechFrames + seg.whisperFrames < MIN_SPEECH_FRAMES) return;
 
       let speaker: Speaker = turn;
       let lang = turnLang;
@@ -309,6 +311,20 @@ export function Ride() {
     } catch (e) {
       notify(e instanceof ApiError ? e.message : "Speech service unreachable.", "error");
     }
+  };
+
+  // --- Typed messages ----------------------------------------------------------
+  // Always available: for noisy cabs, phones without speech recognition, and moments
+  // when the passenger can't speak out loud. Typing the safe word raises the alert
+  // silently (handleText checks it before anything is sent, shown or spoken).
+  const [draft, setDraft] = useState("");
+
+  const sendTyped = (e: FormEvent) => {
+    e.preventDefault();
+    const text = draft.trim();
+    if (!text) return;
+    setDraft(""); // Clear at once so the safe word never stays on screen.
+    void handleText(text, { speaker: "passenger", lang: passengerLang });
   };
 
   // --- Actions -----------------------------------------------------------------
@@ -604,6 +620,26 @@ export function Ride() {
                 <MicButton active={false} onClick={() => undefined} label="Voice unavailable" size="md" disabled />
               )}
             </div>
+          )}
+          {!demo && (
+            <form className="compose" onSubmit={sendTyped}>
+              <input
+                type="text"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                placeholder={ui("typeMessage")}
+                aria-label={ui("typeMessage")}
+                lang={passengerLang}
+                enterKeyHint="send"
+                autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
+                maxLength={1000}
+              />
+              <button type="submit" className="icon-btn btn-primary" aria-label={ui("send")} disabled={!draft.trim()}>
+                <Icon name="arrowRight" size={20} />
+              </button>
+            </form>
           )}
           {stt.error === "not-allowed" && <Notice tone="error">{ui("micBlocked")}</Notice>}
           {stt.error === "network" && <Notice tone="warn">{ui("speechNeedsNet")}</Notice>}
