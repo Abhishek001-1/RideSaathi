@@ -5,6 +5,7 @@ secret keys. Features that need a key report "key not set" instead of failing.
 """
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -17,7 +18,13 @@ def _key_set(value: str) -> bool:
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    # The project-root .env (next to docker-compose.yml), then one in the working
+    # directory, so `uvicorn` run from backend/ still picks up the keys.
+    model_config = SettingsConfigDict(
+        env_file=(Path(__file__).resolve().parents[3] / ".env", ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
     app_name: str = "RideSaathi"
     environment: str = "development"
@@ -82,6 +89,9 @@ class Settings(BaseSettings):
     call_poll_seconds: float = 3.0
     # Give up waiting on one call after this long (rings + message + key press).
     call_max_wait_seconds: float = 180.0
+    # Follow each SMS/WhatsApp until Twilio says delivered or failed, for at most this long.
+    message_poll_seconds: float = 5.0
+    message_max_wait_seconds: float = 120.0
 
     @property
     def voice_from(self) -> str:

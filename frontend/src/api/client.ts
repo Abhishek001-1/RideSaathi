@@ -1,7 +1,6 @@
 import { getDeviceId } from "../utils/device";
 import type {
   AppStatus,
-  DemoScript,
   LangCode,
   Language,
   Locale,
@@ -121,12 +120,12 @@ export const api = {
   raiseSos: (body: { trigger: SosTrigger; ride_id?: string; lat?: number; lng?: number }) =>
     request<SosEvent>("/sos", { method: "POST", body: json(body) }),
   sosLog: () => request<SosEvent[]>("/sos"),
+  getSos: (id: string) => request<SosEvent>(`/sos/${id}`),
   updateSosLocation: (id: string, lat: number, lng: number) =>
     request<SosEvent>(`/sos/${id}/location`, { method: "POST", body: json({ lat, lng }) }),
   cancelSos: (id: string) => request<SosEvent>(`/sos/${id}/cancel`, { method: "POST" }),
   track: (token: string) => request<TrackInfo>(`/track/${encodeURIComponent(token)}`, {}, 10_000),
 
-  demoScript: () => request<DemoScript>("/demo/script"),
   route: (driver: LangCode, passenger: LangCode) =>
     request<NavRoute>(`/navigation/route?driver=${driver}&passenger=${passenger}`),
 };

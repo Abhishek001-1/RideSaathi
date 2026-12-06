@@ -15,7 +15,6 @@ import { useOnline } from "../hooks/useOnline";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
-import { startDemoRide } from "../utils/demo";
 import { localeOf, nativeName, t } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
 
@@ -163,14 +162,6 @@ export function Home() {
   const showPhrase = (phrase: QuickPhrase) => {
     tts.speak(phrase.text, driverLocale);
     setCard({ text: phrase.text, rideId: "", subtitle: phrase.passenger_text });
-  };
-
-  const startDemo = async () => {
-    try {
-      navigate(await startDemoRide(p.output_mode));
-    } catch {
-      notify("Demo needs the RideSaathi server. Is it running?", "error");
-    }
   };
 
   const startWithoutDestination = async () => {
@@ -354,11 +345,6 @@ export function Home() {
             onClick={() => setCard({ text: lastCard.text, rideId: "", subtitle: lastCard.subtitle })}
           >
             {ui("showLastCard")}
-          </button>
-        )}
-        {!offline && (
-          <button type="button" className="link demo-link" onClick={startDemo}>
-            <Icon name="playCircle" size={18} /> Try a demo ride (Hindi ⇄ Kannada)
           </button>
         )}
       </section>

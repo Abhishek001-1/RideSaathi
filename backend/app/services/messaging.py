@@ -27,7 +27,8 @@ def _auth(s: Settings) -> tuple[str, str]:
     return (s.twilio_account_sid.strip(), s.twilio_auth_token.strip())
 
 
-def _send_message(to: str, sender: str, body: str, s: Settings) -> Delivery:
+def _send_message(to: str, sender: str, body: str, s: Settings) -> tuple[Delivery, str]:
+    """Returns (delivery, Twilio message sid)."""
     try:
         r = httpx.post(
             f"{_API}/Accounts/{s.twilio_account_sid.strip()}/Messages.json",
@@ -37,28 +38,59 @@ def _send_message(to: str, sender: str, body: str, s: Settings) -> Delivery:
         )
     except httpx.HTTPError as exc:
         logger.error("Message to %s failed: %s", mask_phone(to.removeprefix("whatsapp:")), exc)
-        return "failed"
+        return "failed", ""
     if r.status_code >= 400:
         logger.error("Message to %s rejected (%s): %s", mask_phone(to.removeprefix("whatsapp:")), r.status_code, r.text[:300])
-        return "failed"
-    return "sent"
+        return "failed", ""
+    return "sent", r.json().get("sid", "")
 
 
-def send_sms(to: str, body: str, settings: Settings | None = None) -> Delivery:
+def send_sms_tracked(to: str, body: str, settings: Settings | None = None) -> tuple[Delivery, str]:
+    """Like `send_sms`, plus the message sid to follow its delivery with `message_status`."""
     s = settings or get_settings()
     if not s.sms_enabled:
         logger.info("SMS to %s (simulated): %s", mask_phone(to), body)
-        return "simulated"
+        return "simulated", ""
     return _send_message(to, s.twilio_sms_from.strip(), body, s)
 
 
-def send_whatsapp(to: str, body: str, settings: Settings | None = None) -> Delivery:
+def send_whatsapp_tracked(to: str, body: str, settings: Settings | None = None) -> tuple[Delivery, str]:
+    """Like `send_whatsapp`, plus the message sid to follow its delivery with `message_status`."""
     s = settings or get_settings()
     if not s.whatsapp_enabled:
         logger.info("WhatsApp to %s (simulated): %s", mask_phone(to), body)
-        return "simulated"
+        return "simulated", ""
     sender = s.twilio_whatsapp_from.strip().removeprefix("whatsapp:")
     return _send_message(f"whatsapp:{to}", f"whatsapp:{sender}", body, s)
+
+
+def send_sms(to: str, body: str, settings: Settings | None = None) -> Delivery:
+    return send_sms_tracked(to, body, settings)[0]
+
+
+def send_whatsapp(to: str, body: str, settings: Settings | None = None) -> Delivery:
+    return send_whatsapp_tracked(to, body, settings)[0]
+
+
+# Twilio message states that won't change any more ("delivered" may still become "read" on
+# WhatsApp, but by then the contact has it).
+FINAL_MESSAGE_STATES = {"delivered", "read", "undelivered", "failed"}
+
+
+def message_status(sid: str, settings: Settings | None = None) -> str | None:
+    """Twilio's status for a message (queued, sent, delivered, read, undelivered, failed), or None if unknown."""
+    s = settings or get_settings()
+    if not sid or not s.twilio_enabled:
+        return None
+    try:
+        r = httpx.get(
+            f"{_API}/Accounts/{s.twilio_account_sid.strip()}/Messages/{sid}.json",
+            auth=_auth(s),
+            timeout=s.messaging_timeout_seconds,
+        )
+    except httpx.HTTPError:
+        return None
+    return r.json().get("status") if r.status_code < 400 else None
 
 
 

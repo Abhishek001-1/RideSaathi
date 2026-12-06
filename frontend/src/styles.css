@@ -403,14 +403,6 @@ input[aria-invalid="true"] {
   display: inline-grid;
   place-items: center;
 }
-.demo-link {
-  align-self: center;
-  font-size: 0.9rem;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
 /* Center the big mic in the free space until a translation needs the room. */
 .home .hero:not(.hero-compact) {
   flex: 1;
@@ -642,15 +634,6 @@ input[aria-invalid="true"] {
   border-color: var(--danger);
   color: var(--danger);
   background: transparent;
-}
-.demo-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--primary-soft);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.85rem;
 }
 .shield {
   position: relative;
@@ -1484,10 +1467,6 @@ input[aria-invalid="true"] {
   gap: 8px;
   z-index: 30;
 }
-.pill.demo {
-  background: var(--driver-soft);
-  color: var(--driver);
-}
 
 /* --- Round 3: safety, privacy, fares ------------------------------------------------ */
 .sos-dot-inline {
@@ -1825,4 +1804,27 @@ input[aria-invalid="true"] {
 }
 .safeword-bubble strong {
   font-size: 1.15rem;
+}
+
+/* --- Call 112 when an alert reached nobody -------------------------------------------- */
+.btn-call112 {
+  min-height: 64px;
+  font-size: 1.15rem;
+  width: 100%;
+}
+
+/* --- Delivery ticks in the SOS log ------------------------------------------------------- */
+.tick-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+.tick-bad {
+  color: var(--danger);
+  font-weight: 600;
+}
+.tick-sent {
+  color: var(--muted);
+}
+.alert-banner {
+  flex-wrap: wrap;
 }

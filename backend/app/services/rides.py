@@ -18,7 +18,6 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.core.errors import ConflictError, NotFoundError
-from app.data.demo_script import LEARNED_PHRASES_KEYS
 from app.data.phrasebook import PHRASE_LABELS, PHRASES, phrase
 from app.db.models import Message, Profile, Ride
 from app.schemas import (
@@ -37,6 +36,11 @@ from app.services.translation import TranslationRequest, TranslationService
 from app.services.translation.base import ReplySuggestion
 
 HISTORY_TURNS = 4
+
+
+# Local phrases suggested after a ride so passengers slowly need the app less
+# (see Round 1, activity 3); fills up the three when the ride used fewer.
+LEARNED_PHRASES_KEYS = ("stop_here", "how_much", "go_slowly")
 
 
 def to_message_out(message: Message, settings: Settings) -> MessageOut:
@@ -212,12 +216,12 @@ async def post_message(
         message.unclear = True
         message.notice = "Couldn't hear clearly"
 
-    elif data.translation is not None and (ride.is_demo or data.kind in ("destination", "reply")):
-        # Demo script lines, the destination card the passenger already confirmed,
-        # or a suggested reply (already translated and number-checked when offered).
+    elif data.translation is not None and data.kind in ("destination", "reply"):
+        # The destination card the passenger already confirmed, or a suggested
+        # reply (already translated and number-checked when offered).
         message.translation = data.translation
         message.confidence = 1.0
-        message.provider = "script" if ride.is_demo else ("suggested" if data.kind == "reply" else "confirmed")
+        message.provider = "suggested" if data.kind == "reply" else "confirmed"
         message.amounts = ta.extract_amounts(data.translation) or ta.extract_amounts(text)
 
     else:

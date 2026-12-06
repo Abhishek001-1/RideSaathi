@@ -21,9 +21,7 @@ Open **http://localhost:3000**. No keys and no `.env` file are needed.
 
 > Use Chrome or Edge for built-in speech recognition. Mic and location work on `localhost` (or HTTPS).
 
-**No microphone?** On the home screen tap **"▶ Demo ride (Hindi passenger ⇄ Kannada driver)"**. It plays a
-scripted Bengaluru ride covering a destination, two-way conversation, both people talking at once, an unclear line (horn noise), a fare check
-and "Stop here". Switch to 🎧 **Voice** to hear it.
+**No microphone?** Type where you're going on the home screen, and type messages in the ride screen.
 
 ### Optional keys
 
@@ -31,7 +29,7 @@ Copy `.env.example` to `.env` and set:
 
 | Variable | What it switches on | Without it |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Free-form, code-mixed translation with Claude (`claude-opus-5-5`, low effort for speed) | Phrasebook translation still works: quick phrases, destination cards, nav turns, demo ride. Free-form lines show "Translation key not set" |
+| `ANTHROPIC_API_KEY` | Free-form, code-mixed translation with Claude (`claude-opus-5-5`, low effort for speed) | Phrasebook translation still works: quick phrases, destination cards, nav turns. Free-form lines show "Translation key not set" |
 | `STT_API_KEY` | Server speech-to-text (any Whisper-compatible endpoint) for browsers without built-in recognition. It also auto-detects the language | Browser speech recognition is used |
 | `TWILIO_ACCOUNT_SID` + `TWILIO_AUTH_TOKEN` | With `TWILIO_SMS_FROM` / `TWILIO_WHATSAPP_FROM`: real SMS, WhatsApp and SOS calls to trusted contacts | Messages and calls are only logged |
 
@@ -64,7 +62,7 @@ Copy `.env.example` to `.env` and set:
 | Who is speaking | **By voice.** After the one-time voice setup, each sentence is compared with the owner's voiceprint (pitch and voice shape, computed on the phone, no network). The driver's voice is learned during the first exchange. A clear match overrules the turn order; if the other person was recognised in the wrong language, the app asks them to repeat instead of translating it. Close calls (two similar voices) are left to the turn order and the **You \| Driver** switch. Without voice setup, the speaker alternates after each sentence |
 | Money | Any amount the driver says appears in large digits with **"Driver said ₹250. Correct?"**. Answering No asks again. Amounts the passenger says also show in large digits, so the driver can read the offer |
 | A number changed in translation | Confidence drops and the bubble gets an **amber border** with a warning |
-| Overlapping speech | When one transcript holds both people's scripts (e.g. Devanagari and Kannada in the same sentence), the app keeps only the clearer voice's words, translates those, marks the bubble **overlapping speech** and offers **Ask to repeat**. English mixed with one Indian script is normal code-mixing and is not flagged. Browser speech recognition usually transcribes one voice, so this shows most with server speech-to-text; the demo ride includes an example |
+| Overlapping speech | When one transcript holds both people's scripts (e.g. Devanagari and Kannada in the same sentence), the app keeps only the clearer voice's words, translates those, marks the bubble **overlapping speech** and offers **Ask to repeat**. English mixed with one Indian script is normal code-mixing and is not flagged. Browser speech recognition usually transcribes one voice, so this shows most with server speech-to-text |
 | No internet | The app is installable and its screens load offline. Home shows the quick phrases (cached in advance) as full-screen cards for the driver. The last Driver Card is kept on the device |
 | No voice for a language on the device | The app warns you and you show the screen instead |
 
@@ -91,18 +89,18 @@ Copy `.env.example` to `.env` and set:
 ```
 backend/app/
   core/            config (env, safe defaults), logging, error mapping
-  data/            languages & cities, phrasebook (6 languages), demo script, mock route
+  data/            languages & cities, phrasebook (6 languages), mock route
   services/
     translation/   provider chain: offline phrasebook → Claude, plus safety guards
     text_analysis  script detection, Hinglish, amounts, safe word, stop requests
     rides          conversation logic        sos  locale  profiles  stt
-  api/routes/      meta, translate, profile, rides, safety, demo
+  api/routes/      meta, translate, profile, rides, safety, track, navigation
   db/              SQLAlchemy models + session
 backend/tests/     pytest: API flows, analysis, translation guards (no keys needed)
 
 frontend/src/
   hooks/           useSpeechRecognition, useSpeechSynthesis, useRideConversation,
-                   useDemoPlayer, useAudioRecorder, useGeolocation, useLongPress
+                   useAudioRecorder, useGeolocation, useLongPress
   components/      ChatBubble, DriverCard, QuickPhrases, SafetyShield, NavPanel, …
   pages/           Onboarding, Home, Ride, Settings, Summary, History, SosLog
 ```

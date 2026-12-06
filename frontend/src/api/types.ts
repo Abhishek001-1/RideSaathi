@@ -81,7 +81,6 @@ export interface Ride {
   destination_text: string;
   destination_translation: string;
   status: "active" | "ended";
-  is_demo: boolean;
   started_at: string;
   ended_at: string | null;
 }
@@ -196,31 +195,14 @@ export interface SosEvent {
   share_url: string;
   contact_name: string;
   contact_phone: string;
+  /**
+   * The whole alert: no_contact · sending · simulated · sent · delivered · confirmed · failed
+   * ("failed": nothing reached anyone, the passenger must get help another way).
+   */
   delivery: string;
   created_at: string;
   location_updated_at: string | null;
   cancelled_at: string | null;
-}
-
-export interface DemoLine {
-  /** Both people spoke at once (the clearer voice is kept). */
-  overlapping?: boolean;
-  speaker: Speaker;
-  lang: LangCode;
-  text?: string;
-  translation?: string;
-  kind: "destination" | "speech" | "unclear" | "quick_phrase";
-  phrase_key?: string;
-  amount?: number;
-  pause_ms?: number;
-}
-
-export interface DemoScript {
-  city: string;
-  passenger_lang: LangCode;
-  driver_lang: LangCode;
-  destination: string;
-  lines: DemoLine[];
 }
 
 export interface RouteStep {

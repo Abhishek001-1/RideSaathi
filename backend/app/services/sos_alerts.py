@@ -21,6 +21,8 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
+from sqlalchemy import select
+
 from app.core.config import Settings, get_settings
 from app.db.models import SosDelivery, SosEvent
 from app.db.session import SessionLocal
@@ -214,24 +216,101 @@ def _record(db, event: SosEvent, *, purpose: str, channel: str, index: int, cont
     return delivery
 
 
+# --- Overall status of an alert -------------------------------------------------------
+
+DELIVERED = {"delivered", "read"}
+# Accepted by Twilio or still ringing: may yet reach the contact.
+IN_FLIGHT = {"sent", "queued", "accepted", "sending", "ringing", "in-progress"}
+# Did not reach the contact.
+NOT_REACHED = {"failed", "undelivered", "no-answer", "busy", "canceled"}
+
+
+def alert_summary(event: SosEvent, deliveries: list[SosDelivery]) -> str:
+    """One word for the whole alert, from every message and call about it.
+
+    no_contact · sending · simulated · sent · delivered · confirmed · failed ("failed" means
+    nothing has reached anyone: every text failed and every call so far failed or went
+    unanswered, so the passenger must be told to get help another way).
+    """
+    if not event.contacts:
+        return "no_contact"
+    alerts = [d for d in deliveries if d.purpose == "alert"]
+    if any(d.confirmed for d in alerts):
+        return "confirmed"
+    if any(d.status in DELIVERED or (d.channel == "call" and d.status == "completed") for d in alerts):
+        return "delivered"
+    if alerts and all(d.status == "simulated" for d in alerts):
+        return "simulated"
+    texts = [d for d in alerts if d.channel != "call"]
+    calls = [d for d in alerts if d.channel == "call"]
+    all_texts_tried = len(texts) >= 2 * len(event.contacts)
+    if all_texts_tried and calls and all(d.status in NOT_REACHED for d in alerts):
+        return "failed"
+    if any(d.status in IN_FLIGHT for d in alerts):
+        return "sent"
+    return "sending"
+
+
+# Texts and calls update the same alert from two threads; one at a time, so a
+# thread reading older data can't overwrite a newer summary ("confirmed" → "sending").
+_summary_lock = threading.Lock()
+
+
+def _refresh_summary(db, sos_id: str) -> None:
+    with _summary_lock:
+        db.commit()  # End this session's read snapshot, so the other thread's latest writes are seen.
+        db.expire_all()
+        event = db.get(SosEvent, sos_id)
+        if event is None:
+            return
+        deliveries = list(db.scalars(select(SosDelivery).where(SosDelivery.sos_id == sos_id)))
+        summary = alert_summary(event, deliveries)
+        if summary != event.delivery:
+            event.delivery = summary
+            db.commit()
+            logger.info("SOS %s delivery: %s", sos_id, summary)
+
+
 def _send_texts(sos_id: str, purpose: str) -> None:
+    s = get_settings()
+    pending: list[tuple[str, str]] = []  # (delivery id, Twilio sid) to follow
     with SessionLocal() as db:
         event = db.get(SosEvent, sos_id)
         if event is None:
             return
         body = alert_text(event) if purpose == "alert" else safe_text(event)
-        results = []
         for index, contact in enumerate(event.contacts or []):
-            for channel, send in (("sms", messaging.send_sms), ("whatsapp", messaging.send_whatsapp)):
-                status = send(contact["phone"], body)
-                results.append(status)
-                _record(db, event, purpose=purpose, channel=channel, index=index, contact=contact, status=status)
-        if purpose == "alert":
-            if "sent" in results:
-                event.delivery = "sent"
-            elif results and all(r == "failed" for r in results):
-                event.delivery = "failed"
-            db.commit()
+            for channel, send in (("sms", messaging.send_sms_tracked), ("whatsapp", messaging.send_whatsapp_tracked)):
+                status, sid = send(contact["phone"], body, s)
+                delivery = _record(db, event, purpose=purpose, channel=channel, index=index, contact=contact,
+                                   status=status, sid=sid)
+                if status == "sent" and sid:
+                    pending.append((delivery.id, sid))
+        _refresh_summary(db, sos_id)
+    _follow_messages(sos_id, pending, s)
+
+
+def _follow_messages(sos_id: str, pending: list[tuple[str, str]], s: Settings) -> None:
+    """Ask Twilio how each message is doing (delivered, read, undelivered…) until it is final."""
+    waited = 0.0
+    while pending and waited < s.message_max_wait_seconds:
+        sleep(s.message_poll_seconds)
+        waited += s.message_poll_seconds
+        still: list[tuple[str, str]] = []
+        with SessionLocal() as db:
+            changed = False
+            for delivery_id, sid in pending:
+                status = messaging.message_status(sid, s)
+                delivery = db.get(SosDelivery, delivery_id)
+                if status and delivery is not None and status != delivery.status:
+                    delivery.status = status
+                    changed = True
+                if status not in messaging.FINAL_MESSAGE_STATES:
+                    still.append((delivery_id, sid))
+            if changed:
+                db.commit()
+                _refresh_summary(db, sos_id)
+        pending = still
 
 
 def _cancelled(sos_id: str) -> bool:
@@ -251,6 +330,7 @@ def _call_once(sos_id: str, index: int, contact: dict, attempt: int, caller_id: 
         status, sid = messaging.start_call(contact["phone"], call_twiml(event, gather_url), caller_id, s)
         delivery.status, delivery.provider_sid = status, sid
         db.commit()
+        _refresh_summary(db, sos_id)
         delivery_id = delivery.id
     if status != "sent":
         return "simulated" if status == "simulated" else "unconfirmed"
@@ -274,11 +354,13 @@ def _call_once(sos_id: str, index: int, contact: dict, attempt: int, caller_id: 
             if current != last:
                 delivery.status = last = current
                 db.commit()
+                _refresh_summary(db, sos_id)
             if current in messaging.FINAL_CALL_STATES:
                 # Without a public address Twilio can't report the key press: an answered call is the best we know.
                 if current == "completed" and not gather_url:
                     delivery.confirmed = True
                     db.commit()
+                    _refresh_summary(db, sos_id)
                     return "confirmed"
                 return "confirmed" if delivery.confirmed else "unconfirmed"
     return "unconfirmed"
@@ -305,11 +387,6 @@ def _call_contacts(sos_id: str) -> None:
             logger.info("SOS %s call to contact %d (%s) attempt %d: %s",
                         sos_id, index + 1, mask_phone(contact["phone"]), attempt, outcome)
             if outcome in ("confirmed", "cancelled"):
-                if outcome == "confirmed":
-                    with SessionLocal() as db:
-                        event = db.get(SosEvent, sos_id)
-                        event.delivery = "confirmed"
-                        db.commit()
                 return
             if outcome == "simulated":
                 break  # No calls are really made: one logged call per contact is enough.
@@ -345,4 +422,5 @@ def record_key_press(db, delivery_id: str, digits: str) -> tuple[str, bool] | No
         delivery.status = "confirmed"
         delivery.updated_at = datetime.now(timezone.utc)
         db.commit()
+        _refresh_summary(db, delivery.sos_id)
     return delivery.event.passenger_lang, confirmed

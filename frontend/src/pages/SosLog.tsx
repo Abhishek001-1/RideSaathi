@@ -22,12 +22,40 @@ const CALLING = new Set(["queued", "ringing", "in-progress"]);
 /** A word for what happened to one message or call. */
 function statusKey(d: SosDelivery): UIKey {
   if (d.confirmed || d.status === "confirmed") return "dConfirmed";
-  if (d.status === "sent") return "dSent";
+  if (d.status === "read") return "dRead";
+  if (d.status === "delivered") return "dDelivered";
+  if (d.status === "sent" || d.status === "queued" || d.status === "accepted" || d.status === "sending") {
+    return d.channel === "call" ? "dCalling" : "dSent";
+  }
   if (d.status === "simulated") return "dLogged";
   if (d.status === "completed") return "dAnswered";
   if (CALLING.has(d.status)) return "dCalling";
   if (d.status === "no-answer" || d.status === "busy" || d.status === "canceled") return "dNoAnswer";
   return "dFailed";
+}
+
+/** ✓ accepted · ✓✓ reached the contact · ✗ didn't · … still going · ○ only recorded (no SMS key). */
+const TICK: Partial<Record<UIKey, { mark: string; tone: string }>> = {
+  dSent: { mark: "✓", tone: "tick-sent" },
+  dDelivered: { mark: "✓✓", tone: "tick-ok" },
+  dRead: { mark: "✓✓", tone: "tick-ok" },
+  dAnswered: { mark: "✓✓", tone: "tick-ok" },
+  dConfirmed: { mark: "✓✓", tone: "tick-ok" },
+  dCalling: { mark: "…", tone: "tick-sent" },
+  dLogged: { mark: "○", tone: "tick-sent" },
+  dNoAnswer: { mark: "✗", tone: "tick-bad" },
+  dFailed: { mark: "✗", tone: "tick-bad" },
+};
+
+function Tick({ d, label, ui, suffix = "" }: { d: SosDelivery; label: string; ui: (k: UIKey) => string; suffix?: string }) {
+  const key = statusKey(d);
+  const tick = TICK[key] ?? { mark: "", tone: "" };
+  return (
+    <span className={`tick ${tick.tone}`}>
+      <span aria-hidden="true">{tick.mark}</span> {label}: {ui(key)}
+      {suffix}
+    </span>
+  );
 }
 
 /** Per contact: the latest SMS, WhatsApp and call result for the alert. */
@@ -44,7 +72,10 @@ function byContact(deliveries: SosDelivery[]) {
 }
 
 const inProgress = (e: SosEvent) =>
-  !e.cancelled_at && (e.delivery === "sending" || (e.deliveries ?? []).some((d) => CALLING.has(d.status)));
+  !e.cancelled_at &&
+  (e.delivery === "sending" ||
+    e.delivery === "sent" ||
+    (e.deliveries ?? []).some((d) => CALLING.has(d.status) || d.status === "sent"));
 
 /** Every alert, and what reached each contact (or was only recorded, without an SMS key). */
 export function SosLog() {
@@ -109,15 +140,17 @@ export function SosLog() {
                       <strong>{c.name || formatPhone(c.phone)}</strong>
                       {c.name && <span className="muted"> {formatPhone(c.phone)}</span>}
                       <div className="sos-channels">
-                        {c.last.sms && <span>SMS: {ui(statusKey(c.last.sms))}</span>}
-                        {c.last.whatsapp && <span>WhatsApp: {ui(statusKey(c.last.whatsapp))}</span>}
+                        {c.last.sms && <Tick d={c.last.sms} label="SMS" ui={ui} />}
+                        {c.last.whatsapp && <Tick d={c.last.whatsapp} label="WhatsApp" ui={ui} />}
                         {c.last.call && (
-                          <span className={c.last.call.confirmed ? "ok-text" : undefined}>
-                            {ui("callLabel")}: {ui(statusKey(c.last.call))}
-                            {c.calls > 1 && ` (×${c.calls})`}
-                          </span>
+                          <Tick d={c.last.call} label={ui("callLabel")} ui={ui} suffix={c.calls > 1 ? ` (×${c.calls})` : ""} />
                         )}
                       </div>
+                      {c.last.call?.confirmed && (
+                        <span className="pill pill-safe">
+                          <Icon name="check" size={14} /> {ui("contactConfirmed", { name: c.name || formatPhone(c.phone) })}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -135,6 +168,14 @@ export function SosLog() {
                 </a>
               ) : (
                 <span className="small muted">{ui("locationOff")}</span>
+              )}
+              {isActiveAlert(e) && (e.delivery === "failed" || e.delivery === "no_contact") && (
+                <>
+                  <Notice tone="error">{ui(e.delivery === "failed" ? "helpFailed" : "helpNoContact")}</Notice>
+                  <a className="btn btn-danger btn-call112" href="tel:112">
+                    📞 {ui("call112")}
+                  </a>
+                </>
               )}
               {isActiveAlert(e) && (
                 <button type="button" className="btn btn-small btn-primary" onClick={() => void markSafe(e.id)}>

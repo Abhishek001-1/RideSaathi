@@ -38,6 +38,7 @@ someone confirms. "I'm safe" texts every contact and the map stops showing the l
 | The call shows the **passenger's own number only if it is a Verified Caller ID** in the Twilio account; otherwise the Twilio number | Twilio only lets an account show numbers it has verified. Indian networks may still replace an international caller ID | Adding the passenger's number in Console → Phone Numbers → Verified Caller IDs |
 | **Call voices for Kannada, Tamil, Telugu and Bengali are untested** | They use Twilio's Google voices, which we haven't heard on a real call yet. Every call also plays the alert in English | A test call per language |
 | On a **trial account**, every call first plays a Twilio trial message and asks the contact to press a key before our alert plays | Twilio trial rule | Upgrade |
+| An SMS may stay at **"sent" instead of "delivered"** in the SOS log | Some Indian networks don't return delivery receipts, and RideSaathi follows each message for 2 minutes only. WhatsApp reports "delivered" and "read" reliably | Twilio status callbacks on the hosted app, kept for longer |
 
 ## 2b. Safe-word false alarms
 

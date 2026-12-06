@@ -23,6 +23,12 @@ def sos_log(db: DbSession, device_id: DeviceId) -> list[SosOut]:
     return [SosOut.model_validate(e) for e in sos_service.list_sos(db, device_id)]
 
 
+@router.get("/{sos_id}", response_model=SosOut)
+def get_alert(sos_id: str, db: DbSession, device_id: DeviceId) -> SosOut:
+    """One alert, so the phone can follow whether it reached anyone."""
+    return SosOut.model_validate(sos_service.get_sos(db, device_id, sos_id))
+
+
 @router.post("/calls/{delivery_id}/gather", include_in_schema=False)
 async def call_key_press(delivery_id: str, request: Request, db: DbSession, settings: AppSettings) -> Response:
     """Twilio reports the key the contact pressed during an SOS call ("1" = got it)."""

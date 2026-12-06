@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import type { LangCode, Profile } from "../api/types";
 import { ContactsEditor, cleanContacts, contactErrors } from "../components/ContactsEditor";
@@ -14,7 +14,6 @@ import { TopBar } from "../components/TopBar";
 import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { upgradeProfile, useApp } from "../state/AppContext";
-import { startDemoRide } from "../utils/demo";
 import { nativeName, safeWordStrong, t } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
@@ -66,7 +65,6 @@ function Row({
 /** All settings on one screen. Edits go into a draft; a Save bar appears when something changed. */
 export function Settings() {
   const { profile, saveProfile, status, notify } = useApp();
-  const navigate = useNavigate();
   const saved = upgradeProfile(profile!);
   const fromSaved = (): Profile => ({
     ...saved,
@@ -153,14 +151,6 @@ export function Settings() {
       notify(ui("deleted"));
     } catch {
       notify(ui("noConnection"), "error");
-    }
-  };
-
-  const openDemo = async () => {
-    try {
-      navigate(await startDemoRide(draft.output_mode));
-    } catch {
-      notify("Demo needs the RideSaathi server. Is it running?", "error");
     }
   };
 
@@ -263,7 +253,6 @@ export function Settings() {
 
       <Section title={ui("more")}>
         <Row icon="history" label={ui("rideHistory")} to="/history" />
-        <Row icon="playCircle" label={ui("demoRide")} value="हिन्दी ⇄ ಕನ್ನಡ" onClick={() => void openDemo()} />
       </Section>
 
       <Section title={ui("privacy")}>

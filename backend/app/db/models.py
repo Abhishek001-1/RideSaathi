@@ -85,6 +85,7 @@ class Ride(Base):
     destination_text: Mapped[str] = mapped_column(Text, default="")
     destination_translation: Mapped[str] = mapped_column(Text, default="")
     status: Mapped[str] = mapped_column(String(12), default="active")
+    # No longer used (the demo ride was removed); kept so existing databases still load.
     is_demo: Mapped[bool] = mapped_column(Boolean, default=False)
     started_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=_now)
     ended_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)

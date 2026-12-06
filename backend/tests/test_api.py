@@ -1,4 +1,26 @@
+import pytest
+
+from app.main import app
+from app.services import text_analysis as ta
+from app.services.translation import get_translation_service
+from app.services.translation.base import TranslationResult
 from tests.conftest import DEVICE
+
+
+@pytest.fixture()
+def fake_translations():
+    """Free-form translation without a key: each test lists the translations it needs."""
+    table: dict[str, str] = {}
+
+    class FakeTranslator:
+        async def translate(self, req):
+            out = table[req.text]
+            return TranslationResult(out, req.source_lang, req.target_lang, "fake", 0.95,
+                                     amounts=ta.extract_amounts(out))
+
+    app.dependency_overrides[get_translation_service] = lambda: FakeTranslator()
+    yield table
+    app.dependency_overrides.pop(get_translation_service, None)
 
 
 def test_health_and_status_without_keys(client):
@@ -105,13 +127,11 @@ def test_speaker_identified_by_script(client, ride):
     assert r["message"]["translation"] == "भैया, यहीं रोक दीजिए।"
 
 
-def test_demo_ride_amount_confirmation_and_summary(client, profile):
-    ride = client.post(
-        "/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn", "is_demo": True}, headers=DEVICE
-    ).json()
+def test_amount_confirmation_and_summary(client, ride, fake_translations):
+    fake_translations["ಸರಿ. ₹250 ಆಯ್ತು."] = "ठीक है। ₹250 हुए।"
     r = client.post(
         f"/api/rides/{ride['id']}/messages",
-        json={"speaker": "driver", "lang": "kn", "text": "ಸರಿ. ₹250 ಆಯ್ತು.", "translation": "ठीक है। ₹250 हुए।"},
+        json={"speaker": "driver", "lang": "kn", "text": "ಸರಿ. ₹250 ಆಯ್ತು."},
         headers=DEVICE,
     ).json()
     msg = r["message"]
@@ -254,23 +274,17 @@ def test_intro_phrase_is_offered_and_not_a_learned_phrase(client, ride):
     assert "intro" not in [p["key"] for p in summary["learned_phrases"]]
 
 
-def _demo_ride(client):
-    return client.post(
-        "/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn", "is_demo": True}, headers=DEVICE
-    ).json()
-
-
-def test_driver_message_gets_reply_suggestions_and_passenger_message_does_not(client, profile):
-    ride = _demo_ride(client)
+def test_driver_message_gets_reply_suggestions_and_passenger_message_does_not(client, ride, fake_translations):
+    fake_translations.update({"ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ ಆಗುತ್ತೆ": "₹250 होगा।", "ठीक है": "ಸರಿ ಅಣ್ಣ."})
     driver = client.post(
         f"/api/rides/{ride['id']}/messages",
-        json={"speaker": "driver", "lang": "kn", "text": "ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ ಆಗುತ್ತೆ", "translation": "₹250 होगा।"},
+        json={"speaker": "driver", "lang": "kn", "text": "ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ ಆಗುತ್ತೆ"},
         headers=DEVICE,
     ).json()["message"]
     assert [s["key"] for s in driver["suggestions"]] == ["yes_ok", "too_much", "repeat"]
     passenger = client.post(
         f"/api/rides/{ride['id']}/messages",
-        json={"speaker": "passenger", "lang": "hi", "text": "ठीक है", "translation": "ಸರಿ ಅಣ್ಣ."},
+        json={"speaker": "passenger", "lang": "hi", "text": "ठीक है"},
         headers=DEVICE,
     ).json()["message"]
     assert passenger["suggestions"] == []
@@ -306,6 +320,5 @@ def test_overlapping_speech_is_marked_and_offers_repeat(client, ride):
     assert m["suggestions"] == []
 
 
-def test_demo_script_includes_overlapping_line(client):
-    lines = client.get("/api/demo/script").json()["lines"]
-    assert any(l.get("overlapping") for l in lines)
+def test_demo_ride_is_gone(client):
+    assert client.get("/api/demo/script").status_code == 404

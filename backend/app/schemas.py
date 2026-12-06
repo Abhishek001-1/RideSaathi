@@ -175,7 +175,6 @@ class RideCreate(BaseModel):
     output_mode: OutputMode = "text"
     destination_text: str = Field(default="", max_length=1000)
     destination_translation: str = Field(default="", max_length=1000)
-    is_demo: bool = False
 
 
 class MessageCreate(BaseModel):
@@ -188,7 +187,7 @@ class MessageCreate(BaseModel):
     phrase_key: str | None = Field(default=None, max_length=32)
     stt_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
     overlapping: bool = False
-    # Pre-translated text (demo script); skips the translation call.
+    # Ready translation (confirmed destination card or tapped reply); skips the translation call.
     translation: str | None = Field(default=None, max_length=1000)
     # Current position, used only if the safe word triggers an SOS.
     lat: float | None = Field(default=None, ge=-90, le=90)
@@ -244,7 +243,6 @@ class RideOut(BaseModel):
     destination_text: str
     destination_translation: str
     status: str
-    is_demo: bool
     started_at: datetime
     ended_at: datetime | None
 

@@ -9,9 +9,14 @@ os.environ["DATABASE_URL"] = "sqlite:///./data/test_ridesaathi.db"
 os.environ["ANTHROPIC_API_KEY"] = ""
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["STT_API_KEY"] = ""
-for _key in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_SMS_FROM", "TWILIO_WHATSAPP_FROM"):
+for _key in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_SMS_FROM", "TWILIO_WHATSAPP_FROM", "TWILIO_VOICE_FROM", "PUBLIC_BASE_URL"):
     os.environ[_key] = ""
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.core.config import Settings  # noqa: E402
+
+# Tests never read a real .env (it holds the developer's keys).
+Settings.model_config["env_file"] = None
 
 from fastapi.testclient import TestClient  # noqa: E402
 

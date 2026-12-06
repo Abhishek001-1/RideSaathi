@@ -44,6 +44,11 @@ export function ActiveAlertBanner({ lang }: { lang: LangCode }) {
       <button type="button" className="btn btn-small btn-primary" disabled={busy} onClick={() => void markSafe()}>
         <Icon name="check" size={16} /> {t("imSafeShort", lang)}
       </button>
+      {(active.delivery === "failed" || active.delivery === "no_contact") && (
+        <a className="btn btn-danger btn-call112" href="tel:112">
+          📞 {t("call112", lang)}
+        </a>
+      )}
     </div>
   );
 }

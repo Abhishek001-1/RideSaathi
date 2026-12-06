@@ -298,3 +298,109 @@ def test_key_press_without_valid_twilio_signature_is_rejected(client, passenger,
     assert r.status_code == 403
     with SessionLocal() as db:
         assert db.get(SosDelivery, call_id).confirmed is False
+
+
+# --- Delivery status -----------------------------------------------------------------
+
+
+class FakeTexts:
+    """Stands in for Twilio messaging: each send is accepted, then reports the scripted statuses in turn."""
+
+    def __init__(self, monkeypatch, sms: list[str], whatsapp: list[str], *, accepted: bool = True):
+        self.reports = {"sms": list(sms), "whatsapp": list(whatsapp)}
+        self.sids: dict[str, str] = {}
+        settings = Settings(
+            twilio_account_sid="AC123", twilio_auth_token="tok", twilio_sms_from="+15550001111",
+            twilio_whatsapp_from="+14155238886", message_max_wait_seconds=60,
+        )
+        monkeypatch.setattr(sos_alerts, "get_settings", lambda: settings)
+
+        def sender(channel):
+            def send(to, body, s=None):
+                if not accepted:
+                    return "failed", ""
+                sid = f"SM{len(self.sids)}"
+                self.sids[sid] = channel
+                return "sent", sid
+            return send
+
+        monkeypatch.setattr(messaging, "send_sms_tracked", sender("sms"))
+        monkeypatch.setattr(messaging, "send_whatsapp_tracked", sender("whatsapp"))
+        # Each sid walks through its channel's statuses, then stays on the last one.
+        self.step: dict[str, int] = {}
+
+        def status(sid, s=None):
+            seq = self.reports[self.sids[sid]]
+            i = self.step.get(sid, 0)
+            self.step[sid] = min(i + 1, len(seq) - 1)
+            return seq[i]
+
+        monkeypatch.setattr(messaging, "message_status", status)
+
+
+def _event(sos_id: str) -> str:
+    with SessionLocal() as db:
+        return db.get(SosEvent, sos_id).delivery
+
+
+def test_message_delivery_is_followed_until_final(client, passenger, monkeypatch):
+    FakeTexts(monkeypatch, sms=["sent", "delivered"], whatsapp=["sent", "read"])
+    FakeTwilio(monkeypatch, {ASHA: ["no-answer", "no-answer"], RAVI: ["no-answer", "no-answer"]})
+    monkeypatch.setattr(sos_alerts, "get_settings", lambda: Settings(
+        twilio_account_sid="AC123", twilio_auth_token="tok", twilio_sms_from="+15550001111",
+        twilio_whatsapp_from="+14155238886", twilio_voice_from="+15550001111", call_max_wait_seconds=30,
+    ))
+    sos = client.post("/api/sos", json={"trigger": "long_press"}, headers=DEVICE).json()
+    texts = {(d.phone, d.channel): d.status for d in _deliveries(sos["id"]) if d.channel != "call"}
+    assert texts == {(ASHA, "sms"): "delivered", (ASHA, "whatsapp"): "read",
+                     (RAVI, "sms"): "delivered", (RAVI, "whatsapp"): "read"}
+    assert _event(sos["id"]) == "delivered"
+
+
+def test_alert_is_failed_when_nothing_reaches_anyone(client, passenger, monkeypatch):
+    FakeTexts(monkeypatch, sms=[], whatsapp=[], accepted=False)
+    fake = FakeTwilio(monkeypatch, {ASHA: ["failed", "failed"], RAVI: ["no-answer", "busy"]})
+    monkeypatch.setattr(sos_alerts, "get_settings", lambda: Settings(
+        twilio_account_sid="AC123", twilio_auth_token="tok", twilio_sms_from="+15550001111",
+        twilio_voice_from="+15550001111", call_max_wait_seconds=30,
+    ))
+    sos = client.post("/api/sos", json={"trigger": "long_press"}, headers=DEVICE).json()
+    assert len(fake.calls) == 4
+    assert _event(sos["id"]) == "failed"
+    # The phone can read it back.
+    assert client.get(f"/api/sos/{sos['id']}", headers=DEVICE).json()["delivery"] == "failed"
+
+
+def test_undelivered_texts_but_answered_call_is_not_failed(client, passenger, monkeypatch):
+    FakeTexts(monkeypatch, sms=["undelivered"], whatsapp=["failed"])
+    FakeTwilio(monkeypatch, {ASHA: ["completed"]})
+    monkeypatch.setattr(sos_alerts, "get_settings", lambda: Settings(
+        twilio_account_sid="AC123", twilio_auth_token="tok", twilio_sms_from="+15550001111",
+        twilio_whatsapp_from="+14155238886", twilio_voice_from="+15550001111", call_max_wait_seconds=30,
+    ))
+    sos = client.post("/api/sos", json={"trigger": "long_press"}, headers=DEVICE).json()
+    assert _event(sos["id"]) == "confirmed"  # answered, and no public address to report "press 1"
+
+
+def test_summary_rules():
+    def d(channel, status, confirmed=False, purpose="alert"):
+        return SosDelivery(channel=channel, status=status, confirmed=confirmed, purpose=purpose, phone=ASHA)
+
+    one = SosEvent(contacts=[{"phone": ASHA}])
+    assert sos_alerts.alert_summary(SosEvent(contacts=[]), []) == "no_contact"
+    assert sos_alerts.alert_summary(one, []) == "sending"
+    assert sos_alerts.alert_summary(one, [d("sms", "simulated"), d("whatsapp", "simulated"), d("call", "simulated")]) == "simulated"
+    assert sos_alerts.alert_summary(one, [d("sms", "sent"), d("whatsapp", "failed")]) == "sent"
+    # Texts failed but the first call is still ringing: not failed yet.
+    assert sos_alerts.alert_summary(one, [d("sms", "failed"), d("whatsapp", "failed"), d("call", "ringing")]) == "sent"
+    assert sos_alerts.alert_summary(one, [d("sms", "failed"), d("whatsapp", "undelivered"), d("call", "no-answer")]) == "failed"
+    assert sos_alerts.alert_summary(one, [d("sms", "delivered"), d("call", "no-answer")]) == "delivered"
+    assert sos_alerts.alert_summary(one, [d("sms", "failed"), d("call", "confirmed", confirmed=True)]) == "confirmed"
+    # "You're safe" messages don't count towards the alert.
+    assert sos_alerts.alert_summary(one, [d("sms", "delivered", purpose="safe")]) == "sending"
+
+
+def test_one_alert_is_private_to_its_device(client, passenger):
+    sos = client.post("/api/sos", json={"trigger": "test"}, headers=DEVICE).json()
+    assert client.get(f"/api/sos/{sos['id']}", headers=DEVICE).status_code == 200
+    assert client.get(f"/api/sos/{sos['id']}", headers={"X-Device-Id": "someone-else-123"}).status_code == 404

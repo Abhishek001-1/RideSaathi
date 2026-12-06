@@ -18,7 +18,7 @@ from app.services.translation.gemini_provider import GeminiProvider
 from app.services.translation.base import TranslationRequest, TranslationResult
 from app.services.translation.offline_provider import OfflineProvider
 
-KEY_NOT_SET_NOTICE = "Translation key not set. Quick phrases and the demo ride still work."
+KEY_NOT_SET_NOTICE = "Translation key not set. Quick phrases still work."
 
 
 class TranslationService:
