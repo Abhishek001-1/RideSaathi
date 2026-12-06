@@ -14,7 +14,7 @@ import { TopBar } from "../components/TopBar";
 import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { upgradeProfile, useApp } from "../state/AppContext";
-import { nativeName, safeWordStrong, t } from "../utils/languages";
+import { OTHER, nativeName, safeWordStrong, t } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
 type LangField = "passenger_lang" | "driver_lang";
@@ -162,13 +162,13 @@ export function Settings() {
         <Row
           icon="user"
           label={ui("yourLanguage")}
-          value={<span lang={draft.passenger_lang}>{nativeName(draft.passenger_lang)}</span>}
+          value={<span lang={draft.passenger_lang}>{nativeName(draft.passenger_lang, draft.passenger_lang_name)}</span>}
           onClick={() => setPicking("passenger_lang")}
         />
         <Row
           icon="globe"
           label={ui("driverLanguage")}
-          value={<span lang={draft.driver_lang}>{nativeName(draft.driver_lang)}</span>}
+          value={<span lang={draft.driver_lang}>{nativeName(draft.driver_lang, draft.driver_lang_name)}</span>}
           onClick={() => setPicking("driver_lang")}
         />
       </Section>
@@ -309,7 +309,13 @@ export function Settings() {
 
       {picking && (
         <Sheet title={ui(picking === "passenger_lang" ? "yourLanguage" : "driverLanguage")} onClose={() => setPicking(null)}>
-          <LanguageGrid value={draft[picking]} onChange={(c) => pickLanguage(picking, c)} />
+          <LanguageGrid
+            value={draft[picking]}
+            // "Other" keeps the sheet open so the language's name can be typed.
+            onChange={(c) => (c === OTHER ? set({ [picking]: c } as Partial<Profile>) : pickLanguage(picking, c))}
+            otherName={draft[`${picking}_name`] ?? ""}
+            onOtherName={(n) => set({ [`${picking}_name`]: n } as Partial<Profile>)}
+          />
         </Sheet>
       )}
     </main>

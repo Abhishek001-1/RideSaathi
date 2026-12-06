@@ -11,7 +11,7 @@ import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
-import { applyDocumentLanguage, localeOf, nativeName, safeWordStrong, t } from "../utils/languages";
+import { OTHER, applyDocumentLanguage, localeOf, nativeName, safeWordStrong, t } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5;
@@ -25,6 +25,8 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const [step, setStep] = useState<Step>(0);
   const [passenger, setPassenger] = useState<LangCode | null>(profile?.passenger_lang ?? null);
   const [driver, setDriver] = useState<LangCode | null>(profile?.driver_lang ?? null);
+  const [passengerLangName, setPassengerLangName] = useState(profile?.passenger_lang_name ?? "");
+  const [driverLangName, setDriverLangName] = useState(profile?.driver_lang_name ?? "");
   const [city, setCity] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
   const [name, setName] = useState(profile?.passenger_name ?? "");
@@ -74,8 +76,8 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const contactsValid = contactErrors(contacts, phone).every((e) => e === null);
   const savedContacts = cleanContacts(contacts);
   const canNext =
-    (step === 0 && passenger) ||
-    (step === 1 && driver && driver !== passenger) ||
+    (step === 0 && passenger && (passenger !== OTHER || passengerLangName.trim())) ||
+    (step === 1 && driver && driver !== passenger && (driver !== OTHER || driverLangName.trim())) ||
     (step === 2 && aboutValid) ||
     (step === 3 && safeWordStrong(safeWord) && contactsValid) ||
     step === 4 ||
@@ -86,6 +88,8 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
       ? {
           passenger_lang: passenger,
           driver_lang: driver,
+          passenger_lang_name: passenger === OTHER ? passengerLangName.trim() : "",
+          driver_lang_name: driver === OTHER ? driverLangName.trim() : "",
           output_mode: mode,
           safe_word: safeWord.trim(),
           safe_word_variants: variants,
@@ -146,7 +150,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
           </div>
           <h1>{ui("yourLanguage")}</h1>
           <p className="muted">{ui("yourLanguageHint")}</p>
-          <LanguageGrid value={passenger} onChange={setPassenger} />
+          <LanguageGrid value={passenger} onChange={setPassenger} otherName={passengerLangName} onOtherName={setPassengerLangName} />
         </section>
       )}
 
@@ -160,7 +164,13 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
                 ? ui("nearCity", { city, lang: nativeName(driver) })
                 : ui("pickDriverLang")}
           </p>
-          <LanguageGrid value={driver} onChange={setDriver} exclude={passenger ?? undefined} />
+          <LanguageGrid
+            value={driver}
+            onChange={setDriver}
+            exclude={passenger ?? undefined}
+            otherName={driverLangName}
+            onOtherName={setDriverLangName}
+          />
           {!locating && (
             <button type="button" className="link" onClick={() => void detect()}>
               📍 {ui("useMyLocation")}

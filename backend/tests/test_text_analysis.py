@@ -123,3 +123,25 @@ def test_every_language_has_every_phrase():
 
     for table in (*PHRASES.values(), *PHRASE_LABELS.values(), DESTINATION_TEMPLATE, AMOUNT_CONFIRM_TEMPLATE):
         assert set(table) == set(LANGUAGES)
+
+
+def test_shared_scripts_pick_the_right_language():
+    """Every phrasebook line is detected as its own language, even in a shared script."""
+    from app.data.phrasebook import PHRASES
+
+    for lang in ("as", "ne", "kok", "mai", "sa", "doi", "brx", "sd", "ks", "mni", "sat"):
+        assert ta.detect_language(PHRASES["stop_here"][lang])[0] == lang, lang
+    # The script's first language stays the default.
+    assert ta.detect_language("এখানে থামান")[0] == "bn"
+    assert ta.detect_language("یہیں روک دیجیے")[0] == "ur"
+    assert ta.shares_script("bn", "as") and ta.shares_script("ur", "sd") and ta.shares_script("hi", "doi")
+    assert not ta.shares_script("bn", "hi")
+
+
+def test_whisper_gets_only_language_hints_it_knows():
+    from app.services.stt import _whisper_hint
+
+    assert _whisper_hint("hi") == "hi"
+    assert _whisper_hint("kfy") == "hi"  # Kumaoni: recognised as its official fallback
+    assert _whisper_hint("kok") is None  # Konkani: Whisper detects the language itself
+    assert _whisper_hint("xx") == "en"

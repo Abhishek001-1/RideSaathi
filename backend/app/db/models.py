@@ -54,6 +54,9 @@ class Profile(Base):
     device_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     passenger_lang: Mapped[str] = mapped_column(String(8), default="hi")
     driver_lang: Mapped[str] = mapped_column(String(8), default="kn")
+    # Typed language names, used when the language is "xx" (not listed).
+    passenger_lang_name: Mapped[str] = mapped_column(String(40), default="")
+    driver_lang_name: Mapped[str] = mapped_column(String(40), default="")
     output_mode: Mapped[str] = mapped_column(String(8), default="text")
     safe_word: Mapped[str] = mapped_column(String(80), default="blue umbrella")
     # How speech recognition wrote the safe word when the passenger said it aloud
@@ -81,6 +84,9 @@ class Ride(Base):
     device_id: Mapped[str] = mapped_column(String(64), index=True)
     passenger_lang: Mapped[str] = mapped_column(String(8))
     driver_lang: Mapped[str] = mapped_column(String(8))
+    # Typed language names, used when the language is "xx" (not listed).
+    passenger_lang_name: Mapped[str] = mapped_column(String(40), default="")
+    driver_lang_name: Mapped[str] = mapped_column(String(40), default="")
     output_mode: Mapped[str] = mapped_column(String(8), default="text")
     destination_text: Mapped[str] = mapped_column(Text, default="")
     destination_translation: Mapped[str] = mapped_column(Text, default="")

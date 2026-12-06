@@ -1,4 +1,48 @@
-export type LangCode = "hi" | "en" | "kn" | "ta" | "te" | "bn" | "mr" | "gu" | "ml" | "pa" | "or" | "ur";
+export type LangCode =
+  | "hi"
+  | "en"
+  | "kn"
+  | "ta"
+  | "te"
+  | "bn"
+  | "mr"
+  | "gu"
+  | "ml"
+  | "pa"
+  | "or"
+  | "ur"
+  | "as"
+  | "ne"
+  | "kok"
+  | "mai"
+  | "sa"
+  | "sd"
+  | "ks"
+  | "doi"
+  | "brx"
+  | "mni"
+  | "sat"
+  | "bho"
+  | "raj"
+  | "bgc"
+  | "hne"
+  | "mag"
+  | "awa"
+  | "bns"
+  | "gbm"
+  | "kfy"
+  | "tcy"
+  | "kfa"
+  | "kha"
+  | "grt"
+  | "lus"
+  | "trp"
+  | "bhb"
+  | "gon"
+  | "hoc"
+  | "unr"
+  | "kru"
+  | "xx";
 export type Speaker = "passenger" | "driver";
 export type OutputMode = "voice" | "text";
 export type SosTrigger = "safe_word" | "long_press" | "test";
@@ -8,6 +52,10 @@ export interface Language {
   name: string;
   native: string;
   speech_locale: string;
+  /** First-draft text, not yet checked by a native speaker. */
+  beta?: boolean;
+  /** AI-only language: the official language used for screens, offline phrases and speech. */
+  fallback?: LangCode;
 }
 
 export interface AppStatus {
@@ -41,6 +89,9 @@ export interface Profile {
   device_id?: string;
   passenger_lang: LangCode;
   driver_lang: LangCode;
+  /** Typed language names, used when the language is "xx" (not listed). */
+  passenger_lang_name?: string;
+  driver_lang_name?: string;
   output_mode: OutputMode;
   safe_word: string;
   /** The passenger, so contacts know who an alert is about. */
@@ -77,6 +128,8 @@ export interface Ride {
   id: string;
   passenger_lang: LangCode;
   driver_lang: LangCode;
+  passenger_lang_name?: string;
+  driver_lang_name?: string;
   output_mode: OutputMode;
   destination_text: string;
   destination_translation: string;

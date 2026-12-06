@@ -39,7 +39,7 @@ def app_status(settings: AppSettings, translator: Translator) -> StatusOut:
 @router.get("/languages", response_model=list[LanguageOut])
 def languages() -> list[LanguageOut]:
     return [
-        LanguageOut(code=l.code, name=l.name, native=l.native, speech_locale=l.speech_locale)
+        LanguageOut(code=l.code, name=l.name, native=l.native, speech_locale=l.speech_locale, beta=l.beta)
         for l in LANGUAGES.values()
     ]
 

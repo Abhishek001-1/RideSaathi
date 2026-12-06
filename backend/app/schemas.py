@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from app.services.phone import normalize_phone
 
-LangCode = Literal["hi", "en", "kn", "ta", "te", "bn", "mr", "gu", "ml", "pa", "or", "ur"]
+LangCode = Literal["hi", "en", "kn", "ta", "te", "bn", "mr", "gu", "ml", "pa", "or", "ur", "as", "ne", "kok", "mai", "sa", "sd", "ks", "doi", "brx", "mni", "sat", "bho", "raj", "bgc", "hne", "mag", "awa", "bns", "gbm", "kfy", "tcy", "kfa", "kha", "grt", "lus", "trp", "bhb", "gon", "hoc", "unr", "kru", "xx"]
 Speaker = Literal["passenger", "driver"]
 OutputMode = Literal["voice", "text"]
 
@@ -27,6 +27,7 @@ class LanguageOut(BaseModel):
     name: str
     native: str
     speech_locale: str
+    beta: bool = False
 
 
 class StatusOut(BaseModel):
@@ -60,6 +61,9 @@ class TranslateIn(BaseModel):
     target_lang: LangCode
     context: Literal["destination", "conversation", "phrase"] = "conversation"
     speaker: Speaker = "passenger"
+    # Typed language names, used when a language is "xx" (not listed).
+    source_name: str = Field(default="", max_length=40)
+    target_name: str = Field(default="", max_length=40)
 
     @field_validator("text")
     @classmethod
@@ -111,6 +115,9 @@ class Contact(BaseModel):
 class ProfileIn(BaseModel):
     passenger_lang: LangCode
     driver_lang: LangCode
+    # Typed language names, used when the language is "xx" (not listed).
+    passenger_lang_name: str = Field(default="", max_length=40)
+    driver_lang_name: str = Field(default="", max_length=40)
     output_mode: OutputMode = "text"
     safe_word: str = Field(default="blue umbrella", min_length=2, max_length=80)
     passenger_name: str = Field(default="", max_length=80)
@@ -172,6 +179,9 @@ class ProfileOut(ProfileIn):
 class RideCreate(BaseModel):
     passenger_lang: LangCode
     driver_lang: LangCode
+    # Typed language names, used when the language is "xx" (not listed).
+    passenger_lang_name: str = Field(default="", max_length=40)
+    driver_lang_name: str = Field(default="", max_length=40)
     output_mode: OutputMode = "text"
     destination_text: str = Field(default="", max_length=1000)
     destination_translation: str = Field(default="", max_length=1000)
@@ -239,6 +249,8 @@ class RideOut(BaseModel):
     id: str
     passenger_lang: str
     driver_lang: str
+    passenger_lang_name: str = ""
+    driver_lang_name: str = ""
     output_mode: str
     destination_text: str
     destination_translation: str

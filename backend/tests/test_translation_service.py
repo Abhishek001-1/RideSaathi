@@ -166,3 +166,34 @@ def test_unclear_result_has_no_suggestions():
     result = _run(service, text="ಅದು... ಹೂಂ", source_lang="kn", target_lang="hi", speaker="driver",
                   suggest_replies=True)
     assert result.suggestions == []
+
+
+def _messages_text(call) -> str:
+    return json.dumps(call["messages"], ensure_ascii=False)
+
+
+def test_regional_language_goes_to_the_ai_first():
+    """A phrasebook sentence into Kumaoni is not answered with the Hindi fallback when the AI is on."""
+    service, fake = _service_with(
+        {"translation": "दाज्यू, यैं रोकि दियो।", "detected_language": "en", "confidence": 0.8,
+         "unclear": False, "landmarks": [], "amounts": []}
+    )
+    result = _run(service, text="Please stop here.", source_lang="en", target_lang="kfy")
+    assert result.provider == "claude"
+    assert "Kumaoni" in _messages_text(fake.calls[0])
+
+
+def test_regional_language_offline_uses_the_fallback_phrase():
+    service = TranslationService(Settings(anthropic_api_key="", gemini_api_key="", database_url="sqlite://"))
+    result = _run(service, text="Please stop here.", source_lang="en", target_lang="kfy")
+    assert result.provider == "offline"
+    assert result.translation == "भैया, यहीं रोक दीजिए।"  # Hindi, the closest official language
+
+
+def test_not_listed_language_uses_the_typed_name():
+    service, fake = _service_with(
+        {"translation": "…", "detected_language": "en", "confidence": 0.8,
+         "unclear": False, "landmarks": [], "amounts": []}
+    )
+    _run(service, text="Traffic is heavy today", source_lang="en", target_lang="xx", target_name="Lepcha")
+    assert "into Lepcha" in _messages_text(fake.calls[0])

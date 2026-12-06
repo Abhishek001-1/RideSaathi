@@ -20,6 +20,9 @@ class TranslationRequest:
     history: tuple[tuple[str, str], ...] = ()
     # Ask the model for replies the passenger could say back (driver sentences only).
     suggest_replies: bool = False
+    # Typed language names, used when a language is "xx" (not listed).
+    source_name: str = ""
+    target_name: str = ""
 
 
 @dataclass(frozen=True)

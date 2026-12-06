@@ -1,6 +1,8 @@
 """Translation orchestration: provider chain plus safety guards.
 
 Order: offline phrasebook (exact, instant) → Claude → Gemini (free-form) → "key not set".
+Into a regional (AI-only) language the AI goes first; the phrasebook then only offers
+the closest official language's text, as a fallback when offline.
 After translation, deterministic guards lower the confidence when numbers or
 landmarks were changed, so the UI shows an amber border instead of trusting a
 possibly wrong amount or place.
@@ -38,7 +40,8 @@ class TranslationService:
 
         detected, _ = ta.detect_language(request.text, hint=request.source_lang)
 
-        if request.source_lang == request.target_lang:
+        same_language = request.source_lang == request.target_lang and request.source_name == request.target_name
+        if same_language:
             result = TranslationResult(
                 translation=request.text,
                 source_lang=request.source_lang,
@@ -47,11 +50,14 @@ class TranslationService:
                 confidence=1.0,
             )
         else:
-            result = await self.offline.translate(request)
+            ai_only = LANGUAGES[request.target_lang].fallback is not None
+            result = None if ai_only else await self.offline.translate(request)
             if result is None:
                 result = await self.llm.translate(request) if self.llm.available else None
             if result is None and self.gemini.available:
                 result = await self.gemini.translate(request)
+            if result is None and ai_only:
+                result = await self.offline.translate(request)
             if result is None:
                 result = TranslationResult(
                     translation=None,

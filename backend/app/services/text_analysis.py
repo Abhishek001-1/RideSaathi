@@ -26,16 +26,34 @@ _DIGIT_ZEROS = (
     0x0CE6,  # Kannada
     0x0D66,  # Malayalam
     0x0660,  # Arabic-Indic
-    0x06F0,  # Extended Arabic-Indic (Urdu)
+    0x06F0,  # Extended Arabic-Indic (Urdu, Sindhi, Kashmiri)
+    0xABF0,  # Meetei Mayek
+    0x1C50,  # Ol Chiki
 )
 _DIGIT_MAP = {zero + i: str(i) for zero in _DIGIT_ZEROS for i in range(10)}
 
-# Hindi and Marathi share Devanagari. These everyday Marathi words are not Hindi,
-# so they tell the two apart when there is no other hint.
-_MARATHI_MARKERS = frozenset(
-    "आहे आहेत नाही नाहीं मला तुम्ही आम्ही इथे इथं तिथे थांबा थांबवा जायचे जायचंय जायचं "
-    "किती कुठे कुठं काय सांगा हळू पुढे डावीकडे उजवीकडे झाले झालं भाऊ".split()
-)
+# Several languages share a script. Words (and a few letters) only one of them uses
+# tell them apart when there is no other hint. The script's first language in
+# LANGUAGES (Hindi, Bengali, Urdu) is the default.
+_MARKER_WORDS: dict[str, frozenset[str]] = {
+    lang: frozenset(words.split())
+    for lang, words in {
+        "mr": "आहे आहेत नाही नाहीं मला तुम्ही आम्ही इथे इथं तिथे थांबा थांबवा जायचे जायचंय जायचं "
+        "किती कुठे कुठं काय सांगा हळू पुढे डावीकडे उजवीकडे झाले झालं भाऊ",
+        "ne": "छ छु छौ छन् छैन होइन कति मलाई तपाईं तपाईँ हामी यता उता रोक्नुहोस् जानुहोस् दाइ भयो",
+        "kok": "आसा आसात नाका हांव हांगा हांगाच खंय कितें कितलें कित्याक म्हाका वच रावय भावा",
+        "mai": "अछि छी अहाँ अहाँक कतय कतेक एतय एतहि ओतय जायब रोकू हमरा बाजू करू चलू",
+        "sa": "अस्ति अहम् भवान् भवती भवतः अत्र अत्रैव तत्र कुत्र किम् कियत् गच्छतु तिष्ठतु वदतु करोतु भ्रातः धन्यवादः",
+        "doi": "मिगी तुसें इत्थें उत्थें कुत्थें नेईं कैह् केह्",
+        "brx": "आं नों नोंथां नोंथांनि बेयाव बेयावनो आदा नंगौ नङा बुङो खुलुमबाय",
+        "as": "মই আপুনি আপোনাৰ ইয়াত ইয়াতে কিমান ৰখক",
+    }.items()
+}
+_MARKER_LETTERS: dict[str, str] = {
+    "as": "ৰৱ",  # Assamese ra and wa; Bengali has neither
+    "sd": "ڄڃٻڀٽٿڏڌڊڳڱڻڦڇڙڪٺ",  # Sindhi-only letters
+    "ks": "ٲٳۄێؠ",  # Kashmiri vowel letters
+}
 
 # Common romanised-Hindi words, used to tell Hinglish from English.
 _HINGLISH_MARKERS = frozenset(
@@ -83,17 +101,23 @@ def script_counts(text: str) -> dict[str, int]:
     return counts
 
 
-_DEVANAGARI = ("hi", "mr")
+# Each script's languages, in LANGUAGES order (the first is the default).
+_SCRIPT_GROUPS: dict[tuple[int, int], tuple[str, ...]] = {}
+for _lang in LANGUAGES.values():
+    if _lang.script_range:
+        _SCRIPT_GROUPS[_lang.script_range] = (*_SCRIPT_GROUPS.get(_lang.script_range, ()), _lang.code)
+_SCRIPT_KEY: dict[str, str] = {code: group[0] for group in _SCRIPT_GROUPS.values() for code in group}
+_GROUP_OF: dict[str, tuple[str, ...]] = {code: group for group in _SCRIPT_GROUPS.values() for code in group}
 
 
 def _script_key(lang: str) -> str:
-    """script_counts files all Devanagari letters under Hindi."""
-    return "hi" if lang in _DEVANAGARI else lang
+    """script_counts files a shared script's letters under its first language (e.g. Devanagari as Hindi)."""
+    return _SCRIPT_KEY.get(lang, lang)
 
 
 def shares_script(lang_a: str, lang_b: str) -> bool:
-    """Hindi and Marathi are both written in Devanagari, so the script can't tell them apart."""
-    return lang_a == lang_b or (lang_a in _DEVANAGARI and lang_b in _DEVANAGARI)
+    """Same script (e.g. Hindi and Marathi, both Devanagari): the letters can't tell them apart."""
+    return lang_a == lang_b or _script_key(lang_a) == _script_key(lang_b)
 
 
 # Overlap needs at least this many letters from each script, and the quieter
@@ -121,19 +145,30 @@ def split_overlap(text: str, lang_a: str, lang_b: str) -> tuple[str | None, str]
     return clearer, " ".join(kept).strip()
 
 
-def _hindi_or_marathi(text: str, hint: str | None) -> str:
-    words = normalize_for_match(text).split()
-    if any(w in _MARATHI_MARKERS for w in words):
-        return "mr"
-    return hint if hint in _DEVANAGARI else "hi"
+def _within_script(text: str, default: str, hint: str | None) -> str:
+    """Pick the language among those written in `default`'s script."""
+    group = _GROUP_OF.get(default, (default,))
+    if len(group) == 1:
+        return default
+    words = set(normalize_for_match(text).split())
+    scores = {
+        lang: sum(ch in _MARKER_LETTERS.get(lang, "") for ch in text) + 2 * len(words & _MARKER_WORDS.get(lang, frozenset()))
+        for lang in group
+    }
+    best = max(scores.values())
+    if best > 0:
+        top = [lang for lang in group if scores[lang] == best]
+        return hint if hint in top else top[0]
+    return hint if hint in group else default
 
 
 def detect_language(text: str, hint: str | None = None) -> tuple[str | None, float]:
     """Return (language code, confidence) for a sentence.
 
     Code-mixed sentences are attributed to the dominant Indic script, because
-    English place names and numbers are expected inside any language. Devanagari is
-    Hindi unless Marathi words appear or the hint says Marathi.
+    English place names and numbers are expected inside any language. A shared script
+    (Devanagari, Bengali, Perso-Arabic) is narrowed down by marker words and letters,
+    then by the hint, else its first language.
     """
     counts = script_counts(text)
     if not counts:
@@ -143,8 +178,7 @@ def detect_language(text: str, hint: str | None = None) -> tuple[str | None, flo
     if indic:
         code, n = max(indic.items(), key=lambda kv: kv[1])
         confidence = round(min(1.0, 0.6 + 0.4 * n / max(1, sum(indic.values()))), 2)
-        if code in _DEVANAGARI:
-            return _hindi_or_marathi(text, hint), confidence
+        return _within_script(text, code, hint), confidence
         return code, confidence
 
     # Latin only: English or romanised Hindi?

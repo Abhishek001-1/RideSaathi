@@ -1,6 +1,9 @@
 import type { LangCode, Language } from "../api/types";
 import { MORE_UI } from "./uiMore";
 
+/** Code of the "my language isn't listed" choice; its name is typed by the passenger. */
+export const OTHER: LangCode = "xx";
+
 /** Bundled copy so language buttons render even before the API answers. */
 export const LANGUAGES: Language[] = [
   { code: "hi", name: "Hindi", native: "हिन्दी", speech_locale: "hi-IN" },
@@ -15,21 +18,61 @@ export const LANGUAGES: Language[] = [
   { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", speech_locale: "pa-IN" },
   { code: "or", name: "Odia", native: "ଓଡ଼ିଆ", speech_locale: "or-IN" },
   { code: "ur", name: "Urdu", native: "اردو", speech_locale: "ur-IN" },
+  { code: "as", name: "Assamese", native: "অসমীয়া", speech_locale: "as-IN" },
+  { code: "ne", name: "Nepali", native: "नेपाली", speech_locale: "ne-NP" },
+  { code: "kok", name: "Konkani", native: "कोंकणी", speech_locale: "kok-IN" },
+  { code: "mai", name: "Maithili", native: "मैथिली", speech_locale: "mai-IN" },
+  { code: "sa", name: "Sanskrit", native: "संस्कृतम्", speech_locale: "sa-IN" },
+  { code: "sd", name: "Sindhi", native: "سنڌي", speech_locale: "sd-IN" },
+  { code: "ks", name: "Kashmiri", native: "کٲشُر", speech_locale: "ks-IN", beta: true },
+  { code: "doi", name: "Dogri", native: "डोगरी", speech_locale: "doi-IN", beta: true },
+  { code: "brx", name: "Bodo", native: "बड़ो", speech_locale: "brx-IN", beta: true },
+  { code: "mni", name: "Manipuri", native: "ꯃꯩꯇꯩꯂꯣꯟ", speech_locale: "mni-IN", beta: true },
+  { code: "sat", name: "Santali", native: "ᱥᱟᱱᱛᱟᱲᱤ", speech_locale: "sat-IN", beta: true },
+  // Regional languages: translated by the AI only (needs internet). Screens, offline phrases and
+  // speech recognition use the closest official language (`fallback`).
+  { code: "bho", name: "Bhojpuri", native: "भोजपुरी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "raj", name: "Rajasthani", native: "राजस्थानी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "bgc", name: "Haryanvi", native: "हरियाणवी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "hne", name: "Chhattisgarhi", native: "छत्तीसगढ़ी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "mag", name: "Magahi", native: "मगही", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "awa", name: "Awadhi", native: "अवधी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "bns", name: "Bundeli", native: "बुंदेली", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "gbm", name: "Garhwali", native: "गढ़वाली", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "kfy", name: "Kumaoni", native: "कुमाऊँनी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "tcy", name: "Tulu", native: "ತುಳು", speech_locale: "kn-IN", beta: true, fallback: "kn" },
+  { code: "kfa", name: "Kodava", native: "ಕೊಡವ", speech_locale: "kn-IN", beta: true, fallback: "kn" },
+  { code: "kha", name: "Khasi", native: "Khasi", speech_locale: "en-IN", beta: true, fallback: "en" },
+  { code: "grt", name: "Garo", native: "A·chik", speech_locale: "en-IN", beta: true, fallback: "en" },
+  { code: "lus", name: "Mizo", native: "Mizo ṭawng", speech_locale: "en-IN", beta: true, fallback: "en" },
+  { code: "trp", name: "Kokborok", native: "Kokborok", speech_locale: "bn-IN", beta: true, fallback: "bn" },
+  { code: "bhb", name: "Bhili", native: "भीली", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "gon", name: "Gondi", native: "गोंडी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "hoc", name: "Ho", native: "हो", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "unr", name: "Mundari", native: "मुंडारी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "kru", name: "Kurukh", native: "कुड़ुख़", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  // "Not listed": the passenger types the language's name.
+  { code: "xx", name: "Not listed", native: "Other", speech_locale: "en-IN", beta: true, fallback: "en" },
 ];
 
-/** Urdu is written right to left. */
-export const isRtl = (code: LangCode | null | undefined): boolean => code === "ur";
+/** The language screens and scripts follow: the language itself, or its official fallback. */
+export const uiLang = (code: LangCode): LangCode => langByCode(code).fallback ?? code;
+
+/** Urdu, Sindhi and Kashmiri are written right to left. */
+export const isRtl = (code: LangCode | null | undefined): boolean => code === "ur" || code === "sd" || code === "ks";
 
 /** Set the page's language and direction to the passenger's, so Urdu screens read right to left. */
 export function applyDocumentLanguage(code: LangCode | null | undefined): void {
   const root = document.documentElement;
-  root.lang = code ?? "en";
+  root.lang = !code || code === OTHER ? "en" : code;
   root.dir = isRtl(code) ? "rtl" : "ltr";
 }
 
 export const langByCode = (code: LangCode): Language => LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[1];
 export const localeOf = (code: LangCode): string => langByCode(code).speech_locale;
-export const nativeName = (code: LangCode): string => langByCode(code).native;
+/** A language's own name; for "not listed", the name the passenger typed. */
+export const nativeName = (code: LangCode, typedName?: string): string =>
+  code === OTHER && typedName?.trim() ? typedName.trim() : langByCode(code).native;
 
 /** Lowercase, strip punctuation: used for the on-device safe-word check. */
 export function normalize(text: string): string {
@@ -791,7 +834,8 @@ const UI = {
 
 export type UIKey = keyof typeof UI;
 
-export function t(key: UIKey, lang: LangCode, vars?: Record<string, string>): string {
+export function t(key: UIKey, code: LangCode, vars?: Record<string, string>): string {
+  const lang = uiLang(code);
   const entry: Partial<Record<LangCode, string>> = UI[key];
   let s = entry[lang] ?? MORE_UI[lang]?.[key] ?? entry.en ?? String(key);
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(v);
@@ -810,6 +854,17 @@ const SCRIPT_RANGES: Partial<Record<LangCode, [number, number]>> = {
   pa: [0x0a00, 0x0a7f],
   or: [0x0b00, 0x0b7f],
   ur: [0x0600, 0x06ff],
+  as: [0x0980, 0x09ff], // Bengali script
+  ne: [0x0900, 0x097f], // Devanagari
+  kok: [0x0900, 0x097f],
+  mai: [0x0900, 0x097f],
+  sa: [0x0900, 0x097f],
+  doi: [0x0900, 0x097f],
+  brx: [0x0900, 0x097f],
+  sd: [0x0600, 0x06ff], // Perso-Arabic
+  ks: [0x0600, 0x06ff],
+  mni: [0xabc0, 0xabff], // Meetei Mayek
+  sat: [0x1c50, 0x1c7f], // Ol Chiki
 };
 
 /**
@@ -817,7 +872,8 @@ const SCRIPT_RANGES: Partial<Record<LangCode, [number, number]>> = {
  * the other person spoke: a transcript in the wrong script was recognised in the wrong
  * language and must not be translated as if it made sense.
  */
-export function textInLanguage(text: string, lang: LangCode): boolean {
+export function textInLanguage(text: string, code: LangCode): boolean {
+  const lang = uiLang(code); // Regional languages are written like their official fallback.
   let latin = 0;
   let target = 0;
   let otherIndic = 0;

@@ -120,6 +120,13 @@ def _history(ride: Ride) -> tuple[tuple[str, str], ...]:
     return tuple((m.speaker, m.original_text) for m in recent)
 
 
+def _names_for(ride: Ride, speaker: str) -> dict[str, str]:
+    """Typed names of "not listed" languages, as source/target for this speaker."""
+    p, d = ride.passenger_lang_name or "", ride.driver_lang_name or ""
+    src, tgt = (p, d) if speaker == "passenger" else (d, p)
+    return {"source_name": src, "target_name": tgt}
+
+
 def _languages_for(ride: Ride, speaker: str) -> tuple[str, str]:
     if speaker == "passenger":
         return ride.passenger_lang, ride.driver_lang
@@ -130,13 +137,13 @@ def _resolve_speaker(ride: Ride, claimed: str, text: str) -> str:
     """Identify the speaker by detected language when the script is unambiguous."""
     if ta.shares_script(ride.passenger_lang, ride.driver_lang):
         return claimed  # Same script (e.g. Hindi and Marathi): the text can't tell who spoke.
-    devanagari = next((l for l in (ride.passenger_lang, ride.driver_lang) if ta.shares_script(l, "hi")), None)
-    detected, confidence = ta.detect_language(text, hint=devanagari)
-    if confidence < 0.7 or detected is None:
+    detected, confidence = ta.detect_language(text)
+    if confidence < 0.7 or detected is None or detected == "en":
         return claimed
-    if detected == ride.driver_lang and detected != "en":
+    # Compare scripts, not codes: Marathi words may be read as Hindi, but both are Devanagari.
+    if ta.shares_script(detected, ride.driver_lang):
         return "driver"
-    if detected == ride.passenger_lang and detected != "en":
+    if ta.shares_script(detected, ride.passenger_lang):
         return "passenger"
     return claimed
 
@@ -237,6 +244,7 @@ async def post_message(
                 speaker=speaker,  # type: ignore[arg-type]
                 history=_history(ride),
                 suggest_replies=speaker == "driver",
+                **_names_for(ride, speaker),
             )
         )
         proposed = tr.suggestions
@@ -314,6 +322,7 @@ async def retranslate(
             target_lang=target_lang,
             speaker=speaker,  # type: ignore[arg-type]
             suggest_replies=speaker == "driver",
+            **_names_for(ride, speaker),
         )
     )
     message.speaker = speaker

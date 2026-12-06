@@ -8,7 +8,7 @@ import logging
 import anthropic
 
 from app.core.config import Settings
-from app.data.languages import LANGUAGES
+from app.data.languages import LANGUAGES, OTHER
 from app.services.translation.base import ReplySuggestion, TranslationRequest, TranslationResult
 
 logger = logging.getLogger(__name__)
@@ -20,12 +20,12 @@ A passenger and a driver who do not share a language are talking. You translate 
 Rules:
 - Translate the meaning naturally, as a local person would say it in the target language and script.
 - Keep it short: under 12 words where possible. Be polite.
-- When the passenger speaks to the driver, address the driver with the local polite form of address for the target language (for example "anna" in Kannada or Tamil, "bhaiya" in Hindi, "dada" in Bengali or Marathi, "chetta" in Malayalam, "bhai" in Gujarati, Odia or Urdu, "paaji" in Punjabi), written in the target script.
+- When the passenger speaks to the driver, address the driver with the local polite form of address for the target language (for example "anna" in Kannada or Tamil, "bhaiya" in Hindi, "dada" in Bengali or Marathi, "chetta" in Malayalam, "bhai" in Gujarati, Odia or Urdu, "paaji" in Punjabi, "dai" in Nepali, "bhava" in Konkani, "ada" in Sindhi or Bodo, "ibungo" in Manipuri), written in the target script.
 - Keep place names, landmarks, road names, shop names, numbers and money amounts exactly as spoken. Never replace a landmark with a different place. Write amounts with digits and the ₹ sign (for example ₹250).
 - Speech is often code-mixed (Hindi + English, Kannada + English, ...). Treat a code-mixed sentence as the speaker's main language.
 - If the sentence is garbled, cut off, or you cannot tell what was meant, do not guess: set "unclear" to true and leave "translation" empty.
 - "confidence" is your honest estimate from 0 to 1 that the translation is correct and complete.
-- "detected_language" is the ISO 639-1 code of the language actually spoken (one of: hi, en, kn, ta, te, bn, mr, gu, ml, pa, or, ur).
+- "detected_language" is the ISO 639 code of the language actually spoken (one of: hi, en, kn, ta, te, bn, mr, gu, ml, pa, or, ur, as, ne, kok, mai, sa, sd, ks, doi, brx, mni, sat, bho, raj, bgc, hne, mag, awa, bns, gbm, kfy, tcy, kfa, kha, grt, lus, trp, bhb, gon, hoc, unr, kru, or xx for any other language).
 - List every landmark you kept in "landmarks" and every money amount (as a number of rupees) in "amounts".
 - "suggested_replies": only when the request asks for replies, give up to 3 short replies the passenger would most likely say back to the driver, most likely first, and different from each other (for example agree, decline, or ask something useful). Each has "passenger_text" in the passenger's language and script, and "driver_text", the same reply translated for the driver following the rules above (polite form of address, places and amounts exactly as in "passenger_text"). Otherwise, or when "unclear" is true, return an empty list.
 Return only the JSON object."""
@@ -34,7 +34,7 @@ OUTPUT_SCHEMA = {
     "type": "object",
     "properties": {
         "translation": {"type": "string"},
-        "detected_language": {"type": "string", "enum": ["hi", "en", "kn", "ta", "te", "bn", "mr", "gu", "ml", "pa", "or", "ur"]},
+        "detected_language": {"type": "string", "enum": ["hi", "en", "kn", "ta", "te", "bn", "mr", "gu", "ml", "pa", "or", "ur", "as", "ne", "kok", "mai", "sa", "sd", "ks", "doi", "brx", "mni", "sat", "bho", "raj", "bgc", "hne", "mag", "awa", "bns", "gbm", "kfy", "tcy", "kfa", "kha", "grt", "lus", "trp", "bhb", "gon", "hoc", "unr", "kru", "xx"]},
         "confidence": {"type": "number"},
         "unclear": {"type": "boolean"},
         "landmarks": {"type": "array", "items": {"type": "string"}},
@@ -67,9 +67,19 @@ OUTPUT_SCHEMA = {
 }
 
 
+def _language(code: str, typed_name: str) -> tuple[str, str]:
+    """(name, script) for the prompt. A "not listed" language uses the name the passenger typed."""
+    lang = LANGUAGES[code]
+    if code == OTHER:
+        return (typed_name or "the speaker's own language"), "the script its speakers normally use"
+    if lang.fallback:  # Regional language: say which script, since the model may not know.
+        return lang.name, f"{lang.native}, in the script its speakers normally use"
+    return lang.name, f"{lang.native} script"
+
+
 def _build_user_message(request: TranslationRequest) -> str:
-    src = LANGUAGES[request.source_lang]
-    tgt = LANGUAGES[request.target_lang]
+    src_name, _ = _language(request.source_lang, request.source_name)
+    tgt_name, tgt_script = _language(request.target_lang, request.target_name)
     listener = "driver" if request.speaker == "passenger" else "passenger"
     lines = []
     if request.history:
@@ -86,11 +96,11 @@ def _build_user_message(request: TranslationRequest) -> str:
     }[request.context]
     lines += [
         purpose,
-        f"Speaker: {request.speaker} (expected language: {src.name}).",
-        f"Translate for the {listener} into {tgt.name} ({tgt.native} script).",
+        f"Speaker: {request.speaker} (expected language: {src_name}).",
+        f"Translate for the {listener} into {tgt_name} ({tgt_script}).",
         (
-            f"Also suggest replies the passenger could say back: passenger_text in {tgt.name}, "
-            f"driver_text in {src.name}."
+            f"Also suggest replies the passenger could say back: passenger_text in {tgt_name}, "
+            f"driver_text in {src_name}."
             if request.suggest_replies
             else "Do not suggest replies: return an empty suggested_replies list."
         ),

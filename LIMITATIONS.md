@@ -37,7 +37,6 @@ someone confirms. "I'm safe" texts every contact and the map stops showing the l
 | **"Press 1" works only on the hosted app** | Twilio has to reach the server over the internet to report the key press. Locally it can't, so an answered call counts as confirmed (even if voicemail answered) | Running on Render, or setting `PUBLIC_BASE_URL` to a public https address |
 | The call shows the **passenger's own number only if it is a Verified Caller ID** in the Twilio account; otherwise the Twilio number | Twilio only lets an account show numbers it has verified. Indian networks may still replace an international caller ID | Adding the passenger's number in Console → Phone Numbers → Verified Caller IDs |
 | **Call voices for Kannada, Tamil, Telugu and Bengali are untested** | They use Twilio's Google voices, which we haven't heard on a real call yet. Every call also plays the alert in English | A test call per language |
-| **Alert calls for Marathi, Gujarati, Malayalam, Punjabi, Odia and Urdu speakers are in English only** | A Twilio voice name that doesn't exist makes the whole call fail, so we use only voices we've already set up. SMS and WhatsApp alerts are unaffected | Checking Twilio's voice list and adding a call script per language |
 | On a **trial account**, every call first plays a Twilio trial message and asks the contact to press a key before our alert plays | Twilio trial rule | Upgrade |
 | An SMS may stay at **"sent" instead of "delivered"** in the SOS log | Some Indian networks don't return delivery receipts, and RideSaathi follows each message for 2 minutes only. WhatsApp reports "delivered" and "read" reliably | Twilio status callbacks on the hosted app, kept for longer |
 
@@ -90,11 +89,27 @@ Settings → App status shows "SMS key not set" for as long as SMS is still simu
 
 ## Languages added later
 
-Marathi, Gujarati, Malayalam, Punjabi, Odia and Urdu were added after the first six.
+Marathi, Gujarati, Malayalam, Punjabi, Odia and Urdu were added after the first six, then the rest of India's 22
+scheduled languages: Assamese, Nepali, Konkani, Maithili, Sanskrit, Sindhi, Kashmiri, Dogri, Bodo, Manipuri and Santali.
 
 | Limitation | Why | Lifted by |
 |---|---|---|
 | **Their phrasebook and screen text were machine-written** and have not yet been checked by native speakers | Added quickly before the finale | A native speaker reviewing at least the safety and driver-facing phrases |
-| **Speech support varies by phone.** Some Android phones have no Odia or Punjabi voice, and some browsers can't recognise Odia speech | Depends on the voices and speech packs installed on the phone | The app already warns about a missing voice and falls back to showing the screen and typing |
-| **A Hindi speaker riding with a Marathi-speaking driver** is told apart by voice and turn order only | Both languages use Devanagari, so the script can't tell who spoke | Voice ID (already on when set up) |
+| **Kashmiri, Dogri, Bodo, Manipuri and Santali are Beta.** Their driver phrases are a rough first draft and may be wrong | Little written material in these languages to draw on | A native speaker rewriting the phrasebook entries for each |
+| **Bodo, Manipuri and Santali screens are in English** (their driver phrases are translated) | Better English than guessed text | Screen text written by a native speaker (`frontend/src/utils/ui/`) |
+| **Most phones can't speak or hear the newer languages.** Assamese, Konkani, Maithili, Sanskrit, Sindhi, Kashmiri, Dogri, Bodo, Manipuri and Santali usually have no voice or speech recognition; Odia and Punjabi vary by phone | Depends on the voices and speech packs on the phone and browser | The app already warns about a missing voice and falls back to showing the screen and typing |
+| **Alert calls for these languages are in English only** | A Twilio voice name that doesn't exist makes the whole call fail | Checking Twilio's voice list and adding a call script per language |
+| **Languages sharing a script are told apart by marker words**, so a short sentence with none (e.g. Maithili "नहि भैया।") counts as the ride's language for that script | Devanagari is shared by 8 languages, Bengali script by 2, Perso-Arabic by 3 | Voice ID, which already decides who spoke |
 
+## Regional languages and "Other"
+
+Bhojpuri, Rajasthani, Haryanvi, Chhattisgarhi, Magahi, Awadhi, Bundeli, Garhwali, Kumaoni, Tulu, Kodava, Khasi, Garo,
+Mizo, Kokborok, Bhili, Gondi, Ho, Mundari and Kurukh, plus any language typed under **Other**.
+
+| Limitation | Why | Lifted by |
+|---|---|---|
+| **They need internet and an AI key.** Offline, or with no key, the driver gets the closest official language's phrase instead (Kumaoni → Hindi) | No hand-written phrasebook for them | Native speakers writing phrasebook entries |
+| **Screens are in the closest official language**, not the regional one | Little reliable written material for 180 screen texts per language | Screen text written by native speakers |
+| **Speech is recognised and spoken as the official fallback** (a Kumaoni speaker is heard by the Hindi recogniser and read by a Hindi voice) | No phone or browser offers these languages | Using a speech model trained on them |
+| **Translation quality varies a lot.** The AI knows Bhojpuri or Tulu far better than Ho or Kurukh, and a typed "Other" language may be one it barely knows | Little training material for many of them | Checking with speakers; marking weak ones in the app |
+| **Only Shillong (Khasi), Tura (Garo) and Aizawl (Mizo) pick a regional language from GPS.** Elsewhere the official language is kept | Drivers there usually also speak the official language, which works offline | A per-city choice backed by local knowledge |

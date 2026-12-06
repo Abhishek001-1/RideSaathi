@@ -73,6 +73,8 @@ export function Home() {
           text,
           source_lang: p.passenger_lang,
           target_lang: p.driver_lang,
+          source_name: p.passenger_lang_name,
+          target_name: p.driver_lang_name,
           context: "destination",
         });
         setPending({ said: text, result, error: result.unclear ? t("couldntHear", p.passenger_lang) : null });
@@ -134,6 +136,8 @@ export function Home() {
       const ride = await api.createRide({
         passenger_lang: p.passenger_lang,
         driver_lang: p.driver_lang,
+        passenger_lang_name: p.passenger_lang_name,
+        driver_lang_name: p.driver_lang_name,
         output_mode: p.output_mode,
         destination_text: pending.said,
         destination_translation: translation,
@@ -168,6 +172,8 @@ export function Home() {
       const ride = await api.createRide({
         passenger_lang: p.passenger_lang,
         driver_lang: p.driver_lang,
+        passenger_lang_name: p.passenger_lang_name,
+        driver_lang_name: p.driver_lang_name,
         output_mode: p.output_mode,
       });
       navigate(`/ride/${ride.id}`);
@@ -230,10 +236,10 @@ export function Home() {
         onClick={() => setPickDriverLang(true)}
         aria-label={`${ui("driverLanguage")}: ${nativeName(p.driver_lang)}. Tap to change.`}
       >
-        <span lang={p.passenger_lang}>{nativeName(p.passenger_lang)}</span>
+        <span lang={p.passenger_lang}>{nativeName(p.passenger_lang, p.passenger_lang_name)}</span>
         <span aria-hidden="true">⇄</span>
         <span lang={p.driver_lang} className="pair-driver">
-          {nativeName(p.driver_lang)}
+          {nativeName(p.driver_lang, p.driver_lang_name)}
         </span>
         <span className="pair-edit">
           <Icon name="edit" size={16} />

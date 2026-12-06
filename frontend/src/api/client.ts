@@ -83,6 +83,8 @@ export const api = {
     target_lang: LangCode;
     context?: "destination" | "conversation" | "phrase";
     speaker?: "passenger" | "driver";
+    source_name?: string;
+    target_name?: string;
   }) => request<TranslateResult>("/translate", { method: "POST", body: json(body) }),
 
   stt: (audio: Blob, lang?: LangCode) => {

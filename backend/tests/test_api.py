@@ -322,3 +322,18 @@ def test_overlapping_speech_is_marked_and_offers_repeat(client, ride):
 
 def test_demo_ride_is_gone(client):
     assert client.get("/api/demo/script").status_code == 404
+
+
+def test_locale_picks_regional_language_where_no_official_one_fits(client):
+    r = client.get("/api/locale", params={"lat": 25.57, "lng": 91.88}).json()
+    assert r["city"] == "Shillong" and r["driver_lang"] == "kha"
+
+
+def test_ride_keeps_typed_language_name(client, profile):
+    r = client.post(
+        "/api/rides",
+        json={"passenger_lang": "xx", "passenger_lang_name": "Lepcha", "driver_lang": "hi"},
+        headers=DEVICE,
+    )
+    assert r.status_code == 201, r.text
+    assert r.json()["passenger_lang_name"] == "Lepcha"

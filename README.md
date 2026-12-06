@@ -89,7 +89,7 @@ Copy `.env.example` to `.env` and set:
 ```
 backend/app/
   core/            config (env, safe defaults), logging, error mapping
-  data/            languages & cities, phrasebook (12 languages), mock route
+  data/            languages & cities, phrasebook (23 languages), mock route
   services/
     translation/   provider chain: offline phrasebook → Claude, plus safety guards
     text_analysis  script detection, Hinglish, amounts, safe word, stop requests
@@ -105,9 +105,17 @@ frontend/src/
   pages/           Onboarding, Home, Ride, Settings, Summary, History, SosLog
 ```
 
-Languages: **Hindi, English, Kannada, Tamil, Telugu, Bengali, Marathi, Gujarati, Malayalam, Punjabi, Odia, Urdu**.
-Urdu screens read right to left. Hindi and Marathi share a script, so the app tells them apart by Marathi words and by
-which language the ride was set up with.
+Languages: English and all 22 languages of India's Eighth Schedule: **Hindi, Bengali, Telugu, Marathi, Tamil, Urdu,
+Gujarati, Kannada, Malayalam, Odia, Punjabi, Assamese, Maithili, Santali, Kashmiri, Nepali, Sindhi, Konkani, Dogri,
+Manipuri (Meetei Mayek), Bodo, Sanskrit**. Urdu, Sindhi and Kashmiri screens read right to left. Where languages share a
+script (Devanagari, Bengali, Perso-Arabic), the app tells them apart by marker words and letters and by which languages
+the ride was set up with. Kashmiri, Dogri, Bodo, Manipuri and Santali are marked **Beta**; Bodo, Manipuri and Santali
+screens are still in English.
+
+**Regional languages** (Beta, translated by the AI only, so they need internet): Bhojpuri, Rajasthani, Haryanvi,
+Chhattisgarhi, Magahi, Awadhi, Bundeli, Garhwali, Kumaoni, Tulu, Kodava, Khasi, Garo, Mizo, Kokborok, Bhili, Gondi, Ho,
+Mundari, Kurukh. Screens, offline phrases and speech recognition use the closest official language (Kumaoni → Hindi,
+Tulu → Kannada, Khasi → English). For any other language, choose **Other** and type its name.
 
 ### API
 
