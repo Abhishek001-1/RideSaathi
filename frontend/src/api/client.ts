@@ -74,8 +74,9 @@ export const api = {
   status: () => request<AppStatus>("/status"),
   languages: () => request<Language[]>("/languages"),
   locale: (lat: number, lng: number) => request<Locale>(`/locale?lat=${lat}&lng=${lng}`),
-  phrases: (passenger: LangCode, driver: LangCode) =>
-    request<QuickPhrase[]>(`/phrases?passenger=${passenger}&driver=${driver}`),
+  /** `screen`: the language the button labels are in (English screens), if not the passenger's. */
+  phrases: (passenger: LangCode, driver: LangCode, screen?: LangCode) =>
+    request<QuickPhrase[]>(`/phrases?passenger=${passenger}&driver=${driver}${screen ? `&screen=${screen}` : ""}`),
 
   translate: (body: {
     text: string;

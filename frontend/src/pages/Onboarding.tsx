@@ -11,7 +11,17 @@ import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
-import { OTHER, applyDocumentLanguage, localeOf, nativeName, safeWordStrong, t } from "../utils/languages";
+import {
+  ENGLISH_SCREENS_HINT,
+  ENGLISH_SCREENS_LABEL,
+  OTHER,
+  applyDocumentLanguage,
+  localeOf,
+  nativeName,
+  safeWordStrong,
+  setEnglishScreens,
+  t,
+} from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5;
@@ -37,15 +47,25 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const [variants, setVariants] = useState<string[]>(profile?.safe_word_variants ?? []);
   const [mode, setMode] = useState<OutputMode>(profile?.output_mode ?? "text");
   const [speakToDriver, setSpeakToDriver] = useState(profile?.speak_to_driver ?? false);
+  const [englishScreens, setEnglishScreensChoice] = useState(profile?.english_screens ?? false);
+  const wantsEnglish = englishScreens && passenger !== "en";
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
   const autoDetected = useRef(false);
 
-  // Show the language just picked (e.g. Urdu, right to left) before the profile is saved.
-  useEffect(() => applyDocumentLanguage(passenger ?? profile?.passenger_lang), [passenger, profile?.passenger_lang]);
+  // Screens follow the choice right away (child components read it through t()).
+  setEnglishScreens(wantsEnglish);
+  const savedEnglish = profile?.english_screens ?? false;
+  useEffect(() => () => setEnglishScreens(savedEnglish), [savedEnglish]);
 
-  // Screens after the first are shown in the passenger's language.
-  const uiLang: LangCode = passenger ?? "en";
+  // Show the language just picked (e.g. Urdu, right to left) before the profile is saved.
+  useEffect(
+    () => applyDocumentLanguage(passenger ?? profile?.passenger_lang),
+    [passenger, profile?.passenger_lang, wantsEnglish],
+  );
+
+  // Screens after the first are shown in the passenger's language, or English if they asked for it.
+  const uiLang: LangCode = !passenger || wantsEnglish ? "en" : passenger;
   const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, uiLang, vars);
 
   /** Read GPS and pre-select the driver's language from the nearest city. */
@@ -94,6 +114,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
           safe_word: safeWord.trim(),
           safe_word_variants: variants,
           speak_to_driver: speakToDriver,
+          english_screens: wantsEnglish,
           passenger_name: name.trim(),
           passenger_phone: ownPhone ?? "",
           contacts: savedContacts,
@@ -151,6 +172,15 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
           <h1>{ui("yourLanguage")}</h1>
           <p className="muted">{ui("yourLanguageHint")}</p>
           <LanguageGrid value={passenger} onChange={setPassenger} otherName={passengerLangName} onOtherName={setPassengerLangName} />
+          {passenger && passenger !== "en" && (
+            <label className="check english-screens">
+              <input type="checkbox" checked={englishScreens} onChange={(e) => setEnglishScreensChoice(e.target.checked)} />
+              <span>
+                {ENGLISH_SCREENS_LABEL}
+                <span className="muted small block">{ENGLISH_SCREENS_HINT}</span>
+              </span>
+            </label>
+          )}
         </section>
       )}
 

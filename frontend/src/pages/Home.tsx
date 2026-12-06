@@ -49,7 +49,8 @@ export function Home() {
   const passengerLocale = localeOf(p.passenger_lang);
   const driverLocale = localeOf(p.driver_lang);
   const offline = !online || !apiReachable;
-  const phraseKey = KEYS.phrases(p.passenger_lang, p.driver_lang);
+  const phraseScreen = p.english_screens ? "en" : undefined;
+  const phraseKey = KEYS.phrases(p.passenger_lang, p.driver_lang, phraseScreen);
   const [phrases, setPhrases] = useState<QuickPhrase[]>(() => storage.get<QuickPhrase[]>(phraseKey, []));
 
   // Cache quick phrases now, so they work offline even before the first ride.
@@ -57,13 +58,13 @@ export function Home() {
     setPhrases(storage.get<QuickPhrase[]>(phraseKey, []));
     if (offline) return;
     api
-      .phrases(p.passenger_lang, p.driver_lang)
+      .phrases(p.passenger_lang, p.driver_lang, phraseScreen)
       .then((fresh) => {
         setPhrases(fresh);
         storage.set(phraseKey, fresh);
       })
       .catch(() => undefined);
-  }, [offline, p.driver_lang, p.passenger_lang, phraseKey]);
+  }, [offline, p.driver_lang, p.passenger_lang, phraseScreen, phraseKey]);
 
   const translateDestination = useCallback(
     async (text: string) => {

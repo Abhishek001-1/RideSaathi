@@ -55,6 +55,13 @@ _ADDED_COLUMNS: dict[str, dict[str, str]] = {
         "passenger_phone": "VARCHAR(20) NOT NULL DEFAULT ''",
         "contacts": "JSON NOT NULL DEFAULT '[]'",
         "notified_contacts": "JSON NOT NULL DEFAULT '[]'",
+        "passenger_lang_name": "VARCHAR(40) NOT NULL DEFAULT ''",
+        "driver_lang_name": "VARCHAR(40) NOT NULL DEFAULT ''",
+        "english_screens": "BOOLEAN NOT NULL DEFAULT 0",
+    },
+    "rides": {
+        "passenger_lang_name": "VARCHAR(40) NOT NULL DEFAULT ''",
+        "driver_lang_name": "VARCHAR(40) NOT NULL DEFAULT ''",
     },
     "messages": {
         "suggestions": "JSON NOT NULL DEFAULT '[]'",

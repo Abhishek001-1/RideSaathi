@@ -337,3 +337,26 @@ def test_ride_keeps_typed_language_name(client, profile):
     )
     assert r.status_code == 201, r.text
     assert r.json()["passenger_lang_name"] == "Lepcha"
+
+
+def test_english_screens_keeps_spoken_language(client):
+    body = {
+        "passenger_lang": "hne",
+        "driver_lang": "kn",
+        "english_screens": True,
+        "contact_name": "Asha",
+        "contact_phone": "+91 98765 43210",
+    }
+    saved = client.put("/api/profile", json=body, headers=DEVICE).json()
+    assert saved["english_screens"] is True
+    assert saved["passenger_lang"] == "hne"
+
+
+def test_phrase_labels_follow_screen_language(client):
+    native = client.get("/api/phrases", params={"passenger": "hi", "driver": "kn"}).json()
+    english = client.get("/api/phrases", params={"passenger": "hi", "driver": "kn", "screen": "en"}).json()
+    assert english[0]["label"] != native[0]["label"]
+    assert english[0]["label"].isascii()
+    # What the driver hears and the passenger's own line are unchanged.
+    assert english[0]["text"] == native[0]["text"]
+    assert english[0]["passenger_text"] == native[0]["passenger_text"]

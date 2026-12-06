@@ -108,6 +108,8 @@ export interface Profile {
   safe_word_variants?: string[];
   /** In Text mode, still speak the passenger's own words to the driver. Default true. */
   speak_to_driver?: boolean;
+  /** Screens in English while the passenger still speaks passenger_lang. */
+  english_screens?: boolean;
 }
 
 export interface TranslateResult {

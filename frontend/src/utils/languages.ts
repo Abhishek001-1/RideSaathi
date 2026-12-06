@@ -56,7 +56,23 @@ export const LANGUAGES: Language[] = [
 ];
 
 /** The language screens and scripts follow: the language itself, or its official fallback. */
-export const uiLang = (code: LangCode): LangCode => langByCode(code).fallback ?? code;
+export const uiLang = (code: LangCode): LangCode => (englishScreens ? "en" : (langByCode(code).fallback ?? code));
+
+/**
+ * "Show screens in English": the passenger still speaks (and is translated from) their own
+ * language, but every screen label reads in English. Set from the saved profile.
+ */
+let englishScreens = false;
+export const setEnglishScreens = (on: boolean): void => {
+  englishScreens = on;
+};
+export const usesEnglishScreens = (): boolean => englishScreens;
+/** The language the screens are written in, for a passenger language. */
+export const screenLang = (code: LangCode): LangCode => uiLang(code);
+
+/** Label for the English-screens option. Always in English: it is for people who read English. */
+export const ENGLISH_SCREENS_LABEL = "Show screens in English";
+export const ENGLISH_SCREENS_HINT = "I'll still speak my own language; only the app's text is in English.";
 
 /** Urdu, Sindhi and Kashmiri are written right to left. */
 export const isRtl = (code: LangCode | null | undefined): boolean => code === "ur" || code === "sd" || code === "ks";
@@ -64,8 +80,9 @@ export const isRtl = (code: LangCode | null | undefined): boolean => code === "u
 /** Set the page's language and direction to the passenger's, so Urdu screens read right to left. */
 export function applyDocumentLanguage(code: LangCode | null | undefined): void {
   const root = document.documentElement;
-  root.lang = !code || code === OTHER ? "en" : code;
-  root.dir = isRtl(code) ? "rtl" : "ltr";
+  const english = !code || code === OTHER || englishScreens;
+  root.lang = english ? "en" : code;
+  root.dir = !english && isRtl(code) ? "rtl" : "ltr";
 }
 
 export const langByCode = (code: LangCode): Language => LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[1];

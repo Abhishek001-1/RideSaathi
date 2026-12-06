@@ -27,7 +27,7 @@ export const storage = {
 export const KEYS = {
   deviceId: "rs.deviceId",
   profile: "rs.profile",
-  phrases: (p: string, d: string) => `rs.phrases.${p}.${d}`,
+  phrases: (p: string, d: string, s = "") => `rs.phrases.${p}.${d}${s ? `.${s}` : ""}`,
   /** The owner's voiceprint. Kept on this device only; never sent to the server. */
   voiceprint: "rs.voiceprint",
 } as const;

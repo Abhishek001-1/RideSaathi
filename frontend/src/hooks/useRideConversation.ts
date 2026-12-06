@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, NetworkError, api } from "../api/client";
 import type { LangCode, Message, MessageInput, MessageResult, QuickPhrase, RideDetail } from "../api/types";
+import { usesEnglishScreens } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
 
 /** Ride state plus actions. Quick phrases keep working offline from a local cache. */
@@ -24,10 +25,11 @@ export function useRideConversation(rideId: string) {
         setRide(r);
         setMessages(r.messages);
         setEnded(r.status === "ended");
-        const cacheKey = KEYS.phrases(r.passenger_lang, r.driver_lang);
+        const screen = usesEnglishScreens() ? "en" : undefined;
+        const cacheKey = KEYS.phrases(r.passenger_lang, r.driver_lang, screen);
         setPhrases(storage.get<QuickPhrase[]>(cacheKey, []));
         try {
-          const fresh = await api.phrases(r.passenger_lang, r.driver_lang);
+          const fresh = await api.phrases(r.passenger_lang, r.driver_lang, screen);
           if (cancelled) return;
           setPhrases(fresh);
           storage.set(cacheKey, fresh);

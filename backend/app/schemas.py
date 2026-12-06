@@ -130,6 +130,8 @@ class ProfileIn(BaseModel):
     safe_word_variants: list[str] = Field(default_factory=list, max_length=6)
     # Text mode: speak the passenger's words to the driver too. Off by default (spec: nothing spoken automatically).
     speak_to_driver: bool = False
+    # Screens in English; speech and translation stay in passenger_lang.
+    english_screens: bool = False
 
     @field_validator("safe_word_variants")
     @classmethod

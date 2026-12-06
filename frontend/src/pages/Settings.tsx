@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import type { LangCode, Profile } from "../api/types";
@@ -14,7 +14,16 @@ import { TopBar } from "../components/TopBar";
 import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { upgradeProfile, useApp } from "../state/AppContext";
-import { OTHER, nativeName, safeWordStrong, t } from "../utils/languages";
+import {
+  ENGLISH_SCREENS_HINT,
+  ENGLISH_SCREENS_LABEL,
+  OTHER,
+  applyDocumentLanguage,
+  nativeName,
+  safeWordStrong,
+  setEnglishScreens,
+  t,
+} from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
 type LangField = "passenger_lang" | "driver_lang";
@@ -70,6 +79,7 @@ export function Settings() {
     ...saved,
     safe_word_variants: saved.safe_word_variants ?? [],
     speak_to_driver: saved.speak_to_driver ?? false,
+    english_screens: saved.english_screens ?? false,
   });
   const [draft, setDraft] = useState<Profile>(fromSaved);
   const [picking, setPicking] = useState<LangField | null>(null);
@@ -78,6 +88,18 @@ export function Settings() {
   const [confirmClear, setConfirmClear] = useState(false);
 
   const lang = draft.passenger_lang;
+  // Preview the screen language while editing; leaving without saving restores the saved one.
+  setEnglishScreens(draft.english_screens ?? false);
+  useEffect(() => applyDocumentLanguage(draft.passenger_lang), [draft.passenger_lang, draft.english_screens]);
+  const savedEnglish = saved.english_screens ?? false;
+  const savedLang = saved.passenger_lang;
+  useEffect(
+    () => () => {
+      setEnglishScreens(savedEnglish);
+      applyDocumentLanguage(savedLang);
+    },
+    [savedEnglish, savedLang],
+  );
   const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, lang, vars);
   const set = (patch: Partial<Profile>) => setDraft((d) => ({ ...d, ...patch }));
   // Only what the passenger edits; flags from the server don't make the draft "changed".
@@ -86,6 +108,7 @@ export function Settings() {
       ...p,
       safe_word_variants: p.safe_word_variants ?? [],
       speak_to_driver: p.speak_to_driver ?? false,
+      english_screens: p.english_screens ?? false,
       device_id: undefined,
       notified_contacts: undefined,
     });
@@ -171,6 +194,12 @@ export function Settings() {
           value={<span lang={draft.driver_lang}>{nativeName(draft.driver_lang, draft.driver_lang_name)}</span>}
           onClick={() => setPicking("driver_lang")}
         />
+        {draft.passenger_lang !== "en" && (
+          <Switch checked={draft.english_screens ?? false} onChange={(v) => set({ english_screens: v })}>
+            {ENGLISH_SCREENS_LABEL}
+            <span className="muted small block">{ENGLISH_SCREENS_HINT}</span>
+          </Switch>
+        )}
       </Section>
 
       <Section title={ui("outputSection")}>

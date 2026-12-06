@@ -341,11 +341,20 @@ input {
 input[aria-invalid="true"] {
   border-color: var(--danger);
 }
+/* Pinned to the bottom of the screen, so Next stays in reach above a long language list. */
 .footer-actions {
   margin-top: auto;
   display: flex;
   gap: 8px;
   justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-inline: -16px;
+  margin-bottom: -24px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
 }
 .footer-actions .btn-primary {
   flex: 1;
@@ -1173,6 +1182,20 @@ input[aria-invalid="true"] {
   gap: 10px;
   font-weight: 600;
   min-height: 44px;
+}
+label.check.english-screens {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.block {
+  display: block;
+  font-weight: 400;
 }
 .check input {
   width: 22px;

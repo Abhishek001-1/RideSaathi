@@ -55,11 +55,12 @@ def locale(lat: float = Query(ge=-90, le=90), lng: float = Query(ge=-180, le=180
 
 
 @router.get("/phrases", response_model=list[QuickPhraseOut])
-def quick_phrases(passenger: LangCode, driver: LangCode) -> list[QuickPhraseOut]:
+def quick_phrases(passenger: LangCode, driver: LangCode, screen: LangCode | None = None) -> list[QuickPhraseOut]:
+    """`screen` is the language the buttons are labelled in, when it differs from the passenger's."""
     return [
         QuickPhraseOut(
             key=key,
-            label=PHRASE_LABELS[key][passenger],
+            label=PHRASE_LABELS[key][screen or passenger],
             text=PHRASES[key][driver],
             passenger_text=PHRASES[key][passenger],
         )

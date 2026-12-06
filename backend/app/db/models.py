@@ -64,6 +64,8 @@ class Profile(Base):
     safe_word_variants: Mapped[list] = mapped_column(JSON, default=list)
     # In Text mode, still speak the passenger's own words to the driver.
     speak_to_driver: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Show screens in English while the passenger still speaks their own language.
+    english_screens: Mapped[bool] = mapped_column(Boolean, default=False)
     # The passenger, so contacts know which person an alert is about.
     passenger_name: Mapped[str] = mapped_column(String(80), default="")
     passenger_phone: Mapped[str] = mapped_column(String(20), default="")
