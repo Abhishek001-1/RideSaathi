@@ -303,7 +303,6 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     te: "గమ్యం చెప్పకుండా మాట్లాడటం ప్రారంభించండి",
     bn: "গন্তব্য ছাড়াই কথা শুরু করুন",
   },
-  showLastCard: { en: "Show last Driver Card", hi: "पिछला ड्राइवर कार्ड दिखाएँ", kn: "ಕೊನೆಯ ಚಾಲಕ ಕಾರ್ಡ್ ತೋರಿಸಿ", ta: "கடைசி ஓட்டுநர் அட்டையைக் காட்டு", te: "చివరి డ్రైవర్ కార్డ్ చూపించు", bn: "শেষ ড্রাইভার কার্ড দেখান" },
   offlinePhrases: {
     en: "Offline. Tap a phrase to show it and play it to the driver.",
     hi: "ऑफ़लाइन। ड्राइवर को दिखाने और सुनाने के लिए कोई वाक्य दबाएँ।",

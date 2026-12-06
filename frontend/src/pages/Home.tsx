@@ -145,7 +145,6 @@ export function Home() {
         lang: p.passenger_lang,
         translation,
       });
-      storage.set(KEYS.lastDriverCard, { text: translation, lang: p.driver_lang, subtitle: pending.said });
       const { hasVoice } = tts.speak(translation, driverLocale);
       if (!hasVoice) notify(ui("noVoiceToast", { lang: nativeName(p.driver_lang) }), "warn");
       setCard({ text: translation, rideId: ride.id, subtitle: pending.said });
@@ -186,7 +185,6 @@ export function Home() {
     }
   };
 
-  const lastCard = storage.get<{ text: string; lang: string; subtitle?: string } | null>(KEYS.lastDriverCard, null);
   const listening = stt.listening || recorder.recording;
   const micAvailable = stt.supported || (recorder.supported && status?.stt_enabled);
 
@@ -338,15 +336,6 @@ export function Home() {
         <button type="button" className="btn btn-outline" onClick={startWithoutDestination} disabled={offline}>
           <Icon name="message" size={18} /> {ui("startNoDest")}
         </button>
-        {lastCard && (
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => setCard({ text: lastCard.text, rideId: "", subtitle: lastCard.subtitle })}
-          >
-            {ui("showLastCard")}
-          </button>
-        )}
       </section>
 
       {pickDriverLang && (

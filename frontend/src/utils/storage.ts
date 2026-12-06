@@ -28,7 +28,10 @@ export const KEYS = {
   deviceId: "rs.deviceId",
   profile: "rs.profile",
   phrases: (p: string, d: string) => `rs.phrases.${p}.${d}`,
-  lastDriverCard: "rs.lastDriverCard",
   /** The owner's voiceprint. Kept on this device only; never sent to the server. */
   voiceprint: "rs.voiceprint",
 } as const;
+
+// Older versions saved the last destination card here; the feature is gone, so
+// don't leave the passenger's last destination lying on the phone.
+storage.remove("rs.lastDriverCard");
