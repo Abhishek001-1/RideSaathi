@@ -1185,13 +1185,28 @@ input[aria-invalid="true"] {
 }
 label.check.english-screens {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   font-weight: 600;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  padding: 10px 14px;
+  margin: 4px 0 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+label.check.english-screens:has(input:checked) {
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+}
+label.check.english-screens input {
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+label.check.english-screens .block {
+  margin-top: 2px;
+  line-height: 1.35;
 }
 .block {
   display: block;
