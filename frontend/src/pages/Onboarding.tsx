@@ -171,8 +171,8 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
           </div>
           <h1>{ui("yourLanguage")}</h1>
           <p className="muted">{ui("yourLanguageHint")}</p>
-          <LanguageGrid value={passenger} onChange={setPassenger} otherName={passengerLangName} onOtherName={setPassengerLangName} />
-          {passenger && passenger !== "en" && (
+          {/* Above the list, so people see it before they pick: speak your language, read English. */}
+          {passenger !== "en" && (
             <label className="check english-screens">
               <input type="checkbox" checked={englishScreens} onChange={(e) => setEnglishScreensChoice(e.target.checked)} />
               <span>
@@ -181,6 +181,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
               </span>
             </label>
           )}
+          <LanguageGrid value={passenger} onChange={setPassenger} otherName={passengerLangName} onOtherName={setPassengerLangName} />
         </section>
       )}
 
