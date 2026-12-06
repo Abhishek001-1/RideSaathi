@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import type { LangCode, OutputMode, Profile } from "../api/types";
+import { ContactsEditor, cleanContacts, contactErrors } from "../components/ContactsEditor";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
 import { OutputToggle } from "../components/OutputToggle";
@@ -11,11 +12,12 @@ import { getPosition } from "../hooks/useGeolocation";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
 import { localeOf, nativeName, t } from "../utils/languages";
+import { normalizePhone } from "../utils/phone";
 
-type Step = 0 | 1 | 2 | 3 | 4;
-const LAST: Step = 4;
+type Step = 0 | 1 | 2 | 3 | 4 | 5;
+const LAST: Step = 5;
 
-/** First launch: your language → driver language (from GPS) → trusted contact & safe word → output. */
+/** First launch: your language → driver language (from GPS) → about you → trusted contacts & safe word → voice → output. */
 export function Onboarding({ editing = false }: { editing?: boolean }) {
   const { profile, saveProfile, notify } = useApp();
   const navigate = useNavigate();
@@ -25,8 +27,10 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const [driver, setDriver] = useState<LangCode | null>(profile?.driver_lang ?? null);
   const [city, setCity] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
-  const [contactName, setContactName] = useState(profile?.contact_name ?? "");
-  const [contactPhone, setContactPhone] = useState(profile?.contact_phone ?? "");
+  const [name, setName] = useState(profile?.passenger_name ?? "");
+  const [phone, setPhone] = useState(profile?.passenger_phone ?? "");
+  // Start with one empty row so the first contact is easy to add.
+  const [contacts, setContacts] = useState(profile?.contacts?.length ? profile.contacts : [{ name: "", phone: "" }]);
   const [safeWord, setSafeWord] = useState(profile?.safe_word ?? "blue umbrella");
   const [variants, setVariants] = useState<string[]>(profile?.safe_word_variants ?? []);
   const [mode, setMode] = useState<OutputMode>(profile?.output_mode ?? "text");
@@ -62,13 +66,17 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     void detect();
   }, [step, driver, detect]);
 
-  const phoneValid = /^[0-9+\-\s()]{0,20}$/.test(contactPhone);
+  const ownPhone = normalizePhone(phone);
+  const aboutValid = name.trim().length > 0 && !!ownPhone;
+  const contactsValid = contactErrors(contacts, phone).every((e) => e === null);
+  const savedContacts = cleanContacts(contacts);
   const canNext =
     (step === 0 && passenger) ||
     (step === 1 && driver && driver !== passenger) ||
-    (step === 2 && safeWord.trim().length >= 2 && phoneValid) ||
-    step === 3 ||
-    step === 4;
+    (step === 2 && aboutValid) ||
+    (step === 3 && safeWord.trim().length >= 2 && contactsValid) ||
+    step === 4 ||
+    step === 5;
 
   const buildProfile = (): Profile | null =>
     passenger && driver
@@ -79,8 +87,11 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
           safe_word: safeWord.trim(),
           safe_word_variants: variants,
           speak_to_driver: speakToDriver,
-          contact_name: contactName.trim(),
-          contact_phone: contactPhone.trim(),
+          passenger_name: name.trim(),
+          passenger_phone: ownPhone ?? "",
+          contacts: savedContacts,
+          contact_name: savedContacts[0]?.name ?? "",
+          contact_phone: savedContacts[0]?.phone ?? "",
         }
       : null;
 
@@ -116,7 +127,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   return (
     <main className="page onboarding">
       <div className="steps" aria-label={`Step ${step + 1} of ${LAST + 1}`}>
-        {[0, 1, 2, 3, 4].map((i) => (
+        {Array.from({ length: LAST + 1 }, (_, i) => (
           <span key={i} className={i <= step ? "on" : ""} />
         ))}
       </div>
@@ -156,25 +167,36 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
         </section>
       )}
 
-      {step === 2 && passenger && driver && (
+      {step === 2 && (
+        <section className="form">
+          <h1>{ui("aboutYou")}</h1>
+          <p className="muted">{ui("aboutYouHint")}</p>
+          <label>
+            {ui("yourName")}
+            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" placeholder="e.g. Aniket" />
+          </label>
+          <label>
+            {ui("yourPhone")}
+            <input
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={20}
+              placeholder="+91 98765 43210"
+              aria-invalid={phone.trim() !== "" && !ownPhone}
+            />
+          </label>
+          {phone.trim() !== "" && !ownPhone && <span className="field-error">{ui("invalidPhone")}</span>}
+        </section>
+      )}
+
+      {step === 3 && passenger && driver && (
         <section className="form">
           <h1>{ui("safety")}</h1>
           <p className="muted">{ui("safetyHint")}</p>
-          <label>
-            {ui("contactName")}
-            <input value={contactName} onChange={(e) => setContactName(e.target.value)} maxLength={80} placeholder="e.g. Asha" />
-          </label>
-          <label>
-            {ui("phone")}
-            <input
-              value={contactPhone}
-              onChange={(e) => setContactPhone(e.target.value)}
-              inputMode="tel"
-              maxLength={20}
-              placeholder="+91 98xxxxxxxx"
-              aria-invalid={!phoneValid}
-            />
-          </label>
+          <h2 className="section-title">{ui("trustedContacts")}</h2>
+          <ContactsEditor contacts={contacts} onChange={setContacts} lang={uiLang} passengerPhone={phone} />
           <label>
             {ui("safeWord")}
             <input
@@ -194,9 +216,9 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
             variants={variants}
             onChange={setVariants}
           />
-          {!contactPhone && <Notice tone="warn">{ui("noContactWarn")}</Notice>}
+          {savedContacts.length === 0 && <Notice tone="warn">{ui("noContactWarn")}</Notice>}
           <div className="row-between">
-            <button type="button" className="btn btn-small" disabled={testing || !phoneValid} onClick={() => void sendTestAlert()}>
+            <button type="button" className="btn btn-small" disabled={testing || !contactsValid} onClick={() => void sendTestAlert()}>
               🛡 {ui("sendTestAlert")}
             </button>
             {editing && (
@@ -208,14 +230,14 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
         </section>
       )}
 
-      {step === 3 && passenger && (
+      {step === 4 && passenger && (
         <section className="form">
           <h1>{ui("yourVoice")}</h1>
           <VoiceEnroll lang={passenger} />
         </section>
       )}
 
-      {step === 4 && (
+      {step === 5 && (
         <section className="form">
           <h1>{ui("howTalk")}</h1>
           <OutputToggle value={mode} onChange={setMode} lang={uiLang} />

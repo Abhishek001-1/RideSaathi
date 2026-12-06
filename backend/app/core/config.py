@@ -55,6 +55,60 @@ class Settings(BaseSettings):
 
     max_text_length: int = 1000
 
+    # --- Safety messages (Twilio, optional) ----------------------------------
+    # Without these, SMS/WhatsApp are "simulated" (logged only), so the app
+    # still works for a demo.
+    twilio_account_sid: str = ""
+    twilio_auth_token: str = ""
+    # Twilio number that sends SMS, e.g. +15017122661.
+    twilio_sms_from: str = ""
+    # WhatsApp sender, e.g. +14155238886 (the Twilio sandbox number).
+    twilio_whatsapp_from: str = ""
+    # Number that places SOS calls. Defaults to TWILIO_SMS_FROM.
+    twilio_voice_from: str = ""
+    messaging_timeout_seconds: float = 10.0
+
+    # --- SOS calls and live-location links ------------------------------------
+    # Public https address of this app. Used for the live-location link in alerts
+    # and so Twilio can report "pressed 1". On Render it is filled in automatically
+    # (RENDER_EXTERNAL_URL). Without it, alerts carry a map pin instead of the live
+    # map, and an answered call counts as confirmed.
+    public_base_url: str = ""
+    render_external_url: str = ""
+    # How long a call rings before it counts as unanswered.
+    call_ring_seconds: int = 30
+    # Wait before calling the same contact again.
+    call_retry_delay_seconds: float = 60.0
+    call_poll_seconds: float = 3.0
+    # Give up waiting on one call after this long (rings + message + key press).
+    call_max_wait_seconds: float = 180.0
+
+    @property
+    def voice_from(self) -> str:
+        return (self.twilio_voice_from or self.twilio_sms_from).strip()
+
+    @property
+    def voice_enabled(self) -> bool:
+        return self.twilio_enabled and bool(self.voice_from)
+
+    @property
+    def callback_base_url(self) -> str:
+        """Where Twilio can reach this server, or "" when it can't (local runs)."""
+        url = (self.public_base_url or self.render_external_url).strip().rstrip("/")
+        return url if url.startswith("https://") else ""
+
+    @property
+    def twilio_enabled(self) -> bool:
+        return _key_set(self.twilio_account_sid) and _key_set(self.twilio_auth_token)
+
+    @property
+    def sms_enabled(self) -> bool:
+        return self.twilio_enabled and bool(self.twilio_sms_from.strip())
+
+    @property
+    def whatsapp_enabled(self) -> bool:
+        return self.twilio_enabled and bool(self.twilio_whatsapp_from.strip())
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

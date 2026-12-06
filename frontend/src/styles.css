@@ -1108,6 +1108,80 @@ input[aria-invalid="true"] {
   color: var(--ok);
   font-weight: 600;
 }
+/* --- About you / trusted contacts ------------------------------------------------ */
+.field-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  align-self: flex-start;
+}
+.status-badge.ok {
+  color: var(--ok);
+  border-color: currentColor;
+}
+.settings-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+}
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contacts > p {
+  margin: 0;
+}
+.contacts > .btn {
+  align-self: flex-start;
+}
+.contact-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contact-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.contact-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.contact-actions .icon-btn {
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+}
+
 .form label.check {
   flex-direction: row;
   align-items: center;
@@ -1485,6 +1559,20 @@ input[aria-invalid="true"] {
   align-items: center;
   gap: 6px;
 }
+.sos-contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sos-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--muted);
+}
 .pill-safe {
   align-self: flex-start;
   display: inline-flex;
@@ -1591,4 +1679,93 @@ input[aria-invalid="true"] {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+/* --- Live location page for trusted contacts (/track/…) ------------------------------ */
+.track {
+  gap: 12px;
+}
+.track-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.track-brand {
+  font-weight: 700;
+}
+.track-alert,
+.track-safe,
+.track-ended {
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.track-alert h1,
+.track-safe h1,
+.track-ended h1 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
+.track-alert p,
+.track-safe p,
+.track-ended p {
+  margin: 0;
+}
+.track-alert {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+}
+.track-safe {
+  background: var(--primary-soft);
+  border: 1px solid var(--ok);
+}
+.track-ended {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.track-map {
+  height: 55vh;
+  min-height: 280px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  /* Leaflet panes sit above the page's fixed elements otherwise. */
+  z-index: 0;
+  position: relative;
+}
+.track-dot span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c0392b;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.6);
+  animation: track-pulse 1.8s infinite;
+}
+@keyframes track-pulse {
+  70% {
+    box-shadow: 0 0 0 16px rgba(192, 57, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track-dot span {
+    animation: none;
+  }
+}
+.track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.track-stale {
+  color: var(--amber);
+  font-weight: 600;
+}
+.track-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }

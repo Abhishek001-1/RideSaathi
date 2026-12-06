@@ -5,7 +5,9 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from app.services.phone import normalize_phone
 
 LangCode = Literal["hi", "en", "kn", "ta", "te", "bn"]
 Speaker = Literal["passenger", "driver"]
@@ -85,13 +87,39 @@ class TranslateOut(BaseModel):
 # --- Profile -----------------------------------------------------------------
 
 
+MAX_CONTACTS = 3
+
+
+class Contact(BaseModel):
+    name: str = Field(default="", max_length=80)
+    phone: str = Field(min_length=1, max_length=20)
+
+    @field_validator("name")
+    @classmethod
+    def _strip_name(cls, v: str) -> str:
+        return v.strip()
+
+    @field_validator("phone")
+    @classmethod
+    def _normalize(cls, v: str) -> str:
+        phone = normalize_phone(v)
+        if not phone:
+            raise ValueError("Phone number is required")
+        return phone
+
+
 class ProfileIn(BaseModel):
     passenger_lang: LangCode
     driver_lang: LangCode
     output_mode: OutputMode = "text"
     safe_word: str = Field(default="blue umbrella", min_length=2, max_length=80)
+    passenger_name: str = Field(default="", max_length=80)
+    passenger_phone: str = Field(default="", max_length=20)
+    # Trusted contacts in priority order (first is called first).
+    contacts: list[Contact] = Field(default_factory=list, max_length=MAX_CONTACTS)
+    # The first contact. Older app versions send only these two fields.
     contact_name: str = Field(default="", max_length=80)
-    contact_phone: str = Field(default="", max_length=20, pattern=r"^[0-9+\-\s()]*$")
+    contact_phone: str = Field(default="", max_length=20, pattern=r"^[0-9+\-\s().]*$")
     safe_word_variants: list[str] = Field(default_factory=list, max_length=6)
     # Text mode: speak the passenger's words to the driver too. Off by default (spec: nothing spoken automatically).
     speak_to_driver: bool = False
@@ -101,10 +129,41 @@ class ProfileIn(BaseModel):
     def _clean_variants(cls, v: list[str]) -> list[str]:
         return [s.strip()[:80] for s in v if s and s.strip()]
 
+    @field_validator("passenger_name")
+    @classmethod
+    def _strip_name(cls, v: str) -> str:
+        return v.strip()
+
+    @field_validator("passenger_phone")
+    @classmethod
+    def _normalize_phone(cls, v: str) -> str:
+        return normalize_phone(v)
+
+    @model_validator(mode="after")
+    def _sync_contacts(self) -> "ProfileIn":
+        if not self.contacts and self.contact_phone.strip():
+            # Older app version (or an old saved profile): one contact in the flat fields.
+            try:
+                self.contacts = [Contact(name=self.contact_name, phone=self.contact_phone)]
+            except ValueError:
+                pass  # Keep the old value as it was rather than lose it.
+        phones = [c.phone for c in self.contacts]
+        if len(set(phones)) != len(phones):
+            raise ValueError("The same phone number is added twice")
+        if self.passenger_phone and self.passenger_phone in phones:
+            raise ValueError("Your own number can't be your trusted contact")
+        if self.contacts:
+            self.contact_name, self.contact_phone = self.contacts[0].name, self.contacts[0].phone
+        elif not self.contact_phone.strip():
+            self.contact_name = ""
+        return self
+
 
 class ProfileOut(ProfileIn):
     model_config = ConfigDict(from_attributes=True)
     device_id: str
+    # Contacts who were told they were added (phones).
+    notified_contacts: list[str] = Field(default_factory=list)
 
 
 # --- Rides -------------------------------------------------------------------
@@ -227,9 +286,26 @@ class SosIn(BaseModel):
     lng: float | None = Field(default=None, ge=-180, le=180)
 
 
+class SosDeliveryOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    purpose: str
+    channel: str
+    contact_index: int
+    contact_name: str
+    phone: str
+    attempt: int
+    status: str
+    confirmed: bool
+    created_at: datetime
+
+
 class SosOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
+    deliveries: list[SosDeliveryOut] = []
+    # Public live-location page for contacts ("" for alerts from older versions).
+    track_path: str = ""
     id: str
     ride_id: str | None
     trigger: str
@@ -242,6 +318,22 @@ class SosOut(BaseModel):
     created_at: datetime
     location_updated_at: datetime | None = None
     cancelled_at: datetime | None = None
+
+
+class TrackOut(BaseModel):
+    """What a trusted contact sees on the live-location page. No login: the link itself is the secret."""
+
+    # "active": share the location. "safe": the passenger marked themselves safe. "expired": link is over.
+    status: Literal["active", "safe", "expired"]
+    passenger_name: str
+    passenger_phone: str
+    is_test: bool
+    started_at: datetime
+    # Only while active.
+    lat: float | None = None
+    lng: float | None = None
+    updated_at: datetime | None = None
+    destination: str = ""
 
 
 class SosLocationIn(BaseModel):

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import type { LangCode, Profile } from "../api/types";
+import { ContactsEditor, cleanContacts, contactErrors } from "../components/ContactsEditor";
 import { Icon, type IconName } from "../components/Icon";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
@@ -12,9 +13,10 @@ import { Switch } from "../components/Switch";
 import { TopBar } from "../components/TopBar";
 import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
-import { useApp } from "../state/AppContext";
+import { upgradeProfile, useApp } from "../state/AppContext";
 import { startDemoRide } from "../utils/demo";
 import { nativeName, t } from "../utils/languages";
+import { normalizePhone } from "../utils/phone";
 
 type LangField = "passenger_lang" | "driver_lang";
 
@@ -65,12 +67,13 @@ function Row({
 export function Settings() {
   const { profile, saveProfile, status, notify } = useApp();
   const navigate = useNavigate();
-  const saved = profile!;
-  const [draft, setDraft] = useState<Profile>({
+  const saved = upgradeProfile(profile!);
+  const fromSaved = (): Profile => ({
     ...saved,
     safe_word_variants: saved.safe_word_variants ?? [],
     speak_to_driver: saved.speak_to_driver ?? false,
   });
+  const [draft, setDraft] = useState<Profile>(fromSaved);
   const [picking, setPicking] = useState<LangField | null>(null);
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -79,11 +82,22 @@ export function Settings() {
   const lang = draft.passenger_lang;
   const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, lang, vars);
   const set = (patch: Partial<Profile>) => setDraft((d) => ({ ...d, ...patch }));
+  // Only what the passenger edits; flags from the server don't make the draft "changed".
   const normalized = (p: Profile) =>
-    JSON.stringify({ ...p, safe_word_variants: p.safe_word_variants ?? [], speak_to_driver: p.speak_to_driver ?? false, device_id: undefined });
+    JSON.stringify({
+      ...p,
+      safe_word_variants: p.safe_word_variants ?? [],
+      speak_to_driver: p.speak_to_driver ?? false,
+      device_id: undefined,
+      notified_contacts: undefined,
+    });
   const dirty = normalized(draft) !== normalized(saved);
-  const phoneValid = /^[0-9+\-\s()]{0,20}$/.test(draft.contact_phone);
-  const valid = phoneValid && draft.safe_word.trim().length >= 2;
+  const name = draft.passenger_name ?? "";
+  const phone = draft.passenger_phone ?? "";
+  const contacts = draft.contacts ?? [];
+  const ownPhone = normalizePhone(phone);
+  const contactsValid = contactErrors(contacts, phone).every((e) => e === null);
+  const valid = ownPhone !== null && contactsValid && draft.safe_word.trim().length >= 2;
 
   const pickLanguage = (field: LangField, code: LangCode) => {
     setPicking(null);
@@ -93,16 +107,24 @@ export function Settings() {
     else set({ [field]: code } as Partial<Profile>);
   };
 
-  const cleaned = (): Profile => ({
-    ...draft,
-    safe_word: draft.safe_word.trim(),
-    contact_name: draft.contact_name.trim(),
-    contact_phone: draft.contact_phone.trim(),
-  });
+  const cleaned = (): Profile => {
+    const list = cleanContacts(contacts);
+    return {
+      ...draft,
+      safe_word: draft.safe_word.trim(),
+      passenger_name: name.trim(),
+      passenger_phone: ownPhone ?? "",
+      contacts: list,
+      contact_name: list[0]?.name ?? "",
+      contact_phone: list[0]?.phone ?? "",
+    };
+  };
 
   const save = async () => {
     setSaving(true);
-    await saveProfile(cleaned());
+    const p = cleaned();
+    await saveProfile(p);
+    setDraft(p); // Show the numbers as saved (+91…), so the Save bar goes away.
     setSaving(false);
     notify(ui("saved"));
   };
@@ -111,7 +133,9 @@ export function Settings() {
   const sendTestAlert = async () => {
     setTesting(true);
     try {
-      await saveProfile(cleaned());
+      const p = cleaned();
+      await saveProfile(p);
+      setDraft(p);
       const pos = await getPosition(5000);
       await api.raiseSos({ trigger: "test", lat: pos?.lat, lng: pos?.lng });
       notify(ui("testAlertSent"));
@@ -177,25 +201,41 @@ export function Settings() {
         </div>
       </Section>
 
+      <Section title={ui("aboutYou")}>
+        <div className="settings-pad form">
+          <p className="muted small">{ui("aboutYouHint")}</p>
+          <label>
+            {ui("yourName")}
+            <input value={name} onChange={(e) => set({ passenger_name: e.target.value })} maxLength={80} autoComplete="name" placeholder="e.g. Aniket" />
+          </label>
+          <label>
+            {ui("yourPhone")}
+            <input
+              value={phone}
+              onChange={(e) => set({ passenger_phone: e.target.value })}
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={20}
+              placeholder="+91 98765 43210"
+              aria-invalid={ownPhone === null}
+            />
+          </label>
+          {ownPhone === null && <span className="field-error">{ui("invalidPhone")}</span>}
+        </div>
+      </Section>
+
       <Section title={ui("safety")}>
         <div className="settings-pad form">
           <p className="muted small">{ui("safetyHint")}</p>
-          <label>
-            {ui("contactName")}
-            <input value={draft.contact_name} onChange={(e) => set({ contact_name: e.target.value })} maxLength={80} placeholder="e.g. Asha" />
-          </label>
-          <label>
-            {ui("phone")}
-            <input
-              value={draft.contact_phone}
-              onChange={(e) => set({ contact_phone: e.target.value })}
-              inputMode="tel"
-              maxLength={20}
-              placeholder="+91 98xxxxxxxx"
-              aria-invalid={!phoneValid}
-            />
-          </label>
-          {!draft.contact_phone && <Notice tone="warn">{ui("noContactWarn")}</Notice>}
+          <h3 className="settings-subtitle">{ui("trustedContacts")}</h3>
+          <ContactsEditor
+            contacts={contacts}
+            onChange={(c) => set({ contacts: c })}
+            lang={lang}
+            passengerPhone={phone}
+            notified={saved.notified_contacts ?? []}
+          />
+          {cleanContacts(contacts).length === 0 && <Notice tone="warn">{ui("noContactWarn")}</Notice>}
           <label>
             {ui("safeWord")}
             <input
@@ -255,7 +295,7 @@ export function Settings() {
         <div className="savebar" role="region" aria-label={ui("unsaved")}>
           <span className="small">{ui("unsaved")}</span>
           <div className="row">
-            <button type="button" className="btn btn-small" onClick={() => setDraft({ ...saved })}>
+            <button type="button" className="btn btn-small" onClick={() => setDraft(fromSaved())}>
               {ui("cancel")}
             </button>
             <button type="button" className="btn btn-small btn-primary" disabled={!valid || saving} onClick={() => void save()}>

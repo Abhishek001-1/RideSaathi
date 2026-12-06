@@ -24,6 +24,8 @@ def app_status(settings: AppSettings, translator: Translator) -> StatusOut:
         notices.append("Translation key not set: free-form translation is off. Quick phrases, destination cards and the demo ride still work.")
     if not settings.stt_enabled:
         notices.append("Speech-to-text key not set: using the browser's built-in speech recognition.")
+    if not settings.sms_enabled:
+        notices.append("SMS key not set: safety messages are only logged.")
     return StatusOut(
         app=settings.app_name,
         version=__version__,

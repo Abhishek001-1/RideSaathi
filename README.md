@@ -33,6 +33,7 @@ Copy `.env.example` to `.env` and set:
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Free-form, code-mixed translation with Claude (`claude-opus-5-5`, low effort for speed) | Phrasebook translation still works: quick phrases, destination cards, nav turns, demo ride. Free-form lines show "Translation key not set" |
 | `STT_API_KEY` | Server speech-to-text (any Whisper-compatible endpoint) for browsers without built-in recognition. It also auto-detects the language | Browser speech recognition is used |
+| `TWILIO_ACCOUNT_SID` + `TWILIO_AUTH_TOKEN` | With `TWILIO_SMS_FROM` / `TWILIO_WHATSAPP_FROM`: real SMS, WhatsApp and SOS calls to trusted contacts | Messages and calls are only logged |
 
 ---
 
@@ -119,7 +120,7 @@ Interactive docs: http://localhost:3000/api/docs
 | GET | `/api/phrases?passenger&driver` | Quick phrases |
 | POST | `/api/translate` | Stateless translation (`context`: destination / conversation) |
 | POST | `/api/stt` | Optional server speech-to-text |
-| GET/PUT | `/api/profile` | Language, output mode, trusted contact, safe word |
+| GET/PUT | `/api/profile` | Language, output mode, your name and phone, up to 3 trusted contacts, safe word |
 | POST | `/api/rides` · GET `/api/rides/{id}` | Ride sessions |
 | DELETE | `/api/rides/{id}` · `/api/rides` | Delete one ride · all rides for this device |
 | POST | `/api/rides/{id}/messages` | One finished sentence or quick phrase |
@@ -127,6 +128,7 @@ Interactive docs: http://localhost:3000/api/docs
 | POST | `/api/rides/{id}/end` · `/resume` · GET `/summary` | End ride · undo the end · learned phrases |
 | POST/GET | `/api/sos` | Raise an alert (`safe_word`, `long_press`, `test`) · SOS log |
 | POST | `/api/sos/{id}/location` · `/cancel` | Refresh the shared location · "I'm safe" |
+| GET | `/api/track/{token}` | Live location for trusted contacts (public; the link is the secret) |
 
 Requests carry an anonymous `X-Device-Id` generated on the phone. No login is needed, and rides are visible only to
 the device that created them.
@@ -155,9 +157,12 @@ npm run dev      # http://localhost:5173
 
 ## Prototype limits (stated honestly)
 
-- **SOS delivery is simulated.** Alerts, their location updates and "I'm safe" cancellations are written to the
-  SOS log screen. An SMS or WhatsApp gateway plugs into `services/sos.py` (`_deliver`, `update_location`,
-  `cancel_sos`).
+- **SOS alerts go out only with Twilio keys.** With them, every trusted contact gets an SMS and WhatsApp
+  message and contacts are called in priority order until one presses 1 (`services/sos_alerts.py`). Without them,
+  everything is recorded in the SOS log only. Messages link to a live map (`/track/<token>`) when the app is
+  hosted, or a map pin when run locally. See [LIMITATIONS.md](LIMITATIONS.md).
+- **The passenger's phone number is not verified.** Phone verification (OTP) is a paid Twilio service, so it is
+  not implemented yet. Details, Twilio trial limits and setup: [LIMITATIONS.md](LIMITATIONS.md).
 - **Navigation uses a mocked shared route.** Reading a route from the passenger's maps app comes in the full build.
 - **Browser speech recognition** listens in one language at a time. Voice ID tells who spoke, but a sentence
   heard in the wrong language has to be repeated (it is never guessed). With `STT_API_KEY` set, the server detects

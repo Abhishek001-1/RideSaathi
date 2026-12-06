@@ -51,8 +51,10 @@ export function Ride() {
   const [sos, setSos] = useState<SosState>("none");
   const [endSheet, setEndSheet] = useState(false);
   const [sosSheet, setSosSheet] = useState(false);
-  /** The alert being kept live (its location is refreshed every 30 s). */
+  /** The alert being kept live (its location is refreshed every 10 s). */
   const [sosEventId, setSosEventId] = useState<string | null>(null);
+  /** Its public live-map page, for the message the passenger can send themselves. */
+  const [sosTrackPath, setSosTrackPath] = useState("");
   const [driverCard, setDriverCard] = useState<{ text: string; subtitle: string } | null>(null);
   const lastSosTrigger = useRef<SosTriggerKind>("long_press");
   const warnedVoice = useRef<Set<string>>(new Set());
@@ -99,6 +101,7 @@ export function Ride() {
         try {
           const event = await api.raiseSos({ trigger, ride_id: id, lat: pos?.lat, lng: pos?.lng });
           setSosEventId(event.id);
+          setSosTrackPath(event.track_path ?? "");
           setSos("sent"); // Only a small green dot. Nothing the driver would notice.
           buzz([30, 80, 30]);
           // A quiet spoken confirmation, only when earphones seem connected (never on the speaker).
@@ -125,7 +128,7 @@ export function Ride() {
       api.updateSosLocation(sosEventId, pos.lat, pos.lng).catch((e) => {
         if (e instanceof ApiError && e.status === 409) setSosEventId(null); // cancelled elsewhere
       });
-    }, 30_000);
+    }, 10_000);
     return () => window.clearInterval(timer);
   }, [sos, sosEventId, conv.ended, positionRef]);
 
@@ -135,6 +138,7 @@ export function Ride() {
       if (sosEventId) await api.cancelSos(sosEventId);
       setSos("none");
       setSosEventId(null);
+      setSosTrackPath("");
       notify(ui("alertCancelled"));
     } catch {
       notify(ui("couldntSend"), "error");
@@ -168,7 +172,11 @@ export function Ride() {
           // The server raised it; pick up its id so the location stays live.
           api
             .sosLog()
-            .then((log) => log[0] && setSosEventId(log[0].id))
+            .then((log) => {
+              if (!log[0]) return;
+              setSosEventId(log[0].id);
+              setSosTrackPath(log[0].track_path ?? "");
+            })
             .catch(() => undefined);
           buzz([30, 80, 30]);
           return;
@@ -426,7 +434,13 @@ export function Ride() {
     const phone = profile?.contact_phone?.trim();
     if (!phone || !sosSheet) return null;
     const pos = positionRef.current;
-    const link = pos ? `https://maps.google.com/?q=${pos.lat.toFixed(6)},${pos.lng.toFixed(6)}` : "";
+    // The live map when this app is on a public https address (contacts can't open localhost), else a map pin.
+    const hosted = window.location.protocol === "https:" && sosTrackPath;
+    const link = hosted
+      ? `${window.location.origin}${sosTrackPath}`
+      : pos
+        ? `https://maps.google.com/?q=${pos.lat.toFixed(6)},${pos.lng.toFixed(6)}`
+        : "";
     const body = ui("sosMessage", { link }).trim();
     const wa = whatsappNumber(phone);
     return {

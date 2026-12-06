@@ -32,14 +32,27 @@ export interface QuickPhrase {
   passenger_text: string;
 }
 
+export interface Contact {
+  name: string;
+  phone: string;
+}
+
 export interface Profile {
   device_id?: string;
   passenger_lang: LangCode;
   driver_lang: LangCode;
   output_mode: OutputMode;
   safe_word: string;
+  /** The passenger, so contacts know who an alert is about. */
+  passenger_name?: string;
+  passenger_phone?: string;
+  /** Trusted contacts in priority order (at most 3). */
+  contacts?: Contact[];
+  /** The first contact, kept in step with `contacts` (older versions use only these). */
   contact_name: string;
   contact_phone: string;
+  /** From the server: contacts already told they were added (phones). */
+  notified_contacts?: string[];
   /** How speech recognition wrote the safe word when the passenger said it aloud. */
   safe_word_variants?: string[];
   /** In Text mode, still speak the passenger's own words to the driver. Default true. */
@@ -142,7 +155,39 @@ export interface RideSummary {
   learned_phrases: LearnedPhrase[];
 }
 
+/** One message or call to one contact about an alert. */
+export interface SosDelivery {
+  /** "alert" when raised, "safe" when the passenger marked themselves safe. */
+  purpose: "alert" | "safe";
+  channel: "sms" | "whatsapp" | "call";
+  contact_index: number;
+  contact_name: string;
+  phone: string;
+  attempt: number;
+  /** sent | simulated | failed, or for calls Twilio's status (ringing, completed, no-answer…), or confirmed. */
+  status: string;
+  confirmed: boolean;
+  created_at: string;
+}
+
+/** What a trusted contact sees on the live-location page. */
+export interface TrackInfo {
+  status: "active" | "safe" | "expired";
+  passenger_name: string;
+  passenger_phone: string;
+  is_test: boolean;
+  started_at: string;
+  /** Only while active. */
+  lat: number | null;
+  lng: number | null;
+  updated_at: string | null;
+  destination: string;
+}
+
 export interface SosEvent {
+  deliveries?: SosDelivery[];
+  /** Public live-location page, e.g. "/track/abc…" ("" for old alerts). */
+  track_path?: string;
   id: string;
   ride_id: string | null;
   trigger: SosTrigger;

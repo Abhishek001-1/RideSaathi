@@ -16,6 +16,7 @@ import type {
   RideSummary,
   SosEvent,
   SosTrigger,
+  TrackInfo,
   TranslateResult,
 } from "./types";
 
@@ -123,6 +124,7 @@ export const api = {
   updateSosLocation: (id: string, lat: number, lng: number) =>
     request<SosEvent>(`/sos/${id}/location`, { method: "POST", body: json({ lat, lng }) }),
   cancelSos: (id: string) => request<SosEvent>(`/sos/${id}/cancel`, { method: "POST" }),
+  track: (token: string) => request<TrackInfo>(`/track/${encodeURIComponent(token)}`, {}, 10_000),
 
   demoScript: () => request<DemoScript>("/demo/script"),
   route: (driver: LangCode, passenger: LangCode) =>

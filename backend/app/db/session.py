@@ -51,6 +51,10 @@ _ADDED_COLUMNS: dict[str, dict[str, str]] = {
     "profiles": {
         "safe_word_variants": "JSON NOT NULL DEFAULT '[]'",
         "speak_to_driver": "BOOLEAN NOT NULL DEFAULT 0",
+        "passenger_name": "VARCHAR(80) NOT NULL DEFAULT ''",
+        "passenger_phone": "VARCHAR(20) NOT NULL DEFAULT ''",
+        "contacts": "JSON NOT NULL DEFAULT '[]'",
+        "notified_contacts": "JSON NOT NULL DEFAULT '[]'",
     },
     "messages": {
         "suggestions": "JSON NOT NULL DEFAULT '[]'",
@@ -58,6 +62,11 @@ _ADDED_COLUMNS: dict[str, dict[str, str]] = {
     "sos_events": {
         "location_updated_at": "DATETIME",
         "cancelled_at": "DATETIME",
+        "passenger_name": "VARCHAR(80) NOT NULL DEFAULT ''",
+        "passenger_phone": "VARCHAR(20) NOT NULL DEFAULT ''",
+        "passenger_lang": "VARCHAR(8) NOT NULL DEFAULT 'en'",
+        "contacts": "JSON NOT NULL DEFAULT '[]'",
+        "track_token": "VARCHAR(32) NOT NULL DEFAULT ''",
     },
 }
 
