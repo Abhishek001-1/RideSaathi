@@ -39,6 +39,18 @@ someone confirms. "I'm safe" texts every contact and the map stops showing the l
 | **Call voices for Kannada, Tamil, Telugu and Bengali are untested** | They use Twilio's Google voices, which we haven't heard on a real call yet. Every call also plays the alert in English | A test call per language |
 | On a **trial account**, every call first plays a Twilio trial message and asks the contact to press a key before our alert plays | Twilio trial rule | Upgrade |
 
+## 2b. Safe-word false alarms
+
+A mistaken alert now phones someone's family, so the safe word is matched strictly: its words must be next to
+each other and in order, it must be 2 or more words, and a partial transcript ("umbrella" for "blue umbrella")
+is never used to match. What is left:
+
+| Limitation | Why | Lifted by |
+|---|---|---|
+| Speech recognition can still **mishear another phrase as the safe word** | The browser's recognition is not perfect, especially in road noise | A short delay before calls start, during which "I'm safe" cancels them (texts still go at once) |
+| An alert is **sent at once, with no countdown** | The safe word is meant to be silent; a visible countdown would tell the driver | "I'm safe" is one tap on the ride screen, the home screen and the SOS log, and tells every contact |
+| A **one-word safe word saved earlier still works** until it is changed | Older versions allowed it | Settings now asks for 2 or more words before saving |
+
 ## 3. Twilio trial limits
 
 | Limit | Effect | Workaround / lifted by |

@@ -138,15 +138,46 @@ def numbers_preserved(source: str, translation: str) -> bool:
 
 
 def contains_safe_word(text: str, safe_word: str | None) -> bool:
-    """Match the safe word loosely: all of its words, in order, anywhere in the text."""
+    """The safe word's words, next to each other and in order, anywhere in the text.
+
+    Case and punctuation don't matter ("Blue, umbrella!" matches), but the words must be
+    adjacent: "the blue car has an umbrella" must not phone someone's parents.
+    """
     if not safe_word or not safe_word.strip():
         return False
     haystack = normalize_for_match(text).split()
     needle = normalize_for_match(safe_word).split()
     if not needle:
         return False
-    it = iter(haystack)
-    return all(any(word == h for h in it) for word in needle)
+    n = len(needle)
+    return any(haystack[i : i + n] == needle for i in range(len(haystack) - n + 1))
+
+
+def _letters(text: str) -> int:
+    return len(normalize_for_match(text).replace(" ", ""))
+
+
+def usable_variant(variant: str, safe_word: str) -> bool:
+    """Is a recorded transcript of the safe word safe to match on?
+
+    Speech recognition sometimes catches only part of it ("umbrella" for "blue umbrella").
+    Such a fragment would fire on ordinary speech, so it is ignored: a variant must not be
+    just some of the safe word's own words, and must be about as long as the safe word.
+    """
+    words = normalize_for_match(variant).split()
+    if not words:
+        return False
+    if set(words) <= set(normalize_for_match(safe_word).split()):
+        return False
+    return _letters(variant) >= max(6, 0.75 * _letters(safe_word))
+
+
+def contains_any_safe_word(text: str, safe_word: str | None, variants: list[str] | None = None) -> bool:
+    if not safe_word:
+        return False
+    return contains_safe_word(text, safe_word) or any(
+        contains_safe_word(text, v) for v in (variants or []) if usable_variant(v, safe_word)
+    )
 
 
 def is_stop_request(text: str) -> bool:

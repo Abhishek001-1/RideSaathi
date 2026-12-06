@@ -24,17 +24,38 @@ export function normalize(text: string): string {
     .trim();
 }
 
-/** True when every word of the safe word appears in order. Mirrors the server check. */
+/**
+ * True when the safe word's words appear next to each other, in order. Mirrors the server
+ * check: "Blue, umbrella!" matches, "the blue car has an umbrella" must not phone anyone.
+ */
 export function containsSafeWord(text: string, safeWord: string): boolean {
   const needle = normalize(safeWord).split(" ").filter(Boolean);
   if (!needle.length) return false;
-  const hay = normalize(text).split(" ");
-  let i = 0;
-  for (const word of hay) {
-    if (word === needle[i]) i += 1;
-    if (i === needle.length) return true;
+  const hay = normalize(text).split(" ").filter(Boolean);
+  for (let i = 0; i + needle.length <= hay.length; i += 1) {
+    if (needle.every((w, j) => hay[i + j] === w)) return true;
   }
   return false;
+}
+
+const letters = (text: string) => normalize(text).replace(/\s/g, "").length;
+
+/**
+ * Is a recorded transcript of the safe word safe to match on? Speech recognition sometimes
+ * catches only part of it ("umbrella" for "blue umbrella"), which would fire on ordinary
+ * speech. Mirrors the server's `usable_variant`.
+ */
+export function usableVariant(variant: string, safeWord: string): boolean {
+  const words = normalize(variant).split(" ").filter(Boolean);
+  if (!words.length) return false;
+  const own = new Set(normalize(safeWord).split(" ").filter(Boolean));
+  if (words.every((w) => own.has(w))) return false;
+  return letters(variant) >= Math.max(6, 0.75 * letters(safeWord));
+}
+
+/** A safe word needs 2 or more words: a single word ("help", "stop") comes up in ordinary ride talk. */
+export function safeWordStrong(safeWord: string): boolean {
+  return normalize(safeWord).split(" ").filter(Boolean).length >= 2;
 }
 
 /** Simple UI strings in the passenger's language. English is the fallback. */
@@ -552,20 +573,20 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
   // --- SOS while riding ---
   sosSent: { en: "Alert sent", hi: "अलर्ट भेजा गया", kn: "ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಿದೆ", ta: "எச்சரிக்கை அனுப்பப்பட்டது", te: "అలర్ట్ పంపబడింది", bn: "সতর্কবার্তা পাঠানো হয়েছে" },
   sosLive: {
-    en: "{name} has your location. It updates every 30 seconds until you end the ride.",
-    hi: "{name} को आपकी लोकेशन मिल गई है। सफ़र खत्म होने तक यह हर 30 सेकंड में अपडेट होगी।",
-    kn: "{name} ಅವರಿಗೆ ನಿಮ್ಮ ಸ್ಥಳ ಸಿಕ್ಕಿದೆ. ಸವಾರಿ ಮುಗಿಯುವವರೆಗೆ ಇದು ಪ್ರತಿ 30 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಿಸುತ್ತದೆ.",
-    ta: "{name} உங்கள் இருப்பிடத்தைப் பெற்றுள்ளார். பயணம் முடியும் வரை ஒவ்வொரு 30 விநாடிக்கும் புதுப்பிக்கப்படும்.",
-    te: "{name}కు మీ లొకేషన్ చేరింది. ప్రయాణం ముగిసే వరకు ప్రతి 30 సెకన్లకు అప్‌డేట్ అవుతుంది.",
-    bn: "{name} আপনার লোকেশন পেয়েছেন। যাত্রা শেষ না হওয়া পর্যন্ত প্রতি 30 সেকেন্ডে আপডেট হবে।",
+    en: "{name} has your location. It updates every 10 seconds until you end the ride.",
+    hi: "{name} को आपकी लोकेशन मिल गई है। सफ़र खत्म होने तक यह हर 10 सेकंड में अपडेट होगी।",
+    kn: "{name} ಅವರಿಗೆ ನಿಮ್ಮ ಸ್ಥಳ ಸಿಕ್ಕಿದೆ. ಸವಾರಿ ಮುಗಿಯುವವರೆಗೆ ಇದು ಪ್ರತಿ 10 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಿಸುತ್ತದೆ.",
+    ta: "{name} உங்கள் இருப்பிடத்தைப் பெற்றுள்ளார். பயணம் முடியும் வரை ஒவ்வொரு 10 விநாடிக்கும் புதுப்பிக்கப்படும்.",
+    te: "{name}కు మీ లొకేషన్ చేరింది. ప్రయాణం ముగిసే వరకు ప్రతి 10 సెకన్లకు అప్‌డేట్ అవుతుంది.",
+    bn: "{name} আপনার লোকেশন পেয়েছেন। যাত্রা শেষ না হওয়া পর্যন্ত প্রতি 10 সেকেন্ডে আপডেট হবে।",
   },
   sosLiveNoContact: {
-    en: "Your location is saved in the SOS log and updates every 30 seconds.",
-    hi: "आपकी लोकेशन SOS लॉग में सेव है और हर 30 सेकंड में अपडेट होती है।",
-    kn: "ನಿಮ್ಮ ಸ್ಥಳ SOS ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ ಮತ್ತು ಪ್ರತಿ 30 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಿಸುತ್ತದೆ.",
-    ta: "உங்கள் இருப்பிடம் SOS பதிவில் சேமிக்கப்பட்டு ஒவ்வொரு 30 விநாடிக்கும் புதுப்பிக்கப்படும்.",
-    te: "మీ లొకేషన్ SOS లాగ్‌లో సేవ్ అయింది, ప్రతి 30 సెకన్లకు అప్‌డేట్ అవుతుంది.",
-    bn: "আপনার লোকেশন SOS লগে সেভ আছে এবং প্রতি 30 সেকেন্ডে আপডেট হয়।",
+    en: "Your location is saved in the SOS log and updates every 10 seconds.",
+    hi: "आपकी लोकेशन SOS लॉग में सेव है और हर 10 सेकंड में अपडेट होती है।",
+    kn: "ನಿಮ್ಮ ಸ್ಥಳ SOS ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ ಮತ್ತು ಪ್ರತಿ 10 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಿಸುತ್ತದೆ.",
+    ta: "உங்கள் இருப்பிடம் SOS பதிவில் சேமிக்கப்பட்டு ஒவ்வொரு 10 விநாடிக்கும் புதுப்பிக்கப்படும்.",
+    te: "మీ లొకేషన్ SOS లాగ్‌లో సేవ్ అయింది, ప్రతి 10 సెకన్లకు అప్‌డేట్ అవుతుంది.",
+    bn: "আপনার লোকেশন SOS লগে সেভ আছে এবং প্রতি 10 সেকেন্ডে আপডেট হয়।",
   },
   imSafe: {
     en: "I'm safe. Cancel the alert",
@@ -576,12 +597,38 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     bn: "আমি নিরাপদ। সতর্কবার্তা বাতিল করুন",
   },
   alertCancelled: {
-    en: "Alert cancelled. Your contact is told you're safe.",
-    hi: "अलर्ट रद्द हुआ। आपके संपर्क को बताया गया कि आप सुरक्षित हैं।",
-    kn: "ಎಚ್ಚರಿಕೆ ರದ್ದಾಗಿದೆ. ನೀವು ಸುರಕ್ಷಿತ ಎಂದು ನಿಮ್ಮ ಸಂಪರ್ಕಕ್ಕೆ ತಿಳಿಸಲಾಗಿದೆ.",
-    ta: "எச்சரிக்கை ரத்து. நீங்கள் பாதுகாப்பாக இருப்பதாக உங்கள் தொடர்புக்குத் தெரிவிக்கப்பட்டது.",
-    te: "అలర్ట్ రద్దయింది. మీరు సురక్షితంగా ఉన్నారని మీ కాంటాక్ట్‌కు తెలిపాము.",
-    bn: "সতর্কবার্তা বাতিল। আপনার কন্টাক্টকে জানানো হয়েছে আপনি নিরাপদ।",
+    en: "Alert cancelled. Your contacts are told you're safe.",
+    hi: "अलर्ट रद्द हुआ। आपके भरोसेमंद लोगों को बताया गया कि आप सुरक्षित हैं।",
+    kn: "ಎಚ್ಚರಿಕೆ ರದ್ದಾಗಿದೆ. ನೀವು ಸುರಕ್ಷಿತ ಎಂದು ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಗಳಿಗೆ ತಿಳಿಸಲಾಗಿದೆ.",
+    ta: "எச்சரிக்கை ரத்து. நீங்கள் பாதுகாப்பாக இருப்பதாக உங்கள் நம்பகமானவர்களுக்குத் தெரிவிக்கப்பட்டது.",
+    te: "అలర్ట్ రద్దయింది. మీరు సురక్షితంగా ఉన్నారని మీ నమ్మకమైన వ్యక్తులకు తెలిపాము.",
+    bn: "সতর্কবার্তা বাতিল। আপনার বিশ্বস্ত ব্যক্তিদের জানানো হয়েছে আপনি নিরাপদ।",
+  },
+  yourSafeWord: { en: "Your safe word", hi: "आपका सेफ़ वर्ड", kn: "ನಿಮ್ಮ ಸುರಕ್ಷಾ ಪದ", ta: "உங்கள் ரகசியச் சொல்", te: "మీ సేఫ్ వర్డ్", bn: "আপনার সেফ ওয়ার্ড" },
+  showSafeWord: {
+    en: "Show my safe word for a few seconds",
+    hi: "मेरा सेफ़ वर्ड कुछ सेकंड के लिए दिखाएँ",
+    kn: "ನನ್ನ ಸುರಕ್ಷಾ ಪದವನ್ನು ಕೆಲವು ಸೆಕೆಂಡು ತೋರಿಸಿ",
+    ta: "என் ரகசியச் சொல்லைச் சில விநாடிகள் காட்டு",
+    te: "నా సేఫ్ వర్డ్‌ను కొన్ని సెకన్లు చూపించు",
+    bn: "আমার সেফ ওয়ার্ড কয়েক সেকেন্ড দেখান",
+  },
+  imSafeShort: { en: "I'm safe", hi: "मैं सुरक्षित हूँ", kn: "ನಾನು ಸುರಕ್ಷಿತ", ta: "நான் பாதுகாப்பாக இருக்கிறேன்", te: "నేను సురక్షితం", bn: "আমি নিরাপদ" },
+  alertActive: {
+    en: "Your location is being shared with your trusted contacts.",
+    hi: "आपकी लोकेशन आपके भरोसेमंद लोगों के साथ शेयर हो रही है।",
+    kn: "ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಗಳೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ.",
+    ta: "உங்கள் இருப்பிடம் உங்கள் நம்பகமானவர்களுடன் பகிரப்படுகிறது.",
+    te: "మీ లొకేషన్ మీ నమ్మకమైన వ్యక్తులతో షేర్ అవుతోంది.",
+    bn: "আপনার লোকেশন আপনার বিশ্বস্ত ব্যক্তিদের সাথে শেয়ার হচ্ছে।",
+  },
+  safeWordTwoWords: {
+    en: "Use 2 or more words you'd never say during a ride, like \"blue umbrella\". A single word like \"help\" could raise an alert by mistake.",
+    hi: "2 या ज़्यादा शब्द चुनें जो आप सफ़र में कभी न बोलें, जैसे \"blue umbrella\"। \"help\" जैसा एक शब्द गलती से अलर्ट भेज सकता है।",
+    kn: "ಪ್ರಯಾಣದಲ್ಲಿ ಎಂದಿಗೂ ಹೇಳದ 2 ಅಥವಾ ಹೆಚ್ಚು ಪದಗಳನ್ನು ಬಳಸಿ, ಉದಾ. \"blue umbrella\". \"help\" ನಂತಹ ಒಂದೇ ಪದ ತಪ್ಪಾಗಿ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಬಹುದು.",
+    ta: "பயணத்தில் ஒருபோதும் சொல்லாத 2 அல்லது அதற்கு மேற்பட்ட சொற்களைப் பயன்படுத்துங்கள், எ.கா. \"blue umbrella\". \"help\" போன்ற ஒற்றைச் சொல் தவறாக எச்சரிக்கை அனுப்பலாம்.",
+    te: "ప్రయాణంలో ఎప్పుడూ అనని 2 లేదా ఎక్కువ పదాలు వాడండి, ఉదా. \"blue umbrella\". \"help\" లాంటి ఒక్క పదం పొరపాటున అలర్ట్ పంపవచ్చు.",
+    bn: "যাত্রায় কখনও বলবেন না এমন 2 বা তার বেশি শব্দ ব্যবহার করুন, যেমন \"blue umbrella\"। \"help\"-এর মতো একটি শব্দ ভুল করে সতর্কবার্তা পাঠাতে পারে।",
   },
   keepSharing: { en: "Keep sharing", hi: "शेयर करते रहें", kn: "ಹಂಚಿಕೊಳ್ಳುತ್ತಿರಿ", ta: "பகிர்வைத் தொடர்", te: "షేర్ చేస్తూ ఉండు", bn: "শেয়ার চালিয়ে যান" },
 
@@ -726,5 +773,9 @@ export function textInLanguage(text: string, lang: LangCode): boolean {
 
 /** The typed safe word, plus how speech recognition wrote it when the passenger said it aloud. */
 export function containsAnySafeWord(text: string, safeWord: string, variants: string[] = []): boolean {
-  return [safeWord, ...variants].some((w) => containsSafeWord(text, w));
+  if (!safeWord.trim()) return false;
+  return (
+    containsSafeWord(text, safeWord) ||
+    variants.some((v) => usableVariant(v, safeWord) && containsSafeWord(text, v))
+  );
 }

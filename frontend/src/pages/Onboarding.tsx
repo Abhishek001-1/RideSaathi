@@ -11,7 +11,7 @@ import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
-import { localeOf, nativeName, t } from "../utils/languages";
+import { localeOf, nativeName, safeWordStrong, t } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5;
@@ -74,7 +74,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     (step === 0 && passenger) ||
     (step === 1 && driver && driver !== passenger) ||
     (step === 2 && aboutValid) ||
-    (step === 3 && safeWord.trim().length >= 2 && contactsValid) ||
+    (step === 3 && safeWordStrong(safeWord) && contactsValid) ||
     step === 4 ||
     step === 5;
 
@@ -206,8 +206,10 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
                 setVariants([]); // Recorded variants belong to the old word.
               }}
               maxLength={80}
+              aria-invalid={!safeWordStrong(safeWord)}
             />
           </label>
+          <span className={safeWordStrong(safeWord) ? "muted small" : "field-error"}>{ui("safeWordTwoWords")}</span>
           <SafeWordTest
             key={safeWord.trim()}
             safeWord={safeWord}

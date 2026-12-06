@@ -7,9 +7,31 @@ import uuid
 from datetime import datetime, timezone
 
 from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy.types import TypeDecorator
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
+
+
+class UTCDateTime(TypeDecorator):
+    """A UTC timestamp that comes back from SQLite with its timezone.
+
+    SQLite drops the offset, so without this the API would send "15:04" with no zone
+    and phones in India would show it 5 h 30 min off.
+    """
+
+    impl = DateTime(timezone=True)
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        if value is not None and value.tzinfo is not None:
+            value = value.astimezone(timezone.utc)
+        return value
+
+    def process_result_value(self, value, dialect):
+        if value is not None and value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        return value
 
 
 def _now() -> datetime:
@@ -49,8 +71,8 @@ class Profile(Base):
     # The first contact, kept for the SOS log and older app versions.
     contact_name: Mapped[str] = mapped_column(String(80), default="")
     contact_phone: Mapped[str] = mapped_column(String(20), default="")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=_now, onupdate=_now)
 
 class Ride(Base):
     __tablename__ = "rides"
@@ -64,8 +86,8 @@ class Ride(Base):
     destination_translation: Mapped[str] = mapped_column(Text, default="")
     status: Mapped[str] = mapped_column(String(12), default="active")
     is_demo: Mapped[bool] = mapped_column(Boolean, default=False)
-    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    started_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=_now)
+    ended_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
 
     messages: Mapped[list[Message]] = relationship(
         back_populates="ride", cascade="all, delete-orphan", order_by="Message.seq"
@@ -94,7 +116,7 @@ class Message(Base):
     notice: Mapped[str | None] = mapped_column(String(200), nullable=True)
     # Replies the passenger can tap after a driver message: [{key, passenger_text, driver_text}].
     suggestions: Mapped[list] = mapped_column(JSON, default=list)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=_now)
 
     ride: Mapped[Ride] = relationship(back_populates="messages")
 
@@ -112,11 +134,11 @@ class SosEvent(Base):
     contact_name: Mapped[str] = mapped_column(String(80), default="")
     contact_phone: Mapped[str] = mapped_column(String(20), default="")
     delivery: Mapped[str] = mapped_column(String(16), default="simulated")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=_now)
     # Live location: the latest position sent while the ride continues.
-    location_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    location_updated_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
     # The passenger marked themselves safe (false alarm or resolved).
-    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    cancelled_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
     # Copied from the profile when the alert is raised, so later profile edits don't change who is reached.
     passenger_name: Mapped[str] = mapped_column(String(80), default="")
     passenger_phone: Mapped[str] = mapped_column(String(20), default="")
@@ -154,7 +176,7 @@ class SosDelivery(Base):
     # The contact pressed 1 during the call.
     confirmed: Mapped[bool] = mapped_column(Boolean, default=False)
     provider_sid: Mapped[str] = mapped_column(String(64), default="")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=_now, onupdate=_now)
 
     event: Mapped[SosEvent] = relationship(back_populates="deliveries")

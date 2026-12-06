@@ -155,7 +155,7 @@ async def post_message(
     # Checked whoever's turn it is: in an emergency the passenger may speak while
     # the app is listening for the driver.
     if data.kind == "speech" and profile:
-        if any(ta.contains_safe_word(text, w) for w in [profile.safe_word, *(profile.safe_word_variants or [])]):
+        if ta.contains_any_safe_word(text, profile.safe_word, profile.safe_word_variants):
             sos_service.raise_sos(
                 db, ride.device_id, trigger="safe_word", ride_id=ride.id, lat=data.lat, lng=data.lng
             )

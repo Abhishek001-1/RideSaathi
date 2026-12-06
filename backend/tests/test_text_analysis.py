@@ -33,8 +33,32 @@ def test_numbers_preserved():
 
 def test_safe_word():
     assert ta.contains_safe_word("I like the Blue, umbrella!", "blue umbrella")
+    assert ta.contains_safe_word("blue umbrella", "blue umbrella")
     assert not ta.contains_safe_word("umbrella blue", "blue umbrella")
     assert not ta.contains_safe_word("anything", "")
+
+
+def test_safe_word_words_must_be_next_to_each_other():
+    # Ordinary ride talk that happens to contain both words must not raise an alert.
+    assert not ta.contains_safe_word("the blue car has an umbrella", "blue umbrella")
+    assert not ta.contains_safe_word("blue gate, then umbrella shop", "blue umbrella")
+    assert not ta.contains_safe_word("blueumbrella", "blue umbrella")
+
+
+def test_partial_transcripts_are_not_used_as_variants():
+    # Speech recognition caught only part of the safe word: matching on it would fire on ordinary speech.
+    assert not ta.usable_variant("umbrella", "blue umbrella")
+    assert not ta.usable_variant("Blue", "blue umbrella")
+    assert not ta.usable_variant("blu", "blue umbrella")
+    # A real transcript in another script is kept.
+    assert ta.usable_variant("ब्लू अम्ब्रेला", "blue umbrella")
+    assert ta.usable_variant("blew umbrella", "blue umbrella")
+
+
+def test_contains_any_safe_word_ignores_unusable_variants():
+    assert not ta.contains_any_safe_word("is it going to rain, take an umbrella", "blue umbrella", ["umbrella"])
+    assert ta.contains_any_safe_word("ब्लू अम्ब्रेला", "blue umbrella", ["ब्लू अम्ब्रेला"])
+    assert not ta.contains_any_safe_word("blue umbrella", "", ["blue umbrella"])
 
 
 def test_stop_request():

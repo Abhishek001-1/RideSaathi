@@ -15,7 +15,7 @@ import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { upgradeProfile, useApp } from "../state/AppContext";
 import { startDemoRide } from "../utils/demo";
-import { nativeName, t } from "../utils/languages";
+import { nativeName, safeWordStrong, t } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
 type LangField = "passenger_lang" | "driver_lang";
@@ -97,7 +97,7 @@ export function Settings() {
   const contacts = draft.contacts ?? [];
   const ownPhone = normalizePhone(phone);
   const contactsValid = contactErrors(contacts, phone).every((e) => e === null);
-  const valid = ownPhone !== null && contactsValid && draft.safe_word.trim().length >= 2;
+  const valid = ownPhone !== null && contactsValid && safeWordStrong(draft.safe_word);
 
   const pickLanguage = (field: LangField, code: LangCode) => {
     setPicking(null);
@@ -242,8 +242,10 @@ export function Settings() {
               value={draft.safe_word}
               onChange={(e) => set({ safe_word: e.target.value, safe_word_variants: [] })}
               maxLength={80}
+              aria-invalid={!safeWordStrong(draft.safe_word)}
             />
           </label>
+          <span className={safeWordStrong(draft.safe_word) ? "muted small" : "field-error"}>{ui("safeWordTwoWords")}</span>
           <SafeWordTest
             key={draft.safe_word.trim()}
             safeWord={draft.safe_word}

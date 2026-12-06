@@ -130,8 +130,8 @@ export default function Track() {
       )}
       {info.status === "safe" && (
         <section className="track-safe" role="status">
-          <h1>{name} is safe</h1>
-          <p>They marked themselves safe, so their location is no longer shared.</p>
+          <h1>{name} marked themselves safe</h1>
+          <p>Their location is no longer shared.</p>
         </section>
       )}
       {info.status === "expired" && (

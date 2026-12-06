@@ -124,6 +124,9 @@ def test_sos_log_lists_deliveries(client, passenger):
     log = client.get("/api/sos", headers=DEVICE).json()
     channels = {(d["contact_name"], d["channel"]) for d in log[0]["deliveries"]}
     assert ("Asha", "call") in channels and ("Ravi", "whatsapp") in channels
+    # Times carry their timezone, so phones don't show UTC as local time.
+    assert log[0]["created_at"].endswith(("Z", "+00:00"))
+    assert log[0]["deliveries"][0]["created_at"].endswith(("Z", "+00:00"))
 
 
 # --- Calls -------------------------------------------------------------------------

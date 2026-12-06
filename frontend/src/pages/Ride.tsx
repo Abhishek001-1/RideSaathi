@@ -10,6 +10,7 @@ import { NavPanel } from "../components/NavPanel";
 import { Notice } from "../components/Notice";
 import { OutputToggle } from "../components/OutputToggle";
 import { QuickPhrases } from "../components/QuickPhrases";
+import { SafeWordPeek } from "../components/SafeWordPeek";
 import { SafetyShield, type SosState } from "../components/SafetyShield";
 import { Sheet } from "../components/Sheet";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
@@ -25,6 +26,7 @@ import { loadVoiceProfile } from "../components/VoiceEnroll";
 import { earphonesLikely, whatsappNumber } from "../utils/audioRoute";
 import { useApp } from "../state/AppContext";
 import { containsAnySafeWord, localeOf, nativeName, t, textInLanguage } from "../utils/languages";
+import { isActiveAlert } from "../utils/sos";
 
 type SosTriggerKind = "safe_word" | "long_press";
 const other = (s: Speaker): Speaker => (s === "passenger" ? "driver" : "passenger");
@@ -118,6 +120,22 @@ export function Ride() {
     },
     [id, passengerLang, positionRef, tts],
   );
+
+  // After a reload, pick up an alert this ride raised that is still active, so it stays live
+  // and "I'm safe" is still there.
+  useEffect(() => {
+    if (demo) return;
+    api
+      .sosLog()
+      .then((log) => {
+        const open = log.find((e) => e.ride_id === id && isActiveAlert(e));
+        if (!open) return;
+        setSosEventId(open.id);
+        setSosTrackPath(open.track_path ?? "");
+        setSos((s) => (s === "none" ? "sent" : s));
+      })
+      .catch(() => undefined);
+  }, [id, demo]);
 
   // Live location: while an alert is active and the ride continues, refresh the shared position.
   useEffect(() => {
@@ -482,10 +500,13 @@ export function Ride() {
             <span>{ui("conversation")}</span>
           )}
         </div>
+        <SafeWordPeek safeWord={safeWord} label={ui("yourSafeWord")} showLabel={ui("showSafeWord")} />
         <SafetyShield
           onTrigger={() => void triggerSos("long_press")}
           onRetry={() => void triggerSos(lastSosTrigger.current)}
           onOpenSent={() => setSosSheet(true)}
+          onSafe={() => void cancelSos()}
+          safeLabel={ui("imSafeShort")}
           state={sos}
         />
       </header>

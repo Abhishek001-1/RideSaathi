@@ -7,6 +7,7 @@ import { TopBar } from "../components/TopBar";
 import { useApp } from "../state/AppContext";
 import { t, type UIKey } from "../utils/languages";
 import { formatPhone } from "../utils/phone";
+import { isActiveAlert } from "../utils/sos";
 
 const TRIGGER: Record<string, { label: UIKey; icon: IconName }> = {
   safe_word: { label: "safeWord", icon: "mic" },
@@ -47,7 +48,7 @@ const inProgress = (e: SosEvent) =>
 
 /** Every alert, and what reached each contact (or was only recorded, without an SMS key). */
 export function SosLog() {
-  const { profile } = useApp();
+  const { profile, notify } = useApp();
   const lang = profile?.passenger_lang ?? "en";
   const ui = (key: UIKey, vars?: Record<string, string>) => t(key, lang, vars);
   const [events, setEvents] = useState<SosEvent[] | null>(null);
@@ -56,6 +57,18 @@ export function SosLog() {
   useEffect(() => {
     api.sosLog().then(setEvents).catch(() => setError(t("noConnection", lang)));
   }, [lang]);
+
+  const markSafe = async (id: string) => {
+    try {
+      const updated = await api.cancelSos(id);
+      setEvents((list) => list?.map((e) => (e.id === id ? { ...e, ...updated } : e)) ?? null);
+      notify(ui("alertCancelled"));
+      // The "you're safe" messages go out in the background; show them shortly.
+      window.setTimeout(() => api.sosLog().then(setEvents).catch(() => undefined), 2000);
+    } catch {
+      notify(ui("couldntSend"), "error");
+    }
+  };
 
   // While calls are still going on, refresh so the passenger sees who picked up.
   const busy = events?.some(inProgress) ?? false;
@@ -122,6 +135,11 @@ export function SosLog() {
                 </a>
               ) : (
                 <span className="small muted">{ui("locationOff")}</span>
+              )}
+              {isActiveAlert(e) && (
+                <button type="button" className="btn btn-small btn-primary" onClick={() => void markSafe(e.id)}>
+                  <Icon name="check" size={16} /> {ui("imSafeShort")}
+                </button>
               )}
               {e.cancelled_at && (
                 <span className="pill pill-safe">

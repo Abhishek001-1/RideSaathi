@@ -690,7 +690,7 @@ input[aria-invalid="true"] {
 .shield-wrap {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
 }
 .sos-retry {
   background: none;
@@ -1768,4 +1768,61 @@ input[aria-invalid="true"] {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+/* --- "I'm safe" after an alert -------------------------------------------------------- */
+.safe-chip {
+  border: 1px solid var(--ok);
+  background: var(--surface);
+  color: var(--ok);
+  border-radius: 999px;
+  padding: 0 12px;
+  min-height: 36px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--ok);
+  background: var(--primary-soft);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.alert-banner .small {
+  flex: 1;
+}
+
+/* --- Safe word peek on the ride screen --------------------------------------------- */
+.safeword-peek {
+  position: relative;
+}
+.safeword-peek .icon-btn {
+  font-size: 1.2rem;
+}
+.safeword-bubble {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+  max-width: min(80vw, 280px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.safeword-bubble[hidden] {
+  display: none;
+}
+.safeword-bubble strong {
+  font-size: 1.15rem;
 }

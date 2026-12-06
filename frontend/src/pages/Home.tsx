@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { LangCode, QuickPhrase, TranslateResult } from "../api/types";
+import { ActiveAlertBanner } from "../components/ActiveAlertBanner";
 import { DriverCard } from "../components/DriverCard";
 import { Icon } from "../components/Icon";
 import { LanguageGrid } from "../components/LanguageGrid";
@@ -230,6 +231,7 @@ export function Home() {
           </>
         }
       />
+      <ActiveAlertBanner lang={p.passenger_lang} />
 
       {offline && <Notice tone="error">{ui("offlinePhrases")}</Notice>}
 
