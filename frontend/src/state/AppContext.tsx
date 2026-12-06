@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "../api/client";
 import type { AppStatus, Profile } from "../api/types";
+import { applyDocumentLanguage } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
 
 interface Toast {
@@ -53,6 +54,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setToasts((t) => [...t, { id, text, tone }]);
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4500);
   }, []);
+
+  useEffect(() => applyDocumentLanguage(profile?.passenger_lang), [profile?.passenger_lang]);
 
   useEffect(() => {
     api

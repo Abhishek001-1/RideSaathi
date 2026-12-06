@@ -89,3 +89,37 @@ def test_code_mixing_is_not_overlap():
     assert split_overlap("go slowly ಸರಿ ಸರಿ ಅಣ್ಣ", "en", "kn")[0] is None
     # A stray character or two from the other script is noise, not a second voice.
     assert split_overlap("ठीक है, गेट के पास छोड़ दूँगा ಸ", "hi", "kn")[0] is None
+
+
+def test_detects_new_scripts():
+    assert ta.detect_language("ભાઈ, અહીં રોકો")[0] == "gu"
+    assert ta.detect_language("ഇവിടെ നിർത്തൂ")[0] == "ml"
+    assert ta.detect_language("ਇੱਥੇ ਰੋਕੋ")[0] == "pa"
+    assert ta.detect_language("ଏଠି ରଖନ୍ତୁ")[0] == "or"
+    assert ta.detect_language("یہیں روک دیجیے")[0] == "ur"
+
+
+def test_hindi_and_marathi_share_devanagari():
+    # Marathi words give it away; otherwise Hindi, unless the hint says Marathi.
+    assert ta.detect_language("मला इथे थांबायचं आहे")[0] == "mr"
+    assert ta.detect_language("मुझे फोरम मॉल जाना है")[0] == "hi"
+    assert ta.detect_language("मुझे फोरम मॉल जाना है", hint="mr")[0] == "mr"
+    assert ta.shares_script("hi", "mr")
+    # Same script: one transcript can't be two people talking over each other.
+    assert ta.split_overlap("नहीं मॉल के गेट तक मला इथे", "hi", "mr")[0] is None
+    # Marathi against another script still counts as an overlap.
+    assert ta.split_overlap("नहीं मॉल के गेट तक ಸರಿ ಸರಿ ಸರಿ", "mr", "kn")[0] == "mr"
+
+
+def test_amounts_in_new_scripts():
+    assert ta.extract_amounts("૨૫૦ રૂપિયા") == [250.0]
+    assert ta.extract_amounts("۲۵۰ روپے") == [250.0]
+    assert ta.extract_amounts("250 ਰੁਪਏ") == [250.0]
+
+
+def test_every_language_has_every_phrase():
+    from app.data.languages import LANGUAGES
+    from app.data.phrasebook import AMOUNT_CONFIRM_TEMPLATE, DESTINATION_TEMPLATE, PHRASE_LABELS, PHRASES
+
+    for table in (*PHRASES.values(), *PHRASE_LABELS.values(), DESTINATION_TEMPLATE, AMOUNT_CONFIRM_TEMPLATE):
+        assert set(table) == set(LANGUAGES)

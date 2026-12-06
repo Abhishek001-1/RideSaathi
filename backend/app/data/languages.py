@@ -10,7 +10,8 @@ class Language:
     native: str  # Name written in its own script
     speech_locale: str  # BCP-47 tag for browser STT/TTS
     address: str  # Polite local form of address for a driver
-    # Unicode block used to recognise the script; None for Latin.
+    # Unicode block used to recognise the script; None for Latin. Hindi and Marathi
+    # share Devanagari: text_analysis tells them apart.
     script_range: tuple[int, int] | None
 
 
@@ -23,6 +24,12 @@ LANGUAGES: dict[str, Language] = {
         Language("ta", "Tamil", "தமிழ்", "ta-IN", "anna", (0x0B80, 0x0BFF)),
         Language("te", "Telugu", "తెలుగు", "te-IN", "anna", (0x0C00, 0x0C7F)),
         Language("bn", "Bengali", "বাংলা", "bn-IN", "dada", (0x0980, 0x09FF)),
+        Language("mr", "Marathi", "मराठी", "mr-IN", "dada", (0x0900, 0x097F)),
+        Language("gu", "Gujarati", "ગુજરાતી", "gu-IN", "bhai", (0x0A80, 0x0AFF)),
+        Language("ml", "Malayalam", "മലയാളം", "ml-IN", "chetta", (0x0D00, 0x0D7F)),
+        Language("pa", "Punjabi", "ਪੰਜਾਬੀ", "pa-IN", "paaji", (0x0A00, 0x0A7F)),
+        Language("or", "Odia", "ଓଡ଼ିଆ", "or-IN", "bhai", (0x0B00, 0x0B7F)),
+        Language("ur", "Urdu", "اردو", "ur-IN", "bhai", (0x0600, 0x06FF)),
     ]
 }
 
@@ -58,4 +65,22 @@ CITIES: list[City] = [
     City("Lucknow", 26.8467, 80.9462, "hi"),
     City("Patna", 25.5941, 85.1376, "hi"),
     City("Bhopal", 23.2599, 77.4126, "hi"),
+    City("Mumbai", 19.0760, 72.8777, "mr"),
+    City("Pune", 18.5204, 73.8567, "mr"),
+    City("Nagpur", 21.1458, 79.0882, "mr"),
+    City("Nashik", 19.9975, 73.7898, "mr"),
+    City("Ahmedabad", 23.0225, 72.5714, "gu"),
+    City("Surat", 21.1702, 72.8311, "gu"),
+    City("Vadodara", 22.3072, 73.1812, "gu"),
+    City("Rajkot", 22.3039, 70.8022, "gu"),
+    City("Kochi", 9.9312, 76.2673, "ml"),
+    City("Thiruvananthapuram", 8.5241, 76.9366, "ml"),
+    City("Kozhikode", 11.2588, 75.7804, "ml"),
+    City("Amritsar", 31.6340, 74.8723, "pa"),
+    City("Ludhiana", 30.9010, 75.8573, "pa"),
+    City("Jalandhar", 31.3260, 75.5762, "pa"),
+    City("Chandigarh", 30.7333, 76.7794, "pa"),
+    City("Bhubaneswar", 20.2961, 85.8245, "or"),
+    City("Cuttack", 20.4625, 85.8830, "or"),
+    # Urdu has no city of its own here: it is picked by hand.
 ]

@@ -1,4 +1,4 @@
-export type LangCode = "hi" | "en" | "kn" | "ta" | "te" | "bn";
+export type LangCode = "hi" | "en" | "kn" | "ta" | "te" | "bn" | "mr" | "gu" | "ml" | "pa" | "or" | "ur";
 export type Speaker = "passenger" | "driver";
 export type OutputMode = "voice" | "text";
 export type SosTrigger = "safe_word" | "long_press" | "test";

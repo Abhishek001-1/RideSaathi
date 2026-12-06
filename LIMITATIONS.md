@@ -37,6 +37,7 @@ someone confirms. "I'm safe" texts every contact and the map stops showing the l
 | **"Press 1" works only on the hosted app** | Twilio has to reach the server over the internet to report the key press. Locally it can't, so an answered call counts as confirmed (even if voicemail answered) | Running on Render, or setting `PUBLIC_BASE_URL` to a public https address |
 | The call shows the **passenger's own number only if it is a Verified Caller ID** in the Twilio account; otherwise the Twilio number | Twilio only lets an account show numbers it has verified. Indian networks may still replace an international caller ID | Adding the passenger's number in Console → Phone Numbers → Verified Caller IDs |
 | **Call voices for Kannada, Tamil, Telugu and Bengali are untested** | They use Twilio's Google voices, which we haven't heard on a real call yet. Every call also plays the alert in English | A test call per language |
+| **Alert calls for Marathi, Gujarati, Malayalam, Punjabi, Odia and Urdu speakers are in English only** | A Twilio voice name that doesn't exist makes the whole call fail, so we use only voices we've already set up. SMS and WhatsApp alerts are unaffected | Checking Twilio's voice list and adding a call script per language |
 | On a **trial account**, every call first plays a Twilio trial message and asks the contact to press a key before our alert plays | Twilio trial rule | Upgrade |
 | An SMS may stay at **"sent" instead of "delivered"** in the SOS log | Some Indian networks don't return delivery receipts, and RideSaathi follows each message for 2 minutes only. WhatsApp reports "delivered" and "read" reliably | Twilio status callbacks on the hosted app, kept for longer |
 
@@ -86,3 +87,14 @@ PUBLIC_BASE_URL=                   # public https address, for "press 1" (filled
 ```
 
 Settings → App status shows "SMS key not set" for as long as SMS is still simulated.
+
+## Languages added later
+
+Marathi, Gujarati, Malayalam, Punjabi, Odia and Urdu were added after the first six.
+
+| Limitation | Why | Lifted by |
+|---|---|---|
+| **Their phrasebook and screen text were machine-written** and have not yet been checked by native speakers | Added quickly before the finale | A native speaker reviewing at least the safety and driver-facing phrases |
+| **Speech support varies by phone.** Some Android phones have no Odia or Punjabi voice, and some browsers can't recognise Odia speech | Depends on the voices and speech packs installed on the phone | The app already warns about a missing voice and falls back to showing the screen and typing |
+| **A Hindi speaker riding with a Marathi-speaking driver** is told apart by voice and turn order only | Both languages use Devanagari, so the script can't tell who spoke | Voice ID (already on when set up) |
+

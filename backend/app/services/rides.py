@@ -128,8 +128,11 @@ def _languages_for(ride: Ride, speaker: str) -> tuple[str, str]:
 
 def _resolve_speaker(ride: Ride, claimed: str, text: str) -> str:
     """Identify the speaker by detected language when the script is unambiguous."""
-    detected, confidence = ta.detect_language(text)
-    if confidence < 0.7 or detected is None or ride.passenger_lang == ride.driver_lang:
+    if ta.shares_script(ride.passenger_lang, ride.driver_lang):
+        return claimed  # Same script (e.g. Hindi and Marathi): the text can't tell who spoke.
+    devanagari = next((l for l in (ride.passenger_lang, ride.driver_lang) if ta.shares_script(l, "hi")), None)
+    detected, confidence = ta.detect_language(text, hint=devanagari)
+    if confidence < 0.7 or detected is None:
         return claimed
     if detected == ride.driver_lang and detected != "en":
         return "driver"

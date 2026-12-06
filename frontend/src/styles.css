@@ -21,7 +21,8 @@
   --radius: 16px;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.06);
   font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu",
-    "Noto Sans Bengali", system-ui, sans-serif;
+    "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya",
+    "Noto Naskh Arabic", system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -288,27 +289,28 @@ input {
 }
 .lang-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 .lang-btn {
   background: var(--surface);
   border: 2px solid var(--line);
   border-radius: var(--radius);
-  padding: 18px 10px;
+  padding: 12px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   cursor: pointer;
-  min-height: 96px;
+  min-height: 80px;
 }
 .lang-btn.selected {
   border-color: var(--primary);
   background: var(--primary-soft);
 }
 .lang-native {
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: 600;
 }
 .lang-name {
@@ -1827,4 +1829,10 @@ input[aria-invalid="true"] {
 }
 .alert-banner {
   flex-wrap: wrap;
+}
+
+/* Urdu: right to left, in a Naskh face that stays readable at small sizes. */
+[lang="ur"] {
+  direction: rtl;
+  font-family: "Noto Naskh Arabic", "Noto Sans", system-ui, sans-serif;
 }

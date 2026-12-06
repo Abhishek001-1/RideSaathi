@@ -15,8 +15,27 @@ from app.data.languages import LANGUAGES
 from app.data.phrasebook import STOP_TRIGGERS
 
 # Indic digit blocks → ASCII digits.
-_DIGIT_ZEROS = (0x0966, 0x09E6, 0x0BE6, 0x0C66, 0x0CE6)  # Devanagari, Bengali, Tamil, Telugu, Kannada
+_DIGIT_ZEROS = (
+    0x0966,  # Devanagari
+    0x09E6,  # Bengali
+    0x0A66,  # Gurmukhi
+    0x0AE6,  # Gujarati
+    0x0B66,  # Odia
+    0x0BE6,  # Tamil
+    0x0C66,  # Telugu
+    0x0CE6,  # Kannada
+    0x0D66,  # Malayalam
+    0x0660,  # Arabic-Indic
+    0x06F0,  # Extended Arabic-Indic (Urdu)
+)
 _DIGIT_MAP = {zero + i: str(i) for zero in _DIGIT_ZEROS for i in range(10)}
+
+# Hindi and Marathi share Devanagari. These everyday Marathi words are not Hindi,
+# so they tell the two apart when there is no other hint.
+_MARATHI_MARKERS = frozenset(
+    "आहे आहेत नाही नाहीं मला तुम्ही आम्ही इथे इथं तिथे थांबा थांबवा जायचे जायचंय जायचं "
+    "किती कुठे कुठं काय सांगा हळू पुढे डावीकडे उजवीकडे झाले झालं भाऊ".split()
+)
 
 # Common romanised-Hindi words, used to tell Hinglish from English.
 _HINGLISH_MARKERS = frozenset(
@@ -27,6 +46,7 @@ _HINGLISH_MARKERS = frozenset(
 
 _CURRENCY_WORDS = (
     "₹|rs\\.?|inr|rupees?|rupaye|rupay|रुपये|रुपए|रुपया|ರೂಪಾಯಿ|ரூபாய்|రూపాయలు|రూపాయి|টাকা"
+    "|રૂપિયા|രൂപ|ਰੁਪਏ|ਰੁਪਈਏ|ଟଙ୍କା|روپے|روپیہ|روپئے"
 )
 _AMOUNT_BEFORE = re.compile(rf"(?:{_CURRENCY_WORDS})\s*([0-9][0-9,]*(?:\.[0-9]+)?)", re.IGNORECASE)
 _AMOUNT_AFTER = re.compile(rf"([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:{_CURRENCY_WORDS})", re.IGNORECASE)
@@ -48,6 +68,7 @@ def normalize_for_match(text: str) -> str:
 
 
 def script_counts(text: str) -> dict[str, int]:
+    """Letters per script, keyed by language code (Devanagari, shared by Hindi and Marathi, as "hi")."""
     counts: dict[str, int] = {}
     for ch in text:
         cp = ord(ch)
@@ -60,6 +81,19 @@ def script_counts(text: str) -> dict[str, int]:
                 counts[lang.code] = counts.get(lang.code, 0) + 1
                 break
     return counts
+
+
+_DEVANAGARI = ("hi", "mr")
+
+
+def _script_key(lang: str) -> str:
+    """script_counts files all Devanagari letters under Hindi."""
+    return "hi" if lang in _DEVANAGARI else lang
+
+
+def shares_script(lang_a: str, lang_b: str) -> bool:
+    """Hindi and Marathi are both written in Devanagari, so the script can't tell them apart."""
+    return lang_a == lang_b or (lang_a in _DEVANAGARI and lang_b in _DEVANAGARI)
 
 
 # Overlap needs at least this many letters from each script, and the quieter
@@ -76,22 +110,30 @@ def split_overlap(text: str, lang_a: str, lang_b: str) -> tuple[str | None, str]
     one Indian script is ordinary code-mixed speech and never counts, so this only
     applies when both people use different non-Latin scripts.
     """
-    if "en" in (lang_a, lang_b) or lang_a == lang_b:
+    if "en" in (lang_a, lang_b) or shares_script(lang_a, lang_b):
         return None, text
     counts = script_counts(text)
-    a, b = counts.get(lang_a, 0), counts.get(lang_b, 0)
+    a, b = counts.get(_script_key(lang_a), 0), counts.get(_script_key(lang_b), 0)
     if min(a, b) < _OVERLAP_MIN_LETTERS or min(a, b) / (a + b) < _OVERLAP_MIN_SHARE:
         return None, text
     clearer, quieter = (lang_a, lang_b) if a >= b else (lang_b, lang_a)
-    kept = [w for w in text.split() if not script_counts(w).get(quieter)]
+    kept = [w for w in text.split() if not script_counts(w).get(_script_key(quieter))]
     return clearer, " ".join(kept).strip()
+
+
+def _hindi_or_marathi(text: str, hint: str | None) -> str:
+    words = normalize_for_match(text).split()
+    if any(w in _MARATHI_MARKERS for w in words):
+        return "mr"
+    return hint if hint in _DEVANAGARI else "hi"
 
 
 def detect_language(text: str, hint: str | None = None) -> tuple[str | None, float]:
     """Return (language code, confidence) for a sentence.
 
     Code-mixed sentences are attributed to the dominant Indic script, because
-    English place names and numbers are expected inside any language.
+    English place names and numbers are expected inside any language. Devanagari is
+    Hindi unless Marathi words appear or the hint says Marathi.
     """
     counts = script_counts(text)
     if not counts:
@@ -100,7 +142,10 @@ def detect_language(text: str, hint: str | None = None) -> tuple[str | None, flo
     indic = {k: v for k, v in counts.items() if k != "en"}
     if indic:
         code, n = max(indic.items(), key=lambda kv: kv[1])
-        return code, round(min(1.0, 0.6 + 0.4 * n / max(1, sum(indic.values()))), 2)
+        confidence = round(min(1.0, 0.6 + 0.4 * n / max(1, sum(indic.values()))), 2)
+        if code in _DEVANAGARI:
+            return _hindi_or_marathi(text, hint), confidence
+        return code, confidence
 
     # Latin only: English or romanised Hindi?
     words = normalize_for_match(text).split()

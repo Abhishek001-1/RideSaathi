@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from app.services.phone import normalize_phone
 
-LangCode = Literal["hi", "en", "kn", "ta", "te", "bn"]
+LangCode = Literal["hi", "en", "kn", "ta", "te", "bn", "mr", "gu", "ml", "pa", "or", "ur"]
 Speaker = Literal["passenger", "driver"]
 OutputMode = Literal["voice", "text"]
 

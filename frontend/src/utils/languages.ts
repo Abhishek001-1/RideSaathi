@@ -1,4 +1,5 @@
 import type { LangCode, Language } from "../api/types";
+import { MORE_UI } from "./uiMore";
 
 /** Bundled copy so language buttons render even before the API answers. */
 export const LANGUAGES: Language[] = [
@@ -8,7 +9,23 @@ export const LANGUAGES: Language[] = [
   { code: "ta", name: "Tamil", native: "தமிழ்", speech_locale: "ta-IN" },
   { code: "te", name: "Telugu", native: "తెలుగు", speech_locale: "te-IN" },
   { code: "bn", name: "Bengali", native: "বাংলা", speech_locale: "bn-IN" },
+  { code: "mr", name: "Marathi", native: "मराठी", speech_locale: "mr-IN" },
+  { code: "gu", name: "Gujarati", native: "ગુજરાતી", speech_locale: "gu-IN" },
+  { code: "ml", name: "Malayalam", native: "മലയാളം", speech_locale: "ml-IN" },
+  { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", speech_locale: "pa-IN" },
+  { code: "or", name: "Odia", native: "ଓଡ଼ିଆ", speech_locale: "or-IN" },
+  { code: "ur", name: "Urdu", native: "اردو", speech_locale: "ur-IN" },
 ];
+
+/** Urdu is written right to left. */
+export const isRtl = (code: LangCode | null | undefined): boolean => code === "ur";
+
+/** Set the page's language and direction to the passenger's, so Urdu screens read right to left. */
+export function applyDocumentLanguage(code: LangCode | null | undefined): void {
+  const root = document.documentElement;
+  root.lang = code ?? "en";
+  root.dir = isRtl(code) ? "rtl" : "ltr";
+}
 
 export const langByCode = (code: LangCode): Language => LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[1];
 export const localeOf = (code: LangCode): string => langByCode(code).speech_locale;
@@ -58,8 +75,11 @@ export function safeWordStrong(safeWord: string): boolean {
   return normalize(safeWord).split(" ").filter(Boolean).length >= 2;
 }
 
-/** Simple UI strings in the passenger's language. English is the fallback. */
-const UI: Record<string, Partial<Record<LangCode, string>>> = {
+/**
+ * Simple UI strings in the passenger's language. English is the fallback.
+ * Marathi, Gujarati, Malayalam, Punjabi, Odia and Urdu live in uiMore.ts.
+ */
+const UI = {
   tapToSpeak: {
     en: "Tap and say where you're going",
     hi: "टैप करें और बताइए कहाँ जाना है",
@@ -767,12 +787,13 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
   triggerTest: { en: "Test alert", hi: "टेस्ट अलर्ट", kn: "ಪರೀಕ್ಷಾ ಎಚ್ಚರಿಕೆ", ta: "சோதனை எச்சரிக்கை", te: "టెస్ట్ అలర్ట్", bn: "টেস্ট সতর্কবার্তা" },
   markedSafe: { en: "Marked safe", hi: "सुरक्षित बताया", kn: "ಸುರಕ್ಷಿತ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ", ta: "பாதுகாப்பு எனக் குறிக்கப்பட்டது", te: "సురక్షితం అని గుర్తించారు", bn: "নিরাপদ চিহ্নিত" },
   locationUpdated: { en: "updated {time}", hi: "{time} पर अपडेट", kn: "{time} ಕ್ಕೆ ನವೀಕರಿಸಲಾಗಿದೆ", ta: "{time} அன்று புதுப்பிக்கப்பட்டது", te: "{time}కి అప్‌డేట్", bn: "{time}-এ আপডেট" },
-};
+} satisfies Record<string, Partial<Record<LangCode, string>>>;
 
 export type UIKey = keyof typeof UI;
 
 export function t(key: UIKey, lang: LangCode, vars?: Record<string, string>): string {
-  let s = UI[key][lang] ?? UI[key].en ?? String(key);
+  const entry: Partial<Record<LangCode, string>> = UI[key];
+  let s = entry[lang] ?? MORE_UI[lang]?.[key] ?? entry.en ?? String(key);
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(v);
   return s;
 }
@@ -783,6 +804,12 @@ const SCRIPT_RANGES: Partial<Record<LangCode, [number, number]>> = {
   ta: [0x0b80, 0x0bff],
   te: [0x0c00, 0x0c7f],
   kn: [0x0c80, 0x0cff],
+  mr: [0x0900, 0x097f], // Devanagari, like Hindi
+  gu: [0x0a80, 0x0aff],
+  ml: [0x0d00, 0x0d7f],
+  pa: [0x0a00, 0x0a7f],
+  or: [0x0b00, 0x0b7f],
+  ur: [0x0600, 0x06ff],
 };
 
 /**

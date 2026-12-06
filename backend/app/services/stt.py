@@ -20,7 +20,10 @@ logger = logging.getLogger(__name__)
 # Whisper returns language names; map them to our codes.
 _WHISPER_LANG = {
     "hindi": "hi", "english": "en", "kannada": "kn", "tamil": "ta", "telugu": "te", "bengali": "bn",
+    "marathi": "mr", "gujarati": "gu", "malayalam": "ml", "punjabi": "pa", "panjabi": "pa",
+    "odia": "or", "oriya": "or", "urdu": "ur",
     "hi": "hi", "en": "en", "kn": "kn", "ta": "ta", "te": "te", "bn": "bn",
+    "mr": "mr", "gu": "gu", "ml": "ml", "pa": "pa", "or": "or", "ur": "ur",
 }
 
 

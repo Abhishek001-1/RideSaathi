@@ -11,7 +11,7 @@ import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
-import { localeOf, nativeName, safeWordStrong, t } from "../utils/languages";
+import { applyDocumentLanguage, localeOf, nativeName, safeWordStrong, t } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5;
@@ -38,6 +38,9 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
   const autoDetected = useRef(false);
+
+  // Show the language just picked (e.g. Urdu, right to left) before the profile is saved.
+  useEffect(() => applyDocumentLanguage(passenger ?? profile?.passenger_lang), [passenger, profile?.passenger_lang]);
 
   // Screens after the first are shown in the passenger's language.
   const uiLang: LangCode = passenger ?? "en";

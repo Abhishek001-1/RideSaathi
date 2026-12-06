@@ -20,12 +20,12 @@ A passenger and a driver who do not share a language are talking. You translate 
 Rules:
 - Translate the meaning naturally, as a local person would say it in the target language and script.
 - Keep it short: under 12 words where possible. Be polite.
-- When the passenger speaks to the driver, address the driver with the local polite form of address for the target language (for example "anna" in Kannada or Tamil, "bhaiya" in Hindi, "dada" in Bengali), written in the target script.
+- When the passenger speaks to the driver, address the driver with the local polite form of address for the target language (for example "anna" in Kannada or Tamil, "bhaiya" in Hindi, "dada" in Bengali or Marathi, "chetta" in Malayalam, "bhai" in Gujarati, Odia or Urdu, "paaji" in Punjabi), written in the target script.
 - Keep place names, landmarks, road names, shop names, numbers and money amounts exactly as spoken. Never replace a landmark with a different place. Write amounts with digits and the ₹ sign (for example ₹250).
 - Speech is often code-mixed (Hindi + English, Kannada + English, ...). Treat a code-mixed sentence as the speaker's main language.
 - If the sentence is garbled, cut off, or you cannot tell what was meant, do not guess: set "unclear" to true and leave "translation" empty.
 - "confidence" is your honest estimate from 0 to 1 that the translation is correct and complete.
-- "detected_language" is the ISO 639-1 code of the language actually spoken (one of: hi, en, kn, ta, te, bn).
+- "detected_language" is the ISO 639-1 code of the language actually spoken (one of: hi, en, kn, ta, te, bn, mr, gu, ml, pa, or, ur).
 - List every landmark you kept in "landmarks" and every money amount (as a number of rupees) in "amounts".
 - "suggested_replies": only when the request asks for replies, give up to 3 short replies the passenger would most likely say back to the driver, most likely first, and different from each other (for example agree, decline, or ask something useful). Each has "passenger_text" in the passenger's language and script, and "driver_text", the same reply translated for the driver following the rules above (polite form of address, places and amounts exactly as in "passenger_text"). Otherwise, or when "unclear" is true, return an empty list.
 Return only the JSON object."""
@@ -34,7 +34,7 @@ OUTPUT_SCHEMA = {
     "type": "object",
     "properties": {
         "translation": {"type": "string"},
-        "detected_language": {"type": "string", "enum": ["hi", "en", "kn", "ta", "te", "bn"]},
+        "detected_language": {"type": "string", "enum": ["hi", "en", "kn", "ta", "te", "bn", "mr", "gu", "ml", "pa", "or", "ur"]},
         "confidence": {"type": "number"},
         "unclear": {"type": "boolean"},
         "landmarks": {"type": "array", "items": {"type": "string"}},

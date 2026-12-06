@@ -39,7 +39,7 @@ Copy `.env.example` to `.env` and set:
 
 | Step | What happens |
 |---|---|
-| **Setup** | Pick your language from large buttons written in each script; every later screen is in that language. GPS pre-selects the driver language from the nearest city (Bengaluru → Kannada, Chennai → Tamil, …) and warns if the phone has no voice for it. Add a trusted contact and a safe word (default *"blue umbrella"*), **say the safe word once to test it**, and send a test alert. **Teach it your voice** (about 8 s of speech; the voiceprint stays on the phone). Choose Voice or Text output. Everything can be changed later on the **Settings** screen |
+| **Setup** | Pick your language from large buttons written in each script; every later screen is in that language. GPS pre-selects the driver language from the nearest city (Bengaluru → Kannada, Chennai → Tamil, Pune → Marathi, Kochi → Malayalam, …) and warns if the phone has no voice for it. Add a trusted contact and a safe word (default *"blue umbrella"*), **say the safe word once to test it**, and send a test alert. **Teach it your voice** (about 8 s of speech; the voiceprint stays on the phone). Choose Voice or Text output. Everything can be changed later on the **Settings** screen |
 | **Destination** | Tap the big mic and say *"Mujhe Koramangala Forum Mall ke paas jaana hai"*. The app shows **You said / Driver will hear**, with Speak or Say again |
 | **Driver Card** | On Speak, the app says it aloud in the driver's language and shows a full-screen card in the driver's script |
 | **Conversation** | Start with **Introduce yourself to the driver** (a polite card in their language). Chat bubbles labelled *You* / *Driver*, each with the translation in large text and the original in small text; tap your own bubble to show it full-screen to the driver. Continuous listening, where a **1.2 s pause ends a sentence**, **Who is speaking is decided by voice**: the phone's owner is always *You*, any other voice is the *Driver* (see below). A **You \| Driver** switch corrects it. A Voice/Text toggle sits at the top and works mid-ride. **Voice** speaks everything; **Text** speaks nothing automatically, with a ▶ on every bubble (an option in Settings also speaks your words to the driver) |
@@ -89,7 +89,7 @@ Copy `.env.example` to `.env` and set:
 ```
 backend/app/
   core/            config (env, safe defaults), logging, error mapping
-  data/            languages & cities, phrasebook (6 languages), mock route
+  data/            languages & cities, phrasebook (12 languages), mock route
   services/
     translation/   provider chain: offline phrasebook → Claude, plus safety guards
     text_analysis  script detection, Hinglish, amounts, safe word, stop requests
@@ -105,7 +105,9 @@ frontend/src/
   pages/           Onboarding, Home, Ride, Settings, Summary, History, SosLog
 ```
 
-Languages: **Hindi, English, Kannada, Tamil, Telugu, Bengali**.
+Languages: **Hindi, English, Kannada, Tamil, Telugu, Bengali, Marathi, Gujarati, Malayalam, Punjabi, Odia, Urdu**.
+Urdu screens read right to left. Hindi and Marathi share a script, so the app tells them apart by Marathi words and by
+which language the ride was set up with.
 
 ### API
 
