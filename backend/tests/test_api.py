@@ -360,3 +360,55 @@ def test_phrase_labels_follow_screen_language(client):
     # What the driver hears and the passenger's own line are unchanged.
     assert english[0]["text"] == native[0]["text"]
     assert english[0]["passenger_text"] == native[0]["passenger_text"]
+
+
+def test_summary_uses_what_the_passenger_said(client, ride, fake_translations):
+    fake_translations["मुझे स्टेशन जाना है"] = "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"
+    client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "lang": "hi", "text": "मुझे स्टेशन जाना है"},
+        headers=DEVICE,
+    )
+    summary = client.get(f"/api/rides/{ride['id']}/summary", headers=DEVICE).json()
+    first = summary["learned_phrases"][0]
+    assert first["passenger_text"] == "मुझे स्टेशन जाना है"
+    assert first["driver_text"] == "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"
+    assert len(summary["learned_phrases"]) == 3
+
+
+def test_summary_drops_phrases_the_passenger_now_says_themselves(client, ride, fake_translations):
+    # Ride 1: the passenger needs "stop here" translated.
+    client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "quick_phrase", "phrase_key": "stop_here"},
+        headers=DEVICE,
+    )
+    first = client.get(f"/api/rides/{ride['id']}/summary", headers=DEVICE).json()
+    assert first["learned_phrases"][0]["key"] == "stop_here"
+    assert first["known_phrases"] == []
+
+    # Ride 2: on their own turn, the passenger says it in Kannada.
+    fake_translations["ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ"] = "यहीं रोकिए"
+    ride2 = client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE).json()
+    client.post(
+        f"/api/rides/{ride2['id']}/messages",
+        json={"speaker": "passenger", "text": "ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ"},
+        headers=DEVICE,
+    )
+    second = client.get(f"/api/rides/{ride2['id']}/summary", headers=DEVICE).json()
+    assert "stop_here" not in [p["key"] for p in second["learned_phrases"]]
+    assert [p["key"] for p in second["known_phrases"]] == ["stop_here"]
+    assert len(second["learned_phrases"]) == 3
+
+
+def test_summary_ranks_lines_needed_on_earlier_rides(client, ride, fake_translations):
+    fake_translations["मुझे स्टेशन जाना है"] = "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"
+    for _ in range(2):
+        client.post(
+            f"/api/rides/{ride['id']}/messages",
+            json={"speaker": "passenger", "lang": "hi", "text": "मुझे स्टेशन जाना है"},
+            headers=DEVICE,
+        )
+    ride2 = client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE).json()
+    summary = client.get(f"/api/rides/{ride2['id']}/summary", headers=DEVICE).json()
+    assert summary["learned_phrases"][0]["driver_text"] == "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"

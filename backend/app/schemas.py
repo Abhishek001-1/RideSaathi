@@ -286,6 +286,8 @@ class RideSummaryOut(BaseModel):
     ride: RideOut
     message_count: int
     learned_phrases: list[LearnedPhrase]
+    # Phrases the passenger has since said themselves in the driver's language.
+    known_phrases: list[LearnedPhrase] = []
 
 
 # --- SOS ---------------------------------------------------------------------

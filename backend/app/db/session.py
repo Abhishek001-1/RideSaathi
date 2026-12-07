@@ -65,6 +65,7 @@ _ADDED_COLUMNS: dict[str, dict[str, str]] = {
     },
     "messages": {
         "suggestions": "JSON NOT NULL DEFAULT '[]'",
+        "claimed_speaker": "VARCHAR(12) NOT NULL DEFAULT ''",
     },
     "sos_events": {
         "location_updated_at": "DATETIME",

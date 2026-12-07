@@ -206,7 +206,10 @@ export interface LearnedPhrase {
 export interface RideSummary {
   ride: Ride;
   message_count: number;
+  /** Still to learn: this ride's lines, then ones needed often, then everyday phrases. */
   learned_phrases: LearnedPhrase[];
+  /** Phrases the passenger now says themselves in the driver's language. */
+  known_phrases: LearnedPhrase[];
 }
 
 /** One message or call to one contact about an alert. */

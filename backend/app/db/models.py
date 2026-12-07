@@ -110,6 +110,10 @@ class Message(Base):
     ride_id: Mapped[str] = mapped_column(ForeignKey("rides.id", ondelete="CASCADE"), index=True)
     seq: Mapped[int] = mapped_column(Integer)
     speaker: Mapped[str] = mapped_column(String(12))
+    # Whose turn the app was listening for. Differs from speaker when the other
+    # language was heard; "passenger" here with the driver's language means the
+    # passenger tried the driver's language themselves (see services/learning.py).
+    claimed_speaker: Mapped[str] = mapped_column(String(12), default="")
     kind: Mapped[str] = mapped_column(String(16), default="speech")
     phrase_key: Mapped[str | None] = mapped_column(String(32), nullable=True)
     original_text: Mapped[str] = mapped_column(Text, default="")

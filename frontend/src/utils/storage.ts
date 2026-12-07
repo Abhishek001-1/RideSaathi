@@ -30,6 +30,8 @@ export const KEYS = {
   phrases: (p: string, d: string, s = "") => `rs.phrases.${p}.${d}${s ? `.${s}` : ""}`,
   /** The owner's voiceprint. Kept on this device only; never sent to the server. */
   voiceprint: "rs.voiceprint",
+  /** Which voice the app speaks with (female, male or one picked by hand). */
+  voice: "rs.voice",
 } as const;
 
 // Older versions saved the last destination card here; the feature is gone, so

@@ -3,9 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import type { LangCode, OutputMode, Profile } from "../api/types";
 import { ContactsEditor, cleanContacts, contactErrors } from "../components/ContactsEditor";
+import { Intro } from "../components/Intro";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
-import { OutputToggle } from "../components/OutputToggle";
 import { SafeWordTest } from "../components/SafeWordTest";
 import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
@@ -24,15 +24,20 @@ import {
 } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
-type Step = 0 | 1 | 2 | 3 | 4 | 5;
-const LAST: Step = 5;
+type Step = 0 | 1 | 2 | 3 | 4;
+const LAST: Step = 4;
 
-/** First launch: your language → driver language (from GPS) → about you → trusted contacts & safe word → voice → output. */
+/**
+ * First launch: your language → driver language (from GPS) → about you → trusted contacts & safe word → voice.
+ * Voice/Text output isn't asked here: it starts as Text and is switched on the ride screen or in Settings.
+ */
 export function Onboarding({ editing = false }: { editing?: boolean }) {
   const { profile, saveProfile, notify } = useApp();
   const navigate = useNavigate();
   const tts = useSpeechSynthesis();
   const [step, setStep] = useState<Step>(0);
+  // The mascot says hello on first launch, not when the passenger is editing their settings.
+  const [showIntro, setShowIntro] = useState(!editing && !profile);
   const [passenger, setPassenger] = useState<LangCode | null>(profile?.passenger_lang ?? null);
   const [driver, setDriver] = useState<LangCode | null>(profile?.driver_lang ?? null);
   const [passengerLangName, setPassengerLangName] = useState(profile?.passenger_lang_name ?? "");
@@ -45,8 +50,9 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const [contacts, setContacts] = useState(profile?.contacts?.length ? profile.contacts : [{ name: "", phone: "" }]);
   const [safeWord, setSafeWord] = useState(profile?.safe_word ?? "blue umbrella");
   const [variants, setVariants] = useState<string[]>(profile?.safe_word_variants ?? []);
-  const [mode, setMode] = useState<OutputMode>(profile?.output_mode ?? "text");
-  const [speakToDriver, setSpeakToDriver] = useState(profile?.speak_to_driver ?? false);
+  // Not asked during setup: keep what's saved (or the defaults) when editing.
+  const mode: OutputMode = profile?.output_mode ?? "text";
+  const speakToDriver = profile?.speak_to_driver ?? false;
   const [englishScreens, setEnglishScreensChoice] = useState(profile?.english_screens ?? false);
   const wantsEnglish = englishScreens && passenger !== "en";
   const [saving, setSaving] = useState(false);
@@ -100,8 +106,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     (step === 1 && driver && driver !== passenger && (driver !== OTHER || driverLangName.trim())) ||
     (step === 2 && aboutValid) ||
     (step === 3 && safeWordStrong(safeWord) && contactsValid) ||
-    step === 4 ||
-    step === 5;
+    step === 4;
 
   const buildProfile = (): Profile | null =>
     passenger && driver
@@ -129,7 +134,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     setSaving(true);
     await saveProfile(p);
     setSaving(false);
-    notify(editing ? "Settings saved" : "You're all set");
+    if (editing) notify("Settings saved");
     navigate("/");
   };
 
@@ -151,6 +156,14 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   };
 
   const missingDriverVoice = driver && tts.voicesReady && !tts.hasVoiceFor(localeOf(driver));
+
+  if (showIntro) {
+    return (
+      <main className="page onboarding">
+        <Intro onDone={() => setShowIntro(false)} />
+      </main>
+    );
+  }
 
   return (
     <main className="page onboarding">
@@ -280,21 +293,6 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
         <section className="form">
           <h1>{ui("yourVoice")}</h1>
           <VoiceEnroll lang={passenger} />
-        </section>
-      )}
-
-      {step === 5 && (
-        <section className="form">
-          <h1>{ui("howTalk")}</h1>
-          <OutputToggle value={mode} onChange={setMode} lang={uiLang} />
-          <p className="muted">{mode === "voice" ? ui("voiceModeHint") : ui("textModeHint")}</p>
-          {mode === "text" && (
-            <label className="check">
-              <input type="checkbox" checked={speakToDriver} onChange={(e) => setSpeakToDriver(e.target.checked)} />
-              <span>🔊 {ui("speakToDriverOpt")}</span>
-            </label>
-          )}
-          <p className="muted small">{ui("switchAnytime")}</p>
         </section>
       )}
 

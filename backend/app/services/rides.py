@@ -18,10 +18,9 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.core.errors import ConflictError, NotFoundError
-from app.data.phrasebook import PHRASE_LABELS, PHRASES, phrase
+from app.data.phrasebook import PHRASES, phrase
 from app.db.models import Message, Profile, Ride
 from app.schemas import (
-    LearnedPhrase,
     MessageCreate,
     MessageOut,
     MessageResult,
@@ -29,18 +28,13 @@ from app.schemas import (
     RideOut,
     RideSummaryOut,
 )
-from app.services import replies
+from app.services import learning, replies
 from app.services import sos as sos_service
 from app.services import text_analysis as ta
 from app.services.translation import TranslationRequest, TranslationService
 from app.services.translation.base import ReplySuggestion
 
 HISTORY_TURNS = 4
-
-
-# Local phrases suggested after a ride so passengers slowly need the app less
-# (see Round 1, activity 3); fills up the three when the ride used fewer.
-LEARNED_PHRASES_KEYS = ("stop_here", "how_much", "go_slowly")
 
 
 def to_message_out(message: Message, settings: Settings) -> MessageOut:
@@ -199,6 +193,7 @@ async def post_message(
         ride_id=ride.id,
         seq=_next_seq(db, ride.id),
         speaker=speaker,
+        claimed_speaker=data.speaker,
         kind=data.kind,
         phrase_key=data.phrase_key,
         original_text=text,
@@ -363,19 +358,12 @@ def confirm_amount(db: Session, ride: Ride, message_id: str, confirmed: bool, se
     return to_message_out(message, settings)
 
 
-def ride_summary(ride: Ride) -> RideSummaryOut:
-    used = [m.phrase_key for m in ride.messages if m.phrase_key in PHRASE_LABELS and m.phrase_key != "intro"]
-    keys = list(dict.fromkeys([*used, *LEARNED_PHRASES_KEYS]))[:3]
-    learned = [
-        LearnedPhrase(
-            key=k,
-            passenger_text=PHRASES[k][ride.passenger_lang],
-            driver_text=PHRASES[k][ride.driver_lang],
-        )
-        for k in keys
-    ]
+def ride_summary(db: Session, ride: Ride) -> RideSummaryOut:
+    """Ride stats plus what to learn next (see services/learning.py)."""
+    to_learn, known = learning.learning_for(db, ride)
     return RideSummaryOut(
         ride=RideOut.model_validate(ride),
         message_count=len(ride.messages),
-        learned_phrases=learned,
+        learned_phrases=to_learn,
+        known_phrases=known,
     )
