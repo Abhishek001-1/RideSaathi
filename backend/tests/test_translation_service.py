@@ -197,3 +197,16 @@ def test_not_listed_language_uses_the_typed_name():
     )
     _run(service, text="Traffic is heavy today", source_lang="en", target_lang="xx", target_name="Lepcha")
     assert "into Lepcha" in _messages_text(fake.calls[0])
+
+
+def test_regional_speech_is_explained_and_stray_marks_dropped():
+    # Chhattisgarhi heard through Hindi speech recognition; the model left an invisible joiner.
+    service, fake = _service_with(
+        {"translation": "ભાઈ, બિલાસપુર જવું ͏છે.", "detected_language": "hne", "confidence": 0.8,
+         "unclear": False, "landmarks": ["બિલાસપુર"], "amounts": []}
+    )
+    result = _run(service, text="हलो भइया, बिलासपुर जाना हे", source_lang="hne", target_lang="gu")
+    assert result.translation == "ભાઈ, બિલાસપુર જવું છે."
+    prompt = fake.calls[0]["messages"][0]["content"]
+    prompt = prompt if isinstance(prompt, str) else json.dumps(prompt, ensure_ascii=False)
+    assert "Hindi recognizer" in prompt and "Chhattisgarhi" in prompt

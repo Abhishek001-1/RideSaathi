@@ -17,14 +17,19 @@ let switchedOff = false;
 
 export const cloudVoiceFor = (lang: LangCode): boolean => !switchedOff && CLOUD_LANGS.has(lang);
 
-async function load(text: string, lang: LangCode): Promise<string | null> {
+/** "guide": the setup guide's cute voice. "ride": a plain adult voice (female or male). */
+export type CloudStyle = "guide" | { ride: "female" | "male" };
+
+async function load(text: string, lang: LangCode, style: CloudStyle): Promise<string | null> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const response = await fetch("/api/voice", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, lang }),
+      body: JSON.stringify(
+        style === "guide" ? { text, lang } : { text, lang, style: "ride", gender: style.ride },
+      ),
       signal: controller.signal,
     });
     if (!response.ok) {
@@ -43,12 +48,12 @@ async function load(text: string, lang: LangCode): Promise<string | null> {
 }
 
 /** An object URL for the line in the cute voice, or null when it can't be had. */
-export function voiceClip(text: string, lang: LangCode): Promise<string | null> {
+export function voiceClip(text: string, lang: LangCode, style: CloudStyle = "guide"): Promise<string | null> {
   if (!cloudVoiceFor(lang)) return Promise.resolve(null);
-  const key = `${lang}|${text}`;
+  const key = `${style === "guide" ? "guide" : style.ride}|${lang}|${text}`;
   let clip = clips.get(key);
   if (!clip) {
-    clip = load(text, lang);
+    clip = load(text, lang, style);
     clips.set(key, clip);
     // A failure isn't remembered: the next try may be back online.
     void clip.then((url) => {

@@ -280,3 +280,23 @@ def latin_place_names(text: str) -> list[str]:
         if len(run) > 1 and run.lower() not in {"i", "please", "the"}:
             places.append(run)
     return places
+
+
+# Invisible joiners models sometimes leave in Indic output; they show up as a dotted circle.
+_STRAY_FORMAT = {"͏", "​", "⁠", "﻿"}
+
+
+def clean_script(text: str) -> str:
+    """Drop invisible joiners, and vowel signs or other combining marks with no letter to sit on."""
+    import unicodedata
+
+    out: list[str] = []
+    for ch in text:
+        if ch in _STRAY_FORMAT:
+            continue
+        if unicodedata.category(ch) in ("Mn", "Mc"):
+            prev = out[-1] if out else ""
+            if not prev or not (prev.isalpha() or unicodedata.category(prev) in ("Mn", "Mc") or prev in "‌‍"):
+                continue
+        out.append(ch)
+    return "".join(out)

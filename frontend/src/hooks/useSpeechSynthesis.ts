@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
+import type { LangCode } from "../api/types";
+import { cloudVoiceFor, voiceClip } from "../audio/guideVoice";
 import { KEYS, storage } from "../utils/storage";
 
 const synth = (): SpeechSynthesis | null => ("speechSynthesis" in window ? window.speechSynthesis : null);
@@ -70,6 +72,18 @@ function pickVoice(voices: SpeechSynthesisVoice[], locale: string, pref: VoicePr
   return { voice: fallback, pitch };
 }
 
+/** The server's voice playing now (used when the device has none for the language). */
+let cloudAudio: HTMLAudioElement | null = null;
+/** Bumped by every speak/cancel, so a clip that arrives late doesn't play over newer speech. */
+let generation = 0;
+
+function stopCloud() {
+  if (!cloudAudio) return;
+  cloudAudio.onended = cloudAudio.onerror = null;
+  cloudAudio.pause();
+  cloudAudio = null;
+}
+
 export interface SpeakResult {
   /** False when the device has no voice for this language (the screen must be shown instead). */
   hasVoice: boolean;
@@ -89,7 +103,12 @@ export function useSpeechSynthesis() {
     return () => s.removeEventListener("voiceschanged", update);
   }, []);
 
-  const hasVoiceFor = useCallback((locale: string) => voicesForLocale(voices, locale).length > 0, [voices]);
+  /** The device has a voice for it, or the server can speak it. */
+  const hasVoiceFor = useCallback(
+    (locale: string) =>
+      voicesForLocale(voices, locale).length > 0 || cloudVoiceFor(locale.split("-")[0].toLowerCase() as LangCode),
+    [voices],
+  );
   const voicesFor = useCallback((locale: string) => voicesForLocale(voices, locale), [voices]);
 
   const speak = useCallback(
@@ -99,13 +118,45 @@ export function useSpeechSynthesis() {
       opts: { rate?: number; pitch?: number; volume?: number; onEnd?: () => void; pref?: VoicePref } = {},
     ): SpeakResult => {
       const s = synth();
-      if (!s || !text) {
+      const pref = opts.pref ?? loadVoicePref();
+      const mine = (generation += 1);
+      stopCloud();
+      s?.cancel();
+      if (!text) {
         opts.onEnd?.();
         return { hasVoice: false };
       }
-      s.cancel();
+      const { voice, pitch } = s ? pickVoice(voices, locale, pref) : { voice: undefined, pitch: 1 };
+      // No voice on this device for the language (often Gujarati, Odia, Malayalam…): have the
+      // server say it instead. The voice list loads late, so only once it's known to be missing.
+      const cloudLang = locale.split("-")[0].toLowerCase() as LangCode;
+      if (!voice && (voices.length > 0 || !s) && cloudVoiceFor(cloudLang)) {
+        const done = () => {
+          if (mine === generation) setSpeaking(false);
+          opts.onEnd?.();
+        };
+        setSpeaking(true);
+        const gender = pref.style === "male" ? "male" : "female";
+        void voiceClip(text, cloudLang, { ride: gender }).then((url) => {
+          if (mine !== generation) return opts.onEnd?.();
+          if (!url) return done();
+          const audio = new Audio(url);
+          cloudAudio = audio;
+          if (opts.volume !== undefined) audio.volume = opts.volume;
+          audio.playbackRate = opts.rate ?? 1;
+          audio.onended = audio.onerror = () => {
+            if (cloudAudio === audio) cloudAudio = null;
+            done();
+          };
+          audio.play().catch(() => audio.onended?.(new Event("ended")));
+        });
+        return { hasVoice: true };
+      }
+      if (!s) {
+        opts.onEnd?.();
+        return { hasVoice: false };
+      }
       const utterance = new SpeechSynthesisUtterance(text);
-      const { voice, pitch } = pickVoice(voices, locale, opts.pref ?? loadVoicePref());
       if (voice) utterance.voice = voice;
       utterance.lang = locale;
       utterance.rate = opts.rate ?? 0.95;
@@ -125,12 +176,14 @@ export function useSpeechSynthesis() {
   );
 
   const cancel = useCallback(() => {
+    generation += 1;
+    stopCloud();
     synth()?.cancel();
     setSpeaking(false);
   }, []);
 
   return {
-    supported: synth() !== null,
+    supported: synth() !== null || typeof Audio !== "undefined",
     speak,
     cancel,
     speaking,

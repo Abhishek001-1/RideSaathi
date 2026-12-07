@@ -94,9 +94,18 @@ def _build_user_message(request: TranslationRequest) -> str:
         "phrase": "This is a short ride phrase.",
         "conversation": "This is one sentence of the ongoing conversation.",
     }[request.context]
+    lines += [purpose, f"Speaker: {request.speaker} (expected language: {src_name})."]
+    src = LANGUAGES[request.source_lang]
+    if src.fallback and src.code != OTHER:
+        official = LANGUAGES[src.fallback].name
+        lines.append(
+            f"{src_name} has no speech recognizer of its own, so a spoken sentence was written down by a {official} "
+            f"recognizer: expect {src_name} words spelled as they sounded, or replaced by similar-sounding {official} "
+            f"words, and place names slightly misheard (fix an obvious mishearing of a well-known place). "
+            f"Work out what the speaker meant in {src_name} and translate that meaning."
+        )
     lines += [
-        purpose,
-        f"Speaker: {request.speaker} (expected language: {src_name}).",
+        f"Use real {tgt_name} words: never just rewrite the {src_name} words in the {tgt_name} script.",
         f"Translate for the {listener} into {tgt_name} ({tgt_script}).",
         (
             f"Also suggest replies the passenger could say back: passenger_text in {tgt_name}, "

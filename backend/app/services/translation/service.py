@@ -75,6 +75,7 @@ class TranslationService:
     def _apply_guards(self, request: TranslationRequest, result: TranslationResult) -> None:
         source_amounts = ta.extract_amounts(request.text)
         if result.translation:
+            result.translation = ta.clean_script(result.translation).strip()
             target_amounts = ta.extract_amounts(result.translation)
             merged = list(dict.fromkeys([*result.amounts, *source_amounts, *target_amounts]))
             result.amounts = merged

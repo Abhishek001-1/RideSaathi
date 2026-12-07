@@ -59,3 +59,18 @@ def test_switched_off(client, fake_voice, monkeypatch):
 
 def test_long_text_rejected(client, fake_voice):
     assert client.post("/api/voice", json={"text": "a" * 500, "lang": "en"}).status_code == 422
+
+
+def test_ride_voice_is_plain_and_can_be_male(client, fake_voice):
+    r = client.post("/api/voice", json={"text": "ભાઈ, બિલાસપુર જવું છે.", "lang": "gu", "style": "ride"})
+    assert r.status_code == 200
+    r = client.post("/api/voice", json={"text": "ભાઈ, બિલાસપુર જવું છે.", "lang": "gu", "style": "ride", "gender": "male"})
+    assert r.status_code == 200
+    assert [name for _, name in fake_voice] == ["gu-IN-DhwaniNeural", "gu-IN-NiranjanNeural"]
+    assert voice.pick("gu", "ride").pitch == "+0Hz"
+
+
+def test_ride_and_guide_voices_are_cached_apart(client, fake_voice):
+    for style in ("guide", "ride"):
+        assert client.post("/api/voice", json={"text": "नमस्ते", "lang": "hi", "style": style}).status_code == 200
+    assert len(fake_voice) == 2

@@ -1,9 +1,13 @@
-"""The setup guide's cute voice: lines spoken by a neural voice (edge-tts), as MP3.
+"""Neural voices (edge-tts), as MP3, for two uses.
 
-Phones only have adult voices, so the guide gets its voice here instead. Ana (English) is a
-child's voice; the Indian-language voices are young women's voices, raised in pitch and a
-little quicker to sound like the mascot. Needs internet. Without it (or without edge-tts
-installed), the request fails and the app falls back to the phone's own voice.
+- "guide": the setup guide's cute voice. Phones only have adult voices, so the guide gets its
+  voice here instead. Ana (English) is a child's voice; the Indian-language voices are young
+  women's voices, raised in pitch and a little quicker to sound like the mascot.
+- "ride": a plain adult voice for the ride screen, used when the phone or browser has no voice
+  of its own for the language (desktop Chrome and many phones have no Gujarati voice, for one).
+
+Needs internet. Without it (or without edge-tts installed), the request fails and the app
+falls back to the phone's own voice.
 """
 
 from collections import OrderedDict
@@ -33,10 +37,24 @@ VOICES: dict[str, Voice] = {
     "ur": Voice("ur-IN-GulNeural", **_YOUNG),
 }
 
+# Plain voices for the ride screen: (female, male).
+RIDE_VOICES: dict[str, tuple[Voice, Voice]] = {
+    "en": (Voice("en-IN-NeerjaNeural"), Voice("en-IN-PrabhatNeural")),
+    "hi": (Voice("hi-IN-SwaraNeural"), Voice("hi-IN-MadhurNeural")),
+    "kn": (Voice("kn-IN-SapnaNeural"), Voice("kn-IN-GaganNeural")),
+    "ta": (Voice("ta-IN-PallaviNeural"), Voice("ta-IN-ValluvarNeural")),
+    "te": (Voice("te-IN-ShrutiNeural"), Voice("te-IN-MohanNeural")),
+    "bn": (Voice("bn-IN-TanishaaNeural"), Voice("bn-IN-BashkarNeural")),
+    "mr": (Voice("mr-IN-AarohiNeural"), Voice("mr-IN-ManoharNeural")),
+    "gu": (Voice("gu-IN-DhwaniNeural"), Voice("gu-IN-NiranjanNeural")),
+    "ml": (Voice("ml-IN-SobhanaNeural"), Voice("ml-IN-MidhunNeural")),
+    "ur": (Voice("ur-IN-GulNeural"), Voice("ur-IN-SalmanNeural")),
+}
+
 MAX_CHARS = 400
 _CACHE_SIZE = 300
 # The same lines come up for every passenger: keep the recent ones.
-_cache: "OrderedDict[tuple[str, str], bytes]" = OrderedDict()
+_cache: "OrderedDict[tuple[str, str], bytes]" = OrderedDict()  # (voice name + settings, text)
 
 
 class VoiceUnavailable(Exception):
@@ -60,12 +78,21 @@ async def _synthesize(text: str, voice: Voice) -> bytes:
     return bytes(audio)
 
 
-async def speak(text: str, lang: str) -> bytes:
-    """MP3 of `text` in the guide's voice for `lang`."""
-    voice = VOICES.get(lang)
+def pick(lang: str, style: str = "guide", gender: str | None = None) -> Voice | None:
+    if style == "ride":
+        pair = RIDE_VOICES.get(lang)
+        if pair is None:
+            return None
+        return pair[1] if gender == "male" else pair[0]
+    return VOICES.get(lang)
+
+
+async def speak(text: str, lang: str, style: str = "guide", gender: str | None = None) -> bytes:
+    """MP3 of `text` in the `style` voice ("guide" or "ride") for `lang`."""
+    voice = pick(lang, style, gender)
     if voice is None:
-        raise VoiceUnavailable(f"no guide voice for {lang}")
-    key = (lang, text)
+        raise VoiceUnavailable(f"no {style} voice for {lang}")
+    key = (f"{voice.name}|{voice.pitch}|{voice.rate}", text)
     if key in _cache:
         _cache.move_to_end(key)
         return _cache[key]
