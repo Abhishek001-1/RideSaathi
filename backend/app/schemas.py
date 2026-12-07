@@ -272,6 +272,8 @@ class MessageResult(BaseModel):
 
     message: MessageOut | None
     sos_triggered: bool = False
+    # The alert the safe word raised, so the phone can keep its location live and cancel it.
+    sos_id: str | None = None
     ride_ended: bool = False
     speak_text: str | None = None
     speak_lang: str | None = None

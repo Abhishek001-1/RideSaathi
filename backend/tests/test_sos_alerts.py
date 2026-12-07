@@ -93,6 +93,23 @@ def test_test_alert_is_marked_as_a_test(client, passenger):
         assert "टेस्ट अलर्ट" in sos_alerts.call_twiml(event, None)
 
 
+def test_raising_again_keeps_the_open_alert_and_contacts_once(client, passenger):
+    first = client.post("/api/sos", json={"trigger": "safe_word"}, headers=DEVICE).json()
+    sent = len(_deliveries(first["id"]))
+    again = client.post("/api/sos", json={"trigger": "long_press", "lat": 12.9, "lng": 77.5}, headers=DEVICE).json()
+    assert again["id"] == first["id"]
+    assert again["share_url"].startswith("https://maps.google.com/?q=12.9")  # the newer position is kept
+    assert len(_deliveries(first["id"])) == sent
+    assert len(client.get("/api/sos", headers=DEVICE).json()) == 1
+
+
+def test_after_im_safe_a_new_alert_starts_afresh(client, passenger):
+    first = client.post("/api/sos", json={"trigger": "long_press"}, headers=DEVICE).json()
+    client.post(f"/api/sos/{first['id']}/cancel", headers=DEVICE)
+    second = client.post("/api/sos", json={"trigger": "long_press"}, headers=DEVICE).json()
+    assert second["id"] != first["id"]
+
+
 def test_location_updates_send_nothing(client, passenger):
     sos = client.post("/api/sos", json={"trigger": "long_press", "lat": 12.9, "lng": 77.5}, headers=DEVICE).json()
     before = len(_deliveries(sos["id"]))

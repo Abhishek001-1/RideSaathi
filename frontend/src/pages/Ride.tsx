@@ -190,7 +190,12 @@ export function Ride() {
   const cancelSos = async () => {
     setSosSheet(false);
     try {
-      if (sosEventId) await api.cancelSos(sosEventId);
+      // Without a known id (e.g. its lookup failed), cancel every open alert this ride raised, so
+      // the contacts really do stop being called; never just say "cancelled".
+      const ids = sosEventId
+        ? [sosEventId]
+        : (await api.sosLog()).filter((e) => e.ride_id === id && isActiveAlert(e)).map((e) => e.id);
+      await Promise.all(ids.map((sid) => api.cancelSos(sid)));
       setSos("none");
       setSosEventId(null);
       setSosTrackPath("");
@@ -225,15 +230,19 @@ export function Ride() {
         if (!result) return;
         if (result.sos_triggered) {
           setSos("sent");
-          // The server raised it; pick up its id so the location stays live.
+          // The server raised it; pick up its id so the location stays live and "I'm safe" can cancel it.
+          const sosId = result.sos_id;
           api
             .sosLog()
             .then((log) => {
-              if (!log[0]) return;
-              setSosEventId(log[0].id);
-              setSosTrackPath(log[0].track_path ?? "");
+              const event = log.find((e) => (sosId ? e.id === sosId : e.ride_id === id && isActiveAlert(e)));
+              if (!event) return;
+              setSosEventId(event.id);
+              setSosTrackPath(event.track_path ?? "");
             })
-            .catch(() => undefined);
+            .catch(() => {
+              if (sosId) setSosEventId(sosId);
+            });
           buzz([30, 80, 30]);
           return;
         }
@@ -246,7 +255,7 @@ export function Ride() {
         notify(e instanceof ApiError ? e.message : t("noConnection", passengerLang), "error");
       }
     },
-    [conv, notify, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
+    [conv, id, notify, passengerLang, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
   );
 
   // --- Voice: noise-suppressed mic, "is this speech?", and "whose voice is it?" ---

@@ -88,7 +88,9 @@ def test_unknown_link_is_404(client):
 
 
 def test_each_alert_has_its_own_unguessable_link(client):
-    a, b = _alert(client), _alert(client)
+    a = _alert(client)
+    client.post(f"/api/sos/{a['id']}/cancel", headers=DEVICE)  # a second open alert would reuse the first
+    b = _alert(client)
     assert a["track_path"] != b["track_path"]
     assert len(a["track_path"].removeprefix("/track/")) >= 20
 

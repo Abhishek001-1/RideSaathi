@@ -99,6 +99,7 @@ def test_safe_word_triggers_silent_sos(client, ride):
     assert r["message"] is None and r["speak_text"] is None
     log = client.get("/api/sos", headers=DEVICE).json()
     assert len(log) == 1
+    assert r["sos_id"] == log[0]["id"]
     assert log[0]["trigger"] == "safe_word"
     assert log[0]["share_url"].startswith("https://maps.google.com/?q=12.97")
     assert log[0]["contact_name"] == "Asha"

@@ -193,6 +193,8 @@ export interface MessageInput {
 export interface MessageResult {
   message: Message | null;
   sos_triggered: boolean;
+  /** The alert the safe word raised (older servers leave it out). */
+  sos_id?: string | null;
   ride_ended: boolean;
   speak_text: string | null;
   speak_lang: LangCode | null;

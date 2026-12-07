@@ -40,6 +40,16 @@ def raise_sos(
     lat: float | None = None,
     lng: float | None = None,
 ) -> SosEvent:
+    # One live alert per ride: the safe word said twice, a long press after the safe word, or a
+    # retry whose first request did get through must not start a second round of calls to the family.
+    if trigger != "test":
+        existing = _open_alert(db, device_id, ride_id)
+        if existing is not None:
+            if lat is not None and lng is not None:
+                update_location(db, existing, lat, lng)
+            logger.info("SOS id=%s raised again (trigger=%s): kept the open alert", existing.id, trigger)
+            return existing
+
     profile = db.get(Profile, device_id)
     event = SosEvent(
         device_id=device_id,
@@ -62,6 +72,25 @@ def raise_sos(
     logger.warning("SOS raised id=%s trigger=%s contacts=%d delivery=%s",
                    event.id, event.trigger, len(event.contacts), event.delivery)
     sos_alerts.dispatch_alert(event)
+    return event
+
+
+def _open_alert(db: Session, device_id: str, ride_id: str | None) -> SosEvent | None:
+    """The newest alert for this ride (or for no ride) that is not cancelled and still live."""
+    stmt = (
+        select(SosEvent)
+        .where(
+            SosEvent.device_id == device_id,
+            SosEvent.ride_id.is_(None) if ride_id is None else SosEvent.ride_id == ride_id,
+            SosEvent.cancelled_at.is_(None),
+            SosEvent.trigger != "test",
+        )
+        .order_by(SosEvent.created_at.desc())
+        .limit(1)
+    )
+    event = db.scalar(stmt)
+    if event is None or datetime.now(timezone.utc) > _aware(event.created_at) + LINK_MAX_AGE:
+        return None
     return event
 
 
