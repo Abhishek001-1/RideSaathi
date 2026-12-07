@@ -1,0 +1,460 @@
+<!doctype html>
+<!-- RideSaathi pitch deck: all slides, styles and the viewer in one file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RideSaathi Pitch Deck</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600&display=swap">
+<style>
+/* RideSaathi deck. Palette: deep teal ink, warm paper, app teal, auto-rickshaw amber. */
+:root {
+  --ink: #0B2E2B;
+  --paper: #F6F5F0;
+  --paper-2: #ECEEE6;
+  --teal: #0F766E;
+  --amber: #F4B740;
+  --body: #44524F;
+  --body-dark: #BFD8D5;
+  --line: #D9DDD3;
+  --card: #FDFCF8;
+  --card-dark: #123B37;
+}
+
+section {
+  padding: 128px;
+  font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+section.alt { background: var(--paper-2); }
+section.dark { background: var(--ink); color: #F3F1EA; }
+section.accent { background: var(--amber); color: var(--ink); }
+section.footed { padding: 128px 128px 160px; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', 'Noto Sans Devanagari', 'Noto Sans Kannada', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; letter-spacing: -0.02em; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+h3 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; font-size: 28px; line-height: 1.45; color: var(--body); }
+.dark p { color: var(--body-dark); }
+.dark h2, .dark h3 { color: #F3F1EA; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 28px; }
+.dark .eyebrow { color: var(--amber); }
+.accent .eyebrow { color: var(--ink); }
+.lead { font-size: 32px; line-height: 1.4; }
+.muted { color: var(--body); }
+.small { font-size: 24px; }
+.hl { color: var(--teal); }
+.dark .hl { color: var(--amber); }
+
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--body); }
+.dark .source { color: var(--body-dark); }
+
+/* Cards */
+.cards { display: grid; gap: 32px; margin-top: 56px; }
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.dark .card { background: var(--card-dark); border-color: #1E4C47; }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1; color: var(--teal); }
+.dark .card .num { color: var(--amber); }
+.card .tag { font-size: 24px; font-weight: 600; color: var(--teal); }
+.dark .card .tag { color: var(--amber); }
+.card .cite { font-size: 24px; color: var(--body); margin-top: auto; }
+.dark .card .cite { color: var(--body-dark); }
+
+/* Step badges */
+.step { width: 64px; height: 64px; border-radius: 32px; background: var(--teal); color: #F6F5F0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.dark .step { background: var(--amber); color: var(--ink); }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin-top: 48px; }
+th { text-align: left; font-size: 24px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); padding: 0 24px 18px 0; border-bottom: 3px solid var(--ink); }
+td { font-size: 26px; line-height: 1.35; color: var(--body); padding: 18px 24px 18px 0; border-bottom: 2px solid var(--line); vertical-align: top; }
+td.k { color: var(--ink); font-weight: 600; width: 22%; }
+
+/* Depth: a soft glow on dark slides, a rule before each eyebrow, lifted cards. */
+section.dark { background: radial-gradient(1400px 900px at 88% 8%, #17564F 0%, #0B2E2B 62%); }
+section.accent { background: radial-gradient(1400px 900px at 88% 8%, #F8CD6B 0%, #F4B740 60%); }
+.eyebrow { display: flex; align-items: center; gap: 16px; }
+.eyebrow::before { content: ""; width: 44px; height: 4px; border-radius: 2px; background: currentColor; }
+.card { box-shadow: 0 14px 36px rgba(11, 46, 43, 0.07); }
+.dark .card { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22); }
+
+/* Real app screens in a phone frame (screens are 1170 x 2532). */
+.phone { padding: 12px; border-radius: 52px; background: #0B2E2B; box-shadow: 0 30px 70px rgba(11, 46, 43, 0.28); flex: none; }
+.dark .phone { background: #04201C; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45); }
+.phone img { display: block; width: 336px; height: 727px; border-radius: 40px; object-fit: cover; }
+.phone.sm { padding: 10px; border-radius: 42px; }
+.phone.sm img { width: 250px; height: 541px; border-radius: 32px; }
+.caption { font-size: 24px; line-height: 1.4; color: var(--body); text-align: center; width: 440px; }
+.caption b { color: var(--ink); }
+
+/* The original RideSaathi logo (938 x 652). */
+.art { border-radius: 36px; overflow: hidden; flex: none; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); }
+.art img { display: block; width: 800px; height: 556px; object-fit: cover; }
+
+/* Motion: content rises in on arrival; the plain rules are the finished look. */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.rise { animation: rise 600ms ease-out both; }
+.d1 { animation-delay: 120ms; }
+.d2 { animation-delay: 240ms; }
+.d3 { animation-delay: 360ms; }
+.d4 { animation-delay: 480ms; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B2E2B; overflow: hidden; }
+.stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.deck { width: 1920px; height: 1080px; position: relative; flex: none; transform-origin: center; }
+.deck > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; visibility: hidden; }
+.deck > section.current { visibility: visible; }
+.deck > section:not(.current) .rise { animation: none; }
+section > aside { display: none; }
+.notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; padding: 16px 24px;
+  background: rgba(11, 46, 43, 0.95); color: #F3F1EA; font: 16px/1.5 Inter, Arial, sans-serif; display: none; }
+.notes.on { display: block; }
+.counter { position: fixed; right: 16px; bottom: 12px; color: #7A8A87; font: 14px Inter, Arial, sans-serif; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: none; }
+  .stage { position: static; display: block; }
+  .deck { transform: none !important; height: auto; }
+  .deck > section { position: relative; visibility: visible; break-after: page; }
+  .notes, .counter { display: none !important; }
+  .rise { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck">
+<section id="cover" class="dark" style="flex-direction:row;align-items:center;gap:80px;">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;">
+<div>
+<p class="eyebrow" style="margin:0;">Makeathon finale · 13 Dec 2026</p>
+</div>
+<div class="rise">
+<h1>RideSaathi</h1>
+<p class="lead" style="margin-top:32px;">A voice-first interpreter for auto and cab rides in India. You speak your language. The driver hears theirs.</p>
+</div>
+<p class="rise d2" style="font-size:40px;color:#F4B740;">नमस्ते · ನಮಸ್ಕಾರ · Hello</p>
+</div>
+<div class="art rise d1"><img src="images/logo.png" alt="RideSaathi logo: an auto-rickshaw and a cab among sound waves, speech bubbles reading हिन्दी, ಕನ್ನಡ, తెలుగు and தமிழ், and the line Your Ride Companion"></div>
+<aside>Open with the moment everyone in the room knows: getting into an auto in a city whose language you don’t speak. RideSaathi is the friend in the back seat who speaks both languages. Keep this slide under 15 seconds.</aside>
+</section>
+<section id="problem">
+<p class="eyebrow">1 · The problem</p>
+<h2 style="width:1500px;">In a city that doesn’t speak your language, every auto ride is a conversation you can’t have.</h2>
+<div class="cards cols-2">
+<div class="card rise d1">
+<p class="tag">The rider · illustrative user</p>
+<h3>Priya, 26. Moved from Lucknow to Bengaluru for work.</h3>
+<p>She speaks Hindi and English. Her auto driver speaks Kannada.</p>
+<p>She can’t explain which gate of the mall. She can’t tell if ₹250 is fair. At 10 pm, alone, she can’t ask for help without the driver noticing.</p>
+</div>
+<div class="card rise d2">
+<p class="tag">The driver · illustrative user</p>
+<h3>Raju, 41. Drives an auto in Koramangala.</h3>
+<p>He speaks Kannada and some Tamil. Half his passengers are new to the city.</p>
+<p>Wrong drop points cost him time. Fare arguments cost him customers. A misunderstanding on video can cost him his app account.</p>
+</div>
+</div>
+<aside>The problem is two-sided, and that matters: this isn’t “the driver should learn Hindi” or “the passenger should learn Kannada”. Two people who need each other for 20 minutes can’t talk. Priya and Raju are illustrative users built from the interviews and news on the next slides; swap in a real interviewee’s story if you have one. [Replace with a real rider quote if available.]</aside>
+</section>
+<section id="questions" class="alt">
+<p class="eyebrow">1 · What we ask riders and drivers</p>
+<h2>Six questions that tell us if the problem is real</h2>
+<div class="cards cols-2" style="gap:24px 48px;">
+<div style="display:flex;gap:24px;align-items:flex-start;"><div class="step">1</div><p style="flex:1;">When did you last ride with a driver who didn’t speak your language? What happened?</p></div>
+<div style="display:flex;gap:24px;align-items:flex-start;"><div class="step">2</div><p style="flex:1;">How did you explain where to go? Did you end up at the wrong place?</p></div>
+<div style="display:flex;gap:24px;align-items:flex-start;"><div class="step">3</div><p style="flex:1;">Have you paid more than you expected because you couldn’t argue the fare? How much?</p></div>
+<div style="display:flex;gap:24px;align-items:flex-start;"><div class="step">4</div><p style="flex:1;">Have you felt unsafe on a ride and not been able to ask for help? What did you do?</p></div>
+<div style="display:flex;gap:24px;align-items:flex-start;"><div class="step">5</div><p style="flex:1;">What do you use today: Google Translate, gestures, calling a friend? Where does it fail?</p></div>
+<div style="display:flex;gap:24px;align-items:flex-start;"><div class="step">6</div><p style="flex:1;">Would you speak to your phone out loud in an auto? What would stop you?</p></div>
+</div>
+<p class="lead" style="margin-top:48px;"><b class="hl">To drivers:</b> How often do you lose a fare or get into an argument because of language?</p>
+<aside>These come straight from the brief: “figure out questions you can really ask the user”. Open questions about the last real ride, not “would you use an app that…”. Question 6 tests the riskiest assumption: that people will talk to their phone in an auto. If you have survey answers by the finale, put the counts here: [__ riders asked, __% had a language problem in the last month].</aside>
+</section>
+<section id="evidence" class="footed">
+<p class="eyebrow">2 · Evidence</p>
+<h2>This isn’t one bad ride. It’s national scale.</h2>
+<div class="cards cols-4">
+<div class="card rise d1">
+<p class="num">74%</p>
+<p>of Indians report no second language</p>
+<p class="cite">Census 2011: 26% bilingual, 7% trilingual</p>
+</div>
+<div class="card rise d2">
+<p class="num">45 cr</p>
+<p>internal migrants, up 45% in a decade</p>
+<p class="cite">Census 2011</p>
+</div>
+<div class="card rise d3">
+<p class="num">90 lakh</p>
+<p>people moved between states each year, 2011–16 (estimate)</p>
+<p class="cite">Economic Survey 2016–17</p>
+</div>
+<div class="card rise d4">
+<p class="num">48%</p>
+<p>of urban women feel unsafe in a taxi or ride-share alone at night</p>
+<p class="cite">YouGov India, Oct 2020</p>
+</div>
+</div>
+<p class="source">Sources: Census of India 2011 (ORGI) language and migration tables; Economic Survey 2016–17, ch. 12; YouGov survey of ~700 urban Indian women, Oct 2020.</p>
+<aside>Say the 74% slowly: three in four Indians don’t report a second language, and 45 crore people live away from where they were born. Put those two together and you get a passenger and a driver who can’t talk. The 90 lakh figure is the Survey’s own estimate from railway data and has been questioned by economists, so call it an estimate if asked. The 48% is about taxis and ride-shares at night, the closest survey to our situation; we found no survey on auto-rickshaws specifically.</aside>
+</section>
+<section id="news" class="alt footed">
+<p class="eyebrow">2 · In the news</p>
+<h2>When rider and driver can’t talk, it ends up on video</h2>
+<div class="cards cols-3">
+<div class="card rise d1">
+<p class="tag">Deccan Herald · Bengaluru</p>
+<h3>An auto driver stands his ground against a passenger who insists he speak Hindi</h3>
+<p>The video was watched about 26 lakh times.</p>
+</div>
+<div class="card rise d2">
+<p class="tag">Asianet Newsable · June 2025</p>
+<h3>A fare dispute turns into a language fight</h3>
+<p>The app showed ₹296; the driver asked ₹390. An FIR was filed and the driver was blacklisted.</p>
+</div>
+<div class="card rise d3">
+<p class="tag">Business Today · December 2024</p>
+<h3>A driver charges a Hindi-speaking passenger more</h3>
+<p>Two influencers tested it: the Kannada speaker got the ride easily, the Hindi speaker didn’t.</p>
+</div>
+</div>
+<p class="source">Headlines paraphrased from the reports named. Add screenshots of the articles here before the finale.</p>
+<aside>These are three of many: Bengaluru’s Kannada–Hindi auto rows resurface every few months. Point out that in every one, both sides lose: the rider pays more or feels unsafe, the driver loses a fare, an account or his reputation. Before the finale, replace these cards with real screenshots of the headlines (“news cut-outs” from the brief), keeping the source names. Links: deccanherald.com (auto driver takes on woman who insists he speak Hindi), newsable.asianetnews.com (“Speak in Kannada first”: Rapido fare), businesstoday.in (driver charges more fare from Hindi-speaking passenger, 2 Dec 2024).</aside>
+</section>
+<section id="cost" class="dark footed">
+<p class="eyebrow">3 · Cost of the problem</p>
+<h2>Every misunderstanding costs money, time, safety and trust</h2>
+<div class="cards cols-4">
+<div class="card rise d1">
+<p class="tag">Money</p>
+<p class="num">+32%</p>
+<p>₹94 extra on a ₹296 ride in the June 2025 dispute.</p>
+<p class="cite">Our survey: average overpay ₹[__] per ride</p>
+</div>
+<div class="card rise d2">
+<p class="tag">Time</p>
+<p class="num">[__] min</p>
+<p>lost per ride to wrong drop points, detours and arguments at the gate.</p>
+<p class="cite">Our survey: [__] riders asked</p>
+</div>
+<div class="card rise d3">
+<p class="tag">Safety</p>
+<p class="num">48%</p>
+<p>of urban women feel unsafe in a cab alone at night. Without the language, you can’t ask for help unnoticed.</p>
+</div>
+<div class="card rise d4">
+<p class="tag">Trust</p>
+<p class="num">Both lose</p>
+<p>Drivers lose fares, ratings and app accounts. Riders avoid autos at night.</p>
+</div>
+</div>
+<p class="source">Fill the [__] figures from your rider survey (questions on slide 3). No other numbers on this slide are estimates.</p>
+<aside>Money and safety have hard numbers; time is a placeholder until the survey is in. Don’t invent it. If you only get time for one survey number, get the overpay amount: it is the easiest for judges to feel. Close with “both lose”: this is why drivers would welcome it too.</aside>
+</section>
+<section id="solution" style="flex-direction:row;align-items:center;gap:96px;">
+<div style="flex:1;display:flex;flex-direction:column;">
+<p class="eyebrow">4 · Our solution</p>
+<h2>Speak normally. The driver hears it in their language.</h2>
+<div style="display:flex;flex-direction:column;gap:28px;margin-top:48px;">
+<div class="rise d1" style="display:flex;gap:28px;align-items:flex-start;"><div class="step" style="flex:none;">1</div><div style="flex:1;"><h3>You talk</h3><p>Hold the phone and speak Hindi, any of 22 Indian languages, or English. No buttons to press.</p></div></div>
+<div class="rise d2" style="display:flex;gap:28px;align-items:flex-start;"><div class="step" style="flex:none;">2</div><div style="flex:1;"><h3>The phone says it in Kannada</h3><p>Out loud, and in big letters the driver can read. Places and prices stay exactly as you said them.</p></div></div>
+<div class="rise d3" style="display:flex;gap:28px;align-items:flex-start;"><div class="step" style="flex:none;">3</div><div style="flex:1;"><h3>The driver answers</h3><p>You hear and read the reply in your language, with ready-made answers to tap.</p></div></div>
+</div>
+<p style="margin-top:40px;"><b class="hl">Plus:</b> a secret phrase that silently sends your family your live location, and common phrases that work with no internet.</p>
+</div>
+<div class="phone rise d2"><img src="images/app-ride.png" alt="RideSaathi ride screen: the driver’s Kannada sentence translated into Hindi, with ₹250 shown large and the question Driver said ₹250. Correct? with Yes and No buttons"></div>
+<aside>Explain it as if to a grandparent: it’s a friend in the back seat who speaks both languages. Don’t say “speech-to-text” or “LLM” on this slide. The phone shows a real screen from the app: the driver said in Kannada that it’s ₹250 to the Forum Mall gate, and the rider reads it in Hindi with the fare to confirm.</aside>
+</section>
+<section id="journey" class="dark">
+<p class="eyebrow">Live demo · Priya’s ride, step by step</p>
+<h2>The exact journey a rider follows</h2>
+<div class="cards cols-3" style="gap:28px;">
+<div class="card rise d1">
+<div style="display:flex;gap:20px;align-items:center;"><div class="step">1</div><h3>Set up once</h3></div>
+<p class="small">Pick Hindi. GPS picks Kannada for Bengaluru. Add a trusted contact and a safe word. Teach it your voice in 8 seconds.</p>
+</div>
+<div class="card rise d1">
+<div style="display:flex;gap:20px;align-items:center;"><div class="step">2</div><h3>Say where to go</h3></div>
+<p class="small">“Mujhe Koramangala Forum Mall ke paas jaana hai.” A full-screen card in Kannada, spoken aloud.</p>
+</div>
+<div class="card rise d2">
+<div style="display:flex;gap:20px;align-items:center;"><div class="step">3</div><h3>Just talk</h3></div>
+<p class="small">The app listens all the time. It knows who is speaking by voice. Tap a suggested reply.</p>
+</div>
+<div class="card rise d2">
+<div style="display:flex;gap:20px;align-items:center;"><div class="step">4</div><h3>Agree the fare</h3></div>
+<p class="small">“Driver said ₹250. Correct?” in big digits. No means it asks again.</p>
+</div>
+<div class="card rise d3">
+<div style="display:flex;gap:20px;align-items:center;"><div class="step">5</div><h3>Feel unsafe?</h3></div>
+<p class="small">Say “blue umbrella”. Family gets texts, a live map and calls. On screen: one small green dot.</p>
+</div>
+<div class="card rise d3">
+<div style="display:flex;gap:20px;align-items:center;"><div class="step">6</div><h3>Stop here</h3></div>
+<p class="small">The ride ends, and she learns 2–3 Kannada phrases she used.</p>
+</div>
+</div>
+<aside>Demo order is the priority order: 2 (destination card) and 4 (fare) are the wow moments, 5 (silent safe word) is the one judges remember. Do step 1 beforehand and just mention it. Run the real app on a real phone with a teammate as the driver speaking Kannada. If time is short, cut step 6. Keep a screen recording of the same journey ready as a backup in case the venue’s network or mic fails.</aside>
+</section>
+<section id="screens" class="alt">
+<p class="eyebrow">Live demo · What the rider sees</p>
+<h2>Three screens carry the whole ride</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:40px;">
+<div class="rise d1" style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+<div class="phone sm"><img src="images/app-home.png" alt="Home screen: Hindi to Kannada, a large microphone button and the words Tap and say where you’re going"></div>
+<p class="caption"><b>1 · Say where.</b> Tap once, or type it.</p>
+</div>
+<div class="rise d2" style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+<div class="phone sm"><img src="images/app-card.png" alt="Driver card: Koramangala Forum Mall hattira hogi in large Kannada letters, with the Hindi original below and a Play again button"></div>
+<p class="caption"><b>2 · Show the driver.</b> Kannada, full screen, spoken aloud.</p>
+</div>
+<div class="rise d3" style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+<div class="phone sm"><img src="images/app-ride.png" alt="Ride screen: the driver’s reply in Hindi with ₹250 to confirm, quick phrases and the You or Driver switch"></div>
+<p class="caption"><b>3 · Talk and agree.</b> The reply in Hindi, ₹250 to confirm.</p>
+</div>
+</div>
+<aside>Real screenshots from the running app, Hindi rider and Kannada driver. The Kannada card says “Anna, go near Koramangala Forum Mall”: note that the place name stays in English letters, exactly as spoken. Show this slide right before the live demo so judges know what to look for, or use it as the fallback if the live demo fails.</aside>
+</section>
+<section id="why">
+<p class="eyebrow">Live demo · Why we built it this way</p>
+<h2>Every design choice comes from the back seat of an auto</h2>
+<table>
+<tr><th>We chose</th><th>Because</th></tr>
+<tr><td class="k">Voice first</td><td>In a moving auto you can’t type, and the driver’s hands are on the handlebar.</td></tr>
+<tr><td class="k">Never guess</td><td>A wrong place or fare is worse than “please say that again” in the driver’s language.</td></tr>
+<tr><td class="k">Numbers never change</td><td>₹250 must stay ₹250 and “Forum Mall” must stay “Forum Mall”. If one changes, the bubble turns amber.</td></tr>
+<tr><td class="k">A safe word, not a red button</td><td>A visible SOS can make a tense moment worse. A phrase in normal speech can’t be seen.</td></tr>
+<tr><td class="k">Voice decides who spoke</td><td>Nobody taps “my turn, your turn” in the middle of a conversation.</td></tr>
+<tr><td class="k">Phrases work offline</td><td>The network drops in underpasses and on the city’s edge, exactly when you need to say “stop here”.</td></tr>
+</table>
+<aside>This is the “tell them why you built it this way” slide from the brief. Pick two rows to say out loud (safe word and never guess are the strongest) and let the rest be read. For a voice company’s leadership, the voice-identity row is worth a sentence: the voiceprint is computed on the phone and never leaves it.</aside>
+</section>
+<section id="before-after" class="alt">
+<p class="eyebrow">Before and after</p>
+<h2>Same ride, same driver, different twenty minutes</h2>
+<table>
+<tr><th>Moment</th><th>Before RideSaathi</th><th>With RideSaathi</th></tr>
+<tr><td class="k">Where to</td><td>Pointing at a map, dropped at the wrong gate</td><td>A card in Kannada, spoken aloud, with the landmark exact</td></tr>
+<tr><td class="k">The fare</td><td>Pay whatever is asked, or argue without words</td><td>“Driver said ₹250. Correct?” confirmed in big digits</td></tr>
+<tr><td class="k">Talking</td><td>Gestures, typing into a translator, silence</td><td>A normal conversation, each person in their own language</td></tr>
+<tr><td class="k">Feeling unsafe</td><td>Texting family while the driver watches</td><td>Say the safe word; family gets your live location and a call</td></tr>
+<tr><td class="k">Next ride</td><td>The same struggle again</td><td>2–3 local phrases learned, so you need the app a little less</td></tr>
+</table>
+<aside>Read it row by row as a story: get in, say where, agree the fare, talk, feel safe, get out. The last row is the long-term promise: the app teaches you the local language a few phrases at a time.</aside>
+</section>
+<section id="built" class="dark footed">
+<p class="eyebrow">How we built it</p>
+<h2>A phone app that works like a native one, and a server that never guesses</h2>
+<div class="cards cols-3">
+<div class="card rise d1">
+<p class="tag">On the phone</p>
+<h3>React web app, installable</h3>
+<p class="small">Browser speech recognition and voices for each language. Voiceprint computed on the phone, never uploaded. Quick phrases cached for offline use.</p>
+</div>
+<div class="card rise d2">
+<p class="tag">On the server</p>
+<h3>Python (FastAPI)</h3>
+<p class="small">Hand-written phrasebook first, then Claude (Opus 5.5) for free speech, with Gemini as backup. Checks that catch any changed number or place name.</p>
+</div>
+<div class="card rise d3">
+<p class="tag">Safety</p>
+<h3>Twilio SMS, WhatsApp, calls</h3>
+<p class="small">Every contact texted at once; calls in priority order until someone presses 1. A live map link refreshed every 10 seconds.</p>
+</div>
+</div>
+<p class="lead" style="margin-top:48px;">22 Indian languages and English · 20 regional languages in beta · 143 automated tests</p>
+<p class="source">Team split: [who built the app] · [who built the server and translation] · [who built safety and the pitch]</p>
+<aside>Optional slide from the brief. Only show it if a judge asks how it works, or if you have time. The line worth saying to a voice company: speech is heard on the phone, translation is checked by rules after the AI answers, so a fare can never silently change. Fill in the team split in the footer.</aside>
+</section>
+<section id="team">
+<p class="eyebrow">Our team</p>
+<h2>Why we are the people to build this</h2>
+<div class="cards cols-3">
+<div class="card rise d1">
+<div class="step">[ ]</div>
+<h3>[Name]</h3>
+<p class="tag">[Role, e.g. app and voice]</p>
+<p>[Why you: e.g. moved cities yourself and lived this problem; built the speech side]</p>
+</div>
+<div class="card rise d2">
+<div class="step">[ ]</div>
+<h3>[Name]</h3>
+<p class="tag">[Role, e.g. server and translation]</p>
+<p>[Why you: languages you speak, what you built before]</p>
+</div>
+<div class="card rise d3">
+<div class="step">[ ]</div>
+<h3>[Name]</h3>
+<p class="tag">[Role, e.g. safety and research]</p>
+<p>[Why you: the rider interviews you ran, the safety flow you designed]</p>
+</div>
+</div>
+<p class="lead" style="margin-top:48px;">[One line on why this team: e.g. “Between us we speak [__] languages and have taken [__] rides in cities that don’t speak them.”]</p>
+<aside>Placeholders throughout: replace with real names, roles and one honest reason each. Add or remove cards to match the team size. Judges remember a personal reason (you moved cities and lived this) more than skills. Add photos by uploading them to the deck.</aside>
+</section>
+<section id="close" class="accent" style="flex-direction:row;align-items:center;gap:80px;">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;">
+<div>
+<p class="eyebrow" style="margin:0;">RideSaathi</p>
+</div>
+<div class="rise">
+<h1>Every ride, understood.</h1>
+<p class="lead" style="margin-top:32px;color:#0B2E2B;">Try it on your phone: [link or QR code]</p>
+</div>
+<p style="font-size:40px;color:#0B2E2B;">धन्यवाद · ಧನ್ಯವಾದ · Thank you</p>
+</div>
+<div class="art rise d1"><img src="images/logo.png" alt="RideSaathi logo: an auto-rickshaw and a cab with speech bubbles in four Indian languages"></div>
+<aside>End on the promise, then stop talking and take questions. Put the hosted link or a QR code where the placeholder is, so judges can try it during Q&amp;A.</aside>
+</section>
+</div></div>
+<div class="notes" aria-live="polite"></div>
+<div class="counter"></div>
+<script>
+const deck = document.querySelector(".deck");
+const slides = [...deck.children];
+const notes = document.querySelector(".notes");
+const counter = document.querySelector(".counter");
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.replace("#slide-", ""), 10) || 1) - 1));
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  deck.style.transform = "scale(" + s + ")";
+}
+function show(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((el, k) => el.classList.toggle("current", k === i));
+  const aside = slides[i].querySelector("aside");
+  notes.textContent = aside ? aside.textContent : "No notes for this slide.";
+  counter.textContent = (i + 1) + " / " + slides.length;
+  history.replaceState(null, "", "#slide-" + (i + 1));
+}
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) show(i + 1);
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1);
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+  else if (e.key === "n" || e.key === "N") notes.classList.toggle("on");
+  else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else return;
+  e.preventDefault();
+});
+addEventListener("click", (e) => { if (!notes.contains(e.target)) show(e.clientX < innerWidth / 3 ? i - 1 : i + 1); });
+addEventListener("resize", fit);
+fit();
+show(i);</script>
+</body>
+</html>

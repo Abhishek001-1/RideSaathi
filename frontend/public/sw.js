@@ -4,7 +4,7 @@
  * - Built assets and fonts: cache first (asset file names are content-hashed).
  * - /api: never cached here; conversations stay on the server, not in caches.
  */
-const VERSION = "rs-v1";
+const VERSION = "rs-v2";
 const SHELL = ["/", "/index.html", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
