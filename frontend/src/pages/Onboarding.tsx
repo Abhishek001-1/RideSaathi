@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import type { LangCode, OutputMode, Profile } from "../api/types";
 import { ContactsEditor, cleanContacts, contactErrors } from "../components/ContactsEditor";
+import { Intro } from "../components/Intro";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
 import { SafeWordTest } from "../components/SafeWordTest";
@@ -35,6 +36,8 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const navigate = useNavigate();
   const tts = useSpeechSynthesis();
   const [step, setStep] = useState<Step>(0);
+  // The mascot says hello on first launch, not when the passenger is editing their settings.
+  const [showIntro, setShowIntro] = useState(!editing && !profile);
   const [passenger, setPassenger] = useState<LangCode | null>(profile?.passenger_lang ?? null);
   const [driver, setDriver] = useState<LangCode | null>(profile?.driver_lang ?? null);
   const [passengerLangName, setPassengerLangName] = useState(profile?.passenger_lang_name ?? "");
@@ -153,6 +156,14 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   };
 
   const missingDriverVoice = driver && tts.voicesReady && !tts.hasVoiceFor(localeOf(driver));
+
+  if (showIntro) {
+    return (
+      <main className="page onboarding">
+        <Intro onDone={() => setShowIntro(false)} />
+      </main>
+    );
+  }
 
   return (
     <main className="page onboarding">

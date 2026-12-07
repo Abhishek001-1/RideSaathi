@@ -96,7 +96,7 @@ export function useSpeechSynthesis() {
     (
       text: string,
       locale: string,
-      opts: { rate?: number; volume?: number; onEnd?: () => void; pref?: VoicePref } = {},
+      opts: { rate?: number; pitch?: number; volume?: number; onEnd?: () => void; pref?: VoicePref } = {},
     ): SpeakResult => {
       const s = synth();
       if (!s || !text) {
@@ -109,7 +109,7 @@ export function useSpeechSynthesis() {
       if (voice) utterance.voice = voice;
       utterance.lang = locale;
       utterance.rate = opts.rate ?? 0.95;
-      utterance.pitch = pitch;
+      utterance.pitch = opts.pitch ?? pitch;
       if (opts.volume !== undefined) utterance.volume = opts.volume;
       const done = () => {
         setSpeaking(false);
