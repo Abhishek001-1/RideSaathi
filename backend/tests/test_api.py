@@ -412,3 +412,29 @@ def test_summary_ranks_lines_needed_on_earlier_rides(client, ride, fake_translat
     ride2 = client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE).json()
     summary = client.get(f"/api/rides/{ride2['id']}/summary", headers=DEVICE).json()
     assert summary["learned_phrases"][0]["driver_text"] == "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"
+
+
+def test_regional_speech_is_transcribed_by_gemini(client, monkeypatch):
+    import json as _json
+
+    import httpx
+
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "g-key")
+    seen = []
+
+    async def fake_post(self, url, **kw):
+        seen.append(kw["json"])
+        out = {"text": "भइया, बिलासपुर जाना हे", "language": "hne"}
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": _json.dumps(out, ensure_ascii=False)}]}}]},
+                              request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    r = client.post("/api/stt", files={"audio": ("clip.wav", b"RIFFfake", "audio/wav")}, data={"lang": "hne"})
+    assert r.status_code == 200
+    assert r.json() == {"text": "भइया, बिलासपुर जाना हे", "lang": "hne"}
+    parts = seen[0]["contents"][0]["parts"]
+    assert parts[0]["inline_data"]["mime_type"] == "audio/wav"
+    assert "Chhattisgarhi" in parts[1]["text"]
+    assert client.get("/api/status").json()["regional_stt_enabled"] is True

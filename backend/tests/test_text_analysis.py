@@ -145,3 +145,13 @@ def test_whisper_gets_only_language_hints_it_knows():
     assert _whisper_hint("kfy") == "hi"  # Kumaoni: recognised as its official fallback
     assert _whisper_hint("kok") is None  # Konkani: Whisper detects the language itself
     assert _whisper_hint("xx") == "en"
+
+
+
+def test_stray_devanagari_is_rewritten_in_the_target_script():
+    from app.services.text_analysis import fix_stray_devanagari
+
+    gu = (0x0A80, 0x0AFF)
+    assert fix_stray_devanagari("ભાઈ, બિલાस्पुर જવું છે.", gu) == "ભાઈ, બિલાસ્પુર જવું છે."
+    assert fix_stray_devanagari("मुझे बिलासपुर जाना है।", (0x0900, 0x097F)) == "मुझे बिलासपुर जाना है।"
+    assert fix_stray_devanagari("Go to बिलासपुर", None) == "Go to बिलासपुर"

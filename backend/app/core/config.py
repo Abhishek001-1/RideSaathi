@@ -146,6 +146,11 @@ class Settings(BaseSettings):
     def stt_enabled(self) -> bool:
         return _key_set(self.stt_api_key)
 
+    @property
+    def regional_stt_enabled(self) -> bool:
+        """Server speech-to-text for regional languages (Chhattisgarhi…), which browsers can't recognise."""
+        return self.gemini_enabled or self.stt_enabled
+
 
 @lru_cache
 def get_settings() -> Settings:

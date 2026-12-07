@@ -14,6 +14,7 @@ import { SafeWordPeek } from "../components/SafeWordPeek";
 import { SafetyShield, type SosState } from "../components/SafetyShield";
 import { Sheet } from "../components/Sheet";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
+import { useClipListener } from "../hooks/useClipListener";
 import { useWatchPosition } from "../hooks/useGeolocation";
 import { useRideConversation } from "../hooks/useRideConversation";
 import { speechRecognitionSupported, useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
@@ -24,7 +25,7 @@ import { addOther, classify, MIN_SPEECH_FRAMES, type OtherVoice } from "../audio
 import { loadVoiceProfile } from "../components/VoiceEnroll";
 import { earphonesLikely, whatsappNumber } from "../utils/audioRoute";
 import { useApp } from "../state/AppContext";
-import { containsAnySafeWord, localeOf, nativeName, t, textInLanguage, type UIKey } from "../utils/languages";
+import { containsAnySafeWord, isRegional, localeOf, nativeName, t, textInLanguage, type UIKey } from "../utils/languages";
 import { isActiveAlert } from "../utils/sos";
 
 type SosTriggerKind = "safe_word" | "long_press";
@@ -253,8 +254,11 @@ export function Ride() {
   const voiceProfile = useMemo(() => loadVoiceProfile(), []);
   const [voiceOff, setVoiceOff] = useState(false);
   const sttSupported = speechRecognitionSupported();
+  // Regional languages (Chhattisgarhi…): no browser recognises them, so on that speaker's turn
+  // the app records each sentence and the server (Gemini) writes it down in that language.
+  const regionalTurn = isRegional(turnLang) && Boolean(status?.regional_stt_enabled);
   // The mic pauses while the app is speaking so it doesn't hear itself.
-  const shouldListen = micOn && !tts.speaking && !conv.ended && sttSupported && !endSheet;
+  const shouldListen = micOn && !tts.speaking && !conv.ended && sttSupported && !endSheet && !regionalTurn;
   // Chrome on Android can't hand its microphone to speech recognition, so there the
   // analysis runs only for passengers who set up voice ID (and is watched for conflicts).
   const isAndroid = /Android/i.test(navigator.userAgent);
@@ -357,6 +361,29 @@ export function Ride() {
     else stt.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldListen]);
+
+  const [transcribing, setTranscribing] = useState(false);
+  const onClip = useCallback(
+    async (wav: Blob) => {
+      const speaker = turn;
+      const lang = turnLang;
+      setTranscribing(true);
+      try {
+        const r = await api.stt(wav, lang);
+        if (r.text) await handleText(r.text, { lang, speaker });
+      } catch (e) {
+        notify(e instanceof ApiError ? e.message : ui("speechNeedsNet"), "warn");
+      } finally {
+        setTranscribing(false);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [handleText, notify, turn, turnLang],
+  );
+  const clips = useClipListener(
+    micOn && regionalTurn && !tts.speaking && !conv.ended && !endSheet && !transcribing && !conv.sending,
+    (wav) => void onClip(wav),
+  );
 
   /** Fallback for browsers without speech recognition: record, then server STT auto-detects the language. */
   const toggleRecorder = async () => {
@@ -506,7 +533,7 @@ export function Ride() {
     ? ui("paused")
     : tts.speaking
       ? `${ui("speaking")}…`
-      : conv.sending
+      : conv.sending || transcribing
         ? `${ui("translating")}…`
         : `${ui("listening")}…`;
 
@@ -610,6 +637,13 @@ export function Ride() {
             <div className="bubble bubble-interim">{stt.interim}</div>
           </div>
         )}
+        {regionalTurn && (clips.hearing || transcribing) && !conv.sending && (
+          <div className={`bubble-row ${turn === "passenger" ? "mine" : "theirs"}`}>
+            <div className="bubble bubble-interim" aria-label={ui("listening")}>
+              {transcribing ? "•••" : `${ui("listening")}…`}
+            </div>
+          </div>
+        )}
         {conv.sending && <div className="typing" aria-label="Translating">•••</div>}
       </div>
 
@@ -657,7 +691,7 @@ export function Ride() {
                 })}
               </div>
             </div>
-            {stt.supported ? (
+            {stt.supported || (regionalTurn && clips.supported) ? (
               <MicButton
                 active={micOn}
                 onClick={() => setMicOn((v) => !v)}
@@ -688,6 +722,7 @@ export function Ride() {
               <Icon name="arrowRight" size={20} />
             </button>
           </form>
+          {clips.error === "not-allowed" && regionalTurn && <Notice tone="error">{ui("micBlocked")}</Notice>}
           {stt.error === "not-allowed" && <Notice tone="error">{ui("micBlocked")}</Notice>}
           {stt.error === "network" && <Notice tone="warn">{ui("speechNeedsNet")}</Notice>}
           {!stt.supported && !canUseRecorder && (

@@ -86,6 +86,8 @@ export function applyDocumentLanguage(code: LangCode | null | undefined): void {
 }
 
 export const langByCode = (code: LangCode): Language => LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[1];
+/** A regional language no browser recognises: its speech goes to the server instead. */
+export const isRegional = (code: LangCode): boolean => code !== OTHER && Boolean(langByCode(code).fallback);
 export const localeOf = (code: LangCode): string => langByCode(code).speech_locale;
 /** A language's own name; for "not listed", the name the passenger typed. */
 export const nativeName = (code: LangCode, typedName?: string): string =>

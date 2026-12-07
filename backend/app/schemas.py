@@ -36,6 +36,8 @@ class StatusOut(BaseModel):
     translation_provider: str
     llm_enabled: bool
     stt_enabled: bool
+    # Regional languages (Chhattisgarhi, Bhojpuri…) are recorded and transcribed on the server.
+    regional_stt_enabled: bool = False
     notices: list[str]
 
 

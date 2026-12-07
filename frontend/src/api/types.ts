@@ -64,6 +64,8 @@ export interface AppStatus {
   translation_provider: string;
   llm_enabled: boolean;
   stt_enabled: boolean;
+  /** Regional languages (Chhattisgarhi…) are recorded and written down by the server. */
+  regional_stt_enabled?: boolean;
   notices: string[];
 }
 

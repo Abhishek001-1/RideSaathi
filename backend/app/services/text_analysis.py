@@ -300,3 +300,30 @@ def clean_script(text: str) -> str:
                 continue
         out.append(ch)
     return "".join(out)
+
+
+_DEVANAGARI = (0x0900, 0x097F)
+# Brahmic scripts laid out like Devanagari in Unicode: the same letter sits at the same offset.
+_PARALLEL_BLOCKS = {0x0980, 0x0A00, 0x0A80, 0x0B00, 0x0B80, 0x0C00, 0x0C80, 0x0D00}
+
+
+def fix_stray_devanagari(text: str, script_range: tuple[int, int] | None) -> str:
+    """Rewrite Devanagari letters left inside, say, a Gujarati sentence ("બિલાस्पुर") in that script.
+
+    Models sometimes copy a word from the Hindi-script source. Only for scripts parallel to
+    Devanagari, and only letters that exist in the target script; danda and digits stay.
+    """
+    import unicodedata
+
+    if not script_range or script_range[0] not in _PARALLEL_BLOCKS:
+        return text
+    base = script_range[0]
+    out = []
+    for ch in text:
+        cp = ord(ch)
+        if _DEVANAGARI[0] <= cp <= _DEVANAGARI[1] and not (0x0964 <= cp <= 0x096F):
+            mapped = chr(cp - _DEVANAGARI[0] + base)
+            if unicodedata.name(mapped, ""):
+                ch = mapped
+        out.append(ch)
+    return "".join(out)

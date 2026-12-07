@@ -90,7 +90,7 @@ export const api = {
 
   stt: (audio: Blob, lang?: LangCode) => {
     const form = new FormData();
-    form.append("audio", audio, "clip.webm");
+    form.append("audio", audio, audio.type.includes("wav") ? "clip.wav" : "clip.webm");
     if (lang) form.append("lang", lang);
     return request<{ text: string; lang: LangCode | null }>("/stt", { method: "POST", body: form }, 40_000);
   },
