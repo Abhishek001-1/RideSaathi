@@ -9,7 +9,7 @@ import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
 import { localeOf, nativeName, t } from "../utils/languages";
 
-/** After a ride: 2–3 local phrases you used, so you slowly need the app less. */
+/** After a ride: what to learn next in the driver's language, and what you already say yourself. */
 export function Summary() {
   const { id = "" } = useParams();
   const { profile } = useApp();
@@ -59,6 +59,19 @@ export function Summary() {
               </li>
             ))}
           </ul>
+          {summary.known_phrases.length > 0 && (
+            <>
+              <p className="muted">{ui("knownThese", { lang: nativeName(summary.ride.driver_lang) })}</p>
+              <ul className="known">
+                {summary.known_phrases.map((p) => (
+                  <li key={p.key} lang={summary.ride.driver_lang}>
+                    <Icon name="check" size={16} />
+                    {p.driver_text}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <div className="row">
             <Link to={`/ride/${id}`} className="btn">
               {ui("viewConversation")}

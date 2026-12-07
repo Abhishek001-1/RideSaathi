@@ -168,6 +168,7 @@ export const gu: Record<UIKey, string> = {
   rideComplete: "સફર પૂરી થઈ",
   messagesTranslated: "{n} મેસેજનો અનુવાદ થયો.",
   learnThese: "આગલી વખત માટે આ {lang} વાક્યો શીખો:",
+  knownThese: "આ {lang} વાક્યો હવે તમે જાતે બોલો છો:",
   viewConversation: "વાતચીત જુઓ",
   newRide: "નવી સફર",
   sosPrototypeNote:

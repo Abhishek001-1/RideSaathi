@@ -104,4 +104,4 @@ def resume_ride(ride_id: str, db: DbSession, device_id: DeviceId) -> RideOut:
 
 @router.get("/{ride_id}/summary", response_model=RideSummaryOut)
 def ride_summary(ride_id: str, db: DbSession, device_id: DeviceId) -> RideSummaryOut:
-    return ride_service.ride_summary(ride_service.get_ride(db, device_id, ride_id))
+    return ride_service.ride_summary(db, ride_service.get_ride(db, device_id, ride_id))

@@ -168,6 +168,7 @@ export const kok: Record<UIKey, string> = {
   rideComplete: "प्रवास पुराय जालो",
   messagesTranslated: "{n} मेसेजांचो अणकार जालो.",
   learnThese: "फुडल्या फावटी खातीर हीं {lang} वाक्यां शिकात:",
+  knownThese: "हीं {lang} वाक्यां आतां तुमी स्वता उलयतात:",
   viewConversation: "उलोवप पळय",
   newRide: "नवो प्रवास",
   sosPrototypeNote:

@@ -131,7 +131,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     setSaving(true);
     await saveProfile(p);
     setSaving(false);
-    notify(editing ? "Settings saved" : "You're all set");
+    if (editing) notify("Settings saved");
     navigate("/");
   };
 

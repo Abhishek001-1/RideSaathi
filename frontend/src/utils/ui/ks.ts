@@ -168,6 +168,7 @@ export const ks: Record<UIKey, string> = {
   rideComplete: "سفر گوٚو مکمل",
   messagesTranslated: "{n} میسجن ہُند ترجمہ گوٚو۔",
   learnThese: "یِنہٕ وٲلِس لٹہِ خٲطرٕ ہیٚچھِو یِم {lang} جُملہ:",
+  knownThese: "یِم {lang} جُملہ چھِو وُنۍ تۄہۍ پانہٕ ونان:",
   viewConversation: "کتھ باتھ وُچھِو",
   newRide: "نوٚو سفر",
   sosPrototypeNote:

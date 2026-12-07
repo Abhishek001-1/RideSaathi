@@ -168,6 +168,7 @@ export const as: Record<UIKey, string> = {
   rideComplete: "যাত্ৰা সম্পূৰ্ণ",
   messagesTranslated: "{n}টা মেছেজ অনুবাদ হ'ল।",
   learnThese: "পিছৰবাৰৰ বাবে এই {lang} বাক্যবোৰ শিকক:",
+  knownThese: "এই {lang} বাক্যবোৰ এতিয়া আপুনি নিজেই কয়:",
   viewConversation: "কথা-বতৰা চাওক",
   newRide: "নতুন যাত্ৰা",
   sosPrototypeNote:

@@ -168,6 +168,7 @@ export const ne: Record<UIKey, string> = {
   rideComplete: "यात्रा पूरा भयो",
   messagesTranslated: "{n} सन्देश अनुवाद भए।",
   learnThese: "अर्को पटकका लागि यी {lang} वाक्य सिक्नुहोस्:",
+  knownThese: "यी {lang} वाक्य अब तपाईं आफैँ बोल्नुहुन्छ:",
   viewConversation: "कुराकानी हेर्नुहोस्",
   newRide: "नयाँ यात्रा",
   sosPrototypeNote:
