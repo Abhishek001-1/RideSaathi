@@ -183,9 +183,6 @@ input {
   border-color: transparent;
   background: transparent;
 }
-.icon-btn-ghost:hover {
-  background: var(--surface-2);
-}
 .icon {
   flex-shrink: 0;
   display: block;
@@ -1409,9 +1406,6 @@ label.check.english-screens .block {
   text-align: left;
   font-weight: 600;
 }
-.list-row:hover {
-  background: var(--surface-2);
-}
 .row-icon {
   width: 34px;
   height: 34px;
@@ -1891,4 +1885,61 @@ label.check.english-screens .block {
 }
 .lang-other {
   margin-top: 14px;
+}
+
+/* --- Hover plate --------------------------------------------------------------
+   A soft rounded tint fades in behind the item under the pointer (and on press, for touch).
+   Drawn on ::before at z-index -1 inside an isolated stacking context, so it sits above the
+   item's own background but under its text. Tinted from currentColor: works on every
+   surface, light or dark. :where() keeps specificity at zero so existing rules still win. */
+:root {
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+}
+:where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .link, .chip, .turn-opt) {
+  position: relative;
+  isolation: isolate;
+  transition: transform var(--dur-fast) var(--ease-glide), border-color var(--dur-fast) var(--ease-glide);
+}
+:where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .link, .chip, .turn-opt)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  /* a spotlight under the cursor (--mx/--my set in main.tsx) over an even tint */
+  background:
+    radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, currentColor 22%, transparent), transparent 70%),
+    color-mix(in srgb, currentColor 10%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-glide);
+}
+:where(.list-row)::before {
+  inset: 3px 6px; /* lozenge inside the row */
+  border-radius: 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .link, .chip, .turn-opt):hover:not(:disabled)::before {
+    opacity: 1;
+  }
+}
+:where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .link, .chip, .turn-opt):active:not(:disabled)::before {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+:where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .chip, .turn-opt):active:not(:disabled) {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+  }
+}
+
+/* --- Background splash cursor ------------------------------------------------
+   SplashCursor draws a fluid canvas behind the page; with a mouse (html.has-pointer, set in
+   main.tsx) the app column turns slightly see-through so the ink shows behind content. */
+html.has-pointer .app {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
 }
