@@ -169,6 +169,13 @@ export const ur: Record<UIKey, string> = {
   messagesTranslated: "{n} میسجز کا ترجمہ ہوا۔",
   learnThese: "اگلی بار کے لیے یہ {lang} جملے سیکھیں:",
   knownThese: "یہ {lang} جملے اب آپ خود بولتے ہیں:",
+  voiceTitle: "آواز",
+  voiceAuto: "ڈیفالٹ",
+  voiceFemale: "خاتون",
+  voiceMale: "مرد",
+  voiceWhich: "{lang} آواز",
+  voiceTry: "سن کر دیکھیں",
+  voicePitchNote: "اس فون پر {lang} کے لیے ایسی آواز نہیں ہے، اس لیے ڈیفالٹ آواز کو اس جیسا بدلا گیا ہے۔",
   viewConversation: "بات چیت دیکھیں",
   newRide: "نیا سفر",
   sosPrototypeNote:

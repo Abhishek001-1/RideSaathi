@@ -12,6 +12,7 @@ import { Sheet } from "../components/Sheet";
 import { Switch } from "../components/Switch";
 import { TopBar } from "../components/TopBar";
 import { VoiceEnroll } from "../components/VoiceEnroll";
+import { VoicePicker } from "../components/VoicePicker";
 import { getPosition } from "../hooks/useGeolocation";
 import { upgradeProfile, useApp } from "../state/AppContext";
 import {
@@ -212,6 +213,12 @@ export function Settings() {
             {ui("speakToDriverOpt")}
           </Switch>
         )}
+      </Section>
+
+      <Section title={ui("voiceTitle")}>
+        <div className="settings-pad">
+          <VoicePicker lang={lang} passengerLang={draft.passenger_lang} driverLang={draft.driver_lang} />
+        </div>
       </Section>
 
       <Section title={ui("yourVoice")}>

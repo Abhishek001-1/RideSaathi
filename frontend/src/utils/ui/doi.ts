@@ -169,6 +169,13 @@ export const doi: Record<UIKey, string> = {
   messagesTranslated: "{n} मैसेजें दा अनुवाद होआ।",
   learnThese: "अगली बारी आस्तै एह् {lang} वाक्य सिक्खो:",
   knownThese: "एह् {lang} वाक्य हून तुस आपूं बोलदे ओ:",
+  voiceTitle: "आवाज़",
+  voiceAuto: "डिफ़ॉल्ट",
+  voiceFemale: "जनानी",
+  voiceMale: "मर्द",
+  voiceWhich: "{lang} आवाज़",
+  voiceTry: "सुनियै दिक्खो",
+  voicePitchNote: "इस फोन उप्पर {lang} आस्तै ऐसी आवाज़ नेईं, इस करी डिफ़ॉल्ट आवाज़ उस आंगर बदली गेई ऐ।",
   viewConversation: "गल्लबात दिक्खो",
   newRide: "नमां सफर",
   sosPrototypeNote:

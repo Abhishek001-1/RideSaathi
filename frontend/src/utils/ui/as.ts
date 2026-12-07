@@ -169,6 +169,13 @@ export const as: Record<UIKey, string> = {
   messagesTranslated: "{n}টা মেছেজ অনুবাদ হ'ল।",
   learnThese: "পিছৰবাৰৰ বাবে এই {lang} বাক্যবোৰ শিকক:",
   knownThese: "এই {lang} বাক্যবোৰ এতিয়া আপুনি নিজেই কয়:",
+  voiceTitle: "কণ্ঠ",
+  voiceAuto: "ডিফল্ট",
+  voiceFemale: "মহিলা",
+  voiceMale: "পুৰুষ",
+  voiceWhich: "{lang} কণ্ঠ",
+  voiceTry: "শুনি চাওক",
+  voicePitchNote: "এই ফোনত {lang}ৰ বাবে এনে কণ্ঠ নাই, সেয়েহে ডিফল্ট কণ্ঠটো তেনেকৈ সলনি কৰা হৈছে।",
   viewConversation: "কথা-বতৰা চাওক",
   newRide: "নতুন যাত্ৰা",
   sosPrototypeNote:

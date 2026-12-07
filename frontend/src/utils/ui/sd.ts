@@ -169,6 +169,13 @@ export const sd: Record<UIKey, string> = {
   messagesTranslated: "{n} ميسيجن جو ترجمو ٿيو.",
   learnThese: "ايندڙ ڀيري لاءِ هي {lang} جملا سکو:",
   knownThese: "هي {lang} جملا هاڻي توهان پاڻ ڳالهايو ٿا:",
+  voiceTitle: "آواز",
+  voiceAuto: "ڊيفالٽ",
+  voiceFemale: "عورت",
+  voiceMale: "مرد",
+  voiceWhich: "{lang} آواز",
+  voiceTry: "ٻڌي ڏسو",
+  voicePitchNote: "هن فون تي {lang} لاءِ اهڙو آواز ناهي، تنهنڪري ڊيفالٽ آواز کي ان جهڙو بدلايو ويو آهي.",
   viewConversation: "ڳالهه ٻولهه ڏسو",
   newRide: "نئون سفر",
   sosPrototypeNote:

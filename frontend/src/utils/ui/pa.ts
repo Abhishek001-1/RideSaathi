@@ -169,6 +169,13 @@ export const pa: Record<UIKey, string> = {
   messagesTranslated: "{n} ਮੈਸੇਜਾਂ ਦਾ ਅਨੁਵਾਦ ਹੋਇਆ।",
   learnThese: "ਅਗਲੀ ਵਾਰ ਲਈ ਇਹ {lang} ਵਾਕ ਸਿੱਖੋ:",
   knownThese: "ਇਹ {lang} ਵਾਕ ਹੁਣ ਤੁਸੀਂ ਆਪ ਬੋਲਦੇ ਹੋ:",
+  voiceTitle: "ਆਵਾਜ਼",
+  voiceAuto: "ਡਿਫ਼ਾਲਟ",
+  voiceFemale: "ਔਰਤ",
+  voiceMale: "ਮਰਦ",
+  voiceWhich: "{lang} ਆਵਾਜ਼",
+  voiceTry: "ਸੁਣ ਕੇ ਦੇਖੋ",
+  voicePitchNote: "ਇਸ ਫ਼ੋਨ 'ਤੇ {lang} ਲਈ ਅਜਿਹੀ ਆਵਾਜ਼ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਡਿਫ਼ਾਲਟ ਆਵਾਜ਼ ਨੂੰ ਉਸ ਵਰਗਾ ਬਦਲਿਆ ਗਿਆ ਹੈ।",
   viewConversation: "ਗੱਲਬਾਤ ਦੇਖੋ",
   newRide: "ਨਵਾਂ ਸਫ਼ਰ",
   sosPrototypeNote:

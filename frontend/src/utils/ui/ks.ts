@@ -169,6 +169,13 @@ export const ks: Record<UIKey, string> = {
   messagesTranslated: "{n} میسجن ہُند ترجمہ گوٚو۔",
   learnThese: "یِنہٕ وٲلِس لٹہِ خٲطرٕ ہیٚچھِو یِم {lang} جُملہ:",
   knownThese: "یِم {lang} جُملہ چھِو وُنۍ تۄہۍ پانہٕ ونان:",
+  voiceTitle: "آواز",
+  voiceAuto: "ڈیفالٹ",
+  voiceFemale: "زنانہ",
+  voiceMale: "مردانہ",
+  voiceWhich: "{lang} آواز",
+  voiceTry: "بوزِتھ وُچھِو",
+  voicePitchNote: "یتھ فونس پؠٹھ چھنہٕ {lang} خٲطرٕ تِژھ آواز، تیٚلہٕ آو ڈیفالٹ آواز بدلاونہٕ۔",
   viewConversation: "کتھ باتھ وُچھِو",
   newRide: "نوٚو سفر",
   sosPrototypeNote:

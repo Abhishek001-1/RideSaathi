@@ -169,6 +169,13 @@ export const gu: Record<UIKey, string> = {
   messagesTranslated: "{n} મેસેજનો અનુવાદ થયો.",
   learnThese: "આગલી વખત માટે આ {lang} વાક્યો શીખો:",
   knownThese: "આ {lang} વાક્યો હવે તમે જાતે બોલો છો:",
+  voiceTitle: "અવાજ",
+  voiceAuto: "ડિફૉલ્ટ",
+  voiceFemale: "સ્ત્રી",
+  voiceMale: "પુરુષ",
+  voiceWhich: "{lang} અવાજ",
+  voiceTry: "સાંભળી જુઓ",
+  voicePitchNote: "આ ફોનમાં {lang} માટે આવો અવાજ નથી, તેથી ડિફૉલ્ટ અવાજ તેના જેવો બદલ્યો છે.",
   viewConversation: "વાતચીત જુઓ",
   newRide: "નવી સફર",
   sosPrototypeNote:

@@ -170,6 +170,13 @@ export const ml: Record<UIKey, string> = {
   messagesTranslated: "{n} മെസേജുകൾ വിവർത്തനം ചെയ്തു.",
   learnThese: "അടുത്ത തവണയ്ക്കായി ഈ {lang} വാക്യങ്ങൾ പഠിക്കൂ:",
   knownThese: "ഈ {lang} വാക്യങ്ങൾ ഇപ്പോൾ നിങ്ങൾ തന്നെ പറയുന്നു:",
+  voiceTitle: "ശബ്ദം",
+  voiceAuto: "ഡിഫോൾട്ട്",
+  voiceFemale: "സ്ത്രീ",
+  voiceMale: "പുരുഷൻ",
+  voiceWhich: "{lang} ശബ്ദം",
+  voiceTry: "കേട്ടുനോക്കൂ",
+  voicePitchNote: "ഈ ഫോണിൽ {lang} ഭാഷയ്ക്ക് അത്തരം ശബ്ദമില്ല, അതിനാൽ ഡിഫോൾട്ട് ശബ്ദം അതുപോലെ മാറ്റി.",
   viewConversation: "സംഭാഷണം കാണൂ",
   newRide: "പുതിയ യാത്ര",
   sosPrototypeNote:

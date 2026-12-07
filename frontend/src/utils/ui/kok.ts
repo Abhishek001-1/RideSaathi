@@ -169,6 +169,13 @@ export const kok: Record<UIKey, string> = {
   messagesTranslated: "{n} मेसेजांचो अणकार जालो.",
   learnThese: "फुडल्या फावटी खातीर हीं {lang} वाक्यां शिकात:",
   knownThese: "हीं {lang} वाक्यां आतां तुमी स्वता उलयतात:",
+  voiceTitle: "आवाज",
+  voiceAuto: "डिफॉल्ट",
+  voiceFemale: "बायल",
+  voiceMale: "दादलो",
+  voiceWhich: "{lang} आवाज",
+  voiceTry: "आयकून पळय",
+  voicePitchNote: "ह्या फोनार {lang} खातीर असो आवाज ना, देखून डिफॉल्ट आवाज तसो बदलला.",
   viewConversation: "उलोवप पळय",
   newRide: "नवो प्रवास",
   sosPrototypeNote:
