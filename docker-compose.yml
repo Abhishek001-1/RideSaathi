@@ -21,6 +21,12 @@ services:
       STT_API_KEY: ${STT_API_KEY:-}
       STT_API_URL: ${STT_API_URL:-https://api.openai.com/v1/audio/transcriptions}
       STT_MODEL: ${STT_MODEL:-whisper-1}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_SMS_FROM: ${TWILIO_SMS_FROM:-}
+      TWILIO_WHATSAPP_FROM: ${TWILIO_WHATSAPP_FROM:-}
+      TWILIO_VOICE_FROM: ${TWILIO_VOICE_FROM:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
     volumes:
       - ridesaathi-data:/app/data
     expose:

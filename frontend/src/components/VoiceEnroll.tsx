@@ -19,7 +19,16 @@ export const loadVoiceProfile = () => storage.get<VoiceProfile | null>(KEYS.voic
  * "Teach RideSaathi your voice": the passenger speaks for ~8 s; the voiceprint is kept
  * on this phone only, and lets rides tell the phone's owner apart from the driver.
  */
-export function VoiceEnroll({ lang, onChange }: { lang: LangCode; onChange?: (saved: boolean) => void }) {
+export function VoiceEnroll({
+  lang,
+  onChange,
+  onBusy,
+}: {
+  lang: LangCode;
+  onChange?: (saved: boolean) => void;
+  /** True while recording (so the setup guide doesn't listen or talk over it). */
+  onBusy?: (busy: boolean) => void;
+}) {
   const ui = (key: Parameters<typeof t>[0]) => t(key, lang);
   const [phase, setPhase] = useState<Phase>("idle");
   const [saved, setSaved] = useState(() => loadVoiceProfile() !== null);
@@ -27,6 +36,11 @@ export function VoiceEnroll({ lang, onChange }: { lang: LangCode; onChange?: (sa
   const monitor = useVoiceMonitor(phase === "recording", phase === "recording");
   const collected = useRef<VoiceSample[]>([]);
   const startedAt = useRef(0);
+  const recording = phase === "recording";
+  useEffect(() => {
+    onBusy?.(recording);
+  }, [recording, onBusy]);
+  useEffect(() => () => onBusy?.(false), [onBusy]);
 
   useEffect(() => {
     if (monitor.state === "failed" && phase === "recording") setPhase("failed");

@@ -1,4 +1,26 @@
+import pytest
+
+from app.main import app
+from app.services import text_analysis as ta
+from app.services.translation import get_translation_service
+from app.services.translation.base import TranslationResult
 from tests.conftest import DEVICE
+
+
+@pytest.fixture()
+def fake_translations():
+    """Free-form translation without a key: each test lists the translations it needs."""
+    table: dict[str, str] = {}
+
+    class FakeTranslator:
+        async def translate(self, req):
+            out = table[req.text]
+            return TranslationResult(out, req.source_lang, req.target_lang, "fake", 0.95,
+                                     amounts=ta.extract_amounts(out))
+
+    app.dependency_overrides[get_translation_service] = lambda: FakeTranslator()
+    yield table
+    app.dependency_overrides.pop(get_translation_service, None)
 
 
 def test_health_and_status_without_keys(client):
@@ -105,13 +127,11 @@ def test_speaker_identified_by_script(client, ride):
     assert r["message"]["translation"] == "भैया, यहीं रोक दीजिए।"
 
 
-def test_demo_ride_amount_confirmation_and_summary(client, profile):
-    ride = client.post(
-        "/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn", "is_demo": True}, headers=DEVICE
-    ).json()
+def test_amount_confirmation_and_summary(client, ride, fake_translations):
+    fake_translations["ಸರಿ. ₹250 ಆಯ್ತು."] = "ठीक है। ₹250 हुए।"
     r = client.post(
         f"/api/rides/{ride['id']}/messages",
-        json={"speaker": "driver", "lang": "kn", "text": "ಸರಿ. ₹250 ಆಯ್ತು.", "translation": "ठीक है। ₹250 हुए।"},
+        json={"speaker": "driver", "lang": "kn", "text": "ಸರಿ. ₹250 ಆಯ್ತು."},
         headers=DEVICE,
     ).json()
     msg = r["message"]
@@ -254,23 +274,17 @@ def test_intro_phrase_is_offered_and_not_a_learned_phrase(client, ride):
     assert "intro" not in [p["key"] for p in summary["learned_phrases"]]
 
 
-def _demo_ride(client):
-    return client.post(
-        "/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn", "is_demo": True}, headers=DEVICE
-    ).json()
-
-
-def test_driver_message_gets_reply_suggestions_and_passenger_message_does_not(client, profile):
-    ride = _demo_ride(client)
+def test_driver_message_gets_reply_suggestions_and_passenger_message_does_not(client, ride, fake_translations):
+    fake_translations.update({"ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ ಆಗುತ್ತೆ": "₹250 होगा।", "ठीक है": "ಸರಿ ಅಣ್ಣ."})
     driver = client.post(
         f"/api/rides/{ride['id']}/messages",
-        json={"speaker": "driver", "lang": "kn", "text": "ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ ಆಗುತ್ತೆ", "translation": "₹250 होगा।"},
+        json={"speaker": "driver", "lang": "kn", "text": "ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ ಆಗುತ್ತೆ"},
         headers=DEVICE,
     ).json()["message"]
     assert [s["key"] for s in driver["suggestions"]] == ["yes_ok", "too_much", "repeat"]
     passenger = client.post(
         f"/api/rides/{ride['id']}/messages",
-        json={"speaker": "passenger", "lang": "hi", "text": "ठीक है", "translation": "ಸರಿ ಅಣ್ಣ."},
+        json={"speaker": "passenger", "lang": "hi", "text": "ठीक है"},
         headers=DEVICE,
     ).json()["message"]
     assert passenger["suggestions"] == []
@@ -306,6 +320,121 @@ def test_overlapping_speech_is_marked_and_offers_repeat(client, ride):
     assert m["suggestions"] == []
 
 
-def test_demo_script_includes_overlapping_line(client):
-    lines = client.get("/api/demo/script").json()["lines"]
-    assert any(l.get("overlapping") for l in lines)
+def test_demo_ride_is_gone(client):
+    assert client.get("/api/demo/script").status_code == 404
+
+
+def test_locale_picks_regional_language_where_no_official_one_fits(client):
+    r = client.get("/api/locale", params={"lat": 25.57, "lng": 91.88}).json()
+    assert r["city"] == "Shillong" and r["driver_lang"] == "kha"
+
+
+def test_ride_keeps_typed_language_name(client, profile):
+    r = client.post(
+        "/api/rides",
+        json={"passenger_lang": "xx", "passenger_lang_name": "Lepcha", "driver_lang": "hi"},
+        headers=DEVICE,
+    )
+    assert r.status_code == 201, r.text
+    assert r.json()["passenger_lang_name"] == "Lepcha"
+
+
+def test_english_screens_keeps_spoken_language(client):
+    body = {
+        "passenger_lang": "hne",
+        "driver_lang": "kn",
+        "english_screens": True,
+        "contact_name": "Asha",
+        "contact_phone": "+91 98765 43210",
+    }
+    saved = client.put("/api/profile", json=body, headers=DEVICE).json()
+    assert saved["english_screens"] is True
+    assert saved["passenger_lang"] == "hne"
+
+
+def test_phrase_labels_follow_screen_language(client):
+    native = client.get("/api/phrases", params={"passenger": "hi", "driver": "kn"}).json()
+    english = client.get("/api/phrases", params={"passenger": "hi", "driver": "kn", "screen": "en"}).json()
+    assert english[0]["label"] != native[0]["label"]
+    assert english[0]["label"].isascii()
+    # What the driver hears and the passenger's own line are unchanged.
+    assert english[0]["text"] == native[0]["text"]
+    assert english[0]["passenger_text"] == native[0]["passenger_text"]
+
+
+def test_summary_uses_what_the_passenger_said(client, ride, fake_translations):
+    fake_translations["मुझे स्टेशन जाना है"] = "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"
+    client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "lang": "hi", "text": "मुझे स्टेशन जाना है"},
+        headers=DEVICE,
+    )
+    summary = client.get(f"/api/rides/{ride['id']}/summary", headers=DEVICE).json()
+    first = summary["learned_phrases"][0]
+    assert first["passenger_text"] == "मुझे स्टेशन जाना है"
+    assert first["driver_text"] == "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"
+    assert len(summary["learned_phrases"]) == 3
+
+
+def test_summary_drops_phrases_the_passenger_now_says_themselves(client, ride, fake_translations):
+    # Ride 1: the passenger needs "stop here" translated.
+    client.post(
+        f"/api/rides/{ride['id']}/messages",
+        json={"speaker": "passenger", "kind": "quick_phrase", "phrase_key": "stop_here"},
+        headers=DEVICE,
+    )
+    first = client.get(f"/api/rides/{ride['id']}/summary", headers=DEVICE).json()
+    assert first["learned_phrases"][0]["key"] == "stop_here"
+    assert first["known_phrases"] == []
+
+    # Ride 2: on their own turn, the passenger says it in Kannada.
+    fake_translations["ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ"] = "यहीं रोकिए"
+    ride2 = client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE).json()
+    client.post(
+        f"/api/rides/{ride2['id']}/messages",
+        json={"speaker": "passenger", "text": "ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ"},
+        headers=DEVICE,
+    )
+    second = client.get(f"/api/rides/{ride2['id']}/summary", headers=DEVICE).json()
+    assert "stop_here" not in [p["key"] for p in second["learned_phrases"]]
+    assert [p["key"] for p in second["known_phrases"]] == ["stop_here"]
+    assert len(second["learned_phrases"]) == 3
+
+
+def test_summary_ranks_lines_needed_on_earlier_rides(client, ride, fake_translations):
+    fake_translations["मुझे स्टेशन जाना है"] = "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"
+    for _ in range(2):
+        client.post(
+            f"/api/rides/{ride['id']}/messages",
+            json={"speaker": "passenger", "lang": "hi", "text": "मुझे स्टेशन जाना है"},
+            headers=DEVICE,
+        )
+    ride2 = client.post("/api/rides", json={"passenger_lang": "hi", "driver_lang": "kn"}, headers=DEVICE).json()
+    summary = client.get(f"/api/rides/{ride2['id']}/summary", headers=DEVICE).json()
+    assert summary["learned_phrases"][0]["driver_text"] == "ನಾನು ಸ್ಟೇಷನ್‌ಗೆ ಹೋಗಬೇಕು"
+
+
+def test_regional_speech_is_transcribed_by_gemini(client, monkeypatch):
+    import json as _json
+
+    import httpx
+
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "g-key")
+    seen = []
+
+    async def fake_post(self, url, **kw):
+        seen.append(kw["json"])
+        out = {"text": "भइया, बिलासपुर जाना हे", "language": "hne"}
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": _json.dumps(out, ensure_ascii=False)}]}}]},
+                              request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    r = client.post("/api/stt", files={"audio": ("clip.wav", b"RIFFfake", "audio/wav")}, data={"lang": "hne"})
+    assert r.status_code == 200
+    assert r.json() == {"text": "भइया, बिलासपुर जाना हे", "lang": "hne"}
+    parts = seen[0]["contents"][0]["parts"]
+    assert parts[0]["inline_data"]["mime_type"] == "audio/wav"
+    assert "Chhattisgarhi" in parts[1]["text"]
+    assert client.get("/api/status").json()["regional_stt_enabled"] is True

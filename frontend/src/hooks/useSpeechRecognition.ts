@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { addPiece, joinSentence, type Piece } from "../utils/transcript";
 
 /* Minimal typings for the Web Speech API (not in lib.dom for all TS versions). */
 interface SpeechAlternative {
@@ -71,8 +72,8 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
 
   const recRef = useRef<Recognizer | null>(null);
   const wantRef = useRef(false);
-  const finalRef = useRef<string[]>([]);
-  const confRef = useRef<number[]>([]);
+  /** Finished pieces of the current sentence (repeats already merged away). */
+  const piecesRef = useRef<Piece[]>([]);
   const interimRef = useRef("");
   const timerRef = useRef<number | null>(null);
   // Results before this index were already delivered (the recogniser keeps running between sentences).
@@ -106,14 +107,13 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
 
   const flush = useCallback(() => {
     clearTimer();
-    const text = [...finalRef.current, interimRef.current].join(" ").replace(/\s+/g, " ").trim();
-    const confs = confRef.current.filter((c) => c > 0);
+    const text = joinSentence(piecesRef.current, interimRef.current);
+    const confs = piecesRef.current.map((p) => p.confidence).filter((c) => c > 0);
     // If the sentence included words the browser had not finalised yet, it would deliver
     // them again later, so restart. Otherwise keep listening: restarting after every
     // sentence plays a system beep on many Android phones.
     const unfinalised = interimRef.current.trim().length > 0;
-    finalRef.current = [];
-    confRef.current = [];
+    piecesRef.current = [];
     interimRef.current = "";
     setInterim("");
     if (text) {
@@ -140,20 +140,24 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
     rec.maxAlternatives = 1;
 
     rec.onresult = (event) => {
+      // Rebuild the sentence from every result since the last delivered one. Appending only
+      // the new results would count a result twice when the browser sends it again, and
+      // would keep Android's "whole sentence so far" repeats (see utils/transcript).
+      let pieces: Piece[] = [];
       let interimText = "";
       resultCountRef.current = event.results.length;
-      for (let i = Math.max(event.resultIndex, baseIndexRef.current); i < event.results.length; i += 1) {
+      for (let i = baseIndexRef.current; i < event.results.length; i += 1) {
         const result = event.results[i];
         const alt = result[0];
         if (result.isFinal) {
-          finalRef.current.push(alt.transcript);
-          confRef.current.push(alt.confidence ?? 0);
+          pieces = addPiece(pieces, { text: alt.transcript, confidence: alt.confidence ?? 0 });
         } else {
-          interimText += alt.transcript;
+          interimText += ` ${alt.transcript}`;
         }
       }
-      interimRef.current = interimText;
-      const shown = [...finalRef.current, interimText].join(" ").trim();
+      piecesRef.current = pieces;
+      interimRef.current = interimText.trim();
+      const shown = joinSentence(pieces, interimRef.current);
       setInterim(hideRef.current?.(shown) ? "…" : shown);
       clearTimer();
       timerRef.current = window.setTimeout(flush, silenceMs);
@@ -209,8 +213,7 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
   const stop = useCallback(() => {
     wantRef.current = false;
     clearTimer();
-    finalRef.current = [];
-    confRef.current = [];
+    piecesRef.current = [];
     interimRef.current = "";
     setInterim("");
     const rec = recRef.current;

@@ -1,4 +1,4 @@
-"""Mocked shared route for the navigation demo (Bengaluru: MG Road → Forum Mall).
+"""Mocked shared route for navigation (Bengaluru: MG Road → Forum Mall).
 
 In the full product this comes from the passenger's maps app via a share
 intent. Each step has a manoeuvre key that maps to an offline phrase, so the

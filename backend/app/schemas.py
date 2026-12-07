@@ -5,9 +5,11 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-LangCode = Literal["hi", "en", "kn", "ta", "te", "bn"]
+from app.services.phone import normalize_phone
+
+LangCode = Literal["hi", "en", "kn", "ta", "te", "bn", "mr", "gu", "ml", "pa", "or", "ur", "as", "ne", "kok", "mai", "sa", "sd", "ks", "doi", "brx", "mni", "sat", "bho", "raj", "bgc", "hne", "mag", "awa", "bns", "gbm", "kfy", "tcy", "kfa", "kha", "grt", "lus", "trp", "bhb", "gon", "hoc", "unr", "kru", "xx"]
 Speaker = Literal["passenger", "driver"]
 OutputMode = Literal["voice", "text"]
 
@@ -25,6 +27,7 @@ class LanguageOut(BaseModel):
     name: str
     native: str
     speech_locale: str
+    beta: bool = False
 
 
 class StatusOut(BaseModel):
@@ -33,6 +36,8 @@ class StatusOut(BaseModel):
     translation_provider: str
     llm_enabled: bool
     stt_enabled: bool
+    # Regional languages (Chhattisgarhi, Bhojpuri…) are recorded and transcribed on the server.
+    regional_stt_enabled: bool = False
     notices: list[str]
 
 
@@ -58,6 +63,9 @@ class TranslateIn(BaseModel):
     target_lang: LangCode
     context: Literal["destination", "conversation", "phrase"] = "conversation"
     speaker: Speaker = "passenger"
+    # Typed language names, used when a language is "xx" (not listed).
+    source_name: str = Field(default="", max_length=40)
+    target_name: str = Field(default="", max_length=40)
 
     @field_validator("text")
     @classmethod
@@ -85,26 +93,88 @@ class TranslateOut(BaseModel):
 # --- Profile -----------------------------------------------------------------
 
 
+MAX_CONTACTS = 3
+
+
+class Contact(BaseModel):
+    name: str = Field(default="", max_length=80)
+    phone: str = Field(min_length=1, max_length=20)
+
+    @field_validator("name")
+    @classmethod
+    def _strip_name(cls, v: str) -> str:
+        return v.strip()
+
+    @field_validator("phone")
+    @classmethod
+    def _normalize(cls, v: str) -> str:
+        phone = normalize_phone(v)
+        if not phone:
+            raise ValueError("Phone number is required")
+        return phone
+
+
 class ProfileIn(BaseModel):
     passenger_lang: LangCode
     driver_lang: LangCode
+    # Typed language names, used when the language is "xx" (not listed).
+    passenger_lang_name: str = Field(default="", max_length=40)
+    driver_lang_name: str = Field(default="", max_length=40)
     output_mode: OutputMode = "text"
     safe_word: str = Field(default="blue umbrella", min_length=2, max_length=80)
+    passenger_name: str = Field(default="", max_length=80)
+    passenger_phone: str = Field(default="", max_length=20)
+    # Trusted contacts in priority order (first is called first).
+    contacts: list[Contact] = Field(default_factory=list, max_length=MAX_CONTACTS)
+    # The first contact. Older app versions send only these two fields.
     contact_name: str = Field(default="", max_length=80)
-    contact_phone: str = Field(default="", max_length=20, pattern=r"^[0-9+\-\s()]*$")
+    contact_phone: str = Field(default="", max_length=20, pattern=r"^[0-9+\-\s().]*$")
     safe_word_variants: list[str] = Field(default_factory=list, max_length=6)
     # Text mode: speak the passenger's words to the driver too. Off by default (spec: nothing spoken automatically).
     speak_to_driver: bool = False
+    # Screens in English; speech and translation stay in passenger_lang.
+    english_screens: bool = False
 
     @field_validator("safe_word_variants")
     @classmethod
     def _clean_variants(cls, v: list[str]) -> list[str]:
         return [s.strip()[:80] for s in v if s and s.strip()]
 
+    @field_validator("passenger_name")
+    @classmethod
+    def _strip_name(cls, v: str) -> str:
+        return v.strip()
+
+    @field_validator("passenger_phone")
+    @classmethod
+    def _normalize_phone(cls, v: str) -> str:
+        return normalize_phone(v)
+
+    @model_validator(mode="after")
+    def _sync_contacts(self) -> "ProfileIn":
+        if not self.contacts and self.contact_phone.strip():
+            # Older app version (or an old saved profile): one contact in the flat fields.
+            try:
+                self.contacts = [Contact(name=self.contact_name, phone=self.contact_phone)]
+            except ValueError:
+                pass  # Keep the old value as it was rather than lose it.
+        phones = [c.phone for c in self.contacts]
+        if len(set(phones)) != len(phones):
+            raise ValueError("The same phone number is added twice")
+        if self.passenger_phone and self.passenger_phone in phones:
+            raise ValueError("Your own number can't be your trusted contact")
+        if self.contacts:
+            self.contact_name, self.contact_phone = self.contacts[0].name, self.contacts[0].phone
+        elif not self.contact_phone.strip():
+            self.contact_name = ""
+        return self
+
 
 class ProfileOut(ProfileIn):
     model_config = ConfigDict(from_attributes=True)
     device_id: str
+    # Contacts who were told they were added (phones).
+    notified_contacts: list[str] = Field(default_factory=list)
 
 
 # --- Rides -------------------------------------------------------------------
@@ -113,10 +183,12 @@ class ProfileOut(ProfileIn):
 class RideCreate(BaseModel):
     passenger_lang: LangCode
     driver_lang: LangCode
+    # Typed language names, used when the language is "xx" (not listed).
+    passenger_lang_name: str = Field(default="", max_length=40)
+    driver_lang_name: str = Field(default="", max_length=40)
     output_mode: OutputMode = "text"
     destination_text: str = Field(default="", max_length=1000)
     destination_translation: str = Field(default="", max_length=1000)
-    is_demo: bool = False
 
 
 class MessageCreate(BaseModel):
@@ -129,7 +201,7 @@ class MessageCreate(BaseModel):
     phrase_key: str | None = Field(default=None, max_length=32)
     stt_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
     overlapping: bool = False
-    # Pre-translated text (demo script); skips the translation call.
+    # Ready translation (confirmed destination card or tapped reply); skips the translation call.
     translation: str | None = Field(default=None, max_length=1000)
     # Current position, used only if the safe word triggers an SOS.
     lat: float | None = Field(default=None, ge=-90, le=90)
@@ -181,11 +253,12 @@ class RideOut(BaseModel):
     id: str
     passenger_lang: str
     driver_lang: str
+    passenger_lang_name: str = ""
+    driver_lang_name: str = ""
     output_mode: str
     destination_text: str
     destination_translation: str
     status: str
-    is_demo: bool
     started_at: datetime
     ended_at: datetime | None
 
@@ -215,6 +288,8 @@ class RideSummaryOut(BaseModel):
     ride: RideOut
     message_count: int
     learned_phrases: list[LearnedPhrase]
+    # Phrases the passenger has since said themselves in the driver's language.
+    known_phrases: list[LearnedPhrase] = []
 
 
 # --- SOS ---------------------------------------------------------------------
@@ -227,9 +302,26 @@ class SosIn(BaseModel):
     lng: float | None = Field(default=None, ge=-180, le=180)
 
 
+class SosDeliveryOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    purpose: str
+    channel: str
+    contact_index: int
+    contact_name: str
+    phone: str
+    attempt: int
+    status: str
+    confirmed: bool
+    created_at: datetime
+
+
 class SosOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
+    deliveries: list[SosDeliveryOut] = []
+    # Public live-location page for contacts ("" for alerts from older versions).
+    track_path: str = ""
     id: str
     ride_id: str | None
     trigger: str
@@ -242,6 +334,22 @@ class SosOut(BaseModel):
     created_at: datetime
     location_updated_at: datetime | None = None
     cancelled_at: datetime | None = None
+
+
+class TrackOut(BaseModel):
+    """What a trusted contact sees on the live-location page. No login: the link itself is the secret."""
+
+    # "active": share the location. "safe": the passenger marked themselves safe. "expired": link is over.
+    status: Literal["active", "safe", "expired"]
+    passenger_name: str
+    passenger_phone: str
+    is_test: bool
+    started_at: datetime
+    # Only while active.
+    lat: float | None = None
+    lng: float | None = None
+    updated_at: datetime | None = None
+    destination: str = ""
 
 
 class SosLocationIn(BaseModel):

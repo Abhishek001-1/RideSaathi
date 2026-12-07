@@ -6,25 +6,34 @@ interface Props {
   onTrigger: () => void;
   /** Retry the last alert after a failure. */
   onRetry: () => void;
-  /** Open the details of a sent alert (live sharing, "I'm safe"). */
+  /** Open the details of a sent alert (live sharing, send it yourself). */
   onOpenSent: () => void;
+  /** One tap: the passenger is safe, cancel the alert. */
+  onSafe: () => void;
+  /** "I'm safe" in the passenger's language. */
+  safeLabel: string;
   state: SosState;
 }
 
 /**
  * Long-press for 2 seconds to silently share live location.
  * Feedback stays discreet: a small dot next to the shield (green = sent, red = failed)
- * plus a vibration pattern the passenger can feel. Tap the green dot to stop sharing,
- * tap the red dot to retry.
+ * plus a vibration pattern the passenger can feel. Once sent, "I'm safe" cancels it in
+ * one tap; the green dot opens the details. Tap the red dot to retry.
  */
-export function SafetyShield({ onTrigger, onRetry, onOpenSent, state }: Props) {
+export function SafetyShield({ onTrigger, onRetry, onOpenSent, onSafe, safeLabel, state }: Props) {
   const { progress, handlers } = useLongPress(onTrigger, 2000);
   return (
     <div className="shield-wrap">
       {state === "sent" && (
-        <button type="button" className="sos-retry" onClick={onOpenSent} aria-label="Location shared. Tap for options.">
-          <span className="sos-dot sos-dot-inline" aria-hidden="true" />
-        </button>
+        <>
+          <button type="button" className="safe-chip" onClick={onSafe}>
+            ✓ {safeLabel}
+          </button>
+          <button type="button" className="sos-retry" onClick={onOpenSent} aria-label="Location shared. Tap for options.">
+            <span className="sos-dot sos-dot-inline" aria-hidden="true" />
+          </button>
+        </>
       )}
       {state === "failed" && (
         <button type="button" className="sos-retry" onClick={onRetry} aria-label="Alert not sent. Tap to retry.">

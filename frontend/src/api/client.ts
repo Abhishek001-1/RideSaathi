@@ -1,7 +1,6 @@
 import { getDeviceId } from "../utils/device";
 import type {
   AppStatus,
-  DemoScript,
   LangCode,
   Language,
   Locale,
@@ -16,6 +15,7 @@ import type {
   RideSummary,
   SosEvent,
   SosTrigger,
+  TrackInfo,
   TranslateResult,
 } from "./types";
 
@@ -74,8 +74,9 @@ export const api = {
   status: () => request<AppStatus>("/status"),
   languages: () => request<Language[]>("/languages"),
   locale: (lat: number, lng: number) => request<Locale>(`/locale?lat=${lat}&lng=${lng}`),
-  phrases: (passenger: LangCode, driver: LangCode) =>
-    request<QuickPhrase[]>(`/phrases?passenger=${passenger}&driver=${driver}`),
+  /** `screen`: the language the button labels are in (English screens), if not the passenger's. */
+  phrases: (passenger: LangCode, driver: LangCode, screen?: LangCode) =>
+    request<QuickPhrase[]>(`/phrases?passenger=${passenger}&driver=${driver}${screen ? `&screen=${screen}` : ""}`),
 
   translate: (body: {
     text: string;
@@ -83,11 +84,13 @@ export const api = {
     target_lang: LangCode;
     context?: "destination" | "conversation" | "phrase";
     speaker?: "passenger" | "driver";
+    source_name?: string;
+    target_name?: string;
   }) => request<TranslateResult>("/translate", { method: "POST", body: json(body) }),
 
   stt: (audio: Blob, lang?: LangCode) => {
     const form = new FormData();
-    form.append("audio", audio, "clip.webm");
+    form.append("audio", audio, audio.type.includes("wav") ? "clip.wav" : "clip.webm");
     if (lang) form.append("lang", lang);
     return request<{ text: string; lang: LangCode | null }>("/stt", { method: "POST", body: form }, 40_000);
   },
@@ -120,11 +123,12 @@ export const api = {
   raiseSos: (body: { trigger: SosTrigger; ride_id?: string; lat?: number; lng?: number }) =>
     request<SosEvent>("/sos", { method: "POST", body: json(body) }),
   sosLog: () => request<SosEvent[]>("/sos"),
+  getSos: (id: string) => request<SosEvent>(`/sos/${id}`),
   updateSosLocation: (id: string, lat: number, lng: number) =>
     request<SosEvent>(`/sos/${id}/location`, { method: "POST", body: json({ lat, lng }) }),
   cancelSos: (id: string) => request<SosEvent>(`/sos/${id}/cancel`, { method: "POST" }),
+  track: (token: string) => request<TrackInfo>(`/track/${encodeURIComponent(token)}`, {}, 10_000),
 
-  demoScript: () => request<DemoScript>("/demo/script"),
   route: (driver: LangCode, passenger: LangCode) =>
     request<NavRoute>(`/navigation/route?driver=${driver}&passenger=${passenger}`),
 };

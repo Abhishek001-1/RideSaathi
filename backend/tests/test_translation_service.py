@@ -166,3 +166,47 @@ def test_unclear_result_has_no_suggestions():
     result = _run(service, text="ಅದು... ಹೂಂ", source_lang="kn", target_lang="hi", speaker="driver",
                   suggest_replies=True)
     assert result.suggestions == []
+
+
+def _messages_text(call) -> str:
+    return json.dumps(call["messages"], ensure_ascii=False)
+
+
+def test_regional_language_goes_to_the_ai_first():
+    """A phrasebook sentence into Kumaoni is not answered with the Hindi fallback when the AI is on."""
+    service, fake = _service_with(
+        {"translation": "दाज्यू, यैं रोकि दियो।", "detected_language": "en", "confidence": 0.8,
+         "unclear": False, "landmarks": [], "amounts": []}
+    )
+    result = _run(service, text="Please stop here.", source_lang="en", target_lang="kfy")
+    assert result.provider == "claude"
+    assert "Kumaoni" in _messages_text(fake.calls[0])
+
+
+def test_regional_language_offline_uses_the_fallback_phrase():
+    service = TranslationService(Settings(anthropic_api_key="", gemini_api_key="", database_url="sqlite://"))
+    result = _run(service, text="Please stop here.", source_lang="en", target_lang="kfy")
+    assert result.provider == "offline"
+    assert result.translation == "भैया, यहीं रोक दीजिए।"  # Hindi, the closest official language
+
+
+def test_not_listed_language_uses_the_typed_name():
+    service, fake = _service_with(
+        {"translation": "…", "detected_language": "en", "confidence": 0.8,
+         "unclear": False, "landmarks": [], "amounts": []}
+    )
+    _run(service, text="Traffic is heavy today", source_lang="en", target_lang="xx", target_name="Lepcha")
+    assert "into Lepcha" in _messages_text(fake.calls[0])
+
+
+def test_regional_speech_is_explained_and_stray_marks_dropped():
+    # Chhattisgarhi heard through Hindi speech recognition; the model left an invisible joiner.
+    service, fake = _service_with(
+        {"translation": "ભાઈ, બિલાસપુર જવું ͏છે.", "detected_language": "hne", "confidence": 0.8,
+         "unclear": False, "landmarks": ["બિલાસપુર"], "amounts": []}
+    )
+    result = _run(service, text="हलो भइया, बिलासपुर जाना हे", source_lang="hne", target_lang="gu")
+    assert result.translation == "ભાઈ, બિલાસપુર જવું છે."
+    prompt = fake.calls[0]["messages"][0]["content"]
+    prompt = prompt if isinstance(prompt, str) else json.dumps(prompt, ensure_ascii=False)
+    assert "Hindi recognizer" in prompt and "Chhattisgarhi" in prompt

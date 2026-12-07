@@ -1,6 +1,8 @@
 """Translation orchestration: provider chain plus safety guards.
 
 Order: offline phrasebook (exact, instant) → Claude → Gemini (free-form) → "key not set".
+Into a regional (AI-only) language the AI goes first; the phrasebook then only offers
+the closest official language's text, as a fallback when offline.
 After translation, deterministic guards lower the confidence when numbers or
 landmarks were changed, so the UI shows an amber border instead of trusting a
 possibly wrong amount or place.
@@ -18,7 +20,7 @@ from app.services.translation.gemini_provider import GeminiProvider
 from app.services.translation.base import TranslationRequest, TranslationResult
 from app.services.translation.offline_provider import OfflineProvider
 
-KEY_NOT_SET_NOTICE = "Translation key not set. Quick phrases and the demo ride still work."
+KEY_NOT_SET_NOTICE = "Translation key not set. Quick phrases still work."
 
 
 class TranslationService:
@@ -38,7 +40,8 @@ class TranslationService:
 
         detected, _ = ta.detect_language(request.text, hint=request.source_lang)
 
-        if request.source_lang == request.target_lang:
+        same_language = request.source_lang == request.target_lang and request.source_name == request.target_name
+        if same_language:
             result = TranslationResult(
                 translation=request.text,
                 source_lang=request.source_lang,
@@ -47,11 +50,14 @@ class TranslationService:
                 confidence=1.0,
             )
         else:
-            result = await self.offline.translate(request)
+            ai_only = LANGUAGES[request.target_lang].fallback is not None
+            result = None if ai_only else await self.offline.translate(request)
             if result is None:
                 result = await self.llm.translate(request) if self.llm.available else None
             if result is None and self.gemini.available:
                 result = await self.gemini.translate(request)
+            if result is None and ai_only:
+                result = await self.offline.translate(request)
             if result is None:
                 result = TranslationResult(
                     translation=None,
@@ -69,6 +75,8 @@ class TranslationService:
     def _apply_guards(self, request: TranslationRequest, result: TranslationResult) -> None:
         source_amounts = ta.extract_amounts(request.text)
         if result.translation:
+            target_script = LANGUAGES[request.target_lang].script_range
+            result.translation = ta.clean_script(ta.fix_stray_devanagari(result.translation, target_script)).strip()
             target_amounts = ta.extract_amounts(result.translation)
             merged = list(dict.fromkeys([*result.amounts, *source_amounts, *target_amounts]))
             result.amounts = merged

@@ -16,7 +16,7 @@ def test_missing_profile_columns_are_added(tmp_path, monkeypatch):
     db_session._add_missing_columns()  # idempotent
 
     cols = {c["name"] for c in inspect(engine).get_columns("profiles")}
-    assert {"safe_word_variants", "speak_to_driver"} <= cols
+    assert {"safe_word_variants", "speak_to_driver", "passenger_name", "passenger_phone", "contacts", "notified_contacts"} <= cols
     with engine.connect() as conn:
         row = conn.execute(text("SELECT safe_word_variants, speak_to_driver FROM profiles")).one()
     assert row == ("[]", 0)

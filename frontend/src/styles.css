@@ -21,7 +21,8 @@
   --radius: 16px;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.06);
   font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu",
-    "Noto Sans Bengali", system-ui, sans-serif;
+    "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya",
+    "Noto Naskh Arabic", "Noto Sans Meetei Mayek", "Noto Sans Ol Chiki", system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -182,9 +183,6 @@ input {
   border-color: transparent;
   background: transparent;
 }
-.icon-btn-ghost:hover {
-  background: var(--surface-2);
-}
 .icon {
   flex-shrink: 0;
   display: block;
@@ -288,27 +286,28 @@ input {
 }
 .lang-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 .lang-btn {
   background: var(--surface);
   border: 2px solid var(--line);
   border-radius: var(--radius);
-  padding: 18px 10px;
+  padding: 12px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   cursor: pointer;
-  min-height: 96px;
+  min-height: 80px;
 }
 .lang-btn.selected {
   border-color: var(--primary);
   background: var(--primary-soft);
 }
 .lang-native {
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: 600;
 }
 .lang-name {
@@ -339,11 +338,41 @@ input {
 input[aria-invalid="true"] {
   border-color: var(--danger);
 }
+
+/* Phone box with a fixed +91 in front. */
+.phone-input {
+  display: flex;
+  width: 100%;
+}
+.phone-prefix {
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  background: var(--surface-2);
+  font-weight: 600;
+  color: var(--muted, inherit);
+}
+.phone-input.has-prefix input {
+  border-radius: 0 12px 12px 0;
+  min-width: 0;
+}
+/* Pinned to the bottom of the screen, so Next stays in reach above a long language list. */
 .footer-actions {
   margin-top: auto;
   display: flex;
   gap: 8px;
   justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-inline: -16px;
+  margin-bottom: -24px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
 }
 .footer-actions .btn-primary {
   flex: 1;
@@ -377,6 +406,33 @@ input[aria-invalid="true"] {
   box-shadow: var(--shadow);
 }
 
+/* --- Voice picker (Settings) ---------------------------------------------------- */
+.voice-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.voice-which {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.voice-which select {
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 48px;
+  width: 100%;
+}
+
 /* --- Home ---------------------------------------------------------------------- */
 .pair {
   display: flex;
@@ -402,14 +458,6 @@ input[aria-invalid="true"] {
   min-height: 44px;
   display: inline-grid;
   place-items: center;
-}
-.demo-link {
-  align-self: center;
-  font-size: 0.9rem;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 /* Center the big mic in the free space until a translation needs the room. */
 .home .hero:not(.hero-compact) {
@@ -643,15 +691,6 @@ input[aria-invalid="true"] {
   color: var(--danger);
   background: transparent;
 }
-.demo-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--primary-soft);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-}
 .shield {
   position: relative;
   width: 48px;
@@ -690,7 +729,7 @@ input[aria-invalid="true"] {
 .shield-wrap {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
 }
 .sos-retry {
   background: none;
@@ -893,6 +932,25 @@ input[aria-invalid="true"] {
   gap: 12px;
   align-items: center;
 }
+.compose {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.compose input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+.compose .icon-btn {
+  width: 48px;
+  height: 48px;
+}
+.compose .icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 .turn-box {
   flex: 1;
   min-width: 0;
@@ -1040,6 +1098,25 @@ input[aria-invalid="true"] {
   font-size: 1.3rem;
   font-weight: 600;
 }
+/* Phrases the passenger already says themselves. */
+.known {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.known li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
 
 /* --- Sheet ------------------------------------------------------------------------ */
 .sheet-backdrop {
@@ -1089,12 +1166,115 @@ input[aria-invalid="true"] {
   color: var(--ok);
   font-weight: 600;
 }
+/* --- About you / trusted contacts ------------------------------------------------ */
+.field-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  align-self: flex-start;
+}
+.status-badge.ok {
+  color: var(--ok);
+  border-color: currentColor;
+}
+.settings-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+}
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contacts > p {
+  margin: 0;
+}
+.contacts > .btn {
+  align-self: flex-start;
+}
+.contact-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contact-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.contact-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.contact-actions .icon-btn {
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+}
+
 .form label.check {
   flex-direction: row;
   align-items: center;
   gap: 10px;
   font-weight: 600;
   min-height: 44px;
+}
+label.check.english-screens {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  padding: 10px 14px;
+  margin: 4px 0 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+label.check.english-screens:has(input:checked) {
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+}
+label.check.english-screens input {
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+label.check.english-screens .block {
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.block {
+  display: block;
+  font-weight: 400;
 }
 .check input {
   width: 22px;
@@ -1293,9 +1473,6 @@ input[aria-invalid="true"] {
   text-align: left;
   font-weight: 600;
 }
-.list-row:hover {
-  background: var(--surface-2);
-}
 .row-icon {
   width: 34px;
   height: 34px;
@@ -1391,10 +1568,6 @@ input[aria-invalid="true"] {
   gap: 8px;
   z-index: 30;
 }
-.pill.demo {
-  background: var(--driver-soft);
-  color: var(--driver);
-}
 
 /* --- Round 3: safety, privacy, fares ------------------------------------------------ */
 .sos-dot-inline {
@@ -1465,6 +1638,20 @@ input[aria-invalid="true"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+.sos-contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sos-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--muted);
 }
 .pill-safe {
   align-self: flex-start;
@@ -1572,4 +1759,392 @@ input[aria-invalid="true"] {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+/* --- Live location page for trusted contacts (/track/…) ------------------------------ */
+.track {
+  gap: 12px;
+}
+.track-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.track-brand {
+  font-weight: 700;
+}
+.track-alert,
+.track-safe,
+.track-ended {
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.track-alert h1,
+.track-safe h1,
+.track-ended h1 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
+.track-alert p,
+.track-safe p,
+.track-ended p {
+  margin: 0;
+}
+.track-alert {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+}
+.track-safe {
+  background: var(--primary-soft);
+  border: 1px solid var(--ok);
+}
+.track-ended {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.track-map {
+  height: 55vh;
+  min-height: 280px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  /* Leaflet panes sit above the page's fixed elements otherwise. */
+  z-index: 0;
+  position: relative;
+}
+.track-dot span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c0392b;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.6);
+  animation: track-pulse 1.8s infinite;
+}
+@keyframes track-pulse {
+  70% {
+    box-shadow: 0 0 0 16px rgba(192, 57, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track-dot span {
+    animation: none;
+  }
+}
+.track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.track-stale {
+  color: var(--amber);
+  font-weight: 600;
+}
+.track-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* --- "I'm safe" after an alert -------------------------------------------------------- */
+.safe-chip {
+  border: 1px solid var(--ok);
+  background: var(--surface);
+  color: var(--ok);
+  border-radius: 999px;
+  padding: 0 12px;
+  min-height: 36px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--ok);
+  background: var(--primary-soft);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.alert-banner .small {
+  flex: 1;
+}
+
+/* --- Safe word peek on the ride screen --------------------------------------------- */
+.safeword-peek {
+  position: relative;
+}
+.safeword-peek .icon-btn {
+  font-size: 1.2rem;
+}
+.safeword-bubble {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+  max-width: min(80vw, 280px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.safeword-bubble[hidden] {
+  display: none;
+}
+.safeword-bubble strong {
+  font-size: 1.15rem;
+}
+
+/* --- Call 112 when an alert reached nobody -------------------------------------------- */
+.btn-call112 {
+  min-height: 64px;
+  font-size: 1.15rem;
+  width: 100%;
+}
+
+/* --- Delivery ticks in the SOS log ------------------------------------------------------- */
+.tick-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+.tick-bad {
+  color: var(--danger);
+  font-weight: 600;
+}
+.tick-sent {
+  color: var(--muted);
+}
+.alert-banner {
+  flex-wrap: wrap;
+}
+
+/* Urdu, Sindhi, Kashmiri: right to left, in a Naskh face that stays readable at small sizes. */
+[lang="ur"],
+[lang="sd"],
+[lang="ks"] {
+  direction: rtl;
+  font-family: "Noto Naskh Arabic", "Noto Sans", system-ui, sans-serif;
+}
+.lang-beta {
+  margin-inline-start: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.lang-group {
+  margin: 20px 0 2px;
+  font-size: 1.05rem;
+}
+.lang-other {
+  margin-top: 14px;
+}
+
+/* --- First-launch intro --------------------------------------------------------------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 8vh;
+  text-align: center;
+}
+.intro-mascot {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  cursor: pointer;
+  animation: intro-bob 2.4s ease-in-out infinite;
+}
+.intro-face {
+  font-size: 72px;
+  line-height: 1;
+}
+.intro-wave {
+  position: absolute;
+  top: 4px;
+  right: -4px;
+  font-size: 38px;
+  transform-origin: 70% 80%;
+  animation: intro-wave 1.6s ease-in-out infinite;
+}
+.intro-mascot.talking .intro-face {
+  display: inline-block;
+  animation: intro-talk 0.35s ease-in-out infinite alternate;
+}
+.intro-bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 340px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.intro-bubble::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  transform: translateX(-50%) rotate(45deg);
+}
+.intro-bubble strong {
+  font-size: 1.25rem;
+}
+.intro-go {
+  min-width: 220px;
+}
+@keyframes intro-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes intro-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  15%, 45% { transform: rotate(18deg); }
+  30% { transform: rotate(-10deg); }
+}
+@keyframes intro-talk {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-mascot,
+  .intro-wave,
+  .intro-mascot.talking .intro-face {
+    animation: none;
+  }
+}
+
+/* --- Setup voice guide ------------------------------------------------------------- */
+.guide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.guide-face {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  font-size: 28px;
+  line-height: 1;
+}
+.guide.talking .guide-face {
+  animation: intro-talk 0.35s ease-in-out infinite alternate;
+}
+.guide-body {
+  flex: 1;
+  min-width: 0;
+}
+.guide-line {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.guide-status {
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.guide-mute {
+  font-size: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide.talking .guide-face {
+    animation: none;
+  }
+}
+
+/* --- Hover plate --------------------------------------------------------------
+   A soft rounded tint fades in behind the item under the pointer (and on press, for touch).
+   Drawn on ::before at z-index -1 inside an isolated stacking context, so it sits above the
+   item's own background but under its text. Tinted from currentColor: works on every
+   surface, light or dark. :where() keeps specificity at zero so existing rules still win. */
+:root {
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+}
+:where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .link, .chip, .turn-opt) {
+  position: relative;
+  isolation: isolate;
+  transition: transform var(--dur-fast) var(--ease-glide), border-color var(--dur-fast) var(--ease-glide);
+}
+:where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .link, .chip, .turn-opt)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  /* a spotlight under the cursor (--mx/--my set in main.tsx) over an even tint */
+  background:
+    radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, currentColor 22%, transparent), transparent 70%),
+    color-mix(in srgb, currentColor 10%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-glide);
+}
+:where(.list-row)::before {
+  inset: 3px 6px; /* lozenge inside the row */
+  border-radius: 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .link, .chip, .turn-opt):hover:not(:disabled)::before {
+    opacity: 1;
+  }
+}
+:where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .link, .chip, .turn-opt):active:not(:disabled)::before {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+:where(.btn, .icon-btn, .lang-btn, .quick-btn, .seg button, .list-row, .card-link, .chip, .turn-opt):active:not(:disabled) {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+  }
+}
+
+/* --- Background splash cursor ------------------------------------------------
+   SplashCursor draws a fluid canvas behind the page; with a mouse (html.has-pointer, set in
+   main.tsx) the app column turns slightly see-through so the ink shows behind content. */
+html.has-pointer .app {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
 }

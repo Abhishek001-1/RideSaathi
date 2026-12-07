@@ -1,4 +1,8 @@
 import type { LangCode, Language } from "../api/types";
+import { MORE_UI } from "./uiMore";
+
+/** Code of the "my language isn't listed" choice; its name is typed by the passenger. */
+export const OTHER: LangCode = "xx";
 
 /** Bundled copy so language buttons render even before the API answers. */
 export const LANGUAGES: Language[] = [
@@ -8,11 +12,86 @@ export const LANGUAGES: Language[] = [
   { code: "ta", name: "Tamil", native: "தமிழ்", speech_locale: "ta-IN" },
   { code: "te", name: "Telugu", native: "తెలుగు", speech_locale: "te-IN" },
   { code: "bn", name: "Bengali", native: "বাংলা", speech_locale: "bn-IN" },
+  { code: "mr", name: "Marathi", native: "मराठी", speech_locale: "mr-IN" },
+  { code: "gu", name: "Gujarati", native: "ગુજરાતી", speech_locale: "gu-IN" },
+  { code: "ml", name: "Malayalam", native: "മലയാളം", speech_locale: "ml-IN" },
+  { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", speech_locale: "pa-IN" },
+  { code: "or", name: "Odia", native: "ଓଡ଼ିଆ", speech_locale: "or-IN" },
+  { code: "ur", name: "Urdu", native: "اردو", speech_locale: "ur-IN" },
+  { code: "as", name: "Assamese", native: "অসমীয়া", speech_locale: "as-IN" },
+  { code: "ne", name: "Nepali", native: "नेपाली", speech_locale: "ne-NP" },
+  { code: "kok", name: "Konkani", native: "कोंकणी", speech_locale: "kok-IN" },
+  { code: "mai", name: "Maithili", native: "मैथिली", speech_locale: "mai-IN" },
+  { code: "sa", name: "Sanskrit", native: "संस्कृतम्", speech_locale: "sa-IN" },
+  { code: "sd", name: "Sindhi", native: "سنڌي", speech_locale: "sd-IN" },
+  { code: "ks", name: "Kashmiri", native: "کٲشُر", speech_locale: "ks-IN", beta: true },
+  { code: "doi", name: "Dogri", native: "डोगरी", speech_locale: "doi-IN", beta: true },
+  { code: "brx", name: "Bodo", native: "बड़ो", speech_locale: "brx-IN", beta: true },
+  { code: "mni", name: "Manipuri", native: "ꯃꯩꯇꯩꯂꯣꯟ", speech_locale: "mni-IN", beta: true },
+  { code: "sat", name: "Santali", native: "ᱥᱟᱱᱛᱟᱲᱤ", speech_locale: "sat-IN", beta: true },
+  // Regional languages: translated by the AI only (needs internet). Screens, offline phrases and
+  // speech recognition use the closest official language (`fallback`).
+  { code: "bho", name: "Bhojpuri", native: "भोजपुरी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "raj", name: "Rajasthani", native: "राजस्थानी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "bgc", name: "Haryanvi", native: "हरियाणवी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "hne", name: "Chhattisgarhi", native: "छत्तीसगढ़ी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "mag", name: "Magahi", native: "मगही", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "awa", name: "Awadhi", native: "अवधी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "bns", name: "Bundeli", native: "बुंदेली", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "gbm", name: "Garhwali", native: "गढ़वाली", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "kfy", name: "Kumaoni", native: "कुमाऊँनी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "tcy", name: "Tulu", native: "ತುಳು", speech_locale: "kn-IN", beta: true, fallback: "kn" },
+  { code: "kfa", name: "Kodava", native: "ಕೊಡವ", speech_locale: "kn-IN", beta: true, fallback: "kn" },
+  { code: "kha", name: "Khasi", native: "Khasi", speech_locale: "en-IN", beta: true, fallback: "en" },
+  { code: "grt", name: "Garo", native: "A·chik", speech_locale: "en-IN", beta: true, fallback: "en" },
+  { code: "lus", name: "Mizo", native: "Mizo ṭawng", speech_locale: "en-IN", beta: true, fallback: "en" },
+  { code: "trp", name: "Kokborok", native: "Kokborok", speech_locale: "bn-IN", beta: true, fallback: "bn" },
+  { code: "bhb", name: "Bhili", native: "भीली", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "gon", name: "Gondi", native: "गोंडी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "hoc", name: "Ho", native: "हो", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "unr", name: "Mundari", native: "मुंडारी", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  { code: "kru", name: "Kurukh", native: "कुड़ुख़", speech_locale: "hi-IN", beta: true, fallback: "hi" },
+  // "Not listed": the passenger types the language's name.
+  { code: "xx", name: "Not listed", native: "Other", speech_locale: "en-IN", beta: true, fallback: "en" },
 ];
 
+/** The language screens and scripts follow: the language itself, or its official fallback. */
+export const uiLang = (code: LangCode): LangCode => (englishScreens ? "en" : (langByCode(code).fallback ?? code));
+
+/**
+ * "Show screens in English": the passenger still speaks (and is translated from) their own
+ * language, but every screen label reads in English. Set from the saved profile.
+ */
+let englishScreens = false;
+export const setEnglishScreens = (on: boolean): void => {
+  englishScreens = on;
+};
+export const usesEnglishScreens = (): boolean => englishScreens;
+/** The language the screens are written in, for a passenger language. */
+export const screenLang = (code: LangCode): LangCode => uiLang(code);
+
+/** Label for the English-screens option. Always in English: it is for people who read English. */
+export const ENGLISH_SCREENS_LABEL = "Show screens in English";
+export const ENGLISH_SCREENS_HINT = "I'll still speak my own language; only the app's text is in English.";
+
+/** Urdu, Sindhi and Kashmiri are written right to left. */
+export const isRtl = (code: LangCode | null | undefined): boolean => code === "ur" || code === "sd" || code === "ks";
+
+/** Set the page's language and direction to the passenger's, so Urdu screens read right to left. */
+export function applyDocumentLanguage(code: LangCode | null | undefined): void {
+  const root = document.documentElement;
+  const english = !code || code === OTHER || englishScreens;
+  root.lang = english ? "en" : code;
+  root.dir = !english && isRtl(code) ? "rtl" : "ltr";
+}
+
 export const langByCode = (code: LangCode): Language => LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[1];
+/** A regional language no browser recognises: its speech goes to the server instead. */
+export const isRegional = (code: LangCode): boolean => code !== OTHER && Boolean(langByCode(code).fallback);
 export const localeOf = (code: LangCode): string => langByCode(code).speech_locale;
-export const nativeName = (code: LangCode): string => langByCode(code).native;
+/** A language's own name; for "not listed", the name the passenger typed. */
+export const nativeName = (code: LangCode, typedName?: string): string =>
+  code === OTHER && typedName?.trim() ? typedName.trim() : langByCode(code).native;
 
 /** Lowercase, strip punctuation: used for the on-device safe-word check. */
 export function normalize(text: string): string {
@@ -24,21 +103,45 @@ export function normalize(text: string): string {
     .trim();
 }
 
-/** True when every word of the safe word appears in order. Mirrors the server check. */
+/**
+ * True when the safe word's words appear next to each other, in order. Mirrors the server
+ * check: "Blue, umbrella!" matches, "the blue car has an umbrella" must not phone anyone.
+ */
 export function containsSafeWord(text: string, safeWord: string): boolean {
   const needle = normalize(safeWord).split(" ").filter(Boolean);
   if (!needle.length) return false;
-  const hay = normalize(text).split(" ");
-  let i = 0;
-  for (const word of hay) {
-    if (word === needle[i]) i += 1;
-    if (i === needle.length) return true;
+  const hay = normalize(text).split(" ").filter(Boolean);
+  for (let i = 0; i + needle.length <= hay.length; i += 1) {
+    if (needle.every((w, j) => hay[i + j] === w)) return true;
   }
   return false;
 }
 
-/** Simple UI strings in the passenger's language. English is the fallback. */
-const UI: Record<string, Partial<Record<LangCode, string>>> = {
+const letters = (text: string) => normalize(text).replace(/\s/g, "").length;
+
+/**
+ * Is a recorded transcript of the safe word safe to match on? Speech recognition sometimes
+ * catches only part of it ("umbrella" for "blue umbrella"), which would fire on ordinary
+ * speech. Mirrors the server's `usable_variant`.
+ */
+export function usableVariant(variant: string, safeWord: string): boolean {
+  const words = normalize(variant).split(" ").filter(Boolean);
+  if (!words.length) return false;
+  const own = new Set(normalize(safeWord).split(" ").filter(Boolean));
+  if (words.every((w) => own.has(w))) return false;
+  return letters(variant) >= Math.max(6, 0.75 * letters(safeWord));
+}
+
+/** A safe word needs 2 or more words: a single word ("help", "stop") comes up in ordinary ride talk. */
+export function safeWordStrong(safeWord: string): boolean {
+  return normalize(safeWord).split(" ").filter(Boolean).length >= 2;
+}
+
+/**
+ * Simple UI strings in the passenger's language. English is the fallback.
+ * Marathi, Gujarati, Malayalam, Punjabi, Odia and Urdu live in uiMore.ts.
+ */
+const UI = {
   tapToSpeak: {
     en: "Tap and say where you're going",
     hi: "टैप करें और बताइए कहाँ जाना है",
@@ -135,6 +238,55 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     te: "అసురక్షితంగా అనిపిస్తే మీ సేఫ్ వర్డ్ చెప్పండి లేదా షీల్డ్‌ను 2 సెకన్లు నొక్కి పట్టుకోండి. మీ లొకేషన్‌ను ఈ వ్యక్తికి నిశ్శబ్దంగా పంపుతాము. సేఫ్ వర్డ్‌ను డ్రైవర్‌కు ఎప్పుడూ అనువదించము.",
     bn: "অনিরাপদ মনে হলে আপনার সেফ ওয়ার্ড বলুন বা শিল্ডটি ২ সেকেন্ড চেপে ধরুন। আমরা চুপচাপ আপনার লোকেশন এই ব্যক্তিকে পাঠাব। সেফ ওয়ার্ড কখনও চালকের জন্য অনুবাদ হয় না।",
   },
+  aboutYou: { en: "About you", hi: "आपके बारे में", kn: "ನಿಮ್ಮ ಬಗ್ಗೆ", ta: "உங்களைப் பற்றி", te: "మీ గురించి", bn: "আপনার সম্পর্কে" },
+  aboutYouHint: {
+    en: "Your trusted contacts see your name and number in an alert, so they know it's you.",
+    hi: "अलर्ट में आपके भरोसेमंद लोग आपका नाम और नंबर देखेंगे, ताकि उन्हें पता रहे कि यह आप हैं।",
+    kn: "ಎಚ್ಚರಿಕೆಯಲ್ಲಿ ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಗಳು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಸಂಖ್ಯೆಯನ್ನು ನೋಡುತ್ತಾರೆ, ಇದರಿಂದ ಅದು ನೀವೇ ಎಂದು ಅವರಿಗೆ ತಿಳಿಯುತ್ತದೆ.",
+    ta: "எச்சரிக்கையில் உங்கள் நம்பகமானவர்கள் உங்கள் பெயரையும் எண்ணையும் பார்ப்பார்கள், அது நீங்கள்தான் என்று அவர்களுக்குத் தெரியும்.",
+    te: "అలర్ట్‌లో మీ నమ్మకమైన వ్యక్తులు మీ పేరు, నంబర్ చూస్తారు, అది మీరేనని వారికి తెలుస్తుంది.",
+    bn: "সতর্কবার্তায় আপনার বিশ্বস্ত লোকেরা আপনার নাম ও নম্বর দেখবেন, যাতে তাঁরা জানেন এটা আপনি।",
+  },
+  yourName: { en: "Your name", hi: "आपका नाम", kn: "ನಿಮ್ಮ ಹೆಸರು", ta: "உங்கள் பெயர்", te: "మీ పేరు", bn: "আপনার নাম" },
+  yourPhone: { en: "Your phone number", hi: "आपका फ़ोन नंबर", kn: "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ", ta: "உங்கள் தொலைபேசி எண்", te: "మీ ఫోన్ నంబర్", bn: "আপনার ফোন নম্বর" },
+  invalidPhone: {
+    en: "Enter a 10-digit mobile number, e.g. 98765 43210",
+    hi: "पूरा फ़ोन नंबर लिखें, जैसे 98765 43210",
+    kn: "ಪೂರ್ಣ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ, ಉದಾ. 98765 43210",
+    ta: "முழு தொலைபேசி எண்ணை உள்ளிடுங்கள், எ.கா. 98765 43210",
+    te: "పూర్తి ఫోన్ నంబర్ ఇవ్వండి, ఉదా. 98765 43210",
+    bn: "পুরো ফোন নম্বর লিখুন, যেমন 98765 43210",
+  },
+  duplicatePhone: {
+    en: "This number is already added",
+    hi: "यह नंबर पहले से जुड़ा है",
+    kn: "ಈ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ಸೇರಿದೆ",
+    ta: "இந்த எண் ஏற்கனவே சேர்க்கப்பட்டுள்ளது",
+    te: "ఈ నంబర్ ఇప్పటికే జోడించబడింది",
+    bn: "এই নম্বর আগেই যোগ করা আছে",
+  },
+  ownPhone: {
+    en: "This is your own number",
+    hi: "यह आपका अपना नंबर है",
+    kn: "ಇದು ನಿಮ್ಮದೇ ಸಂಖ್ಯೆ",
+    ta: "இது உங்கள் சொந்த எண்",
+    te: "ఇది మీ సొంత నంబర్",
+    bn: "এটি আপনার নিজের নম্বর",
+  },
+  trustedContacts: { en: "Trusted contacts", hi: "भरोसेमंद लोग", kn: "ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಗಳು", ta: "நம்பகமானவர்கள்", te: "నమ్మకమైన వ్యక్తులు", bn: "বিশ্বস্ত ব্যক্তিরা" },
+  contactsHint: {
+    en: "Up to 3 people. In an emergency we reach them in this order. Each new contact gets one message saying you added them.",
+    hi: "अधिकतम 3 लोग। आपात स्थिति में हम इसी क्रम में उनसे संपर्क करेंगे। हर नए व्यक्ति को एक संदेश जाएगा कि आपने उन्हें जोड़ा है।",
+    kn: "ಗರಿಷ್ಠ 3 ಜನ. ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ ಇದೇ ಕ್ರಮದಲ್ಲಿ ಅವರನ್ನು ಸಂಪರ್ಕಿಸುತ್ತೇವೆ. ಪ್ರತಿ ಹೊಸ ವ್ಯಕ್ತಿಗೆ ನೀವು ಅವರನ್ನು ಸೇರಿಸಿದ್ದೀರಿ ಎಂಬ ಒಂದು ಸಂದೇಶ ಹೋಗುತ್ತದೆ.",
+    ta: "அதிகபட்சம் 3 பேர். அவசரத்தில் இந்த வரிசையில் அவர்களைத் தொடர்புகொள்வோம். ஒவ்வொரு புதியவருக்கும் நீங்கள் சேர்த்ததாக ஒரு செய்தி அனுப்பப்படும்.",
+    te: "గరిష్ఠంగా 3 మంది. అత్యవసరంలో ఇదే క్రమంలో వారిని సంప్రదిస్తాము. ప్రతి కొత్త వ్యక్తికి మీరు వారిని జోడించారని ఒక సందేశం వెళ్తుంది.",
+    bn: "সর্বোচ্চ ৩ জন। জরুরি অবস্থায় এই ক্রমে তাঁদের সাথে যোগাযোগ করব। প্রত্যেক নতুন ব্যক্তি একটি বার্তা পাবেন যে আপনি তাঁদের যোগ করেছেন।",
+  },
+  addContact: { en: "Add a contact", hi: "व्यक्ति जोड़ें", kn: "ವ್ಯಕ್ತಿಯನ್ನು ಸೇರಿಸಿ", ta: "ஒருவரைச் சேர்", te: "వ్యక్తిని జోడించండి", bn: "একজনকে যোগ করুন" },
+  name: { en: "Name", hi: "नाम", kn: "ಹೆಸರು", ta: "பெயர்", te: "పేరు", bn: "নাম" },
+  remove: { en: "Remove", hi: "हटाएँ", kn: "ತೆಗೆದುಹಾಕಿ", ta: "நீக்கு", te: "తొలగించండి", bn: "সরান" },
+  moveUp: { en: "Move up", hi: "ऊपर करें", kn: "ಮೇಲೆ ಸರಿಸಿ", ta: "மேலே நகர்த்து", te: "పైకి జరపండి", bn: "উপরে সরান" },
+  contactInformed: { en: "Informed", hi: "सूचित", kn: "ತಿಳಿಸಲಾಗಿದೆ", ta: "தெரிவிக்கப்பட்டது", te: "తెలియజేశాము", bn: "জানানো হয়েছে" },
   contactName: { en: "Trusted contact name", hi: "भरोसेमंद व्यक्ति का नाम", kn: "ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಯ ಹೆಸರು", ta: "நம்பகமான நபரின் பெயர்", te: "నమ్మకమైన వ్యక్తి పేరు", bn: "বিশ্বস্ত ব্যক্তির নাম" },
   phone: { en: "Phone number", hi: "फ़ोन नंबर", kn: "ಫೋನ್ ಸಂಖ್ಯೆ", ta: "தொலைபேசி எண்", te: "ఫోన్ నంబర్", bn: "ফোন নম্বর" },
   safeWord: { en: "Safe word", hi: "सेफ़ वर्ड", kn: "ಸುರಕ್ಷಾ ಪದ", ta: "ரகசியச் சொல்", te: "సేఫ్ వర్డ్", bn: "সেফ ওয়ার্ড" },
@@ -233,7 +385,6 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     te: "గమ్యం చెప్పకుండా మాట్లాడటం ప్రారంభించండి",
     bn: "গন্তব্য ছাড়াই কথা শুরু করুন",
   },
-  showLastCard: { en: "Show last Driver Card", hi: "पिछला ड्राइवर कार्ड दिखाएँ", kn: "ಕೊನೆಯ ಚಾಲಕ ಕಾರ್ಡ್ ತೋರಿಸಿ", ta: "கடைசி ஓட்டுநர் அட்டையைக் காட்டு", te: "చివరి డ్రైవర్ కార్డ్ చూపించు", bn: "শেষ ড্রাইভার কার্ড দেখান" },
   offlinePhrases: {
     en: "Offline. Tap a phrase to show it and play it to the driver.",
     hi: "ऑफ़लाइन। ड्राइवर को दिखाने और सुनाने के लिए कोई वाक्य दबाएँ।",
@@ -386,6 +537,8 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     bn: "আমার সাহায্য লাগতে পারে। আমার লোকেশন: {link}",
   },
 
+  typeMessage: { en: "Type a message…", hi: "संदेश लिखें…", kn: "ಸಂದೇಶ ಟೈಪ್ ಮಾಡಿ…", ta: "செய்தியைத் தட்டச்சு செய்யுங்கள்…", te: "సందేశం టైప్ చేయండి…", bn: "বার্তা লিখুন…" },
+  send: { en: "Send", hi: "भेजें", kn: "ಕಳುಹಿಸಿ", ta: "அனுப்பு", te: "పంపండి", bn: "পাঠান" },
   suggestedReplies: { en: "Reply", hi: "जवाब दें", kn: "ಉತ್ತರಿಸಿ", ta: "பதில்", te: "జవాబు", bn: "উত্তর দিন" },
   conversation: { en: "Conversation", hi: "बातचीत", kn: "ಮಾತುಕತೆ", ta: "உரையாடல்", te: "సంభాషణ", bn: "কথোপকথন" },
   voice: { en: "Voice", hi: "आवाज़", kn: "ಧ್ವನಿ", ta: "குரல்", te: "వాయిస్", bn: "ভয়েস" },
@@ -398,7 +551,6 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
   more: { en: "More", hi: "और", kn: "ಇನ್ನಷ್ಟು", ta: "மேலும்", te: "మరిన్ని", bn: "আরও" },
   sosLog: { en: "SOS log", hi: "SOS लॉग", kn: "SOS ಲಾಗ್", ta: "SOS பதிவு", te: "SOS లాగ్", bn: "SOS লগ" },
   rideHistory: { en: "Ride history", hi: "सफ़र का इतिहास", kn: "ಸವಾರಿ ಇತಿಹಾಸ", ta: "பயண வரலாறு", te: "ప్రయాణ చరిత్ర", bn: "যাত্রার ইতিহাস" },
-  demoRide: { en: "Demo ride", hi: "डेमो सफ़र", kn: "ಡೆಮೊ ಸವಾರಿ", ta: "டெமோ பயணம்", te: "డెమో ప్రయాణం", bn: "ডেমো যাত্রা" },
   appStatus: { en: "App status", hi: "ऐप की स्थिति", kn: "ಆ್ಯಪ್ ಸ್ಥಿತಿ", ta: "ஆப் நிலை", te: "యాప్ స్థితి", bn: "অ্যাপের অবস্থা" },
   allWorking: {
     en: "All features are available.",
@@ -501,20 +653,20 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
   // --- SOS while riding ---
   sosSent: { en: "Alert sent", hi: "अलर्ट भेजा गया", kn: "ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಿದೆ", ta: "எச்சரிக்கை அனுப்பப்பட்டது", te: "అలర్ట్ పంపబడింది", bn: "সতর্কবার্তা পাঠানো হয়েছে" },
   sosLive: {
-    en: "{name} has your location. It updates every 30 seconds until you end the ride.",
-    hi: "{name} को आपकी लोकेशन मिल गई है। सफ़र खत्म होने तक यह हर 30 सेकंड में अपडेट होगी।",
-    kn: "{name} ಅವರಿಗೆ ನಿಮ್ಮ ಸ್ಥಳ ಸಿಕ್ಕಿದೆ. ಸವಾರಿ ಮುಗಿಯುವವರೆಗೆ ಇದು ಪ್ರತಿ 30 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಿಸುತ್ತದೆ.",
-    ta: "{name} உங்கள் இருப்பிடத்தைப் பெற்றுள்ளார். பயணம் முடியும் வரை ஒவ்வொரு 30 விநாடிக்கும் புதுப்பிக்கப்படும்.",
-    te: "{name}కు మీ లొకేషన్ చేరింది. ప్రయాణం ముగిసే వరకు ప్రతి 30 సెకన్లకు అప్‌డేట్ అవుతుంది.",
-    bn: "{name} আপনার লোকেশন পেয়েছেন। যাত্রা শেষ না হওয়া পর্যন্ত প্রতি 30 সেকেন্ডে আপডেট হবে।",
+    en: "{name} has your location. It updates every 10 seconds until you end the ride.",
+    hi: "{name} को आपकी लोकेशन मिल गई है। सफ़र खत्म होने तक यह हर 10 सेकंड में अपडेट होगी।",
+    kn: "{name} ಅವರಿಗೆ ನಿಮ್ಮ ಸ್ಥಳ ಸಿಕ್ಕಿದೆ. ಸವಾರಿ ಮುಗಿಯುವವರೆಗೆ ಇದು ಪ್ರತಿ 10 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಿಸುತ್ತದೆ.",
+    ta: "{name} உங்கள் இருப்பிடத்தைப் பெற்றுள்ளார். பயணம் முடியும் வரை ஒவ்வொரு 10 விநாடிக்கும் புதுப்பிக்கப்படும்.",
+    te: "{name}కు మీ లొకేషన్ చేరింది. ప్రయాణం ముగిసే వరకు ప్రతి 10 సెకన్లకు అప్‌డేట్ అవుతుంది.",
+    bn: "{name} আপনার লোকেশন পেয়েছেন। যাত্রা শেষ না হওয়া পর্যন্ত প্রতি 10 সেকেন্ডে আপডেট হবে।",
   },
   sosLiveNoContact: {
-    en: "Your location is saved in the SOS log and updates every 30 seconds.",
-    hi: "आपकी लोकेशन SOS लॉग में सेव है और हर 30 सेकंड में अपडेट होती है।",
-    kn: "ನಿಮ್ಮ ಸ್ಥಳ SOS ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ ಮತ್ತು ಪ್ರತಿ 30 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಿಸುತ್ತದೆ.",
-    ta: "உங்கள் இருப்பிடம் SOS பதிவில் சேமிக்கப்பட்டு ஒவ்வொரு 30 விநாடிக்கும் புதுப்பிக்கப்படும்.",
-    te: "మీ లొకేషన్ SOS లాగ్‌లో సేవ్ అయింది, ప్రతి 30 సెకన్లకు అప్‌డేట్ అవుతుంది.",
-    bn: "আপনার লোকেশন SOS লগে সেভ আছে এবং প্রতি 30 সেকেন্ডে আপডেট হয়।",
+    en: "Your location is saved in the SOS log and updates every 10 seconds.",
+    hi: "आपकी लोकेशन SOS लॉग में सेव है और हर 10 सेकंड में अपडेट होती है।",
+    kn: "ನಿಮ್ಮ ಸ್ಥಳ SOS ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿದಿದೆ ಮತ್ತು ಪ್ರತಿ 10 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಿಸುತ್ತದೆ.",
+    ta: "உங்கள் இருப்பிடம் SOS பதிவில் சேமிக்கப்பட்டு ஒவ்வொரு 10 விநாடிக்கும் புதுப்பிக்கப்படும்.",
+    te: "మీ లొకేషన్ SOS లాగ్‌లో సేవ్ అయింది, ప్రతి 10 సెకన్లకు అప్‌డేట్ అవుతుంది.",
+    bn: "আপনার লোকেশন SOS লগে সেভ আছে এবং প্রতি 10 সেকেন্ডে আপডেট হয়।",
   },
   imSafe: {
     en: "I'm safe. Cancel the alert",
@@ -525,12 +677,76 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     bn: "আমি নিরাপদ। সতর্কবার্তা বাতিল করুন",
   },
   alertCancelled: {
-    en: "Alert cancelled. Your contact is told you're safe.",
-    hi: "अलर्ट रद्द हुआ। आपके संपर्क को बताया गया कि आप सुरक्षित हैं।",
-    kn: "ಎಚ್ಚರಿಕೆ ರದ್ದಾಗಿದೆ. ನೀವು ಸುರಕ್ಷಿತ ಎಂದು ನಿಮ್ಮ ಸಂಪರ್ಕಕ್ಕೆ ತಿಳಿಸಲಾಗಿದೆ.",
-    ta: "எச்சரிக்கை ரத்து. நீங்கள் பாதுகாப்பாக இருப்பதாக உங்கள் தொடர்புக்குத் தெரிவிக்கப்பட்டது.",
-    te: "అలర్ట్ రద్దయింది. మీరు సురక్షితంగా ఉన్నారని మీ కాంటాక్ట్‌కు తెలిపాము.",
-    bn: "সতর্কবার্তা বাতিল। আপনার কন্টাক্টকে জানানো হয়েছে আপনি নিরাপদ।",
+    en: "Alert cancelled. Your contacts are told you're safe.",
+    hi: "अलर्ट रद्द हुआ। आपके भरोसेमंद लोगों को बताया गया कि आप सुरक्षित हैं।",
+    kn: "ಎಚ್ಚರಿಕೆ ರದ್ದಾಗಿದೆ. ನೀವು ಸುರಕ್ಷಿತ ಎಂದು ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಗಳಿಗೆ ತಿಳಿಸಲಾಗಿದೆ.",
+    ta: "எச்சரிக்கை ரத்து. நீங்கள் பாதுகாப்பாக இருப்பதாக உங்கள் நம்பகமானவர்களுக்குத் தெரிவிக்கப்பட்டது.",
+    te: "అలర్ట్ రద్దయింది. మీరు సురక్షితంగా ఉన్నారని మీ నమ్మకమైన వ్యక్తులకు తెలిపాము.",
+    bn: "সতর্কবার্তা বাতিল। আপনার বিশ্বস্ত ব্যক্তিদের জানানো হয়েছে আপনি নিরাপদ।",
+  },
+  yourSafeWord: { en: "Your safe word", hi: "आपका सेफ़ वर्ड", kn: "ನಿಮ್ಮ ಸುರಕ್ಷಾ ಪದ", ta: "உங்கள் ரகசியச் சொல்", te: "మీ సేఫ్ వర్డ్", bn: "আপনার সেফ ওয়ার্ড" },
+  showSafeWord: {
+    en: "Show my safe word for a few seconds",
+    hi: "मेरा सेफ़ वर्ड कुछ सेकंड के लिए दिखाएँ",
+    kn: "ನನ್ನ ಸುರಕ್ಷಾ ಪದವನ್ನು ಕೆಲವು ಸೆಕೆಂಡು ತೋರಿಸಿ",
+    ta: "என் ரகசியச் சொல்லைச் சில விநாடிகள் காட்டு",
+    te: "నా సేఫ్ వర్డ్‌ను కొన్ని సెకన్లు చూపించు",
+    bn: "আমার সেফ ওয়ার্ড কয়েক সেকেন্ড দেখান",
+  },
+  call112: { en: "Call 112 (emergency)", hi: "112 पर कॉल करें (आपातकाल)", kn: "112 ಗೆ ಕರೆ ಮಾಡಿ (ತುರ್ತು)", ta: "112 ஐ அழையுங்கள் (அவசரம்)", te: "112కు కాల్ చేయండి (అత్యవసరం)", bn: "112-এ কল করুন (জরুরি)" },
+  helpNoContactTitle: { en: "No one to alert", hi: "अलर्ट भेजने के लिए कोई नहीं", kn: "ಎಚ್ಚರಿಸಲು ಯಾರೂ ಇಲ್ಲ", ta: "எச்சரிக்க யாரும் இல்லை", te: "అలర్ట్ పంపడానికి ఎవరూ లేరు", bn: "সতর্ক করার কেউ নেই" },
+  helpNoContact: {
+    en: "You haven't added a trusted contact, so nobody was told. If you need help, call 112 now.",
+    hi: "आपने कोई भरोसेमंद व्यक्ति नहीं जोड़ा है, इसलिए किसी को सूचना नहीं गई। मदद चाहिए तो अभी 112 पर कॉल करें।",
+    kn: "ನೀವು ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಯನ್ನು ಸೇರಿಸಿಲ್ಲ, ಆದ್ದರಿಂದ ಯಾರಿಗೂ ತಿಳಿಸಲಾಗಿಲ್ಲ. ಸಹಾಯ ಬೇಕಿದ್ದರೆ ಈಗಲೇ 112 ಗೆ ಕರೆ ಮಾಡಿ.",
+    ta: "நீங்கள் நம்பகமான நபரைச் சேர்க்கவில்லை, எனவே யாருக்கும் தெரிவிக்கப்படவில்லை. உதவி தேவையெனில் இப்போதே 112 ஐ அழையுங்கள்.",
+    te: "మీరు నమ్మకమైన వ్యక్తిని జోడించలేదు, కాబట్టి ఎవరికీ తెలియజేయలేదు. సహాయం కావాలంటే ఇప్పుడే 112కు కాల్ చేయండి.",
+    bn: "আপনি কোনো বিশ্বস্ত ব্যক্তি যোগ করেননি, তাই কাউকে জানানো হয়নি। সাহায্য দরকার হলে এখনই 112-এ কল করুন।",
+  },
+  helpFailedTitle: { en: "Couldn't reach your contacts", hi: "आपके भरोसेमंद लोगों तक नहीं पहुँच पाए", kn: "ನಿಮ್ಮ ವ್ಯಕ್ತಿಗಳನ್ನು ತಲುಪಲಾಗಲಿಲ್ಲ", ta: "உங்கள் நம்பகமானவர்களை அடைய முடியவில்லை", te: "మీ వ్యక్తులను చేరుకోలేకపోయాము", bn: "আপনার বিশ্বস্ত ব্যক্তিদের কাছে পৌঁছানো গেল না" },
+  helpFailed: {
+    en: "The messages and calls didn't get through. If you need help, call 112 now. We keep trying your contacts.",
+    hi: "संदेश और कॉल नहीं पहुँचे। मदद चाहिए तो अभी 112 पर कॉल करें। हम आपके लोगों से संपर्क की कोशिश जारी रखेंगे।",
+    kn: "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ತಲುಪಲಿಲ್ಲ. ಸಹಾಯ ಬೇಕಿದ್ದರೆ ಈಗಲೇ 112 ಗೆ ಕರೆ ಮಾಡಿ. ನಾವು ನಿಮ್ಮ ವ್ಯಕ್ತಿಗಳನ್ನು ಸಂಪರ್ಕಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಲೇ ಇರುತ್ತೇವೆ.",
+    ta: "செய்திகளும் அழைப்புகளும் சென்றடையவில்லை. உதவி தேவையெனில் இப்போதே 112 ஐ அழையுங்கள். உங்கள் நம்பகமானவர்களைத் தொடர்ந்து முயல்கிறோம்.",
+    te: "సందేశాలు, కాల్స్ చేరలేదు. సహాయం కావాలంటే ఇప్పుడే 112కు కాల్ చేయండి. మేము మీ వ్యక్తులను సంప్రదించే ప్రయత్నం కొనసాగిస్తాము.",
+    bn: "বার্তা ও কল পৌঁছায়নি। সাহায্য দরকার হলে এখনই 112-এ কল করুন। আমরা আপনার লোকেদের সাথে যোগাযোগের চেষ্টা চালিয়ে যাচ্ছি।",
+  },
+  helpNotSentTitle: { en: "Alert not sent", hi: "अलर्ट नहीं भेजा जा सका", kn: "ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ", ta: "எச்சரிக்கை அனுப்பப்படவில்லை", te: "అలర్ట్ పంపలేకపోయాము", bn: "সতর্কবার্তা পাঠানো যায়নি" },
+  helpNotSent: {
+    en: "Your phone couldn't reach RideSaathi, so nobody was told. If you need help, call 112 now.",
+    hi: "आपका फ़ोन RideSaathi से नहीं जुड़ पाया, इसलिए किसी को सूचना नहीं गई। मदद चाहिए तो अभी 112 पर कॉल करें।",
+    kn: "ನಿಮ್ಮ ಫೋನ್ RideSaathi ಅನ್ನು ತಲುಪಲಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಯಾರಿಗೂ ತಿಳಿಸಲಾಗಿಲ್ಲ. ಸಹಾಯ ಬೇಕಿದ್ದರೆ ಈಗಲೇ 112 ಗೆ ಕರೆ ಮಾಡಿ.",
+    ta: "உங்கள் போன் RideSaathi ஐ அடைய முடியவில்லை, எனவே யாருக்கும் தெரிவிக்கப்படவில்லை. உதவி தேவையெனில் இப்போதே 112 ஐ அழையுங்கள்.",
+    te: "మీ ఫోన్ RideSaathiని చేరుకోలేకపోయింది, కాబట్టి ఎవరికీ తెలియజేయలేదు. సహాయం కావాలంటే ఇప్పుడే 112కు కాల్ చేయండి.",
+    bn: "আপনার ফোন RideSaathi-এর সাথে যুক্ত হতে পারেনি, তাই কাউকে জানানো হয়নি। সাহায্য দরকার হলে এখনই 112-এ কল করুন।",
+  },
+  dDelivered: { en: "delivered", hi: "पहुँच गया", kn: "ತಲುಪಿದೆ", ta: "சென்றடைந்தது", te: "చేరింది", bn: "পৌঁছেছে" },
+  dRead: { en: "read", hi: "पढ़ लिया", kn: "ಓದಿದ್ದಾರೆ", ta: "படித்தார்", te: "చదివారు", bn: "পড়েছেন" },
+  contactConfirmed: {
+    en: "{name} confirmed they got the alert",
+    hi: "{name} ने अलर्ट मिलने की पुष्टि की",
+    kn: "{name} ಎಚ್ಚರಿಕೆ ತಲುಪಿದೆ ಎಂದು ದೃಢಪಡಿಸಿದರು",
+    ta: "{name} எச்சரிக்கை கிடைத்ததை உறுதிப்படுத்தினார்",
+    te: "{name} అలర్ట్ అందిందని నిర్ధారించారు",
+    bn: "{name} সতর্কবার্তা পেয়েছেন বলে নিশ্চিত করেছেন",
+  },
+  imSafeShort: { en: "I'm safe", hi: "मैं सुरक्षित हूँ", kn: "ನಾನು ಸುರಕ್ಷಿತ", ta: "நான் பாதுகாப்பாக இருக்கிறேன்", te: "నేను సురక్షితం", bn: "আমি নিরাপদ" },
+  alertActive: {
+    en: "Your location is being shared with your trusted contacts.",
+    hi: "आपकी लोकेशन आपके भरोसेमंद लोगों के साथ शेयर हो रही है।",
+    kn: "ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಗಳೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ.",
+    ta: "உங்கள் இருப்பிடம் உங்கள் நம்பகமானவர்களுடன் பகிரப்படுகிறது.",
+    te: "మీ లొకేషన్ మీ నమ్మకమైన వ్యక్తులతో షేర్ అవుతోంది.",
+    bn: "আপনার লোকেশন আপনার বিশ্বস্ত ব্যক্তিদের সাথে শেয়ার হচ্ছে।",
+  },
+  safeWordTwoWords: {
+    en: "Use 2 or more words you'd never say during a ride, like \"blue umbrella\". A single word like \"help\" could raise an alert by mistake.",
+    hi: "2 या ज़्यादा शब्द चुनें जो आप सफ़र में कभी न बोलें, जैसे \"blue umbrella\"। \"help\" जैसा एक शब्द गलती से अलर्ट भेज सकता है।",
+    kn: "ಪ್ರಯಾಣದಲ್ಲಿ ಎಂದಿಗೂ ಹೇಳದ 2 ಅಥವಾ ಹೆಚ್ಚು ಪದಗಳನ್ನು ಬಳಸಿ, ಉದಾ. \"blue umbrella\". \"help\" ನಂತಹ ಒಂದೇ ಪದ ತಪ್ಪಾಗಿ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಬಹುದು.",
+    ta: "பயணத்தில் ஒருபோதும் சொல்லாத 2 அல்லது அதற்கு மேற்பட்ட சொற்களைப் பயன்படுத்துங்கள், எ.கா. \"blue umbrella\". \"help\" போன்ற ஒற்றைச் சொல் தவறாக எச்சரிக்கை அனுப்பலாம்.",
+    te: "ప్రయాణంలో ఎప్పుడూ అనని 2 లేదా ఎక్కువ పదాలు వాడండి, ఉదా. \"blue umbrella\". \"help\" లాంటి ఒక్క పదం పొరపాటున అలర్ట్ పంపవచ్చు.",
+    bn: "যাত্রায় কখনও বলবেন না এমন 2 বা তার বেশি শব্দ ব্যবহার করুন, যেমন \"blue umbrella\"। \"help\"-এর মতো একটি শব্দ ভুল করে সতর্কবার্তা পাঠাতে পারে।",
   },
   keepSharing: { en: "Keep sharing", hi: "शेयर करते रहें", kn: "ಹಂಚಿಕೊಳ್ಳುತ್ತಿರಿ", ta: "பகிர்வைத் தொடர்", te: "షేర్ చేస్తూ ఉండు", bn: "শেয়ার চালিয়ে যান" },
 
@@ -590,17 +806,97 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
     te: "తర్వాతి సారి కోసం ఈ {lang} వాక్యాలు నేర్చుకోండి:",
     bn: "পরের বারের জন্য এই {lang} বাক্যগুলো শিখুন:",
   },
+  knownThese: {
+    en: "You now say these in {lang} yourself:",
+    hi: "ये {lang} वाक्य अब आप खुद बोलते हैं:",
+    kn: "ಈ {lang} ವಾಕ್ಯಗಳನ್ನು ಈಗ ನೀವೇ ಹೇಳುತ್ತೀರಿ:",
+    ta: "இந்த {lang} வாக்கியங்களை இப்போது நீங்களே சொல்கிறீர்கள்:",
+    te: "ఈ {lang} వాక్యాలు ఇప్పుడు మీరే చెబుతున్నారు:",
+    bn: "এই {lang} বাক্যগুলো এখন আপনি নিজেই বলেন:",
+  },
+  voiceTitle: {
+    en: "Voice",
+    hi: "आवाज़",
+    kn: "ಧ್ವನಿ",
+    ta: "குரல்",
+    te: "స్వరం",
+    bn: "কণ্ঠ",
+  },
+  voiceAuto: {
+    en: "Default",
+    hi: "डिफ़ॉल्ट",
+    kn: "ಡೀಫಾಲ್ಟ್",
+    ta: "இயல்புநிலை",
+    te: "డిఫాల్ట్",
+    bn: "ডিফল্ট",
+  },
+  voiceFemale: {
+    en: "Female",
+    hi: "महिला",
+    kn: "ಮಹಿಳೆ",
+    ta: "பெண்",
+    te: "స్త్రీ",
+    bn: "মহিলা",
+  },
+  voiceMale: {
+    en: "Male",
+    hi: "पुरुष",
+    kn: "ಪುರುಷ",
+    ta: "ஆண்",
+    te: "పురుషుడు",
+    bn: "পুরুষ",
+  },
+  voiceWhich: {
+    en: "{lang} voice",
+    hi: "{lang} आवाज़",
+    kn: "{lang} ಧ್ವನಿ",
+    ta: "{lang} குரல்",
+    te: "{lang} స్వరం",
+    bn: "{lang} কণ্ঠ",
+  },
+  voiceTry: {
+    en: "Try it",
+    hi: "सुनकर देखें",
+    kn: "ಕೇಳಿ ನೋಡಿ",
+    ta: "கேட்டுப் பாருங்கள்",
+    te: "విని చూడండి",
+    bn: "শুনে দেখুন",
+  },
+  voicePitchNote: {
+    en: "This phone has no such voice for {lang}, so the default voice is changed to sound closer.",
+    hi: "इस फ़ोन पर {lang} में ऐसी आवाज़ नहीं है, इसलिए डिफ़ॉल्ट आवाज़ को उसके जैसा बदला गया है।",
+    kn: "ಈ ಫೋನ್‌ನಲ್ಲಿ {lang} ಭಾಷೆಗೆ ಅಂತಹ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಡೀಫಾಲ್ಟ್ ಧ್ವನಿಯನ್ನು ಅದರಂತೆ ಬದಲಾಯಿಸಲಾಗಿದೆ.",
+    ta: "இந்த ஃபோனில் {lang} மொழிக்கு அப்படிப்பட்ட குரல் இல்லை, அதனால் இயல்புநிலை குரல் அதைப் போல மாற்றப்பட்டது.",
+    te: "ఈ ఫోన్‌లో {lang}కి అలాంటి స్వరం లేదు, కాబట్టి డిఫాల్ట్ స్వరాన్ని దానిలా మార్చాం.",
+    bn: "এই ফোনে {lang}-এর জন্য এমন কণ্ঠ নেই, তাই ডিফল্ট কণ্ঠটি সেরকম করে বদলানো হয়েছে।",
+  },
   viewConversation: { en: "View conversation", hi: "बातचीत देखें", kn: "ಮಾತುಕತೆ ನೋಡಿ", ta: "உரையாடலைப் பார்", te: "సంభాషణ చూడండి", bn: "কথোপকথন দেখুন" },
   newRide: { en: "New ride", hi: "नया सफ़र", kn: "ಹೊಸ ಸವಾರಿ", ta: "புதிய பயணம்", te: "కొత్త ప్రయాణం", bn: "নতুন যাত্রা" },
 
   // --- SOS log ---
   sosPrototypeNote: {
-    en: "Prototype: alerts are recorded here instead of being sent by SMS. In the full app your trusted contact gets the location link.",
-    hi: "प्रोटोटाइप: अलर्ट SMS से भेजने के बजाय यहाँ दर्ज होते हैं। पूरे ऐप में आपके भरोसेमंद व्यक्ति को लोकेशन लिंक मिलेगा।",
-    kn: "ಮಾದರಿ: ಎಚ್ಚರಿಕೆಗಳನ್ನು SMS ಮೂಲಕ ಕಳುಹಿಸುವ ಬದಲು ಇಲ್ಲಿ ದಾಖಲಿಸಲಾಗುತ್ತದೆ. ಪೂರ್ಣ ಆ್ಯಪ್‌ನಲ್ಲಿ ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಗೆ ಸ್ಥಳದ ಲಿಂಕ್ ಸಿಗುತ್ತದೆ.",
-    ta: "முன்மாதிரி: எச்சரிக்கைகள் SMS மூலம் அனுப்பப்படாமல் இங்கே பதிவு செய்யப்படுகின்றன. முழு ஆப்பில் உங்கள் நம்பகமான நபருக்கு இருப்பிட இணைப்பு கிடைக்கும்.",
-    te: "ప్రోటోటైప్: అలర్ట్‌లు SMS ద్వారా పంపకుండా ఇక్కడ నమోదవుతాయి. పూర్తి యాప్‌లో మీ నమ్మకమైన వ్యక్తికి లొకేషన్ లింక్ అందుతుంది.",
-    bn: "প্রোটোটাইপ: সতর্কবার্তা SMS-এ না পাঠিয়ে এখানে রেকর্ড করা হয়। পূর্ণ অ্যাপে আপনার বিশ্বস্ত ব্যক্তি লোকেশন লিঙ্ক পাবেন।",
+    en: "Every alert is listed here with what reached each contact. Without an SMS key on the server, messages and calls are only recorded, not sent.",
+    hi: "हर अलर्ट यहाँ दिखता है, और हर व्यक्ति तक क्या पहुँचा। सर्वर पर SMS की चाबी न हो तो संदेश और कॉल सिर्फ़ दर्ज होते हैं, भेजे नहीं जाते।",
+    kn: "ಪ್ರತಿ ಎಚ್ಚರಿಕೆ ಮತ್ತು ಪ್ರತಿ ವ್ಯಕ್ತಿಗೆ ಏನು ತಲುಪಿತು ಎಂಬುದು ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಸರ್ವರ್‌ನಲ್ಲಿ SMS ಕೀ ಇಲ್ಲದಿದ್ದರೆ ಸಂದೇಶ ಮತ್ತು ಕರೆಗಳನ್ನು ದಾಖಲಿಸಲಾಗುತ್ತದೆ ಮಾತ್ರ, ಕಳುಹಿಸುವುದಿಲ್ಲ.",
+    ta: "ஒவ்வொரு எச்சரிக்கையும், ஒவ்வொருவருக்கும் என்ன சென்றது என்பதும் இங்கே தெரியும். சர்வரில் SMS சாவி இல்லையெனில் செய்திகளும் அழைப்புகளும் பதிவு மட்டுமே செய்யப்படும், அனுப்பப்படாது.",
+    te: "ప్రతి అలర్ట్, ప్రతి వ్యక్తికి ఏం చేరిందో ఇక్కడ కనిపిస్తుంది. సర్వర్‌లో SMS కీ లేకపోతే సందేశాలు, కాల్స్ నమోదు మాత్రమే అవుతాయి, పంపబడవు.",
+    bn: "প্রতিটি সতর্কবার্তা এবং প্রত্যেকের কাছে কী পৌঁছল তা এখানে দেখা যায়। সার্ভারে SMS কী না থাকলে বার্তা ও কল শুধু রেকর্ড হয়, পাঠানো হয় না।",
+  },
+  callLabel: { en: "Call", hi: "कॉल", kn: "ಕರೆ", ta: "அழைப்பு", te: "కాల్", bn: "কল" },
+  dSent: { en: "sent", hi: "भेजा", kn: "ಕಳುಹಿಸಲಾಗಿದೆ", ta: "அனுப்பப்பட்டது", te: "పంపారు", bn: "পাঠানো হয়েছে" },
+  dLogged: { en: "recorded only", hi: "सिर्फ़ दर्ज", kn: "ದಾಖಲು ಮಾತ್ರ", ta: "பதிவு மட்டும்", te: "నమోదు మాత్రమే", bn: "শুধু রেকর্ড" },
+  dFailed: { en: "failed", hi: "नहीं पहुँचा", kn: "ವಿಫಲ", ta: "தோல்வி", te: "విఫలం", bn: "ব্যর্থ" },
+  dCalling: { en: "calling…", hi: "कॉल हो रहा है…", kn: "ಕರೆ ಮಾಡಲಾಗುತ್ತಿದೆ…", ta: "அழைக்கிறது…", te: "కాల్ చేస్తోంది…", bn: "কল হচ্ছে…" },
+  dAnswered: { en: "answered", hi: "उठाया", kn: "ಸ್ವೀಕರಿಸಿದರು", ta: "எடுத்தார்", te: "ఎత్తారు", bn: "ধরেছেন" },
+  dConfirmed: { en: "confirmed", hi: "पुष्टि की", kn: "ದೃಢಪಡಿಸಿದರು", ta: "உறுதிப்படுத்தினார்", te: "నిర్ధారించారు", bn: "নিশ্চিত করেছেন" },
+  dNoAnswer: { en: "no answer", hi: "नहीं उठाया", kn: "ಉತ್ತರವಿಲ್ಲ", ta: "பதில் இல்லை", te: "ఎత్తలేదు", bn: "ধরেননি" },
+  toldSafe: {
+    en: "Told you're safe",
+    hi: "आपके सुरक्षित होने की सूचना दी",
+    kn: "ನೀವು ಸುರಕ್ಷಿತ ಎಂದು ತಿಳಿಸಲಾಗಿದೆ",
+    ta: "நீங்கள் பாதுகாப்பாக இருப்பதைத் தெரிவித்தோம்",
+    te: "మీరు సురక్షితంగా ఉన్నారని తెలియజేశాము",
+    bn: "আপনি নিরাপদ বলে জানানো হয়েছে",
   },
   noAlerts: { en: "No alerts yet.", hi: "अभी कोई अलर्ट नहीं।", kn: "ಇನ್ನೂ ಯಾವುದೇ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ.", ta: "இன்னும் எச்சரிக்கைகள் இல்லை.", te: "ఇంకా అలర్ట్‌లు లేవు.", bn: "এখনও কোনো সতর্কবার্তা নেই।" },
   liveLocation: { en: "Location", hi: "लोकेशन", kn: "ಸ್ಥಳ", ta: "இருப்பிடம்", te: "లొకేషన్", bn: "লোকেশন" },
@@ -617,12 +913,14 @@ const UI: Record<string, Partial<Record<LangCode, string>>> = {
   triggerTest: { en: "Test alert", hi: "टेस्ट अलर्ट", kn: "ಪರೀಕ್ಷಾ ಎಚ್ಚರಿಕೆ", ta: "சோதனை எச்சரிக்கை", te: "టెస్ట్ అలర్ట్", bn: "টেস্ট সতর্কবার্তা" },
   markedSafe: { en: "Marked safe", hi: "सुरक्षित बताया", kn: "ಸುರಕ್ಷಿತ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ", ta: "பாதுகாப்பு எனக் குறிக்கப்பட்டது", te: "సురక్షితం అని గుర్తించారు", bn: "নিরাপদ চিহ্নিত" },
   locationUpdated: { en: "updated {time}", hi: "{time} पर अपडेट", kn: "{time} ಕ್ಕೆ ನವೀಕರಿಸಲಾಗಿದೆ", ta: "{time} அன்று புதுப்பிக்கப்பட்டது", te: "{time}కి అప్‌డేట్", bn: "{time}-এ আপডেট" },
-};
+} satisfies Record<string, Partial<Record<LangCode, string>>>;
 
 export type UIKey = keyof typeof UI;
 
-export function t(key: UIKey, lang: LangCode, vars?: Record<string, string>): string {
-  let s = UI[key][lang] ?? UI[key].en ?? String(key);
+export function t(key: UIKey, code: LangCode, vars?: Record<string, string>): string {
+  const lang = uiLang(code);
+  const entry: Partial<Record<LangCode, string>> = UI[key];
+  let s = entry[lang] ?? MORE_UI[lang]?.[key] ?? entry.en ?? String(key);
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(v);
   return s;
 }
@@ -633,6 +931,23 @@ const SCRIPT_RANGES: Partial<Record<LangCode, [number, number]>> = {
   ta: [0x0b80, 0x0bff],
   te: [0x0c00, 0x0c7f],
   kn: [0x0c80, 0x0cff],
+  mr: [0x0900, 0x097f], // Devanagari, like Hindi
+  gu: [0x0a80, 0x0aff],
+  ml: [0x0d00, 0x0d7f],
+  pa: [0x0a00, 0x0a7f],
+  or: [0x0b00, 0x0b7f],
+  ur: [0x0600, 0x06ff],
+  as: [0x0980, 0x09ff], // Bengali script
+  ne: [0x0900, 0x097f], // Devanagari
+  kok: [0x0900, 0x097f],
+  mai: [0x0900, 0x097f],
+  sa: [0x0900, 0x097f],
+  doi: [0x0900, 0x097f],
+  brx: [0x0900, 0x097f],
+  sd: [0x0600, 0x06ff], // Perso-Arabic
+  ks: [0x0600, 0x06ff],
+  mni: [0xabc0, 0xabff], // Meetei Mayek
+  sat: [0x1c50, 0x1c7f], // Ol Chiki
 };
 
 /**
@@ -640,7 +955,8 @@ const SCRIPT_RANGES: Partial<Record<LangCode, [number, number]>> = {
  * the other person spoke: a transcript in the wrong script was recognised in the wrong
  * language and must not be translated as if it made sense.
  */
-export function textInLanguage(text: string, lang: LangCode): boolean {
+export function textInLanguage(text: string, code: LangCode): boolean {
+  const lang = uiLang(code); // Regional languages are written like their official fallback.
   let latin = 0;
   let target = 0;
   let otherIndic = 0;
@@ -659,5 +975,9 @@ export function textInLanguage(text: string, lang: LangCode): boolean {
 
 /** The typed safe word, plus how speech recognition wrote it when the passenger said it aloud. */
 export function containsAnySafeWord(text: string, safeWord: string, variants: string[] = []): boolean {
-  return [safeWord, ...variants].some((w) => containsSafeWord(text, w));
+  if (!safeWord.trim()) return false;
+  return (
+    containsSafeWord(text, safeWord) ||
+    variants.some((v) => usableVariant(v, safeWord) && containsSafeWord(text, v))
+  );
 }

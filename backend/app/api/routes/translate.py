@@ -24,6 +24,8 @@ async def translate(body: TranslateIn, translator: Translator, settings: AppSett
             target_lang=body.target_lang,
             context=body.context,
             speaker=body.speaker,
+            source_name=body.source_name,
+            target_name=body.target_name,
         )
     )
     return TranslateOut(

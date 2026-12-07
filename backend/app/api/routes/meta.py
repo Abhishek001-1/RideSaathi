@@ -21,15 +21,18 @@ def health() -> dict[str, str]:
 def app_status(settings: AppSettings, translator: Translator) -> StatusOut:
     notices = []
     if not translator.llm_available:
-        notices.append("Translation key not set: free-form translation is off. Quick phrases, destination cards and the demo ride still work.")
+        notices.append("Translation key not set: free-form translation is off. Quick phrases and destination cards still work.")
     if not settings.stt_enabled:
         notices.append("Speech-to-text key not set: using the browser's built-in speech recognition.")
+    if not settings.sms_enabled:
+        notices.append("SMS key not set: safety messages are only logged.")
     return StatusOut(
         app=settings.app_name,
         version=__version__,
         translation_provider="claude" if translator.llm_available else "offline",
         llm_enabled=translator.llm_available,
         stt_enabled=settings.stt_enabled,
+        regional_stt_enabled=settings.regional_stt_enabled,
         notices=notices,
     )
 
@@ -37,7 +40,7 @@ def app_status(settings: AppSettings, translator: Translator) -> StatusOut:
 @router.get("/languages", response_model=list[LanguageOut])
 def languages() -> list[LanguageOut]:
     return [
-        LanguageOut(code=l.code, name=l.name, native=l.native, speech_locale=l.speech_locale)
+        LanguageOut(code=l.code, name=l.name, native=l.native, speech_locale=l.speech_locale, beta=l.beta)
         for l in LANGUAGES.values()
     ]
 
@@ -53,11 +56,12 @@ def locale(lat: float = Query(ge=-90, le=90), lng: float = Query(ge=-180, le=180
 
 
 @router.get("/phrases", response_model=list[QuickPhraseOut])
-def quick_phrases(passenger: LangCode, driver: LangCode) -> list[QuickPhraseOut]:
+def quick_phrases(passenger: LangCode, driver: LangCode, screen: LangCode | None = None) -> list[QuickPhraseOut]:
+    """`screen` is the language the buttons are labelled in, when it differs from the passenger's."""
     return [
         QuickPhraseOut(
             key=key,
-            label=PHRASE_LABELS[key][passenger],
+            label=PHRASE_LABELS[key][screen or passenger],
             text=PHRASES[key][driver],
             passenger_text=PHRASES[key][passenger],
         )

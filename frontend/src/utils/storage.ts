@@ -27,8 +27,13 @@ export const storage = {
 export const KEYS = {
   deviceId: "rs.deviceId",
   profile: "rs.profile",
-  phrases: (p: string, d: string) => `rs.phrases.${p}.${d}`,
-  lastDriverCard: "rs.lastDriverCard",
+  phrases: (p: string, d: string, s = "") => `rs.phrases.${p}.${d}${s ? `.${s}` : ""}`,
   /** The owner's voiceprint. Kept on this device only; never sent to the server. */
   voiceprint: "rs.voiceprint",
+  /** Which voice the app speaks with (female, male or one picked by hand). */
+  voice: "rs.voice",
 } as const;
+
+// Older versions saved the last destination card here; the feature is gone, so
+// don't leave the passenger's last destination lying on the phone.
+storage.remove("rs.lastDriverCard");

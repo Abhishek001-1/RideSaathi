@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { LangCode, Message, OutputMode, QuickPhrase, ReplySuggestion, RouteStep, Speaker } from "../api/types";
 import { ChatBubble } from "../components/ChatBubble";
@@ -10,10 +10,11 @@ import { NavPanel } from "../components/NavPanel";
 import { Notice } from "../components/Notice";
 import { OutputToggle } from "../components/OutputToggle";
 import { QuickPhrases } from "../components/QuickPhrases";
+import { SafeWordPeek } from "../components/SafeWordPeek";
 import { SafetyShield, type SosState } from "../components/SafetyShield";
 import { Sheet } from "../components/Sheet";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
-import { useDemoPlayer } from "../hooks/useDemoPlayer";
+import { useClipListener } from "../hooks/useClipListener";
 import { useWatchPosition } from "../hooks/useGeolocation";
 import { useRideConversation } from "../hooks/useRideConversation";
 import { speechRecognitionSupported, useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
@@ -24,17 +25,24 @@ import { addOther, classify, MIN_SPEECH_FRAMES, type OtherVoice } from "../audio
 import { loadVoiceProfile } from "../components/VoiceEnroll";
 import { earphonesLikely, whatsappNumber } from "../utils/audioRoute";
 import { useApp } from "../state/AppContext";
-import { containsAnySafeWord, localeOf, nativeName, t, textInLanguage } from "../utils/languages";
+import { containsAnySafeWord, isRegional, localeOf, nativeName, t, textInLanguage, type UIKey } from "../utils/languages";
+import { isActiveAlert } from "../utils/sos";
 
 type SosTriggerKind = "safe_word" | "long_press";
+
+/** Why the passenger must get help another way. */
+type HelpReason = "no_contact" | "failed" | "not_sent";
+const HELP_TEXT: Record<HelpReason, { title: UIKey; body: UIKey }> = {
+  no_contact: { title: "helpNoContactTitle", body: "helpNoContact" },
+  failed: { title: "helpFailedTitle", body: "helpFailed" },
+  not_sent: { title: "helpNotSentTitle", body: "helpNotSent" },
+};
 const other = (s: Speaker): Speaker => (s === "passenger" ? "driver" : "passenger");
 /** Vibration the passenger can feel but the driver won't notice. */
 const buzz = (pattern: number | number[]) => navigator.vibrate?.(pattern);
 
 export function Ride() {
   const { id = "" } = useParams();
-  const [params] = useSearchParams();
-  const demo = params.get("demo") === "1";
   const navigate = useNavigate();
   const { profile, status, notify } = useApp();
   const conv = useRideConversation(id);
@@ -47,12 +55,16 @@ export function Ride() {
   const [turn, setTurn] = useState<Speaker>("passenger");
   // Hands-free by default: the mic is on as soon as the ride opens and stays on.
   // It pauses itself while the app speaks; the mic button pauses/resumes it.
-  const [micOn, setMicOn] = useState(!demo);
+  const [micOn, setMicOn] = useState(true);
   const [sos, setSos] = useState<SosState>("none");
   const [endSheet, setEndSheet] = useState(false);
   const [sosSheet, setSosSheet] = useState(false);
-  /** The alert being kept live (its location is refreshed every 30 s). */
+  /** The alert being kept live (its location is refreshed every 10 s). */
   const [sosEventId, setSosEventId] = useState<string | null>(null);
+  /** Its public live-map page, for the message the passenger can send themselves. */
+  const [sosTrackPath, setSosTrackPath] = useState("");
+  /** Nothing reached anyone: show the "Call 112" sheet. */
+  const [helpReason, setHelpReason] = useState<HelpReason | null>(null);
   const [driverCard, setDriverCard] = useState<{ text: string; subtitle: string } | null>(null);
   const lastSosTrigger = useRef<SosTriggerKind>("long_press");
   const warnedVoice = useRef<Set<string>>(new Set());
@@ -99,6 +111,7 @@ export function Ride() {
         try {
           const event = await api.raiseSos({ trigger, ride_id: id, lat: pos?.lat, lng: pos?.lng });
           setSosEventId(event.id);
+          setSosTrackPath(event.track_path ?? "");
           setSos("sent"); // Only a small green dot. Nothing the driver would notice.
           buzz([30, 80, 30]);
           // A quiet spoken confirmation, only when earphones seem connected (never on the speaker).
@@ -111,10 +124,55 @@ export function Ride() {
         }
       }
       setSos("failed");
+      setHelpReason("not_sent");
       buzz([400, 150, 400]);
     },
     [id, passengerLang, positionRef, tts],
   );
+
+  // Follow the alert for a couple of minutes: if no message or call gets through (or there is
+  // no contact), tell the passenger at once so they can call 112 instead.
+  useEffect(() => {
+    if (!sosEventId) return;
+    let stop = false;
+    let timer = 0;
+    const started = Date.now();
+    const check = async () => {
+      try {
+        const e = await api.getSos(sosEventId);
+        if (stop || e.cancelled_at) return;
+        if (e.delivery === "failed" || e.delivery === "no_contact") {
+          setHelpReason(e.delivery);
+          buzz([400, 150, 400, 150, 400]);
+          return;
+        }
+        if (["delivered", "confirmed", "simulated"].includes(e.delivery)) return; // Reached someone (or simulated: no keys).
+      } catch {
+        /* try again */
+      }
+      if (!stop && Date.now() - started < 150_000) timer = window.setTimeout(check, 3000);
+    };
+    void check();
+    return () => {
+      stop = true;
+      window.clearTimeout(timer);
+    };
+  }, [sosEventId]);
+
+  // After a reload, pick up an alert this ride raised that is still active, so it stays live
+  // and "I'm safe" is still there.
+  useEffect(() => {
+    api
+      .sosLog()
+      .then((log) => {
+        const open = log.find((e) => e.ride_id === id && isActiveAlert(e));
+        if (!open) return;
+        setSosEventId(open.id);
+        setSosTrackPath(open.track_path ?? "");
+        setSos((s) => (s === "none" ? "sent" : s));
+      })
+      .catch(() => undefined);
+  }, [id]);
 
   // Live location: while an alert is active and the ride continues, refresh the shared position.
   useEffect(() => {
@@ -125,7 +183,7 @@ export function Ride() {
       api.updateSosLocation(sosEventId, pos.lat, pos.lng).catch((e) => {
         if (e instanceof ApiError && e.status === 409) setSosEventId(null); // cancelled elsewhere
       });
-    }, 30_000);
+    }, 10_000);
     return () => window.clearInterval(timer);
   }, [sos, sosEventId, conv.ended, positionRef]);
 
@@ -135,6 +193,8 @@ export function Ride() {
       if (sosEventId) await api.cancelSos(sosEventId);
       setSos("none");
       setSosEventId(null);
+      setSosTrackPath("");
+      setHelpReason(null);
       notify(ui("alertCancelled"));
     } catch {
       notify(ui("couldntSend"), "error");
@@ -168,7 +228,11 @@ export function Ride() {
           // The server raised it; pick up its id so the location stays live.
           api
             .sosLog()
-            .then((log) => log[0] && setSosEventId(log[0].id))
+            .then((log) => {
+              if (!log[0]) return;
+              setSosEventId(log[0].id);
+              setSosTrackPath(log[0].track_path ?? "");
+            })
             .catch(() => undefined);
           buzz([30, 80, 30]);
           return;
@@ -190,13 +254,16 @@ export function Ride() {
   const voiceProfile = useMemo(() => loadVoiceProfile(), []);
   const [voiceOff, setVoiceOff] = useState(false);
   const sttSupported = speechRecognitionSupported();
+  // Regional languages (Chhattisgarhi…): no browser recognises them, so on that speaker's turn
+  // the app records each sentence and the server (Gemini) writes it down in that language.
+  const regionalTurn = isRegional(turnLang) && Boolean(status?.regional_stt_enabled);
   // The mic pauses while the app is speaking so it doesn't hear itself.
-  const shouldListen = micOn && !tts.speaking && !conv.ended && !demo && sttSupported && !endSheet;
+  const shouldListen = micOn && !tts.speaking && !conv.ended && sttSupported && !endSheet && !regionalTurn;
   // Chrome on Android can't hand its microphone to speech recognition, so there the
   // analysis runs only for passengers who set up voice ID (and is watched for conflicts).
   const isAndroid = /Android/i.test(navigator.userAgent);
   const voice = useVoiceMonitor(
-    micOn && !conv.ended && !demo && sttSupported && !voiceOff && (!isAndroid || voiceProfile !== null),
+    micOn && !conv.ended && sttSupported && !voiceOff && (!isAndroid || voiceProfile !== null),
     shouldListen,
   );
   const driverVoice = useRef<OtherVoice | null>(null);
@@ -212,7 +279,9 @@ export function Ride() {
         return;
       }
       // Words "heard" in engine, rain or road noise with no actual speech: ignore.
-      if (seg && voice.warm() && seg.speechFrames < MIN_SPEECH_FRAMES) return;
+      // Whispered frames count as speech here. A whisper has no pitch, so it gets no voice
+      // sample, and the turn order (and the You | Driver switch) decide who said it.
+      if (seg && voice.warm() && seg.speechFrames + seg.whisperFrames < MIN_SPEECH_FRAMES) return;
 
       let speaker: Speaker = turn;
       let lang = turnLang;
@@ -293,6 +362,29 @@ export function Ride() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldListen]);
 
+  const [transcribing, setTranscribing] = useState(false);
+  const onClip = useCallback(
+    async (wav: Blob) => {
+      const speaker = turn;
+      const lang = turnLang;
+      setTranscribing(true);
+      try {
+        const r = await api.stt(wav, lang);
+        if (r.text) await handleText(r.text, { lang, speaker });
+      } catch (e) {
+        notify(e instanceof ApiError ? e.message : ui("speechNeedsNet"), "warn");
+      } finally {
+        setTranscribing(false);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [handleText, notify, turn, turnLang],
+  );
+  const clips = useClipListener(
+    micOn && regionalTurn && !tts.speaking && !conv.ended && !endSheet && !transcribing && !conv.sending,
+    (wav) => void onClip(wav),
+  );
+
   /** Fallback for browsers without speech recognition: record, then server STT auto-detects the language. */
   const toggleRecorder = async () => {
     if (!recorder.recording) return recorder.start();
@@ -309,6 +401,20 @@ export function Ride() {
     } catch (e) {
       notify(e instanceof ApiError ? e.message : "Speech service unreachable.", "error");
     }
+  };
+
+  // --- Typed messages ----------------------------------------------------------
+  // Always available: for noisy cabs, phones without speech recognition, and moments
+  // when the passenger can't speak out loud. Typing the safe word raises the alert
+  // silently (handleText checks it before anything is sent, shown or spoken).
+  const [draft, setDraft] = useState("");
+
+  const sendTyped = (e: FormEvent) => {
+    e.preventDefault();
+    const text = draft.trim();
+    if (!text) return;
+    setDraft(""); // Clear at once so the safe word never stays on screen.
+    void handleText(text, { speaker: "passenger", lang: passengerLang });
   };
 
   // --- Actions -----------------------------------------------------------------
@@ -383,12 +489,6 @@ export function Ride() {
     }
   };
 
-  const demoPlayer = useDemoPlayer({
-    enabled: demo && !!ride && !conv.ended,
-    send: conv.send,
-    speak: (text, lang) => speakOut(text, lang),
-  });
-
   // Keep the newest message in view.
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -408,9 +508,15 @@ export function Ride() {
   // SOS: a message with the current location that the passenger can send themselves.
   const sosShare = (() => {
     const phone = profile?.contact_phone?.trim();
-    if (!phone || !sosSheet) return null;
+    if (!phone || !(sosSheet || helpReason)) return null;
     const pos = positionRef.current;
-    const link = pos ? `https://maps.google.com/?q=${pos.lat.toFixed(6)},${pos.lng.toFixed(6)}` : "";
+    // The live map when this app is on a public https address (contacts can't open localhost), else a map pin.
+    const hosted = window.location.protocol === "https:" && sosTrackPath;
+    const link = hosted
+      ? `${window.location.origin}${sosTrackPath}`
+      : pos
+        ? `https://maps.google.com/?q=${pos.lat.toFixed(6)},${pos.lng.toFixed(6)}`
+        : "";
     const body = ui("sosMessage", { link }).trim();
     const wa = whatsappNumber(phone);
     return {
@@ -427,7 +533,7 @@ export function Ride() {
     ? ui("paused")
     : tts.speaking
       ? `${ui("speaking")}…`
-      : conv.sending
+      : conv.sending || transcribing
         ? `${ui("translating")}…`
         : `${ui("listening")}…`;
 
@@ -452,10 +558,13 @@ export function Ride() {
             <span>{ui("conversation")}</span>
           )}
         </div>
+        <SafeWordPeek safeWord={safeWord} label={ui("yourSafeWord")} showLabel={ui("showSafeWord")} />
         <SafetyShield
           onTrigger={() => void triggerSos("long_press")}
           onRetry={() => void triggerSos(lastSosTrigger.current)}
           onOpenSent={() => setSosSheet(true)}
+          onSafe={() => void cancelSos()}
+          safeLabel={ui("imSafeShort")}
           state={sos}
         />
       </header>
@@ -469,21 +578,7 @@ export function Ride() {
         )}
       </div>
 
-      {demo && (
-        <div className="demo-bar">
-          <span>
-            Demo ride {Math.min(demoPlayer.index + 1, demoPlayer.total)}/{demoPlayer.total}
-            {mode === "text" && " · switch to 🎧 Voice to hear both sides"}
-          </span>
-          {demoPlayer.playing && (
-            <button type="button" className="link" onClick={() => demoPlayer.setPaused(!demoPlayer.paused)}>
-              {demoPlayer.paused ? "Resume" : "Pause"}
-            </button>
-          )}
-        </div>
-      )}
-
-      {!demo && !conv.ended && (
+      {!conv.ended && (
         <NavPanel driverLang={driverLang} passengerLang={passengerLang} onAnnounce={onAnnounce} />
       )}
 
@@ -495,7 +590,7 @@ export function Ride() {
             </span>
             <p>{micOn ? ui("emptyChat") : ui("tapMicToStart")}</p>
             <p className="muted small">{ui("tapBubbleHint")}</p>
-            {introPhrase && !demo && (
+            {introPhrase && (
               <button type="button" className="btn btn-outline btn-intro" onClick={() => void onPhrase(introPhrase)}>
                 <Icon name="user" size={18} /> {ui("introduceDriver")}
               </button>
@@ -530,7 +625,6 @@ export function Ride() {
                 className="reply-chip"
                 lang={passengerLang}
                 title={s.driver_text}
-                disabled={demoPlayer.playing}
                 onClick={() => void onReply(s)}
               >
                 {s.passenger_text}
@@ -543,6 +637,13 @@ export function Ride() {
             <div className="bubble bubble-interim">{stt.interim}</div>
           </div>
         )}
+        {regionalTurn && (clips.hearing || transcribing) && !conv.sending && (
+          <div className={`bubble-row ${turn === "passenger" ? "mine" : "theirs"}`}>
+            <div className="bubble bubble-interim" aria-label={ui("listening")}>
+              {transcribing ? "•••" : `${ui("listening")}…`}
+            </div>
+          </div>
+        )}
         {conv.sending && <div className="typing" aria-label="Translating">•••</div>}
       </div>
 
@@ -550,7 +651,7 @@ export function Ride() {
         <section className="ended">
           <strong>{ui("rideEnded")}</strong>
           <div className="row">
-            {conv.endedNow && !demo && (
+            {conv.endedNow && (
               <button type="button" className="btn" onClick={() => void undoEnd()}>
                 <Icon name="repeat" size={16} /> {ui("undo")}
               </button>
@@ -562,52 +663,69 @@ export function Ride() {
         </section>
       ) : (
         <footer className="ride-bottom">
-          <QuickPhrases phrases={conv.phrases.filter((p) => p.key !== "intro")} onPick={onPhrase} disabled={demoPlayer.playing} />
+          <QuickPhrases phrases={conv.phrases.filter((p) => p.key !== "intro")} onPick={onPhrase} />
 
-          {!demo && (
-            <div className="talk">
-              <div className="turn-box">
-                <div className={`turn-status small ${micOn ? "live" : ""}`} aria-live="polite">
-                  <span className="live-dot" aria-hidden="true" />
-                  {statusText}
-                  {voiceProfile && voice.state === "on" && <span className="voice-id-tag">· {ui("voiceIdOn")}</span>}
-                </div>
-                <div className="turn-seg" role="radiogroup" aria-label={ui("whoSpeaks")}>
-                  {(["passenger", "driver"] as const).map((s) => {
-                    const lang = s === "passenger" ? passengerLang : driverLang;
-                    return (
-                      <button
-                        key={s}
-                        type="button"
-                        role="radio"
-                        aria-checked={turn === s}
-                        className={`turn-opt turn-${s} ${turn === s ? "on" : ""}`}
-                        onClick={() => setTurn(s)}
-                      >
-                        <strong>{ui(s === "passenger" ? "you" : "driver")}</strong>
-                        <span lang={lang}>{nativeName(lang)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+          <div className="talk">
+            <div className="turn-box">
+              <div className={`turn-status small ${micOn ? "live" : ""}`} aria-live="polite">
+                <span className="live-dot" aria-hidden="true" />
+                {statusText}
+                {voiceProfile && voice.state === "on" && <span className="voice-id-tag">· {ui("voiceIdOn")}</span>}
               </div>
-              {stt.supported ? (
-                <MicButton
-                  active={micOn}
-                  onClick={() => setMicOn((v) => !v)}
-                  label={micOn ? "Pause listening" : "Resume listening"}
-                  size="md"
-                />
-              ) : canUseRecorder ? (
-                <MicButton active={recorder.recording} onClick={() => void toggleRecorder()} label="Record" size="md" />
-              ) : (
-                <MicButton active={false} onClick={() => undefined} label="Voice unavailable" size="md" disabled />
-              )}
+              <div className="turn-seg" role="radiogroup" aria-label={ui("whoSpeaks")}>
+                {(["passenger", "driver"] as const).map((s) => {
+                  const lang = s === "passenger" ? passengerLang : driverLang;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      role="radio"
+                      aria-checked={turn === s}
+                      className={`turn-opt turn-${s} ${turn === s ? "on" : ""}`}
+                      onClick={() => setTurn(s)}
+                    >
+                      <strong>{ui(s === "passenger" ? "you" : "driver")}</strong>
+                      <span lang={lang}>{nativeName(lang)}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          )}
+            {stt.supported || (regionalTurn && clips.supported) ? (
+              <MicButton
+                active={micOn}
+                onClick={() => setMicOn((v) => !v)}
+                label={micOn ? "Pause listening" : "Resume listening"}
+                size="md"
+              />
+            ) : canUseRecorder ? (
+              <MicButton active={recorder.recording} onClick={() => void toggleRecorder()} label="Record" size="md" />
+            ) : (
+              <MicButton active={false} onClick={() => undefined} label="Voice unavailable" size="md" disabled />
+            )}
+          </div>
+          <form className="compose" onSubmit={sendTyped}>
+            <input
+              type="text"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder={ui("typeMessage")}
+              aria-label={ui("typeMessage")}
+              lang={passengerLang}
+              enterKeyHint="send"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              maxLength={1000}
+            />
+            <button type="submit" className="icon-btn btn-primary" aria-label={ui("send")} disabled={!draft.trim()}>
+              <Icon name="arrowRight" size={20} />
+            </button>
+          </form>
+          {clips.error === "not-allowed" && regionalTurn && <Notice tone="error">{ui("micBlocked")}</Notice>}
           {stt.error === "not-allowed" && <Notice tone="error">{ui("micBlocked")}</Notice>}
           {stt.error === "network" && <Notice tone="warn">{ui("speechNeedsNet")}</Notice>}
-          {!stt.supported && !canUseRecorder && !demo && (
+          {!stt.supported && !canUseRecorder && (
             <Notice tone="warn">{ui("noSpeechSupport")}</Notice>
           )}
         </footer>
@@ -623,6 +741,45 @@ export function Ride() {
           </button>
           <button type="button" className="btn btn-ghost" onClick={() => setEndSheet(false)}>
             {ui("keepRiding")}
+          </button>
+        </Sheet>
+      )}
+
+      {helpReason && (
+        <Sheet title={ui(HELP_TEXT[helpReason].title)} onClose={() => setHelpReason(null)}>
+          <p>{ui(HELP_TEXT[helpReason].body)}</p>
+          <a className="btn btn-danger btn-call112" href="tel:112">
+            📞 {ui("call112")}
+          </a>
+          {sosShare && (
+            <div className="sos-share">
+              <span className="small muted">{ui("sosAlsoSend")}</span>
+              <div className="row">
+                <a className="btn btn-small" href={sosShare.sms}>
+                  <Icon name="message" size={16} /> {ui("shareSms")}
+                </a>
+                {sosShare.whatsapp && (
+                  <a className="btn btn-small" href={sosShare.whatsapp} target="_blank" rel="noreferrer">
+                    <Icon name="message" size={16} /> {ui("shareWhatsApp")}
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+          {helpReason === "not_sent" && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setHelpReason(null);
+                void triggerSos(lastSosTrigger.current);
+              }}
+            >
+              {ui("tryAgain")}
+            </button>
+          )}
+          <button type="button" className="btn btn-ghost" onClick={() => setHelpReason(null)}>
+            {ui("close")}
           </button>
         </Sheet>
       )}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ApiError, api } from "../api/client";
 import type { LangCode, QuickPhrase, TranslateResult } from "../api/types";
+import { ActiveAlertBanner } from "../components/ActiveAlertBanner";
 import { DriverCard } from "../components/DriverCard";
 import { Icon } from "../components/Icon";
 import { LanguageGrid } from "../components/LanguageGrid";
@@ -14,7 +15,6 @@ import { useOnline } from "../hooks/useOnline";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
-import { startDemoRide } from "../utils/demo";
 import { localeOf, nativeName, t } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
 
@@ -49,7 +49,8 @@ export function Home() {
   const passengerLocale = localeOf(p.passenger_lang);
   const driverLocale = localeOf(p.driver_lang);
   const offline = !online || !apiReachable;
-  const phraseKey = KEYS.phrases(p.passenger_lang, p.driver_lang);
+  const phraseScreen = p.english_screens ? "en" : undefined;
+  const phraseKey = KEYS.phrases(p.passenger_lang, p.driver_lang, phraseScreen);
   const [phrases, setPhrases] = useState<QuickPhrase[]>(() => storage.get<QuickPhrase[]>(phraseKey, []));
 
   // Cache quick phrases now, so they work offline even before the first ride.
@@ -57,13 +58,13 @@ export function Home() {
     setPhrases(storage.get<QuickPhrase[]>(phraseKey, []));
     if (offline) return;
     api
-      .phrases(p.passenger_lang, p.driver_lang)
+      .phrases(p.passenger_lang, p.driver_lang, phraseScreen)
       .then((fresh) => {
         setPhrases(fresh);
         storage.set(phraseKey, fresh);
       })
       .catch(() => undefined);
-  }, [offline, p.driver_lang, p.passenger_lang, phraseKey]);
+  }, [offline, p.driver_lang, p.passenger_lang, phraseScreen, phraseKey]);
 
   const translateDestination = useCallback(
     async (text: string) => {
@@ -73,6 +74,8 @@ export function Home() {
           text,
           source_lang: p.passenger_lang,
           target_lang: p.driver_lang,
+          source_name: p.passenger_lang_name,
+          target_name: p.driver_lang_name,
           context: "destination",
         });
         setPending({ said: text, result, error: result.unclear ? t("couldntHear", p.passenger_lang) : null });
@@ -134,6 +137,8 @@ export function Home() {
       const ride = await api.createRide({
         passenger_lang: p.passenger_lang,
         driver_lang: p.driver_lang,
+        passenger_lang_name: p.passenger_lang_name,
+        driver_lang_name: p.driver_lang_name,
         output_mode: p.output_mode,
         destination_text: pending.said,
         destination_translation: translation,
@@ -145,7 +150,6 @@ export function Home() {
         lang: p.passenger_lang,
         translation,
       });
-      storage.set(KEYS.lastDriverCard, { text: translation, lang: p.driver_lang, subtitle: pending.said });
       const { hasVoice } = tts.speak(translation, driverLocale);
       if (!hasVoice) notify(ui("noVoiceToast", { lang: nativeName(p.driver_lang) }), "warn");
       setCard({ text: translation, rideId: ride.id, subtitle: pending.said });
@@ -164,19 +168,13 @@ export function Home() {
     setCard({ text: phrase.text, rideId: "", subtitle: phrase.passenger_text });
   };
 
-  const startDemo = async () => {
-    try {
-      navigate(await startDemoRide(p.output_mode));
-    } catch {
-      notify("Demo needs the RideSaathi server. Is it running?", "error");
-    }
-  };
-
   const startWithoutDestination = async () => {
     try {
       const ride = await api.createRide({
         passenger_lang: p.passenger_lang,
         driver_lang: p.driver_lang,
+        passenger_lang_name: p.passenger_lang_name,
+        driver_lang_name: p.driver_lang_name,
         output_mode: p.output_mode,
       });
       navigate(`/ride/${ride.id}`);
@@ -194,7 +192,6 @@ export function Home() {
     }
   };
 
-  const lastCard = storage.get<{ text: string; lang: string; subtitle?: string } | null>(KEYS.lastDriverCard, null);
   const listening = stt.listening || recorder.recording;
   const micAvailable = stt.supported || (recorder.supported && status?.stt_enabled);
 
@@ -230,6 +227,7 @@ export function Home() {
           </>
         }
       />
+      <ActiveAlertBanner lang={p.passenger_lang} />
 
       {offline && <Notice tone="error">{ui("offlinePhrases")}</Notice>}
 
@@ -239,10 +237,10 @@ export function Home() {
         onClick={() => setPickDriverLang(true)}
         aria-label={`${ui("driverLanguage")}: ${nativeName(p.driver_lang)}. Tap to change.`}
       >
-        <span lang={p.passenger_lang}>{nativeName(p.passenger_lang)}</span>
+        <span lang={p.passenger_lang}>{nativeName(p.passenger_lang, p.passenger_lang_name)}</span>
         <span aria-hidden="true">⇄</span>
         <span lang={p.driver_lang} className="pair-driver">
-          {nativeName(p.driver_lang)}
+          {nativeName(p.driver_lang, p.driver_lang_name)}
         </span>
         <span className="pair-edit">
           <Icon name="edit" size={16} />
@@ -345,20 +343,6 @@ export function Home() {
         <button type="button" className="btn btn-outline" onClick={startWithoutDestination} disabled={offline}>
           <Icon name="message" size={18} /> {ui("startNoDest")}
         </button>
-        {lastCard && (
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => setCard({ text: lastCard.text, rideId: "", subtitle: lastCard.subtitle })}
-          >
-            {ui("showLastCard")}
-          </button>
-        )}
-        {!offline && (
-          <button type="button" className="link demo-link" onClick={startDemo}>
-            <Icon name="playCircle" size={18} /> Try a demo ride (Hindi ⇄ Kannada)
-          </button>
-        )}
       </section>
 
       {pickDriverLang && (

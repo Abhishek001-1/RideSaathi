@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { LangCode } from "../api/types";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
-import { containsAnySafeWord, localeOf, nativeName, normalize, t } from "../utils/languages";
+import { containsAnySafeWord, localeOf, nativeName, t, usableVariant } from "../utils/languages";
 import { Icon } from "./Icon";
 import { MicButton } from "./MicButton";
 
@@ -13,17 +13,16 @@ interface Props {
   driverLang: LangCode;
   variants: string[];
   onChange: (variants: string[]) => void;
+  /** True while the test has the microphone (so the setup guide doesn't listen or talk over it). */
+  onBusy?: (busy: boolean) => void;
 }
-
-/** Variants shorter than this could match ordinary speech and raise false alarms. */
-const MIN_VARIANT_CHARS = 4;
 
 /**
  * The passenger says the safe word aloud, once as recognised in their language and once
  * in the driver's (the mic alternates between the two during a ride). Each transcript the
  * typed safe word wouldn't already match is stored, after the passenger confirms it.
  */
-export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, onChange }: Props) {
+export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, onChange, onBusy }: Props) {
   const [stage, setStage] = useState<Stage>(variants.length ? "done" : "idle");
   const [heard, setHeard] = useState("");
   const listeningDriver = stage === "listen-d" || stage === "confirm-d";
@@ -39,6 +38,11 @@ export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, on
   const stt = useSpeechRecognition({ locale, onUtterance });
 
   const listening = stage === "listen-p" || stage === "listen-d";
+  const busy = stage !== "idle" && stage !== "done";
+  useEffect(() => {
+    onBusy?.(busy);
+  }, [busy, onBusy]);
+  useEffect(() => () => onBusy?.(false), [onBusy]);
   useEffect(() => {
     if (listening) stt.start();
     else stt.stop();
@@ -49,8 +53,8 @@ export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, on
 
   const accept = () => {
     const clean = heard.trim();
-    const useful =
-      normalize(clean).replace(/\s/g, "").length >= MIN_VARIANT_CHARS && !containsAnySafeWord(clean, safeWord, variants);
+    // A partial transcript ("umbrella" for "blue umbrella") would fire on ordinary speech: not stored.
+    const useful = usableVariant(clean, safeWord) && !containsAnySafeWord(clean, safeWord, variants);
     if (useful) onChange([...variants, clean].slice(-6));
     setHeard("");
     setStage(stage === "confirm-p" ? "listen-d" : "done");

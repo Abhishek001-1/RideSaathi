@@ -18,11 +18,9 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.core.errors import ConflictError, NotFoundError
-from app.data.demo_script import LEARNED_PHRASES_KEYS
-from app.data.phrasebook import PHRASE_LABELS, PHRASES, phrase
+from app.data.phrasebook import PHRASES, phrase
 from app.db.models import Message, Profile, Ride
 from app.schemas import (
-    LearnedPhrase,
     MessageCreate,
     MessageOut,
     MessageResult,
@@ -30,7 +28,7 @@ from app.schemas import (
     RideOut,
     RideSummaryOut,
 )
-from app.services import replies
+from app.services import learning, replies
 from app.services import sos as sos_service
 from app.services import text_analysis as ta
 from app.services.translation import TranslationRequest, TranslationService
@@ -116,6 +114,13 @@ def _history(ride: Ride) -> tuple[tuple[str, str], ...]:
     return tuple((m.speaker, m.original_text) for m in recent)
 
 
+def _names_for(ride: Ride, speaker: str) -> dict[str, str]:
+    """Typed names of "not listed" languages, as source/target for this speaker."""
+    p, d = ride.passenger_lang_name or "", ride.driver_lang_name or ""
+    src, tgt = (p, d) if speaker == "passenger" else (d, p)
+    return {"source_name": src, "target_name": tgt}
+
+
 def _languages_for(ride: Ride, speaker: str) -> tuple[str, str]:
     if speaker == "passenger":
         return ride.passenger_lang, ride.driver_lang
@@ -124,12 +129,15 @@ def _languages_for(ride: Ride, speaker: str) -> tuple[str, str]:
 
 def _resolve_speaker(ride: Ride, claimed: str, text: str) -> str:
     """Identify the speaker by detected language when the script is unambiguous."""
+    if ta.shares_script(ride.passenger_lang, ride.driver_lang):
+        return claimed  # Same script (e.g. Hindi and Marathi): the text can't tell who spoke.
     detected, confidence = ta.detect_language(text)
-    if confidence < 0.7 or detected is None or ride.passenger_lang == ride.driver_lang:
+    if confidence < 0.7 or detected is None or detected == "en":
         return claimed
-    if detected == ride.driver_lang and detected != "en":
+    # Compare scripts, not codes: Marathi words may be read as Hindi, but both are Devanagari.
+    if ta.shares_script(detected, ride.driver_lang):
         return "driver"
-    if detected == ride.passenger_lang and detected != "en":
+    if ta.shares_script(detected, ride.passenger_lang):
         return "passenger"
     return claimed
 
@@ -155,7 +163,7 @@ async def post_message(
     # Checked whoever's turn it is: in an emergency the passenger may speak while
     # the app is listening for the driver.
     if data.kind == "speech" and profile:
-        if any(ta.contains_safe_word(text, w) for w in [profile.safe_word, *(profile.safe_word_variants or [])]):
+        if ta.contains_any_safe_word(text, profile.safe_word, profile.safe_word_variants):
             sos_service.raise_sos(
                 db, ride.device_id, trigger="safe_word", ride_id=ride.id, lat=data.lat, lng=data.lng
             )
@@ -185,6 +193,7 @@ async def post_message(
         ride_id=ride.id,
         seq=_next_seq(db, ride.id),
         speaker=speaker,
+        claimed_speaker=data.speaker,
         kind=data.kind,
         phrase_key=data.phrase_key,
         original_text=text,
@@ -212,12 +221,12 @@ async def post_message(
         message.unclear = True
         message.notice = "Couldn't hear clearly"
 
-    elif data.translation is not None and (ride.is_demo or data.kind in ("destination", "reply")):
-        # Demo script lines, the destination card the passenger already confirmed,
-        # or a suggested reply (already translated and number-checked when offered).
+    elif data.translation is not None and data.kind in ("destination", "reply"):
+        # The destination card the passenger already confirmed, or a suggested
+        # reply (already translated and number-checked when offered).
         message.translation = data.translation
         message.confidence = 1.0
-        message.provider = "script" if ride.is_demo else ("suggested" if data.kind == "reply" else "confirmed")
+        message.provider = "suggested" if data.kind == "reply" else "confirmed"
         message.amounts = ta.extract_amounts(data.translation) or ta.extract_amounts(text)
 
     else:
@@ -230,6 +239,7 @@ async def post_message(
                 speaker=speaker,  # type: ignore[arg-type]
                 history=_history(ride),
                 suggest_replies=speaker == "driver",
+                **_names_for(ride, speaker),
             )
         )
         proposed = tr.suggestions
@@ -307,6 +317,7 @@ async def retranslate(
             target_lang=target_lang,
             speaker=speaker,  # type: ignore[arg-type]
             suggest_replies=speaker == "driver",
+            **_names_for(ride, speaker),
         )
     )
     message.speaker = speaker
@@ -347,19 +358,12 @@ def confirm_amount(db: Session, ride: Ride, message_id: str, confirmed: bool, se
     return to_message_out(message, settings)
 
 
-def ride_summary(ride: Ride) -> RideSummaryOut:
-    used = [m.phrase_key for m in ride.messages if m.phrase_key in PHRASE_LABELS and m.phrase_key != "intro"]
-    keys = list(dict.fromkeys([*used, *LEARNED_PHRASES_KEYS]))[:3]
-    learned = [
-        LearnedPhrase(
-            key=k,
-            passenger_text=PHRASES[k][ride.passenger_lang],
-            driver_text=PHRASES[k][ride.driver_lang],
-        )
-        for k in keys
-    ]
+def ride_summary(db: Session, ride: Ride) -> RideSummaryOut:
+    """Ride stats plus what to learn next (see services/learning.py)."""
+    to_learn, known = learning.learning_for(db, ride)
     return RideSummaryOut(
         ride=RideOut.model_validate(ride),
         message_count=len(ride.messages),
-        learned_phrases=learned,
+        learned_phrases=to_learn,
+        known_phrases=known,
     )

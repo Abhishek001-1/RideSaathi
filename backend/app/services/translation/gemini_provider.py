@@ -24,7 +24,7 @@ RESPONSE_SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "translation": {"type": "STRING"},
-        "detected_language": {"type": "STRING", "enum": ["hi", "en", "kn", "ta", "te", "bn"]},
+        "detected_language": {"type": "STRING", "enum": ["hi", "en", "kn", "ta", "te", "bn", "mr", "gu", "ml", "pa", "or", "ur", "as", "ne", "kok", "mai", "sa", "sd", "ks", "doi", "brx", "mni", "sat", "bho", "raj", "bgc", "hne", "mag", "awa", "bns", "gbm", "kfy", "tcy", "kfa", "kha", "grt", "lus", "trp", "bhb", "gon", "hoc", "unr", "kru", "xx"]},
         "confidence": {"type": "NUMBER"},
         "unclear": {"type": "BOOLEAN"},
         "landmarks": {"type": "ARRAY", "items": {"type": "STRING"}},

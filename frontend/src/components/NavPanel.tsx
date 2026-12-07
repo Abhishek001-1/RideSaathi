@@ -14,7 +14,7 @@ const SIM_SPEED_M_PER_TICK = 50;
 const TICK_MS = 700;
 
 /**
- * Navigation demo: follows a mocked shared route and announces each turn to
+ * Navigation: follows a mocked shared route and announces each turn to
  * the driver, in their language, 100 m before it.
  */
 export function NavPanel({ driverLang, passengerLang, onAnnounce }: Props) {

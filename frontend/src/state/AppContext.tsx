@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "../api/client";
 import type { AppStatus, Profile } from "../api/types";
+import { applyDocumentLanguage, setEnglishScreens } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
 
 interface Toast {
@@ -21,9 +22,29 @@ interface AppState {
 
 const Ctx = createContext<AppState | null>(null);
 
+/**
+ * Profiles saved before multiple contacts had one contact in `contact_name/phone`.
+ * Also keeps those two fields in step with the first contact.
+ */
+export function upgradeProfile(p: Profile): Profile {
+  const contacts = p.contacts ?? (p.contact_phone?.trim() ? [{ name: p.contact_name ?? "", phone: p.contact_phone }] : []);
+  const first = contacts[0];
+  return {
+    ...p,
+    passenger_name: p.passenger_name ?? "",
+    passenger_phone: p.passenger_phone ?? "",
+    contacts,
+    contact_name: first?.name ?? "",
+    contact_phone: first?.phone ?? "",
+  };
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   // The local copy makes the app usable offline; the server copy backs up SOS contacts.
-  const [profile, setProfile] = useState<Profile | null>(() => storage.get<Profile | null>(KEYS.profile, null));
+  const [profile, setProfile] = useState<Profile | null>(() => {
+    const saved = storage.get<Profile | null>(KEYS.profile, null);
+    return saved && upgradeProfile(saved);
+  });
   const [status, setStatus] = useState<AppStatus | null>(null);
   const [apiReachable, setApiReachable] = useState(true);
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -33,6 +54,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setToasts((t) => [...t, { id, text, tone }]);
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4500);
   }, []);
+
+  // Set before children render, so every screen's t() call sees it on this pass.
+  setEnglishScreens(profile?.english_screens ?? false);
+  useEffect(() => applyDocumentLanguage(profile?.passenger_lang), [profile?.passenger_lang, profile?.english_screens]);
 
   useEffect(() => {
     api
@@ -46,19 +71,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // Re-sync a locally saved profile to the server (e.g. after the DB was reset).
   useEffect(() => {
-    if (profile && apiReachable) api.saveProfile(profile).catch(() => undefined);
+    if (profile && apiReachable) api.saveProfile(profile).then(mergeServerFlags).catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apiReachable]);
 
-  const saveProfile = useCallback(async (p: Profile) => {
-    storage.set(KEYS.profile, p);
-    setProfile(p);
-    try {
-      await api.saveProfile(p);
-    } catch {
-      /* stored locally; synced on next start */
-    }
+  /** Keep what only the server knows (which contacts were told) in the local copy. */
+  const mergeServerFlags = useCallback((server: Profile) => {
+    setProfile((current) => {
+      if (!current) return current;
+      const next = { ...current, notified_contacts: server.notified_contacts };
+      storage.set(KEYS.profile, next);
+      return next;
+    });
   }, []);
+
+  const saveProfile = useCallback(
+    async (p: Profile) => {
+      const withContacts = upgradeProfile(p);
+      storage.set(KEYS.profile, withContacts);
+      setProfile(withContacts);
+      try {
+        mergeServerFlags(await api.saveProfile(withContacts));
+      } catch {
+        /* stored locally; synced on next start */
+      }
+    },
+    [mergeServerFlags],
+  );
 
   const value = useMemo(
     () => ({ profile, saveProfile, status, apiReachable, toasts, notify }),

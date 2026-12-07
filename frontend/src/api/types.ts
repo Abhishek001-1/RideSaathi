@@ -1,4 +1,48 @@
-export type LangCode = "hi" | "en" | "kn" | "ta" | "te" | "bn";
+export type LangCode =
+  | "hi"
+  | "en"
+  | "kn"
+  | "ta"
+  | "te"
+  | "bn"
+  | "mr"
+  | "gu"
+  | "ml"
+  | "pa"
+  | "or"
+  | "ur"
+  | "as"
+  | "ne"
+  | "kok"
+  | "mai"
+  | "sa"
+  | "sd"
+  | "ks"
+  | "doi"
+  | "brx"
+  | "mni"
+  | "sat"
+  | "bho"
+  | "raj"
+  | "bgc"
+  | "hne"
+  | "mag"
+  | "awa"
+  | "bns"
+  | "gbm"
+  | "kfy"
+  | "tcy"
+  | "kfa"
+  | "kha"
+  | "grt"
+  | "lus"
+  | "trp"
+  | "bhb"
+  | "gon"
+  | "hoc"
+  | "unr"
+  | "kru"
+  | "xx";
 export type Speaker = "passenger" | "driver";
 export type OutputMode = "voice" | "text";
 export type SosTrigger = "safe_word" | "long_press" | "test";
@@ -8,6 +52,10 @@ export interface Language {
   name: string;
   native: string;
   speech_locale: string;
+  /** First-draft text, not yet checked by a native speaker. */
+  beta?: boolean;
+  /** AI-only language: the official language used for screens, offline phrases and speech. */
+  fallback?: LangCode;
 }
 
 export interface AppStatus {
@@ -16,6 +64,8 @@ export interface AppStatus {
   translation_provider: string;
   llm_enabled: boolean;
   stt_enabled: boolean;
+  /** Regional languages (Chhattisgarhi…) are recorded and written down by the server. */
+  regional_stt_enabled?: boolean;
   notices: string[];
 }
 
@@ -32,18 +82,36 @@ export interface QuickPhrase {
   passenger_text: string;
 }
 
+export interface Contact {
+  name: string;
+  phone: string;
+}
+
 export interface Profile {
   device_id?: string;
   passenger_lang: LangCode;
   driver_lang: LangCode;
+  /** Typed language names, used when the language is "xx" (not listed). */
+  passenger_lang_name?: string;
+  driver_lang_name?: string;
   output_mode: OutputMode;
   safe_word: string;
+  /** The passenger, so contacts know who an alert is about. */
+  passenger_name?: string;
+  passenger_phone?: string;
+  /** Trusted contacts in priority order (at most 3). */
+  contacts?: Contact[];
+  /** The first contact, kept in step with `contacts` (older versions use only these). */
   contact_name: string;
   contact_phone: string;
+  /** From the server: contacts already told they were added (phones). */
+  notified_contacts?: string[];
   /** How speech recognition wrote the safe word when the passenger said it aloud. */
   safe_word_variants?: string[];
   /** In Text mode, still speak the passenger's own words to the driver. Default true. */
   speak_to_driver?: boolean;
+  /** Screens in English while the passenger still speaks passenger_lang. */
+  english_screens?: boolean;
 }
 
 export interface TranslateResult {
@@ -64,11 +132,12 @@ export interface Ride {
   id: string;
   passenger_lang: LangCode;
   driver_lang: LangCode;
+  passenger_lang_name?: string;
+  driver_lang_name?: string;
   output_mode: OutputMode;
   destination_text: string;
   destination_translation: string;
   status: "active" | "ended";
-  is_demo: boolean;
   started_at: string;
   ended_at: string | null;
 }
@@ -139,10 +208,45 @@ export interface LearnedPhrase {
 export interface RideSummary {
   ride: Ride;
   message_count: number;
+  /** Still to learn: this ride's lines, then ones needed often, then everyday phrases. */
   learned_phrases: LearnedPhrase[];
+  /** Phrases the passenger now says themselves in the driver's language. */
+  known_phrases: LearnedPhrase[];
+}
+
+/** One message or call to one contact about an alert. */
+export interface SosDelivery {
+  /** "alert" when raised, "safe" when the passenger marked themselves safe. */
+  purpose: "alert" | "safe";
+  channel: "sms" | "whatsapp" | "call";
+  contact_index: number;
+  contact_name: string;
+  phone: string;
+  attempt: number;
+  /** sent | simulated | failed, or for calls Twilio's status (ringing, completed, no-answer…), or confirmed. */
+  status: string;
+  confirmed: boolean;
+  created_at: string;
+}
+
+/** What a trusted contact sees on the live-location page. */
+export interface TrackInfo {
+  status: "active" | "safe" | "expired";
+  passenger_name: string;
+  passenger_phone: string;
+  is_test: boolean;
+  started_at: string;
+  /** Only while active. */
+  lat: number | null;
+  lng: number | null;
+  updated_at: string | null;
+  destination: string;
 }
 
 export interface SosEvent {
+  deliveries?: SosDelivery[];
+  /** Public live-location page, e.g. "/track/abc…" ("" for old alerts). */
+  track_path?: string;
   id: string;
   ride_id: string | null;
   trigger: SosTrigger;
@@ -151,31 +255,14 @@ export interface SosEvent {
   share_url: string;
   contact_name: string;
   contact_phone: string;
+  /**
+   * The whole alert: no_contact · sending · simulated · sent · delivered · confirmed · failed
+   * ("failed": nothing reached anyone, the passenger must get help another way).
+   */
   delivery: string;
   created_at: string;
   location_updated_at: string | null;
   cancelled_at: string | null;
-}
-
-export interface DemoLine {
-  /** Both people spoke at once (the clearer voice is kept). */
-  overlapping?: boolean;
-  speaker: Speaker;
-  lang: LangCode;
-  text?: string;
-  translation?: string;
-  kind: "destination" | "speech" | "unclear" | "quick_phrase";
-  phrase_key?: string;
-  amount?: number;
-  pause_ms?: number;
-}
-
-export interface DemoScript {
-  city: string;
-  passenger_lang: LangCode;
-  driver_lang: LangCode;
-  destination: string;
-  lines: DemoLine[];
 }
 
 export interface RouteStep {

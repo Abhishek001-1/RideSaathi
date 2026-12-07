@@ -66,8 +66,8 @@ export function History() {
             <Link to={r.status === "ended" ? `/summary/${r.id}` : `/ride/${r.id}`} className="card card-link">
               <div className="row-between">
                 <strong>{r.destination_text || ui("conversation")}</strong>
-                <span className={`pill ${r.is_demo ? "demo" : r.status}`}>
-                  {r.is_demo ? "demo" : ui(r.status === "active" ? "ongoing" : "endedPill")}
+                <span className={`pill ${r.status}`}>
+                  {ui(r.status === "active" ? "ongoing" : "endedPill")}
                 </span>
               </div>
               <div className="small muted">
