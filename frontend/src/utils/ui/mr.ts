@@ -36,7 +36,7 @@ export const mr: Record<UIKey, string> = {
   aboutYouHint: "अलर्टमध्ये तुमच्या विश्वासू व्यक्तींना तुमचं नाव आणि नंबर दिसतो, म्हणजे त्यांना कळतं की तुम्हीच आहात.",
   yourName: "तुमचं नाव",
   yourPhone: "तुमचा फोन नंबर",
-  invalidPhone: "पूर्ण फोन नंबर टाका, उदा. +91 98765 43210",
+  invalidPhone: "पूर्ण फोन नंबर टाका, उदा. 98765 43210",
   duplicatePhone: "हा नंबर आधीच जोडला आहे",
   ownPhone: "हा तुमचाच नंबर आहे",
   trustedContacts: "विश्वासू व्यक्ती",

@@ -36,7 +36,7 @@ export const mai: Record<UIKey, string> = {
   aboutYouHint: "अलर्टमे अहाँक भरोसाक लोककेँ अहाँक नाम आ नंबर देखाइत छनि, जाहि सँ ओ बुझथि जे ई अहाँ छी।",
   yourName: "अहाँक नाम",
   yourPhone: "अहाँक फोन नंबर",
-  invalidPhone: "पूरा फोन नंबर लिखू, जेना +91 98765 43210",
+  invalidPhone: "पूरा फोन नंबर लिखू, जेना 98765 43210",
   duplicatePhone: "ई नंबर पहिने सँ जोड़ल अछि",
   ownPhone: "ई अहाँक अपन नंबर अछि",
   trustedContacts: "भरोसाक लोक",

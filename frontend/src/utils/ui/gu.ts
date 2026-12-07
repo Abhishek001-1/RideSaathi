@@ -36,7 +36,7 @@ export const gu: Record<UIKey, string> = {
   aboutYouHint: "એલર્ટમાં તમારા વિશ્વાસુ લોકોને તમારું નામ અને નંબર દેખાય છે, જેથી તેમને ખબર પડે કે તે તમે છો.",
   yourName: "તમારું નામ",
   yourPhone: "તમારો ફોન નંબર",
-  invalidPhone: "પૂરો ફોન નંબર લખો, દા.ત. +91 98765 43210",
+  invalidPhone: "પૂરો ફોન નંબર લખો, દા.ત. 98765 43210",
   duplicatePhone: "આ નંબર પહેલેથી ઉમેરેલો છે",
   ownPhone: "આ તમારો પોતાનો નંબર છે",
   trustedContacts: "વિશ્વાસુ લોકો",

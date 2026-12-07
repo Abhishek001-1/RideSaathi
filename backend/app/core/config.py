@@ -56,6 +56,11 @@ class Settings(BaseSettings):
     stt_model: str = "whisper-1"
     stt_max_upload_bytes: int = 10 * 1024 * 1024
 
+    # --- The setup guide's cute voice (edge-tts, no key; needs internet) ------
+    # Off: the guide uses the phone's own voice.
+    cloud_voice: bool = True
+    cloud_voice_timeout_seconds: float = 8.0
+
     # --- Translation quality thresholds ---------------------------------------
     low_confidence_threshold: float = Field(default=0.6, ge=0.0, le=1.0)
     unclear_stt_threshold: float = Field(default=0.45, ge=0.0, le=1.0)

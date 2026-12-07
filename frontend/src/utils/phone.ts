@@ -28,6 +28,12 @@ export function normalizePhone(raw: string): string | null {
   return c.ok ? c.phone : null;
 }
 
+/** For a phone box with "+91" in front: +919876543210 → 98765 43210 (other countries as formatPhone). */
+export function localPhone(phone: string): string {
+  const m = /^\+91(\d{5})(\d{5})$/.exec(phone);
+  return m ? `${m[1]} ${m[2]}` : formatPhone(phone);
+}
+
 /** +919876543210 → +91 98765 43210 (other countries are shown as stored). */
 export function formatPhone(phone: string): string {
   const m = /^\+91(\d{5})(\d{5})$/.exec(phone);

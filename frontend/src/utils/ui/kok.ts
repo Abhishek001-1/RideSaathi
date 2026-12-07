@@ -36,7 +36,7 @@ export const kok: Record<UIKey, string> = {
   aboutYouHint: "अलर्टांत तुमच्या विस्वासाच्या मनशांक तुमचें नांव आनी नंबर दिसता, म्हणजे तांकां कळटा की तुमीच आसात.",
   yourName: "तुमचें नांव",
   yourPhone: "तुमचो फोन नंबर",
-  invalidPhone: "पुराय फोन नंबर बरय, देखीक +91 98765 43210",
+  invalidPhone: "पुराय फोन नंबर बरय, देखीक 98765 43210",
   duplicatePhone: "हो नंबर आदींच जोडला",
   ownPhone: "हो तुमचोच नंबर",
   trustedContacts: "विस्वासाचे मनीस",

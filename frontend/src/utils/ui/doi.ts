@@ -36,7 +36,7 @@ export const doi: Record<UIKey, string> = {
   aboutYouHint: "अलर्ट च तुंदे भरोसे आह्ले लोकें गी तुंदा नां ते नंबर दिक्खदा ऐ, तां जे उʼनें गी पता लग्गै जे एह् तुस ओ।",
   yourName: "तुंदा नां",
   yourPhone: "तुंदा फोन नंबर",
-  invalidPhone: "पूरा फोन नंबर लिखो, जि'यां +91 98765 43210",
+  invalidPhone: "पूरा फोन नंबर लिखो, जि'यां 98765 43210",
   duplicatePhone: "एह् नंबर पैह्लें गै जोड़े दा ऐ",
   ownPhone: "एह् तुंदा अपना नंबर ऐ",
   trustedContacts: "भरोसे आह्ले लोक",

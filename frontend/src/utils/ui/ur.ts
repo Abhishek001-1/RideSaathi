@@ -36,7 +36,7 @@ export const ur: Record<UIKey, string> = {
   aboutYouHint: "الرٹ میں آپ کے بھروسے کے لوگوں کو آپ کا نام اور نمبر دکھتا ہے، تاکہ انہیں پتا چلے کہ یہ آپ ہیں۔",
   yourName: "آپ کا نام",
   yourPhone: "آپ کا فون نمبر",
-  invalidPhone: "پورا فون نمبر لکھیں، مثلاً +91 98765 43210",
+  invalidPhone: "پورا فون نمبر لکھیں، مثلاً 98765 43210",
   duplicatePhone: "یہ نمبر پہلے سے شامل ہے",
   ownPhone: "یہ آپ کا اپنا نمبر ہے",
   trustedContacts: "بھروسے کے لوگ",

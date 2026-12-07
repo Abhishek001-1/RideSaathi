@@ -6,7 +6,9 @@ import { ContactsEditor, cleanContacts, contactErrors } from "../components/Cont
 import { Intro } from "../components/Intro";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
+import { PhoneInput } from "../components/PhoneInput";
 import { SafeWordTest } from "../components/SafeWordTest";
+import { SetupGuide } from "../components/SetupGuide";
 import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
@@ -38,6 +40,10 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
   const [step, setStep] = useState<Step>(0);
   // The mascot says hello on first launch, not when the passenger is editing their settings.
   const [showIntro, setShowIntro] = useState(!editing && !profile);
+  // The voice guide talks the passenger through setup on first launch only. Decided once:
+  // the test alert saves a profile halfway through.
+  const [guided] = useState(!editing && !profile);
+  const [micBusy, setMicBusy] = useState(false);
   const [passenger, setPassenger] = useState<LangCode | null>(profile?.passenger_lang ?? null);
   const [driver, setDriver] = useState<LangCode | null>(profile?.driver_lang ?? null);
   const [passengerLangName, setPassengerLangName] = useState(profile?.passenger_lang_name ?? "");
@@ -89,6 +95,12 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
       setLocating(false);
     }
   }, [passenger]);
+
+  // A spoken safe word replaces the old one: recorded variants belong to the old word.
+  const changeSafeWord = (word: string) => {
+    setSafeWord(word);
+    setVariants([]);
+  };
 
   // Step 2: detect automatically once on first launch.
   useEffect(() => {
@@ -155,6 +167,9 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     }
   };
 
+  // About to look up the driver's language (the effect runs after this render): the guide waits for it.
+  const lookingUp = locating || (step === 1 && !driver && !autoDetected.current);
+
   const missingDriverVoice = driver && tts.voicesReady && !tts.hasVoiceFor(localeOf(driver));
 
   if (showIntro) {
@@ -172,6 +187,33 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
           <span key={i} className={i <= step ? "on" : ""} />
         ))}
       </div>
+
+      {guided && (
+        <SetupGuide
+          step={step}
+          lastStep={LAST}
+          canNext={!!canNext}
+          passenger={passenger}
+          driver={driver}
+          englishScreens={englishScreens}
+          city={city}
+          locating={lookingUp}
+          name={name}
+          phone={phone}
+          contacts={contacts}
+          safeWord={safeWord}
+          micBusy={micBusy}
+          setPassenger={setPassenger}
+          setDriver={setDriver}
+          setName={setName}
+          setPhone={setPhone}
+          setContacts={setContacts}
+          setSafeWord={changeSafeWord}
+          goNext={() => setStep((s) => Math.min(LAST, s + 1) as Step)}
+          goBack={() => setStep((s) => Math.max(0, s - 1) as Step)}
+          finish={() => void finish()}
+        />
+      )}
 
       {step === 0 && (
         <section>
@@ -234,13 +276,10 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
           </label>
           <label>
             {ui("yourPhone")}
-            <input
+            <PhoneInput
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              inputMode="tel"
               autoComplete="tel"
-              maxLength={20}
-              placeholder="+91 98765 43210"
               aria-invalid={phone.trim() !== "" && !ownPhone}
             />
           </label>
@@ -274,6 +313,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
             driverLang={driver}
             variants={variants}
             onChange={setVariants}
+            onBusy={setMicBusy}
           />
           {savedContacts.length === 0 && <Notice tone="warn">{ui("noContactWarn")}</Notice>}
           <div className="row-between">
@@ -292,7 +332,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
       {step === 4 && passenger && (
         <section className="form">
           <h1>{ui("yourVoice")}</h1>
-          <VoiceEnroll lang={passenger} />
+          <VoiceEnroll lang={passenger} onBusy={setMicBusy} />
         </section>
       )}
 

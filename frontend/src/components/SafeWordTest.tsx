@@ -13,6 +13,8 @@ interface Props {
   driverLang: LangCode;
   variants: string[];
   onChange: (variants: string[]) => void;
+  /** True while the test has the microphone (so the setup guide doesn't listen or talk over it). */
+  onBusy?: (busy: boolean) => void;
 }
 
 /**
@@ -20,7 +22,7 @@ interface Props {
  * in the driver's (the mic alternates between the two during a ride). Each transcript the
  * typed safe word wouldn't already match is stored, after the passenger confirms it.
  */
-export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, onChange }: Props) {
+export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, onChange, onBusy }: Props) {
   const [stage, setStage] = useState<Stage>(variants.length ? "done" : "idle");
   const [heard, setHeard] = useState("");
   const listeningDriver = stage === "listen-d" || stage === "confirm-d";
@@ -36,6 +38,11 @@ export function SafeWordTest({ safeWord, passengerLang, driverLang, variants, on
   const stt = useSpeechRecognition({ locale, onUtterance });
 
   const listening = stage === "listen-p" || stage === "listen-d";
+  const busy = stage !== "idle" && stage !== "done";
+  useEffect(() => {
+    onBusy?.(busy);
+  }, [busy, onBusy]);
+  useEffect(() => () => onBusy?.(false), [onBusy]);
   useEffect(() => {
     if (listening) stt.start();
     else stt.stop();

@@ -2,6 +2,7 @@ import type { Contact, LangCode } from "../api/types";
 import { t } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 import { Icon } from "./Icon";
+import { PhoneInput } from "./PhoneInput";
 
 export const MAX_CONTACTS = 3;
 
@@ -88,13 +89,10 @@ export function ContactsEditor({
             </label>
             <label>
               {ui("phone")}
-              <input
+              <PhoneInput
                 value={c.phone}
                 onChange={(e) => update(i, { phone: e.target.value })}
-                inputMode="tel"
                 autoComplete="off"
-                maxLength={20}
-                placeholder="+91 98765 43210"
                 aria-invalid={!!error}
               />
             </label>

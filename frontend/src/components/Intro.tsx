@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { prefetchVoice } from "../audio/guideVoice";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
+import { guideLine } from "../utils/guide";
 
 const LINE =
   "Hi, I'm RideSaathi! I'll help you talk to your driver in their language, and keep you safe on every ride. Let's get started!";
@@ -51,6 +53,8 @@ export function Intro({ onDone }: { onDone: () => void }) {
     if (greeted.current) return;
     greeted.current = true;
     sayHi();
+    // The setup guide's first question, ready in the same cute voice by the time they tap "Let's get started".
+    prefetchVoice([guideLine("askLang", "en")], "en");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

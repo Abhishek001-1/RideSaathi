@@ -13,6 +13,7 @@ import { Switch } from "../components/Switch";
 import { TopBar } from "../components/TopBar";
 import { VoiceEnroll } from "../components/VoiceEnroll";
 import { VoicePicker } from "../components/VoicePicker";
+import { PhoneInput } from "../components/PhoneInput";
 import { getPosition } from "../hooks/useGeolocation";
 import { upgradeProfile, useApp } from "../state/AppContext";
 import {
@@ -236,13 +237,10 @@ export function Settings() {
           </label>
           <label>
             {ui("yourPhone")}
-            <input
+            <PhoneInput
               value={phone}
               onChange={(e) => set({ passenger_phone: e.target.value })}
-              inputMode="tel"
               autoComplete="tel"
-              maxLength={20}
-              placeholder="+91 98765 43210"
               aria-invalid={ownPhone === null}
             />
           </label>
