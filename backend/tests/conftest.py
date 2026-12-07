@@ -5,7 +5,8 @@ from pathlib import Path
 import pytest
 
 # Isolated DB and no keys, before the app is imported.
-os.environ["DATABASE_URL"] = "sqlite:///./data/test_ridesaathi.db"
+# TEST_DATABASE_URL runs the suite against another database, e.g. the Postgres used when hosted.
+os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or "sqlite:///./data/test_ridesaathi.db"
 os.environ["ANTHROPIC_API_KEY"] = ""
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["STT_API_KEY"] = ""

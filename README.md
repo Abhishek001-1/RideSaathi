@@ -161,7 +161,7 @@ npm run dev      # http://localhost:5173
 
 ## Hosting the live demo (optional)
 
-`docker compose` is the main way to run the app. For free single-container hosts, [`deploy/render.Dockerfile`](deploy/render.Dockerfile) builds one image where FastAPI also serves the built app (switched on by `STATIC_DIR`). On Render: **New → Blueprint → this repo**. It reads [`render.yaml`](render.yaml) and asks for `GEMINI_API_KEY` (optional). The free plan sleeps when idle, so the first visit takes about a minute, and ride history resets on restart. The microphone needs HTTPS, which Render provides.
+`docker compose` is the main way to run the app. For free single-container hosts, [`deploy/render.Dockerfile`](deploy/render.Dockerfile) builds one image where FastAPI also serves the built app (switched on by `STATIC_DIR`). On Render: **New → Blueprint → this repo**. It reads [`render.yaml`](render.yaml), creates a free Postgres database (so profiles, rides and alerts survive restarts; it expires after 30 days) and asks for `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` (both optional). The free plan sleeps when idle, so the first visit takes about a minute: open the app a few minutes before a demo. The microphone needs HTTPS, which Render provides.
 
 ## Prototype limits (stated honestly)
 
