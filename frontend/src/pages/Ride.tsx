@@ -15,6 +15,9 @@ import { SafetyShield, type SosState } from "../components/SafetyShield";
 import { Sheet } from "../components/Sheet";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import { useClipListener } from "../hooks/useClipListener";
+import { useConnectivity } from "../hooks/useConnectivity";
+import { useOfflineStt } from "../hooks/useOfflineStt";
+import { offlineText } from "../components/OfflineSpeech";
 import { useWatchPosition } from "../hooks/useGeolocation";
 import { useRideConversation } from "../hooks/useRideConversation";
 import { speechRecognitionSupported, useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
@@ -256,9 +259,16 @@ export function Ride() {
   const sttSupported = speechRecognitionSupported();
   // Regional languages (Chhattisgarhi…): no browser recognises them, so on that speaker's turn
   // the app records each sentence and the server (Gemini) writes it down in that language.
-  const regionalTurn = isRegional(turnLang) && Boolean(status?.regional_stt_enabled);
+  // No internet: speech is written down on this phone instead (IndicConformer), sentence by
+  // sentence, in every language the model knows. The model loads as soon as the connection drops.
+  const online = useConnectivity(!conv.ended);
+  const offlineStt = useOfflineStt(!online && !conv.ended);
+  const offlineLang = online ? null : offlineStt.langFor(turnLang);
+  const regionalTurn = online && isRegional(turnLang) && Boolean(status?.regional_stt_enabled);
   // The mic pauses while the app is speaking so it doesn't hear itself.
-  const shouldListen = micOn && !tts.speaking && !conv.ended && sttSupported && !endSheet && !regionalTurn;
+  /** This turn is heard sentence by sentence as WAV clips (server or on-device), not by the browser. */
+  const clipTurn = regionalTurn || offlineLang !== null;
+  const shouldListen = micOn && !tts.speaking && !conv.ended && sttSupported && !endSheet && !clipTurn;
   // Chrome on Android can't hand its microphone to speech recognition, so there the
   // analysis runs only for passengers who set up voice ID (and is watched for conflicts).
   const isAndroid = /Android/i.test(navigator.userAgent);
@@ -362,6 +372,16 @@ export function Ride() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldListen]);
 
+  const offlineHinted = useRef("");
+  useEffect(() => {
+    if (online || conv.ended || offlineStt.model.status === "checking") return;
+    const hint = !offlineStt.installed ? "notDownloaded" : !offlineLang ? "langNotOffline" : "";
+    if (!hint || offlineHinted.current === hint + turnLang) return;
+    offlineHinted.current = hint + turnLang;
+    notify(offlineText(passengerLang, hint, { lang: nativeName(turnLang) }), "warn");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, offlineStt.installed, offlineStt.model.status, offlineLang, turnLang, conv.ended]);
+
   const [transcribing, setTranscribing] = useState(false);
   const onClip = useCallback(
     async (wav: Blob) => {
@@ -369,19 +389,20 @@ export function Ride() {
       const lang = turnLang;
       setTranscribing(true);
       try {
-        const r = await api.stt(wav, lang);
-        if (r.text) await handleText(r.text, { lang, speaker });
+        const r = offlineLang ? await offlineStt.transcribe(wav, offlineLang) : await api.stt(wav, lang);
+        if (r.text) await handleText(r.text, { lang, speaker, confidence: "confidence" in r ? r.confidence : undefined });
       } catch (e) {
-        notify(e instanceof ApiError ? e.message : ui("speechNeedsNet"), "warn");
+        const why = offlineLang ? (e as Error).message : ui("speechNeedsNet");
+        notify(e instanceof ApiError ? e.message : why, "warn");
       } finally {
         setTranscribing(false);
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [handleText, notify, turn, turnLang],
+    [handleText, notify, turn, turnLang, offlineLang],
   );
   const clips = useClipListener(
-    micOn && regionalTurn && !tts.speaking && !conv.ended && !endSheet && !transcribing && !conv.sending,
+    micOn && clipTurn && !tts.speaking && !conv.ended && !endSheet && !transcribing && !conv.sending,
     (wav) => void onClip(wav),
   );
 
@@ -637,7 +658,7 @@ export function Ride() {
             <div className="bubble bubble-interim">{stt.interim}</div>
           </div>
         )}
-        {regionalTurn && (clips.hearing || transcribing) && !conv.sending && (
+        {clipTurn && (clips.hearing || transcribing) && !conv.sending && (
           <div className={`bubble-row ${turn === "passenger" ? "mine" : "theirs"}`}>
             <div className="bubble bubble-interim" aria-label={ui("listening")}>
               {transcribing ? "•••" : `${ui("listening")}…`}
@@ -691,7 +712,7 @@ export function Ride() {
                 })}
               </div>
             </div>
-            {stt.supported || (regionalTurn && clips.supported) ? (
+            {stt.supported || (clipTurn && clips.supported) ? (
               <MicButton
                 active={micOn}
                 onClick={() => setMicOn((v) => !v)}
@@ -722,7 +743,7 @@ export function Ride() {
               <Icon name="arrowRight" size={20} />
             </button>
           </form>
-          {clips.error === "not-allowed" && regionalTurn && <Notice tone="error">{ui("micBlocked")}</Notice>}
+          {clips.error === "not-allowed" && clipTurn && <Notice tone="error">{ui("micBlocked")}</Notice>}
           {stt.error === "not-allowed" && <Notice tone="error">{ui("micBlocked")}</Notice>}
           {stt.error === "network" && <Notice tone="warn">{ui("speechNeedsNet")}</Notice>}
           {!stt.supported && !canUseRecorder && (

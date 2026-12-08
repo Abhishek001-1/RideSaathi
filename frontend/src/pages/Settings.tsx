@@ -6,6 +6,7 @@ import { ContactsEditor, cleanContacts, contactErrors } from "../components/Cont
 import { Icon, type IconName } from "../components/Icon";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
+import { OfflineSpeech, offlineSpeechTitle } from "../components/OfflineSpeech";
 import { OutputToggle } from "../components/OutputToggle";
 import { SafeWordTest } from "../components/SafeWordTest";
 import { Sheet } from "../components/Sheet";
@@ -226,6 +227,10 @@ export function Settings() {
         <div className="settings-pad">
           <VoiceEnroll lang={draft.passenger_lang} />
         </div>
+      </Section>
+
+      <Section title={offlineSpeechTitle(lang)}>
+        <OfflineSpeech lang={lang} testLang={draft.passenger_lang} />
       </Section>
 
       <Section title={ui("aboutYou")}>

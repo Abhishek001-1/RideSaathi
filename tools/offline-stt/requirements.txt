@@ -1,0 +1,7 @@
+# For prepare_model.py only (not needed by the app). Python 3.11+ (tested on 3.14).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.3
+numpy>=1.26
+onnx>=1.16
+onnxruntime>=1.20
+huggingface_hub>=0.24

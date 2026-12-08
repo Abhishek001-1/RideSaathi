@@ -101,6 +101,7 @@ sequenceDiagram
 | Sentence end | 1.2 s silence timer | Phone | No | Always | `useSpeechRecognition.ts` (`silenceMs = 1200`) |
 | **Regional STT** | **Google Gemini** (audio in, text out in the regional language) | Server → Google | **Yes** | Chhattisgarhi, Bhojpuri, Kumaoni and other regional languages no browser recognises (needs `GEMINI_API_KEY`) | [stt.py](backend/app/services/stt.py), [useClipListener.ts](frontend/src/hooks/useClipListener.ts) |
 | **Fallback STT** | **Whisper-compatible API** (default OpenAI `whisper-1`) | Server → OpenAI | **Yes** | Browsers without built-in recognition (needs `STT_API_KEY`); also auto-detects the language | [stt.py](backend/app/services/stt.py) |
+| **Offline STT** | **IndicConformer 600M** (AI4Bharat, MIT), int8, CTC, onnxruntime-web in a worker | Phone | No | Server unreachable and the model downloaded (Settings → Offline speech): 22 languages; regional ones use their fallback; no English | [offline/stt/](frontend/src/offline/stt), [tools/offline-stt](tools/offline-stt) |
 
 For regional languages, the phone cuts each sentence by loudness (1 s pause ends it) into a 16 kHz mono WAV and
 sends it to `POST /api/stt`. Whisper gets the closest official language as a hint (Kumaoni → Hindi). Gemini
@@ -256,7 +257,7 @@ Route files: [backend/app/api/routes/](backend/app/api/routes).
 | Quick phrases, last Driver Card | ✅ | Cached in `localStorage` |
 | Voiceprint (You / Driver) | ✅ | On-device |
 | GPS | ✅ | On-device |
-| Speech to text | ❌ | Chrome's Web Speech uses Google servers; server STT uses Gemini/Whisper |
+| Speech to text | ✅ / ❌ | With the offline model downloaded: on-device IndicConformer (22 languages, not English). Otherwise ❌: Web Speech uses Google servers, server STT uses Gemini/Whisper |
 | Free-form translation | ❌ | Claude/Gemini APIs; even the phrasebook runs on the **server** |
 | Ride history / new messages | ❌ | Stored on the server |
 | Speaking translations | ⚠️ | Only if the phone has an offline voice for the language |
