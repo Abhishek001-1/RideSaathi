@@ -4,6 +4,9 @@ WORKDIR /web
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
+# Where the offline speech model is hosted (optional; default /models/indic-conformer/).
+ARG VITE_OFFLINE_STT_URL=""
+ENV VITE_OFFLINE_STT_URL=$VITE_OFFLINE_STT_URL
 RUN npm run build
 
 # --- Serve it with nginx, proxying /api to the backend ------------------------
