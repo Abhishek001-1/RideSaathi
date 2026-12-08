@@ -18,7 +18,7 @@ import logging
 import threading
 import time
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
 from sqlalchemy import select
@@ -279,8 +279,15 @@ def _send_texts(sos_id: str, purpose: str) -> None:
         if event is None:
             return
         body = alert_text(event) if purpose == "alert" else safe_text(event)
+        # After a restart, texts already sent are not sent again; those still on their way are followed.
+        done = {(d.contact_index, d.channel): d for d in _deliveries(db, sos_id, purpose) if d.channel != "call"}
+        for d in done.values():
+            if d.provider_sid and d.status not in messaging.FINAL_MESSAGE_STATES and d.status != "simulated":
+                pending.append((d.id, d.provider_sid))
         for index, contact in enumerate(event.contacts or []):
             for channel, send in (("sms", messaging.send_sms_tracked), ("whatsapp", messaging.send_whatsapp_tracked)):
+                if (index, channel) in done:
+                    continue
                 status, sid = send(contact["phone"], body, s)
                 delivery = _record(db, event, purpose=purpose, channel=channel, index=index, contact=contact,
                                    status=status, sid=sid)
@@ -313,6 +320,10 @@ def _follow_messages(sos_id: str, pending: list[tuple[str, str]], s: Settings) -
         pending = still
 
 
+def _deliveries(db, sos_id: str, purpose: str) -> list[SosDelivery]:
+    return list(db.scalars(select(SosDelivery).where(SosDelivery.sos_id == sos_id, SosDelivery.purpose == purpose)))
+
+
 def _cancelled(sos_id: str) -> bool:
     with SessionLocal() as db:
         event = db.get(SosEvent, sos_id)
@@ -334,7 +345,11 @@ def _call_once(sos_id: str, index: int, contact: dict, attempt: int, caller_id: 
         delivery_id = delivery.id
     if status != "sent":
         return "simulated" if status == "simulated" else "unconfirmed"
+    return _follow_call(sos_id, delivery_id, sid, bool(gather_url), s)
 
+
+def _follow_call(sos_id: str, delivery_id: str, sid: str, can_confirm: bool, s: Settings) -> str:
+    """Watch one call until it ends. Returns "confirmed", "unconfirmed" or "cancelled"."""
     waited = 0.0
     last = "queued"
     while waited < s.call_max_wait_seconds:
@@ -357,7 +372,7 @@ def _call_once(sos_id: str, index: int, contact: dict, attempt: int, caller_id: 
                 _refresh_summary(db, sos_id)
             if current in messaging.FINAL_CALL_STATES:
                 # Without a public address Twilio can't report the key press: an answered call is the best we know.
-                if current == "completed" and not gather_url:
+                if current == "completed" and not can_confirm:
                     delivery.confirmed = True
                     db.commit()
                     _refresh_summary(db, sos_id)
@@ -377,13 +392,28 @@ def _call_contacts(sos_id: str) -> None:
     # Show the passenger's own number when Twilio allows it, so the contact sees who it's about.
     caller_id = passenger_phone if messaging.is_verified_caller_id(passenger_phone, s) else s.voice_from
 
+    # After a restart: calls already made are not repeated, and a call that was still ringing is watched again.
+    with SessionLocal() as db:
+        made = {(d.contact_index, d.attempt): (d.id, d.status, d.provider_sid, d.confirmed)
+                for d in _deliveries(db, sos_id, "alert") if d.channel == "call"}
+    if any(confirmed for *_, confirmed in made.values()):
+        return
+
     for index, contact in enumerate(contacts):
         for attempt in (1, 2):
-            if attempt == 2:
-                sleep(s.call_retry_delay_seconds)
-            if _cancelled(sos_id):
-                return
-            outcome = _call_once(sos_id, index, contact, attempt, caller_id, s)
+            if (index, attempt) in made:
+                delivery_id, status, sid, _ = made[(index, attempt)]
+                if status == "simulated":
+                    break
+                if not sid or status in messaging.FINAL_CALL_STATES:
+                    continue
+                outcome = _follow_call(sos_id, delivery_id, sid, bool(s.callback_base_url), s)
+            else:
+                if attempt == 2:
+                    sleep(s.call_retry_delay_seconds)
+                if _cancelled(sos_id):
+                    return
+                outcome = _call_once(sos_id, index, contact, attempt, caller_id, s)
             logger.info("SOS %s call to contact %d (%s) attempt %d: %s",
                         sos_id, index + 1, mask_phone(contact["phone"]), attempt, outcome)
             if outcome in ("confirmed", "cancelled"):
@@ -409,6 +439,41 @@ def dispatch_safe(event: SosEvent) -> None:
     """Tell every contact the passenger is safe (no call)."""
     if event.contacts:
         run_in_background(_send_texts, event.id, "safe")
+
+
+# An alert raised this long ago is not picked up again after a restart (its contacts have
+# long been called, or the passenger has moved on).
+RESUME_WINDOW = timedelta(minutes=30)
+
+
+def resume_open_alerts() -> int:
+    """Carry on alerts a restart interrupted (a redeploy, a crash, a free host going to sleep).
+
+    Messages and calls run in background threads, which die with the server. Every message and
+    call is saved as it happens, so each open alert continues from where it stopped: texts not
+    yet sent are sent, calls still ringing are watched, and calling goes on with the next contact.
+    Returns how many alerts were picked up.
+    """
+    since = datetime.now(timezone.utc) - RESUME_WINDOW
+    picked: list[tuple[str, str]] = []
+    with SessionLocal() as db:
+        recent = db.scalars(select(SosEvent).order_by(SosEvent.created_at.desc()).limit(100))
+        for event in recent:
+            created = event.created_at if event.created_at.tzinfo else event.created_at.replace(tzinfo=timezone.utc)
+            if created < since or not event.contacts:
+                continue
+            if event.cancelled_at is None:
+                if event.delivery != "confirmed":
+                    picked.append((event.id, "alert"))
+            elif len(_deliveries(db, event.id, "safe")) < 2 * len(event.contacts):
+                picked.append((event.id, "safe"))
+    for sos_id, purpose in picked:
+        logger.info("SOS %s: resuming %s messages after a restart", sos_id, purpose)
+        if purpose == "alert":
+            run_in_background(_alert, sos_id)
+        else:
+            run_in_background(_send_texts, sos_id, "safe")
+    return len(picked)
 
 
 def record_key_press(db, delivery_id: str, digits: str) -> tuple[str, bool] | None:

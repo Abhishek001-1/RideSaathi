@@ -38,6 +38,9 @@ def _alerts_run_inline(monkeypatch):
 
 @pytest.fixture()
 def client():
+    from app.core.ratelimit import limiter
+
+    limiter.reset()
     Base.metadata.drop_all(bind=engine)
     with TestClient(app) as c:
         yield c
