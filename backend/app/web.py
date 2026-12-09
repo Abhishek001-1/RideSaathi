@@ -53,5 +53,9 @@ def mount_frontend(app: FastAPI, root: Path) -> None:
                 # .mjs must be JavaScript or browsers won't run it (offline speech's runtime).
                 media = {".webmanifest": "application/manifest+json", ".mjs": "text/javascript"}.get(candidate.suffix)
                 return FileResponse(candidate, headers=headers, media_type=media)
+            # Missing files are 404s, never the app page: the app reads /models/…/manifest.json to
+            # learn which offline models this server has, and an HTML page there looks like a broken model.
+            if path.startswith(("models/", "assets/")):
+                raise HTTPException(status_code=404, detail="Not found")
         # Single-page app: every other path is the app itself.
         return FileResponse(index, headers={"Cache-Control": "no-cache"})
