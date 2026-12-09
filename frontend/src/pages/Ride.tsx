@@ -510,7 +510,8 @@ export function Ride() {
     setEndSheet(false);
     tts.cancel();
     await conv.end();
-    navigate(`/summary/${id}`);
+    // A local ride has no server summary to show.
+    navigate(conv.local ? "/" : `/summary/${id}`);
   };
 
   const undoEnd = async () => {
@@ -711,9 +712,11 @@ export function Ride() {
                 <Icon name="repeat" size={16} /> {ui("undo")}
               </button>
             )}
-            <Link to={`/summary/${ride.id}`} className="btn btn-primary">
-              {ui("seePhrases")}
-            </Link>
+            {!conv.local && (
+              <Link to={`/summary/${ride.id}`} className="btn btn-primary">
+                {ui("seePhrases")}
+              </Link>
+            )}
           </div>
         </section>
       ) : (

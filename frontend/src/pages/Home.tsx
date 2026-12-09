@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ApiError, api } from "../api/client";
+import { ApiError, NetworkError, api } from "../api/client";
 import type { LangCode, QuickPhrase, TranslateResult } from "../api/types";
 import { ActiveAlertBanner } from "../components/ActiveAlertBanner";
 import { DriverCard } from "../components/DriverCard";
@@ -15,6 +15,7 @@ import { useOnline } from "../hooks/useOnline";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { canTranslateOffline, translateOffline } from "../offline";
+import { LOCAL_SEQ_START, createLocalRide, makeLocalMessage } from "../offline/localRides";
 import { useApp } from "../state/AppContext";
 import { localeOf, nativeName, t } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
@@ -140,20 +141,25 @@ export function Home() {
     }
   };
 
+  const rideFields = () => ({
+    passenger_lang: p.passenger_lang,
+    driver_lang: p.driver_lang,
+    passenger_lang_name: p.passenger_lang_name,
+    driver_lang_name: p.driver_lang_name,
+    output_mode: p.output_mode,
+  });
+
   const speakToDriver = async () => {
     const translation = pending?.result?.translation;
     if (!pending || !translation) return;
     setStarting(true);
+    const { hasVoice } = tts.speak(translation, driverLocale);
+    if (!hasVoice) notify(ui("noVoiceToast", { lang: nativeName(p.driver_lang) }), "warn");
+    const destination = { destination_text: pending.said, destination_translation: translation };
+    let rideId: string;
     try {
-      const ride = await api.createRide({
-        passenger_lang: p.passenger_lang,
-        driver_lang: p.driver_lang,
-        passenger_lang_name: p.passenger_lang_name,
-        driver_lang_name: p.driver_lang_name,
-        output_mode: p.output_mode,
-        destination_text: pending.said,
-        destination_translation: translation,
-      });
+      if (offline) throw new NetworkError("offline");
+      const ride = await api.createRide({ ...rideFields(), ...destination });
       await api.postMessage(ride.id, {
         speaker: "passenger",
         kind: "destination",
@@ -161,16 +167,29 @@ export function Home() {
         lang: p.passenger_lang,
         translation,
       });
-      const { hasVoice } = tts.speak(translation, driverLocale);
-      if (!hasVoice) notify(ui("noVoiceToast", { lang: nativeName(p.driver_lang) }), "warn");
-      setCard({ text: translation, rideId: ride.id, subtitle: pending.said });
+      rideId = ride.id;
     } catch (e) {
-      notify(e instanceof ApiError ? e.message : ui("noConnection"), "error");
-      // Offline: still show the card so the passenger can show the driver.
-      setCard({ text: translation, rideId: "", subtitle: pending.said });
+      if (e instanceof ApiError) notify(e.message, "error");
+      // No server: the ride carries on with this phone only.
+      const r = pending.result;
+      rideId = createLocalRide({ ...rideFields(), ...destination }, [
+        makeLocalMessage(LOCAL_SEQ_START, {
+          speaker: "passenger",
+          kind: "destination",
+          phrase_key: null,
+          original_text: pending.said,
+          source_lang: p.passenger_lang,
+          translation,
+          target_lang: p.driver_lang,
+          provider: r?.provider ?? "offline-cache",
+          confidence: r?.confidence ?? 1,
+          low_confidence: r?.low_confidence ?? false,
+        }),
+      ]).id;
     } finally {
       setStarting(false);
     }
+    setCard({ text: translation, rideId, subtitle: pending.said });
   };
 
   /** Offline quick phrase: full-screen card in the driver's script, spoken aloud. */
@@ -181,17 +200,14 @@ export function Home() {
 
   const startWithoutDestination = async () => {
     try {
-      const ride = await api.createRide({
-        passenger_lang: p.passenger_lang,
-        driver_lang: p.driver_lang,
-        passenger_lang_name: p.passenger_lang_name,
-        driver_lang_name: p.driver_lang_name,
-        output_mode: p.output_mode,
-      });
+      if (offline) throw new NetworkError("offline");
+      const ride = await api.createRide(rideFields());
       navigate(`/ride/${ride.id}`);
     } catch (e) {
       // A server error isn't "offline": show what the server said.
-      notify(e instanceof ApiError ? e.message : ui("cantStartOffline"), "error");
+      if (e instanceof ApiError) notify(e.message, "error");
+      // No server: start the ride on this phone only.
+      else navigate(`/ride/${createLocalRide(rideFields()).id}`);
     }
   };
 
@@ -352,7 +368,7 @@ export function Home() {
       )}
 
       <section className="home-actions">
-        <button type="button" className="btn btn-outline" onClick={startWithoutDestination} disabled={offline}>
+        <button type="button" className="btn btn-outline" onClick={startWithoutDestination}>
           <Icon name="message" size={18} /> {ui("startNoDest")}
         </button>
       </section>
