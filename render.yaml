@@ -19,6 +19,9 @@ services:
       # Claude translates when this is set; otherwise Gemini. Render asks for both when the blueprint is created.
       - key: ANTHROPIC_API_KEY
         sync: false
+      # Grok (xai-...) or Groq (gsk_...) key. Used when there is no Claude key.
+      - key: GROK_API_KEY
+        sync: false
       # Free key from aistudio.google.com. Also the fallback if Claude is unavailable.
       - key: GEMINI_API_KEY
         sync: false

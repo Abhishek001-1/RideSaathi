@@ -9,6 +9,7 @@ import pytest
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or "sqlite:///./data/test_ridesaathi.db"
 os.environ["ANTHROPIC_API_KEY"] = ""
 os.environ["GEMINI_API_KEY"] = ""
+os.environ["GROK_API_KEY"] = ""
 os.environ["STT_API_KEY"] = ""
 for _key in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_SMS_FROM", "TWILIO_WHATSAPP_FROM", "TWILIO_VOICE_FROM", "PUBLIC_BASE_URL"):
     os.environ[_key] = ""

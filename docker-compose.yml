@@ -15,9 +15,12 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
       ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT:-low}
+      GROK_API_KEY: ${GROK_API_KEY:-}
+      GROK_API_URL: ${GROK_API_URL:-}
+      GROK_MODEL: ${GROK_MODEL:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-lite-latest}
-      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-flash-lite-latest,gemini-flash-latest,gemini-2.5-flash-lite}
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-flash-lite-latest,gemini-flash-latest,gemini-3.5-flash-lite}
       STT_API_KEY: ${STT_API_KEY:-}
       STT_API_URL: ${STT_API_URL:-https://api.openai.com/v1/audio/transcriptions}
       STT_MODEL: ${STT_MODEL:-whisper-1}

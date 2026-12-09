@@ -1,6 +1,6 @@
 """Translation orchestration: provider chain plus safety guards.
 
-Order: offline phrasebook (exact, instant) → Claude → Gemini (free-form) → "key not set".
+Order: offline phrasebook (exact, instant) → Claude → Grok → Gemini → Groq (free-form) → "key not set".
 Into a regional (AI-only) language the AI goes first; the phrasebook then only offers
 the closest official language's text, as a fallback when offline.
 After translation, deterministic guards lower the confidence when numbers or
@@ -17,6 +17,7 @@ from app.data.languages import LANGUAGES
 from app.services import text_analysis as ta
 from app.services.translation.anthropic_provider import AnthropicProvider
 from app.services.translation.gemini_provider import GeminiProvider
+from app.services.translation.grok_provider import GrokProvider
 from app.services.translation.base import TranslationRequest, TranslationResult
 from app.services.translation.offline_provider import OfflineProvider
 
@@ -28,11 +29,12 @@ class TranslationService:
         self.settings = settings
         self.offline = OfflineProvider()
         self.llm = AnthropicProvider(settings)
+        self.grok = GrokProvider(settings)
         self.gemini = GeminiProvider(settings)
 
     @property
     def llm_available(self) -> bool:
-        return self.llm.available or self.gemini.available
+        return self.llm.available or self.grok.available or self.gemini.available
 
     async def translate(self, request: TranslationRequest) -> TranslationResult:
         if request.source_lang not in LANGUAGES or request.target_lang not in LANGUAGES:
@@ -54,8 +56,18 @@ class TranslationService:
             result = None if ai_only else await self.offline.translate(request)
             if result is None:
                 result = await self.llm.translate(request) if self.llm.available else None
+            # xAI's Grok goes before Gemini. Groq's open models get Kannada and other
+            # regional numbers and places wrong too often, so a Groq key is only
+            # the backup for when Gemini is busy or over its free limit.
+            grok_first = self.grok.available and not self.settings.grok_is_groq
+            if result is None and grok_first:
+                result = await self.grok.translate(request)
             if result is None and self.gemini.available:
                 result = await self.gemini.translate(request)
+                if result is not None and result.translation is None and result.notice and self.grok.available:
+                    result = await self.grok.translate(request) or result
+            if result is None and self.grok.available and not grok_first:
+                result = await self.grok.translate(request)
             if result is None and ai_only:
                 result = await self.offline.translate(request)
             if result is None:
@@ -87,7 +99,7 @@ class TranslationService:
                 result.notice = result.notice or "A number may have changed. Please check."
 
             # Latin-script landmarks must survive in Latin or be listed by the model.
-            if result.provider in (AnthropicProvider.name, GeminiProvider.name):
+            if result.provider in (AnthropicProvider.name, GrokProvider.name, GeminiProvider.name):
                 for place in ta.latin_place_names(request.text):
                     kept = place.lower() in result.translation.lower() or any(
                         place.lower() in lm.lower() for lm in result.landmarks

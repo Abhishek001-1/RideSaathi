@@ -41,13 +41,20 @@ class Settings(BaseSettings):
     anthropic_effort: str = "low"
     translation_timeout_seconds: float = 20.0
 
-    # --- Translation (Gemini, used when no Claude key is set) -----------------
+    # --- Translation (Grok / Groq, OpenAI-compatible) ------------------------
+    # An xAI key (xai-...) uses Grok; a Groq key (gsk_...) uses Groq. URL and model
+    # are picked from the key when left empty.
+    grok_api_key: str = ""
+    grok_api_url: str = ""
+    grok_model: str = ""
+
+    # --- Translation (Gemini, used when no Claude or Grok key is set) ---------
     gemini_api_key: str = ""
     # "-latest" aliases track Google's current models. Lite is fast and less
     # often overloaded. Fallbacks (comma-separated) are tried in order when a
     # model is busy, slow or over its free quota.
     gemini_model: str = "gemini-flash-lite-latest"
-    gemini_fallback_model: str = "gemini-flash-lite-latest,gemini-flash-latest,gemini-2.5-flash-lite"
+    gemini_fallback_model: str = "gemini-flash-lite-latest,gemini-flash-latest,gemini-3.5-flash-lite"
 
     # --- Server-side speech-to-text (optional) ------------------------------
     # Any Whisper-compatible `/audio/transcriptions` endpoint.
@@ -137,9 +144,33 @@ class Settings(BaseSettings):
         return _key_set(self.gemini_api_key)
 
     @property
+    def grok_enabled(self) -> bool:
+        return _key_set(self.grok_api_key)
+
+    @property
+    def grok_is_groq(self) -> bool:
+        return self.grok_api_key.strip().startswith("gsk_") or "groq.com" in self.grok_api_url
+
+    @property
+    def grok_chat_url(self) -> str:
+        if self.grok_api_url.strip():
+            return self.grok_api_url.strip().rstrip("/")
+        return "https://api.groq.com/openai/v1" if self.grok_is_groq else "https://api.x.ai/v1"
+
+    @property
+    def grok_chat_model(self) -> str:
+        if self.grok_model.strip():
+            return self.grok_model.strip()
+        return "openai/gpt-oss-120b" if self.grok_is_groq else "grok-4-fast-non-reasoning"
+
+    @property
     def translation_provider(self) -> str:
         if self.llm_enabled:
             return "claude"
+        if self.grok_enabled and not self.grok_is_groq:
+            return "grok"
+        if self.grok_enabled and not self.gemini_enabled:
+            return "groq"
         return "gemini" if self.gemini_enabled else "offline"
 
     @property

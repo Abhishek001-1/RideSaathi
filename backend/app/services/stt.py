@@ -99,22 +99,26 @@ async def _gemini_transcribe(settings: Settings, audio: bytes, content_type: str
     candidates = [settings.gemini_model, *settings.gemini_fallback_model.split(",")]
     models = [m for m in dict.fromkeys(c.strip() for c in candidates) if m]
     response: httpx.Response | None = None
+    failed: httpx.Response | None = None  # A retired model's 404 must not hide a 429.
     async with httpx.AsyncClient(timeout=20.0) as client:
         for model in models:
             try:
-                response = await client.post(
+                reply = await client.post(
                     GEMINI_URL.format(model=model),
                     headers={"x-goog-api-key": settings.gemini_api_key.strip()},
                     json=body,
                 )
             except httpx.HTTPError as exc:
                 logger.warning("Gemini STT %s unreachable: %s", model, type(exc).__name__)
-                response = None
                 continue
-            if response.status_code in (429, 500, 503):  # busy or over quota: next model
-                logger.warning("Gemini STT %s busy status=%s", model, response.status_code)
+            if reply.status_code in (404, 429, 500, 503):  # retired, busy or over quota: next model
+                logger.warning("Gemini STT %s unavailable status=%s", model, reply.status_code)
+                if failed is None or failed.status_code == 404:
+                    failed = reply
                 continue
+            response = reply
             break
+    response = response or failed
     if response is None:
         raise UpstreamError("Speech service unreachable.")
     if response.status_code == 429:

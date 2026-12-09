@@ -210,3 +210,53 @@ def test_regional_speech_is_explained_and_stray_marks_dropped():
     prompt = fake.calls[0]["messages"][0]["content"]
     prompt = prompt if isinstance(prompt, str) else json.dumps(prompt, ensure_ascii=False)
     assert "Hindi recognizer" in prompt and "Chhattisgarhi" in prompt
+
+
+def _chat_reply(text: str) -> dict:
+    payload = {"translation": text, "detected_language": "kn", "confidence": 0.9, "unclear": False,
+               "landmarks": [], "amounts": [], "suggested_replies": []}
+    return {"choices": [{"message": {"content": json.dumps(payload)}}]}
+
+
+def test_grok_key_picks_url_and_model():
+    xai = Settings(grok_api_key="xai-abc", database_url="sqlite://")
+    assert xai.grok_chat_url == "https://api.x.ai/v1" and xai.grok_chat_model.startswith("grok")
+    assert xai.translation_provider == "grok"
+    groq = Settings(grok_api_key="gsk_abc", database_url="sqlite://")
+    assert groq.grok_chat_url == "https://api.groq.com/openai/v1"
+    assert groq.translation_provider == "groq"
+
+
+def test_xai_grok_goes_before_gemini(monkeypatch):
+    import httpx
+
+    seen = []
+
+    async def fake_post(self, url, **kwargs):
+        seen.append(url)
+        return httpx.Response(200, json=_chat_reply("बहुत ज़्यादा हो गया"), request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    service = TranslationService(Settings(grok_api_key="xai-abc", gemini_api_key="g-key", database_url="sqlite://"))
+    result = _run(service, text="ತುಂಬಾ ಜಾಸ್ತಿ ಆಯ್ತು", source_lang="kn", target_lang="hi", speaker="driver")
+    assert result.provider == "grok" and result.translation == "बहुत ज़्यादा हो गया"
+    assert seen == ["https://api.x.ai/v1/chat/completions"]
+
+
+def test_groq_is_backup_when_gemini_is_over_its_limit(monkeypatch):
+    import httpx
+
+    seen = []
+
+    async def fake_post(self, url, **kwargs):
+        seen.append(url)
+        request = httpx.Request("POST", url)
+        if "googleapis" in url:
+            return httpx.Response(429, json={"error": {"code": 429}}, request=request)
+        return httpx.Response(200, json=_chat_reply("बहुत ज़्यादा हो गया"), request=request)
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    service = TranslationService(Settings(grok_api_key="gsk_abc", gemini_api_key="g-key", database_url="sqlite://"))
+    result = _run(service, text="ತುಂಬಾ ಜಾಸ್ತಿ ಆಯ್ತು", source_lang="kn", target_lang="hi", speaker="driver")
+    assert result.provider == "grok" and result.translation == "बहुत ज़्यादा हो गया"
+    assert "googleapis" in seen[0] and seen[-1] == "https://api.groq.com/openai/v1/chat/completions"

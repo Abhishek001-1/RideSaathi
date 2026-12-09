@@ -81,24 +81,33 @@ class GeminiProvider:
         # Split the time budget so a slow first model still leaves time for a fallback.
         per_try = max(5.0, self._settings.translation_timeout_seconds / len(models))
         response: httpx.Response | None = None
+        # The most telling failure so far: a retired model's 404 at the end of the
+        # list must not hide that an earlier model was only busy or over quota.
+        failed: httpx.Response | None = None
         async with httpx.AsyncClient(timeout=per_try) as client:
             for model in models:
                 try:
-                    response = await client.post(
+                    reply = await client.post(
                         API_URL.format(model=model),
                         headers={"x-goog-api-key": self._settings.gemini_api_key.strip()},
                         json=body,
                     )
                 except httpx.HTTPError as exc:
                     logger.warning("Gemini %s unreachable: %s", model, type(exc).__name__)
-                    response = None
                     continue
-                # Busy or over this model's free quota: try the next model.
-                if response.status_code in (429, 500, 503):
-                    logger.warning("Gemini %s busy status=%s", model, response.status_code)
+                if reply.status_code < 400:
+                    response = reply
+                    break
+                # Busy, over this model's free quota, or retired: try the next model.
+                if reply.status_code in (404, 429, 500, 503):
+                    logger.warning("Gemini %s unavailable status=%s", model, reply.status_code)
+                    if failed is None or failed.status_code == 404:
+                        failed = reply
                     continue
+                response = reply  # Key or request problem: another model will not help.
                 break
 
+        response = response or failed
         if response is None:
             return self._failure(request, "No connection to translation service.")
 

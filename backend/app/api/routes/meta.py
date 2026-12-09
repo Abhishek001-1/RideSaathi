@@ -29,7 +29,7 @@ def app_status(settings: AppSettings, translator: Translator) -> StatusOut:
     return StatusOut(
         app=settings.app_name,
         version=__version__,
-        translation_provider="claude" if translator.llm_available else "offline",
+        translation_provider=settings.translation_provider,
         llm_enabled=translator.llm_available,
         stt_enabled=settings.stt_enabled,
         regional_stt_enabled=settings.regional_stt_enabled,
