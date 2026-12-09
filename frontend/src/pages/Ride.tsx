@@ -355,8 +355,10 @@ export function Ride() {
   // Safety net for phones that can't share the microphone: if our analysis hears speech
   // but recognition has heard nothing, or recognition reports a capture error, switch the
   // analysis off for this ride and give the microphone back to recognition.
+  // Not offline, though: browser recognition needs the internet, so there it is silent for that
+  // reason, and blaming the microphone would wrongly switch voice ID off.
   useEffect(() => {
-    if (voice.state !== "on") return;
+    if (voice.state !== "on" || !online || stt.error === "network") return;
     const timer = window.setInterval(() => {
       const silentRecognizer = performance.now() - lastHeardAt.current > 9000;
       if (shouldListen && silentRecognizer && voice.recentSpeechSeconds(9000) >= 2.5) {
@@ -366,7 +368,7 @@ export function Ride() {
     }, 3000);
     return () => window.clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [voice.state, shouldListen]);
+  }, [voice.state, shouldListen, online, stt.error]);
   useEffect(() => {
     if (stt.error === "audio-capture" && voice.state !== "off" && !voiceOff) {
       setVoiceOff(true);
