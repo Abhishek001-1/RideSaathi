@@ -13,7 +13,6 @@ import { SafeWordTest } from "../components/SafeWordTest";
 import { Sheet } from "../components/Sheet";
 import { Switch } from "../components/Switch";
 import { TopBar } from "../components/TopBar";
-import { VoiceEnroll } from "../components/VoiceEnroll";
 import { VoicePicker } from "../components/VoicePicker";
 import { PhoneInput } from "../components/PhoneInput";
 import { getPosition } from "../hooks/useGeolocation";
@@ -221,12 +220,6 @@ export function Settings() {
       <Section title={ui("voiceTitle")}>
         <div className="settings-pad">
           <VoicePicker lang={lang} passengerLang={draft.passenger_lang} driverLang={draft.driver_lang} />
-        </div>
-      </Section>
-
-      <Section title={ui("yourVoice")}>
-        <div className="settings-pad">
-          <VoiceEnroll lang={draft.passenger_lang} />
         </div>
       </Section>
 

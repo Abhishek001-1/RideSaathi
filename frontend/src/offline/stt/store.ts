@@ -187,8 +187,13 @@ let worker: Worker | null = null;
 /** Why the engine last failed to start, shown to the user. */
 let startError = "";
 let loadPromise: Promise<void> | null = null;
+let loadDone: { resolve: () => void; reject: (e: Error) => void } | null = null;
 let users = 0;
+/** Screens that want the runtime ready (not the model) in case the connection drops. */
+let warmUsers = 0;
 let idleTimer = 0;
+const FILES_DIDNT_LOAD =
+  "Offline speech couldn't start: its files didn't load. Open a ride once with internet, then try again.";
 let nextId = 1;
 const pending = new Map<number, { resolve: (t: Transcript) => void; reject: (e: Error) => void }>();
 
@@ -197,46 +202,84 @@ function closeWorker() {
   worker?.terminate();
   worker = null;
   loadPromise = null;
+  loadDone = null;
   pending.forEach((p) => p.reject(new Error("Offline speech stopped")));
   pending.clear();
   if (engine !== "failed") setEngine("idle");
+}
+
+function failStart(message: string) {
+  startError = message;
+  const done = loadDone;
+  setEngine("failed");
+  closeWorker();
+  done?.reject(new Error(message));
+}
+
+/**
+ * The worker, started if needed. A new worker first warms ONNX Runtime: its code and WebAssembly
+ * are fetched now, so the model can still start after the connection drops (dev servers and a
+ * service worker that hasn't cached them yet can't serve them then).
+ */
+function spawn(): Worker {
+  if (worker) return worker;
+  const w = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+  worker = w;
+  w.onmessage = (e: MessageEvent) => {
+    const msg = e.data;
+    if (msg.type === "loaded") {
+      setEngine("ready");
+      loadDone?.resolve();
+      loadDone = null;
+    } else if (msg.type === "warm-failed") {
+      // Keep nothing half-started: the next spawn tries again.
+      if (!loadDone && !pending.size && worker === w) closeWorker();
+    } else if (msg.type === "result") {
+      pending.get(msg.id)?.resolve({ text: msg.text, confidence: msg.confidence });
+      pending.delete(msg.id);
+    } else if (msg.type === "error") {
+      if (msg.id === undefined) failStart(msg.message);
+      else {
+        pending.get(msg.id)?.reject(new Error(msg.message));
+        pending.delete(msg.id);
+      }
+    }
+  };
+  // A worker whose script can't be fetched fails with an empty message. While only warming
+  // (nothing waits on it), just drop it: the next spawn tries again.
+  w.onerror = (e) => {
+    if (loadDone || pending.size) failStart(e.message || FILES_DIDNT_LOAD);
+    else if (worker === w) closeWorker();
+  };
+  w.postMessage({ type: "warm" });
+  return w;
 }
 
 function startWorker(): Promise<void> {
   const inst = readInstalled();
   if (!inst || model.status !== "installed") return Promise.reject(new Error("Offline speech model is not downloaded"));
   setEngine("loading");
-  const w = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
-  worker = w;
+  const w = spawn();
   return new Promise<void>((resolve, reject) => {
-    w.onmessage = (e: MessageEvent) => {
-      const msg = e.data;
-      if (msg.type === "loaded") {
-        setEngine("ready");
-        resolve();
-      } else if (msg.type === "result") {
-        pending.get(msg.id)?.resolve({ text: msg.text, confidence: msg.confidence });
-        pending.delete(msg.id);
-      } else if (msg.type === "error") {
-        if (msg.id === undefined) {
-          startError = msg.message;
-          setEngine("failed");
-          closeWorker();
-          reject(new Error(msg.message));
-        } else {
-          pending.get(msg.id)?.reject(new Error(msg.message));
-          pending.delete(msg.id);
-        }
-      }
-    };
-    w.onerror = (e) => {
-      startError = e.message || "The offline speech worker could not start";
-      setEngine("failed");
-      closeWorker();
-      reject(new Error(e.message || "Offline speech could not start on this phone"));
-    };
+    loadDone = { resolve, reject };
     w.postMessage({ type: "load", cache: cacheName(inst.version), base: BASE });
   });
+}
+
+/**
+ * Keep the runtime warm (about 20 MB, not the model) while the returned function hasn't been
+ * called: a ride does this so offline speech can start after the connection drops.
+ */
+export function warmEngine(): () => void {
+  warmUsers += 1;
+  if (model.status === "installed") spawn();
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    warmUsers -= 1;
+    if (warmUsers === 0 && users === 0 && engine !== "loading" && engine !== "ready") closeWorker();
+  };
 }
 
 /** Keep the engine loaded while the returned function hasn't been called. */
@@ -250,7 +293,12 @@ export function acquireEngine(): () => void {
     if (released) return;
     released = true;
     users -= 1;
-    if (users === 0) idleTimer = window.setTimeout(closeWorker, IDLE_CLOSE_MS);
+    if (users > 0) return;
+    idleTimer = window.setTimeout(() => {
+      // Frees the model's memory; a ride still open gets a warm runtime back (we're online again).
+      closeWorker();
+      if (warmUsers > 0 && model.status === "installed") spawn();
+    }, IDLE_CLOSE_MS);
   };
 }
 
@@ -259,6 +307,11 @@ export async function ready(): Promise<void> {
   if (!loadPromise) loadPromise = startWorker().catch(() => undefined);
   await loadPromise;
   if (engine !== "ready") throw new Error(startError || "Offline speech could not start on this phone");
+}
+
+/** Load what `lang` needs now (English has its own model), once the engine is loading or ready. */
+export function prepareLang(lang: LangCode): void {
+  if (worker && (engine === "loading" || engine === "ready")) worker.postMessage({ type: "prepare", lang });
 }
 
 /** Write down one WAV sentence in a model language (see modelLang in core.ts). */

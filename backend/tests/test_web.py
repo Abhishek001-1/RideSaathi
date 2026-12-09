@@ -42,3 +42,12 @@ def test_unknown_api_is_404_and_no_path_escape(tmp_path):
     assert c.get("/api/nope").status_code == 404
     r = c.get("/..%2Fsecret.txt")
     assert "nope" not in r.text
+
+
+def test_missing_models_and_assets_are_404_not_the_app(tmp_path):
+    # The app reads /models/…/manifest.json to see which offline models exist: an HTML page
+    # there would look like a broken model instead of "not on this server".
+    c = _client(tmp_path)
+    for path in ("/models/indic-conformer/manifest.json", "/assets/gone.js"):
+        r = c.get(path)
+        assert r.status_code == 404 and "RideSaathi" not in r.text

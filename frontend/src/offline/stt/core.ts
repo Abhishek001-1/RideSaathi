@@ -38,24 +38,34 @@ export interface ModelFile {
 export interface SttManifest {
   id: string;
   version: string;
-  files: { encoder: ModelFile; decoder: ModelFile };
+  files: { encoder: ModelFile; decoder: ModelFile; english?: ModelFile };
   io: {
     encoder: { features: string; length: string; length_type: "int32" | "int64"; output: string; output_length: string | null };
     decoder: { input: string; output: string; time_major: boolean };
   };
   features: FeatureConfig;
   languages: Record<string, LangVocab>;
+  /**
+   * English, from a second model (Parakeet TDT-CTC 110M, added by tools/offline-stt/add_english.py):
+   * one ONNX file from features to log-probabilities, same features apart from the STFT padding.
+   */
+  english?: {
+    io: { features: string; length: string; length_type: "int32" | "int64"; output: string; time_major: boolean };
+    pad_mode: FeatureConfig["pad_mode"];
+    vocab: LangVocab;
+  };
 }
 
-/** Languages IndicConformer recognises (the 22 scheduled languages; no English). */
+/** Languages offline speech can recognise: IndicConformer's 22, and English from its own model. */
 export const MODEL_LANGS: readonly LangCode[] = [
   "as", "bn", "brx", "doi", "gu", "hi", "kn", "kok", "ks", "mai", "ml",
-  "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur",
+  "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur", "en",
 ];
 
 /**
  * The model language used for one of ours: itself, or a regional language's official fallback
- * (Chhattisgarhi → Hindi). Null when the model can't hear it (English, "not listed").
+ * (Chhattisgarhi → Hindi). Null when the model can't hear it ("not listed"). Whether the installed
+ * model has it (English came later) is installedLangs()' answer.
  */
 export function modelLang(code: LangCode, fallback?: LangCode): LangCode | null {
   if (MODEL_LANGS.includes(code)) return code;

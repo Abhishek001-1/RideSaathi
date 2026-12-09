@@ -35,6 +35,12 @@ services:
         sync: false
       - key: LOG_LEVEL
         value: INFO
+      # Offline models (not in git): served from a public Hugging Face repo, published with
+      # tools/upload_models.py. Read when the frontend is built (Docker build args).
+      - key: VITE_OFFLINE_MODEL_URL
+        value: https://huggingface.co/Itswolfhere/ridesaathi-offline-models/resolve/main/
+      - key: VITE_OFFLINE_STT_URL
+        value: https://huggingface.co/Itswolfhere/ridesaathi-offline-models/resolve/main/indic-conformer/
 
 databases:
   # Free Render Postgres: 1 GB, and it expires 30 days after it is created (enough for a demo).

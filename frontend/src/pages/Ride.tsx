@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ApiError, api } from "../api/client";
+import { ApiError, NetworkError, OfflineModelMissing, api } from "../api/client";
 import type { LangCode, Message, OutputMode, QuickPhrase, ReplySuggestion, RouteStep, Speaker } from "../api/types";
 import { ChatBubble } from "../components/ChatBubble";
 import { DriverCard } from "../components/DriverCard";
@@ -17,6 +17,7 @@ import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import { useClipListener } from "../hooks/useClipListener";
 import { useConnectivity } from "../hooks/useConnectivity";
 import { useOfflineStt } from "../hooks/useOfflineStt";
+import { preloadTranslation, warmTranslator } from "../offline";
 import { offlineText } from "../components/OfflineSpeech";
 import { useWatchPosition } from "../hooks/useGeolocation";
 import { useRideConversation } from "../hooks/useRideConversation";
@@ -24,11 +25,10 @@ import { speechRecognitionSupported, useSpeechRecognition, type Utterance } from
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useWakeLock } from "../hooks/useWakeLock";
 import { useVoiceMonitor } from "../hooks/useVoiceMonitor";
-import { addOther, classify, MIN_SPEECH_FRAMES, type OtherVoice } from "../audio/voiceprint";
-import { loadVoiceProfile } from "../components/VoiceEnroll";
+import { MIN_SPEECH_FRAMES } from "../audio/voiceprint";
 import { earphonesLikely, whatsappNumber } from "../utils/audioRoute";
 import { useApp } from "../state/AppContext";
-import { containsAnySafeWord, isRegional, localeOf, nativeName, t, textInLanguage, type UIKey } from "../utils/languages";
+import { containsAnySafeWord, isRegional, localeOf, nativeName, t, type UIKey } from "../utils/languages";
 import { isActiveAlert } from "../utils/sos";
 
 type SosTriggerKind = "safe_word" | "long_press";
@@ -255,15 +255,26 @@ export function Ride() {
           await speakOut(result.speak_text, result.speak_lang);
         }
       } catch (e) {
-        notify(e instanceof ApiError ? e.message : t("noConnection", passengerLang), "error");
+        // Say what actually went wrong: "no internet" alone hides a missing download or a crash.
+        const why =
+          e instanceof ApiError
+            ? e.message
+            : e instanceof OfflineModelMissing
+              ? offlineText(passengerLang, "translateNotDownloaded", {
+                  from: nativeName(e.src),
+                  to: nativeName(e.tgt),
+                  pack: t(e.pack === "english" ? "offlinePackEnglish" : "offlinePackIndic", passengerLang),
+                })
+              : e instanceof NetworkError
+                ? t("noConnection", passengerLang)
+                : offlineText(passengerLang, "translateFailed", { why: (e as Error)?.message ?? String(e) });
+        notify(why, "error");
       }
     },
     [conv, id, notify, passengerLang, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
   );
 
-  // --- Voice: noise-suppressed mic, "is this speech?", and "whose voice is it?" ---
-  // The voiceprint lives on this phone only. Its owner is always the passenger.
-  const voiceProfile = useMemo(() => loadVoiceProfile(), []);
+  // --- Voice: noise-suppressed mic and "is this speech?" ---
   const [voiceOff, setVoiceOff] = useState(false);
   const sttSupported = speechRecognitionSupported();
   // Regional languages (Chhattisgarhi…): no browser recognises them, so on that speaker's turn
@@ -271,21 +282,22 @@ export function Ride() {
   // No internet: speech is written down on this phone instead (IndicConformer), sentence by
   // sentence, in every language the model knows. The model loads as soon as the connection drops.
   const online = useConnectivity(!conv.ended);
-  const offlineStt = useOfflineStt(!online && !conv.ended);
+  const offlineStt = useOfflineStt(!online && !conv.ended, !conv.ended, [passengerLang, driverLang]);
+  // Same for translation: its runtime starts now, while online, so it can start offline later.
+  useEffect(() => (conv.ended ? undefined : warmTranslator()), [conv.ended]);
+  // Offline now: load both directions' translation models before the first sentence needs them.
+  useEffect(() => {
+    if (!online && !conv.ended) void preloadTranslation(passengerLang, driverLang).catch(() => undefined);
+  }, [online, conv.ended, passengerLang, driverLang]);
   const offlineLang = online ? null : offlineStt.langFor(turnLang);
   const regionalTurn = online && isRegional(turnLang) && Boolean(status?.regional_stt_enabled);
   // The mic pauses while the app is speaking so it doesn't hear itself.
   /** This turn is heard sentence by sentence as WAV clips (server or on-device), not by the browser. */
   const clipTurn = regionalTurn || offlineLang !== null;
   const shouldListen = micOn && !tts.speaking && !conv.ended && sttSupported && !endSheet && !clipTurn;
-  // Chrome on Android can't hand its microphone to speech recognition, so there the
-  // analysis runs only for passengers who set up voice ID (and is watched for conflicts).
+  // Chrome on Android can't hand its microphone to speech recognition, so the analysis is off there.
   const isAndroid = /Android/i.test(navigator.userAgent);
-  const voice = useVoiceMonitor(
-    micOn && !conv.ended && sttSupported && !voiceOff && (!isAndroid || voiceProfile !== null),
-    shouldListen,
-  );
-  const driverVoice = useRef<OtherVoice | null>(null);
+  const voice = useVoiceMonitor(micOn && !conv.ended && sttSupported && !voiceOff && !isAndroid, shouldListen);
   const lastHeardAt = useRef(performance.now());
 
   const onUtterance = useCallback(
@@ -298,38 +310,14 @@ export function Ride() {
         return;
       }
       // Words "heard" in engine, rain or road noise with no actual speech: ignore.
-      // Whispered frames count as speech here. A whisper has no pitch, so it gets no voice
-      // sample, and the turn order (and the You | Driver switch) decide who said it.
+      // Whispered frames count as speech here. The turn order (and the You | Driver switch)
+      // decide who said it.
       if (seg && voice.warm() && seg.speechFrames + seg.whisperFrames < MIN_SPEECH_FRAMES) return;
 
-      let speaker: Speaker = turn;
-      let lang = turnLang;
-      if (voiceProfile && seg?.sample) {
-        const d = classify(voiceProfile, driverVoice.current, seg.sample);
-        // Learn the driver's voice: confident driver sentences, and sentences on the driver's
-        // turn that don't sound like the owner.
-        if ((d.speaker === "driver" && d.confident) || (turn === "driver" && d.speaker !== "passenger")) {
-          driverVoice.current = addOther(driverVoice.current, seg.sample);
-        }
-        if (d.confident && d.speaker && d.speaker !== turn) {
-          const whoLang = d.speaker === "passenger" ? passengerLang : driverLang;
-          if (textInLanguage(u.text, whoLang)) {
-            speaker = d.speaker;
-            lang = whoLang;
-          } else {
-            // It was the other person, recognised in the wrong language: never translate
-            // that. Ask them to repeat, and listen in their language next.
-            setTurn(d.speaker);
-            if (d.speaker === "passenger") notify(ui("youSpokeRepeat"));
-            else void handleText("", { speaker: "driver", lang: driverLang });
-            return;
-          }
-        }
-      }
-      void handleText(u.text, { lang, confidence: u.confidence, speaker });
+      void handleText(u.text, { lang: turnLang, confidence: u.confidence, speaker: turn });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [handleText, turn, turnLang, voice.state, voiceProfile, safeWord, safeVariants, passengerLang, driverLang],
+    [handleText, turn, turnLang, voice.state, safeWord, safeVariants],
   );
 
   const stt = useSpeechRecognition({
@@ -355,8 +343,10 @@ export function Ride() {
   // Safety net for phones that can't share the microphone: if our analysis hears speech
   // but recognition has heard nothing, or recognition reports a capture error, switch the
   // analysis off for this ride and give the microphone back to recognition.
+  // Not offline, though: browser recognition needs the internet, so there it is silent for that
+  // reason, and blaming the microphone would wrongly switch voice ID off.
   useEffect(() => {
-    if (voice.state !== "on") return;
+    if (voice.state !== "on" || !online || stt.error === "network") return;
     const timer = window.setInterval(() => {
       const silentRecognizer = performance.now() - lastHeardAt.current > 9000;
       if (shouldListen && silentRecognizer && voice.recentSpeechSeconds(9000) >= 2.5) {
@@ -366,7 +356,7 @@ export function Ride() {
     }, 3000);
     return () => window.clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [voice.state, shouldListen]);
+  }, [voice.state, shouldListen, online, stt.error]);
   useEffect(() => {
     if (stt.error === "audio-capture" && voice.state !== "off" && !voiceOff) {
       setVoiceOff(true);
@@ -410,9 +400,11 @@ export function Ride() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [handleText, notify, turn, turnLang, offlineLang],
   );
+  // The mic stays open for the whole turn; it only ignores sound while the app speaks or works.
   const clips = useClipListener(
-    micOn && clipTurn && !tts.speaking && !conv.ended && !endSheet && !transcribing && !conv.sending,
+    micOn && clipTurn && !conv.ended && !endSheet,
     (wav) => void onClip(wav),
+    tts.speaking || transcribing || conv.sending,
   );
 
   /** Fallback for browsers without speech recognition: record, then server STT auto-detects the language. */
@@ -508,7 +500,8 @@ export function Ride() {
     setEndSheet(false);
     tts.cancel();
     await conv.end();
-    navigate(`/summary/${id}`);
+    // A local ride has no server summary to show.
+    navigate(conv.local ? "/" : `/summary/${id}`);
   };
 
   const undoEnd = async () => {
@@ -709,9 +702,11 @@ export function Ride() {
                 <Icon name="repeat" size={16} /> {ui("undo")}
               </button>
             )}
-            <Link to={`/summary/${ride.id}`} className="btn btn-primary">
-              {ui("seePhrases")}
-            </Link>
+            {!conv.local && (
+              <Link to={`/summary/${ride.id}`} className="btn btn-primary">
+                {ui("seePhrases")}
+              </Link>
+            )}
           </div>
         </section>
       ) : (
@@ -723,7 +718,6 @@ export function Ride() {
               <div className={`turn-status small ${micOn ? "live" : ""}`} aria-live="polite">
                 <span className="live-dot" aria-hidden="true" />
                 {statusText}
-                {voiceProfile && voice.state === "on" && <span className="voice-id-tag">· {ui("voiceIdOn")}</span>}
               </div>
               <div className="turn-seg" role="radiogroup" aria-label={ui("whoSpeaks")}>
                 {(["passenger", "driver"] as const).map((s) => {

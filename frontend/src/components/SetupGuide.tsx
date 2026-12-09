@@ -212,7 +212,7 @@ export function SetupGuide(props: Props) {
         return askFor(line("testSafe", { button: t("testSafeWord", p.passenger ?? "en") }), lang, { kind: "next" });
       }
       default:
-        return askFor(line(used ? "pageDone" : "askVoice"), lang, { kind: "next" });
+        return askFor(line("pageDone"), lang, { kind: "next" });
     }
   };
   const planRef = useRef(plan);

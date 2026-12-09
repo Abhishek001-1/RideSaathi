@@ -372,7 +372,7 @@ export function guideLine(key: Line, lang: LangCode, vars: Record<string, string
 /** Lines with nothing filled in, worth fetching in the cute voice before they're needed. */
 const FIXED: Line[] = [
   "askDriver", "notCaught", "askName", "sayAgain", "askPhone", "badPhone", "badStart", "askContact",
-  "askNewSafe", "safeShort", "needThis", "pageDone", "askVoice", "bye",
+  "askNewSafe", "safeShort", "needThis", "pageDone", "bye",
 ];
 
 /** The fixed lines in `lang` (the first-step English lines too, for English). */
