@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, NetworkError, OfflineModelMissing, api } from "../api/client";
 import type { LangCode, Message, MessageInput, MessageResult, QuickPhrase, RideDetail } from "../api/types";
 import { canTranslateOffline, translateOffline } from "../offline";
+import { floresTag } from "../offline/languages";
 import { LOCAL_SEQ_START, isLocalRide, loadLocalRide, makeLocalMessage, saveLocalRide } from "../offline/localRides";
 import { usesEnglishScreens } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
@@ -106,7 +107,10 @@ export function useRideConversation(rideId: string) {
       const passenger = input.speaker === "passenger";
       const src = input.lang ?? (passenger ? ride.passenger_lang : ride.driver_lang);
       const tgt = passenger ? ride.driver_lang : ride.passenger_lang;
-      if (!(await canTranslateOffline(src, tgt))) throw new OfflineModelMissing("Offline translation isn't downloaded");
+      if (!(await canTranslateOffline(src, tgt))) {
+        const english = floresTag(src) === "eng_Latn" || floresTag(tgt) === "eng_Latn";
+        throw new OfflineModelMissing(english ? "english" : "indic", src, tgt);
+      }
       const r = await translateOffline(text, src, tgt);
       const message = localMessage({
         speaker: input.speaker,

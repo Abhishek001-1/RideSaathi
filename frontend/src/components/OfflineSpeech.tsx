@@ -25,7 +25,7 @@ const TEXT = {
     weakPhone: "This phone has little memory, so offline speech may be slow or not work.",
     notDownloaded: "No internet. To keep talking offline, download Offline speech in Settings. Typing and quick phrases still work.",
     langNotOffline: "No internet, and {lang} can't be understood offline. Use typing or quick phrases.",
-    translateNotDownloaded: "No internet. To translate offline, download Offline translation in Settings. Quick phrases still work.",
+    translateNotDownloaded: "No internet, and {from} → {to} can't be translated on this phone yet. In Settings → Offline translation, download “{pack}”. Quick phrases still work.",
     translateFailed: "Couldn't translate on this phone: {why}",
   },
   hi: {
@@ -46,7 +46,7 @@ const TEXT = {
     weakPhone: "इस फ़ोन में मेमोरी कम है, इसलिए ऑफ़लाइन आवाज़ धीमी हो सकती है या न चले।",
     notDownloaded: "इंटरनेट नहीं है। बिना इंटरनेट बात करने के लिए Settings में ऑफ़लाइन आवाज़ डाउनलोड करें। टाइप करना और झटपट वाक्य अब भी चलते हैं।",
     langNotOffline: "इंटरनेट नहीं है, और {lang} ऑफ़लाइन नहीं समझी जाती। टाइप करें या झटपट वाक्य इस्तेमाल करें।",
-    translateNotDownloaded: "इंटरनेट नहीं है। बिना इंटरनेट अनुवाद के लिए Settings में ऑफ़लाइन अनुवाद डाउनलोड करें। झटपट वाक्य अब भी चलते हैं।",
+    translateNotDownloaded: "इंटरनेट नहीं है, और इस फ़ोन पर अभी {from} → {to} अनुवाद नहीं हो सकता। Settings → बिना इंटरनेट अनुवाद में “{pack}” डाउनलोड करें। झटपट वाक्य अब भी चलते हैं।",
     translateFailed: "इस फ़ोन पर अनुवाद नहीं हो सका: {why}",
   },
 } as const;

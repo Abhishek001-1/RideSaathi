@@ -261,7 +261,11 @@ export function Ride() {
           e instanceof ApiError
             ? e.message
             : e instanceof OfflineModelMissing
-              ? offlineText(passengerLang, "translateNotDownloaded")
+              ? offlineText(passengerLang, "translateNotDownloaded", {
+                  from: nativeName(e.src),
+                  to: nativeName(e.tgt),
+                  pack: t(e.pack === "english" ? "offlinePackEnglish" : "offlinePackIndic", passengerLang),
+                })
               : e instanceof NetworkError
                 ? t("noConnection", passengerLang)
                 : offlineText(passengerLang, "translateFailed", { why: (e as Error)?.message ?? String(e) });

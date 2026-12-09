@@ -37,7 +37,16 @@ export class ApiError extends Error {
 export class NetworkError extends Error {}
 
 /** No server, and the offline translation models for these languages aren't downloaded. */
-export class OfflineModelMissing extends NetworkError {}
+export class OfflineModelMissing extends NetworkError {
+  constructor(
+    /** The Settings pack that would make it work: English ↔ Indian, or between Indian languages. */
+    public pack: "english" | "indic",
+    public src: LangCode,
+    public tgt: LangCode,
+  ) {
+    super(`Offline translation ${src} → ${tgt} isn't downloaded (${pack} pack)`);
+  }
+}
 
 /** Fired on window when a request can't reach the server, so the app can switch to offline mode. */
 export const API_UNREACHABLE_EVENT = "ridesaathi:api-unreachable";
