@@ -2112,10 +2112,7 @@ label.check.english-screens .block {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  /* a spotlight under the cursor (--mx/--my set in main.tsx) over an even tint */
-  background:
-    radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, currentColor 22%, transparent), transparent 70%),
-    color-mix(in srgb, currentColor 10%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-fast) var(--ease-glide);
@@ -2140,11 +2137,4 @@ label.check.english-screens .block {
   :root {
     --dur-fast: 1ms;
   }
-}
-
-/* --- Background splash cursor ------------------------------------------------
-   SplashCursor draws a fluid canvas behind the page; with a mouse (html.has-pointer, set in
-   main.tsx) the app column turns slightly see-through so the ink shows behind content. */
-html.has-pointer .app {
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
 }
