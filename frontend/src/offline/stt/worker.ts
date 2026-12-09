@@ -6,26 +6,23 @@
  *   → { type: "transcribe", id, wav: ArrayBuffer, lang }  ← { type: "result", id, text, confidence, ms }
  */
 import * as ort from "onnxruntime-web/wasm";
-import ortMjs from "onnxruntime-web/ort-wasm-simd-threaded.mjs?url";
-import ortWasm from "onnxruntime-web/ort-wasm-simd-threaded.wasm?url";
 import type { SttManifest } from "./core";
+import { setUpRuntime } from "../ortRuntime";
 import { warmUpRuntime } from "../warmUp";
 import { createEngine, type Engine } from "./engine";
 
 /** This file runs as a dedicated worker; the DOM typings describe `self` as a window. */
 const post = (msg: unknown) => (self as unknown as Worker).postMessage(msg);
 
-// Our own copies of the runtime (served from /assets, cached by the service worker), never a CDN.
-// `?r=2`: a new address, so browsers drop a copy cached before nginx served .mjs as JavaScript
-// (assets are cached as immutable). Bump it if these files ever need refetching again.
-const fresh = (url: string) => `${url}${url.includes("?") ? "&" : "?"}r=2`;
-ort.env.wasm.wasmPaths = { mjs: fresh(ortMjs), wasm: fresh(ortWasm) };
 // Threads need cross-origin isolation (COOP/COEP headers); otherwise ONNX Runtime uses one.
-ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) : 1;
+const THREADS = self.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) : 1;
+// The runtime's own files come from Cache Storage, never the network once stored (ortRuntime.ts).
+const runtime = () => setUpRuntime(ort, THREADS);
 
 let engine: Promise<Engine> | null = null;
 
 async function load(cacheName: string, base: string): Promise<Engine> {
+  await runtime();
   const cache = await caches.open(cacheName);
   const bytes = async (path: string) => {
     const r = await cache.match(base + path);
@@ -46,6 +43,7 @@ self.onmessage = async ({ data: msg }: MessageEvent) => {
   const started = performance.now();
   if (msg.type === "warm") {
     try {
+      await runtime();
       await warmUpRuntime(ort);
       post({ type: "warmed" });
     } catch (err) {

@@ -5,11 +5,12 @@
  * two stay in memory (an English ride needs English -> Indian and Indian -> English).
  */
 import * as ort from "onnxruntime-web/wasm";
-import { RUNTIME_CACHE, WASM_URL, fileUrl, manifestUrl, modelCache, type ModelId, type ModelManifest } from "./constants";
+import { fileUrl, manifestUrl, modelCache, type ModelId, type ModelManifest } from "./constants";
 import { Seq2SeqEngine } from "./engine";
 import type { SpmModelJson } from "./sentencepiece";
 import { IndicTransTokenizer } from "./tokenizer";
 import { translateWith } from "./translator";
+import { setUpRuntime } from "./ortRuntime";
 import { warmUpRuntime } from "./warmUp";
 
 /** `src` and `tgt` are FLORES tags. `warm`: start the runtime only (no model), see warmUp.ts. */
@@ -28,18 +29,10 @@ async function cached(cacheName: string, url: string): Promise<Response> {
   return res;
 }
 
-let runtimeReady: Promise<void> | null = null;
-function initRuntime(): Promise<void> {
-  runtimeReady ??= (async () => {
-    ort.env.wasm.wasmBinary = await (await cached(RUNTIME_CACHE, WASM_URL)).arrayBuffer();
-    // Threads need cross-origin isolation (SharedArrayBuffer).
-    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
-  })().catch((err) => {
-    runtimeReady = null;
-    throw err;
-  });
-  return runtimeReady;
-}
+/** The runtime's own files come from Cache Storage, never the network once stored (ortRuntime.ts). */
+const initRuntime = () =>
+  // Threads need cross-origin isolation (SharedArrayBuffer).
+  setUpRuntime(ort, self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1);
 
 async function load(id: ModelId) {
   await initRuntime();
