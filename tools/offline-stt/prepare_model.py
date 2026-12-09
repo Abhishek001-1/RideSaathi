@@ -136,16 +136,22 @@ def attr(mod, paths: list[str], default):
 
 def download(cache_dir: Path | None) -> Path:
     from huggingface_hub import snapshot_download
+    from huggingface_hub.errors import GatedRepoError, RepositoryNotFoundError
 
+    # Plain files in one folder (local_dir), not the hub cache's symlinks: on Windows those need
+    # Developer Mode or admin rights and fail with WinError 1314. Re-running skips finished files.
+    local_dir = (cache_dir or Path.home() / ".cache" / "ridesaathi") / "indic-conformer-600m-multilingual"
     try:
         root = snapshot_download(
             REPO,
-            cache_dir=cache_dir,
+            local_dir=local_dir,
             allow_patterns=["assets/*", "config.json", "README.md"],
             ignore_patterns=["assets/joint_*", "assets/rnnt_decoder*"],  # RNNT head: not used (CTC is faster)
         )
-    except Exception as e:  # gated repo: terms not accepted / not logged in
+    except (GatedRepoError, RepositoryNotFoundError) as e:
         sys.exit(f"Download failed: {e}\nAccept the terms at https://huggingface.co/{REPO} and run `hf auth login`.")
+    except Exception as e:
+        sys.exit(f"Download failed: {e}")
     return Path(root) / "assets"
 
 
