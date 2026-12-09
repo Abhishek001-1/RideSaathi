@@ -197,4 +197,13 @@ export const as: Record<UIKey, string> = {
   triggerTest: "টেষ্ট এলাৰ্ট",
   markedSafe: "সুৰক্ষিত বুলি চিহ্নিত",
   locationUpdated: "{time}ত আপডেট",
+  offlineTranslation: "ইণ্টাৰনেট নোহোৱাকৈ অনুবাদ",
+  offlineModelHint: "অনুবাদক এই ফোনত ডাউনলোড কৰক, তেতিয়া ইণ্টাৰনেট নাথাকিলেও কথাৰ অনুবাদ হ'ব।",
+  offlinePackIndic: "ভাৰতীয় ভাষাসমূহৰ মাজত",
+  offlinePackEnglish: "ইংৰাজী ↔ ভাৰতীয় ভাষা",
+  offlineDownload: "ডাউনলোড কৰক ({size})",
+  offlineDownloading: "ডাউনলোড হৈ আছে… {pct}%",
+  offlineReady: "এই ফোনত সাজু ({size})",
+  offlineRemove: "এই ফোনৰ পৰা আঁতৰাওক",
+  offlineWifiHint: "ডাঙৰ ফাইল: পাৰিলে Wi-Fi ব্যৱহাৰ কৰক।",
 };

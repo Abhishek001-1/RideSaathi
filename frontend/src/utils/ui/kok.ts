@@ -197,4 +197,13 @@ export const kok: Record<UIKey, string> = {
   triggerTest: "टेस्ट अलर्ट",
   markedSafe: "सुरक्षीत म्हूण कळयलें",
   locationUpdated: "{time} क अपडेट",
+  offlineTranslation: "इंटरनेट बगर अणकार",
+  offlineModelHint: "अणकारक ह्या फोनांत डाउनलोड करात, मागीर इंटरनेट नासतनाय उलोवपाचो अणकार जातलो.",
+  offlinePackIndic: "भारतीय भासां मदीं",
+  offlinePackEnglish: "इंग्लीश ↔ भारतीय भासो",
+  offlineDownload: "डाउनलोड करात ({size})",
+  offlineDownloading: "डाउनलोड जाता… {pct}%",
+  offlineReady: "ह्या फोनांत तयार ({size})",
+  offlineRemove: "ह्या फोनांतल्यान काडात",
+  offlineWifiHint: "व्हडली फायल: जमल्यार Wi-Fi वापरात.",
 };

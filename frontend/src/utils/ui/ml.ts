@@ -198,4 +198,13 @@ export const ml: Record<UIKey, string> = {
   triggerTest: "ടെസ്റ്റ് അലേർട്ട്",
   markedSafe: "സുരക്ഷിതമെന്ന് അറിയിച്ചു",
   locationUpdated: "{time}-ന് പുതുക്കി",
+  offlineTranslation: "ഇന്റർനെറ്റ് ഇല്ലാതെ വിവർത്തനം",
+  offlineModelHint: "വിവർത്തകർ ഈ ഫോണിൽ ഡൗൺലോഡ് ചെയ്യൂ, അപ്പോൾ ഇന്റർനെറ്റ് ഇല്ലെങ്കിലും സംസാരം വിവർത്തനം ചെയ്യും.",
+  offlinePackIndic: "ഇന്ത്യൻ ഭാഷകൾ തമ്മിൽ",
+  offlinePackEnglish: "ഇംഗ്ലീഷ് ↔ ഇന്ത്യൻ ഭാഷകൾ",
+  offlineDownload: "ഡൗൺലോഡ് ചെയ്യുക ({size})",
+  offlineDownloading: "ഡൗൺലോഡ് ചെയ്യുന്നു… {pct}%",
+  offlineReady: "ഈ ഫോണിൽ തയ്യാർ ({size})",
+  offlineRemove: "ഈ ഫോണിൽ നിന്ന് നീക്കം ചെയ്യുക",
+  offlineWifiHint: "വലിയ ഫയൽ: കഴിയുമെങ്കിൽ Wi-Fi ഉപയോഗിക്കുക.",
 };

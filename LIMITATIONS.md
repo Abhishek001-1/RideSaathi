@@ -71,6 +71,23 @@ is never used to match. What is left:
 | WhatsApp | A WhatsApp Business sender with Meta-approved message templates instead of the sandbox |
 | Phone verification | Twilio Verify (or the Indian provider's OTP product) on a paid account, plus the code step in the app |
 
+## 5. Offline translation
+
+The on-device translators (AI4Bharat IndicTrans2, distilled: Indic-Indic 320M, En-Indic 200M,
+Indic-En 200M, all int8; see [tools/offline-mt](tools/offline-mt/README.md)) are a fallback for
+when the server can't be reached.
+
+| Limit | Why | What lifts it |
+|---|---|---|
+| **With only the English pack, Indian ↔ Indian goes through English** (two models in a row; lower confidence) | Saves the 320M download | Downloading the "Between Indian languages" pack too |
+| **Regional languages are translated as their official fallback** (Bhojpuri → Hindi, Khasi → English) | The model doesn't know them | A model trained on them |
+| **One-time downloads of a few hundred MB per pack** | The models themselves; they stay on the phone until removed in Settings | A smaller (distilled further or 4-bit) model |
+| **Slower than online** | Runs on the phone's CPU, one sentence at a time (greedy decoding) | WebGPU, or a native app with ONNX Runtime Mobile |
+| **Speech recognition itself may need internet** | Browser speech recognition is often a cloud service; typing always works offline | On-device speech recognition |
+| **Rides must start online.** Losing the connection mid-ride is covered; a new ride can't be created offline (Home still translates the destination) | Rides live on the server | Local rides that sync later |
+| **Amounts aren't extracted and offline messages aren't saved on the server** | Done by the server | Syncing offline messages when back online |
+| **Real-model quality not yet measured** | The models are gated on Hugging Face; the export needs the owner's login | Run `export_indictrans2.py` (it reports chrF vs float32), then `npm test` |
+
 ## Setup
 
 Each value is optional: whatever is missing is simulated (logged only), and the app keeps working. Add them to

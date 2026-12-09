@@ -197,4 +197,13 @@ export const ks: Record<UIKey, string> = {
   triggerTest: "ٹیسٹ الرٹ",
   markedSafe: "محفوٗظ وَنہٕ آو",
   locationUpdated: "{time} پیٚٹھ اپڈیٹ",
+  offlineTranslation: "انٹرنیٹ ورٲے ترجمہ",
+  offlineModelHint: "ترجمہ کرن وول یتھ فونس منز ڈاؤن لوڈ کٔریو، پتہ گژھہِ کتھن ہُند ترجمہ انٹرنیٹ ورٲے تہِ۔",
+  offlinePackIndic: "ہندوستٲنی زبانن منز",
+  offlinePackEnglish: "انگریزی ↔ ہندوستٲنی زبانہٕ",
+  offlineDownload: "ڈاؤن لوڈ کٔریو ({size})",
+  offlineDownloading: "ڈاؤن لوڈ گژھان… {pct}%",
+  offlineReady: "یتھ فونس منز تیار ({size})",
+  offlineRemove: "یتھ فونہٕ نِشہِ کڈیو",
+  offlineWifiHint: "بوڑ فائل: ہیکیو تہٕ Wi-Fi ورتٲویو۔",
 };

@@ -1,0 +1,21 @@
+# Export of IndicTrans2 Indic-Indic 320M for on-device translation (export_indictrans2.py).
+# Versions as tested. transformers must stay on 4.46.x: the model's own code
+# (trust_remote_code) breaks with the cache objects newer versions pass in.
+# CPU-only torch is enough:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.5
+transformers==4.46.3
+huggingface_hub>=0.26,<1
+onnx==1.23.2
+# Must match onnxruntime-web in frontend/package.json (1.31.x), so the .ort files it writes
+# are the format the app's runtime reads.
+onnxruntime==1.31.1
+sentencepiece==0.2.3
+protobuf
+numpy
+sacrebleu==2.6.0
+# IndicTransToolkit's fork of the Indic NLP Library (pure Python), for the reference text processing.
+indic-nlp-library-itt==0.1.1
+regex
+# English text processing (Moses), as IndicTransToolkit uses it. frontend/src/offline/moses.ts is
+# tested against this exact version (gen_moses_vectors.py).
+sacremoses==0.2.0

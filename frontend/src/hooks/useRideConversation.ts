@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, NetworkError, api } from "../api/client";
 import type { LangCode, Message, MessageInput, MessageResult, QuickPhrase, RideDetail } from "../api/types";
+import { canTranslateOffline, translateOffline } from "../offline";
 import { usesEnglishScreens } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
 
-/** Ride state plus actions. Quick phrases keep working offline from a local cache. */
+/**
+ * Ride state plus actions. Without internet, quick phrases come from a local cache and
+ * spoken or typed messages are translated on the device (if the offline model is downloaded).
+ */
 export function useRideConversation(rideId: string) {
   const [ride, setRide] = useState<RideDetail | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -53,6 +57,68 @@ export function useRideConversation(rideId: string) {
     });
   }, []);
 
+  const localMessage = useCallback(
+    (fields: Pick<Message, "speaker" | "kind" | "phrase_key" | "original_text" | "source_lang" | "translation" | "target_lang"> &
+      Partial<Message>): Message => {
+      localSeq.current += 1;
+      const message: Message = {
+        id: `local-${localSeq.current}`,
+        seq: localSeq.current,
+        confidence: 1,
+        low_confidence: false,
+        provider: "offline-cache",
+        unclear: false,
+        overlapping: false,
+        amounts: [],
+        amount_confirmed: null,
+        notice: "Offline",
+        suggestions: [],
+        created_at: new Date().toISOString(),
+        ...fields,
+      };
+      upsert(message);
+      return message;
+    },
+    [upsert],
+  );
+
+  /** A spoken or typed message translated on the device. Null if that isn't possible. */
+  const sendOffline = useCallback(
+    async (input: MessageInput): Promise<MessageResult | null> => {
+      const text = input.text?.trim();
+      if (!ride || !text || (input.kind && input.kind !== "speech")) return null;
+      const passenger = input.speaker === "passenger";
+      const src = input.lang ?? (passenger ? ride.passenger_lang : ride.driver_lang);
+      const tgt = passenger ? ride.driver_lang : ride.passenger_lang;
+      if (!(await canTranslateOffline(src, tgt))) return null;
+      const r = await translateOffline(text, src, tgt);
+      const message = localMessage({
+        speaker: input.speaker,
+        kind: "speech",
+        phrase_key: null,
+        original_text: text,
+        source_lang: src,
+        translation: r.translation,
+        target_lang: tgt,
+        confidence: r.confidence,
+        low_confidence: r.low_confidence,
+        provider: r.provider,
+        unclear: r.unclear,
+        overlapping: Boolean(input.overlapping),
+        notice: r.notice,
+      });
+      return {
+        message,
+        sos_triggered: false,
+        ride_ended: false,
+        speak_text: r.unclear ? null : r.translation,
+        speak_lang: tgt,
+        repeat_prompt: null,
+      };
+    },
+    [localMessage, ride],
+  );
+
   const send = useCallback(
     async (input: MessageInput): Promise<MessageResult | null> => {
       setSending(true);
@@ -66,12 +132,16 @@ export function useRideConversation(rideId: string) {
         return result;
       } catch (e) {
         if (e instanceof ApiError && e.code === "ride_ended") setEnded(true);
+        if (e instanceof NetworkError) {
+          const local = await sendOffline(input);
+          if (local) return local;
+        }
         throw e;
       } finally {
         setSending(false);
       }
     },
-    [rideId, upsert],
+    [rideId, sendOffline, upsert],
   );
 
   /** Quick phrase: server first, local phrasebook copy if offline. */
@@ -83,10 +153,7 @@ export function useRideConversation(rideId: string) {
         return r?.speak_text ? { text: r.speak_text, lang: ride.driver_lang } : null;
       } catch (e) {
         if (!(e instanceof NetworkError)) throw e;
-        localSeq.current += 1;
-        upsert({
-          id: `local-${localSeq.current}`,
-          seq: localSeq.current,
+        localMessage({
           speaker: "passenger",
           kind: "quick_phrase",
           phrase_key: phrase.key,
@@ -94,21 +161,11 @@ export function useRideConversation(rideId: string) {
           source_lang: ride.passenger_lang,
           translation: phrase.text,
           target_lang: ride.driver_lang,
-          confidence: 1,
-          low_confidence: false,
-          provider: "offline-cache",
-          unclear: false,
-          overlapping: false,
-          amounts: [],
-          amount_confirmed: null,
-          notice: "Offline",
-          suggestions: [],
-          created_at: new Date().toISOString(),
         });
         return { text: phrase.text, lang: ride.driver_lang };
       }
     },
-    [ride, send, upsert],
+    [localMessage, ride, send],
   );
 
   const retranslate = useCallback(

@@ -231,3 +231,5 @@ backend/data/
 *.db
 *.db-wal
 *.db-shm
+# On-device translation model: ~0.4 GB, rebuilt by tools/offline-mt/export_indictrans2.py
+frontend/public/models/
