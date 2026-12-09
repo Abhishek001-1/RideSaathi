@@ -10,9 +10,10 @@ import { Seq2SeqEngine } from "./engine";
 import type { SpmModelJson } from "./sentencepiece";
 import { IndicTransTokenizer } from "./tokenizer";
 import { translateWith } from "./translator";
+import { warmUpRuntime } from "./warmUp";
 
-/** `src` and `tgt` are FLORES tags. */
-export type WorkerRequest = { id: number; model: ModelId; text: string; src: string; tgt: string };
+/** `src` and `tgt` are FLORES tags. `warm`: start the runtime only (no model), see warmUp.ts. */
+export type WorkerRequest = { id: number; model: ModelId; text: string; src: string; tgt: string } | { id: number; warm: true };
 export type WorkerResponse = { id: number; translation: string } | { id: number; error: string; name: string };
 
 declare const self: DedicatedWorkerGlobalScope;
@@ -82,10 +83,18 @@ async function getModel(id: ModelId): Promise<Loaded> {
 let queue: Promise<unknown> = Promise.resolve();
 
 self.onmessage = (event: MessageEvent<WorkerRequest>) => {
-  const { id, model, text, src, tgt } = event.data;
+  const req = event.data;
+  const { id } = req;
   // One translation at a time: the sessions are not re-entrant.
   queue = queue.then(async () => {
     try {
+      if ("warm" in req) {
+        await initRuntime();
+        await warmUpRuntime(ort);
+        self.postMessage({ id, translation: "" } satisfies WorkerResponse);
+        return;
+      }
+      const { model, text, src, tgt } = req;
       const translation = await translateWith(await getModel(model), text, src, tgt);
       self.postMessage({ id, translation } satisfies WorkerResponse);
     } catch (err) {

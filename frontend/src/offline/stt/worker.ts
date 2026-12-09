@@ -1,6 +1,7 @@
 /**
  * Runs IndicConformer off the main thread. Reads the model only from Cache Storage (put there by
  * store.ts), so it works with no network. Messages:
+ *   → { type: "warm" }                                   ← { type: "warmed" } | { type: "warm-failed", message }
  *   → { type: "load", cache, base }                      ← { type: "loaded", ms } | { type: "error", message }
  *   → { type: "transcribe", id, wav: ArrayBuffer, lang }  ← { type: "result", id, text, confidence, ms }
  */
@@ -8,6 +9,7 @@ import * as ort from "onnxruntime-web/wasm";
 import ortMjs from "onnxruntime-web/ort-wasm-simd-threaded.mjs?url";
 import ortWasm from "onnxruntime-web/ort-wasm-simd-threaded.wasm?url";
 import type { SttManifest } from "./core";
+import { warmUpRuntime } from "../warmUp";
 import { createEngine, type Engine } from "./engine";
 
 /** This file runs as a dedicated worker; the DOM typings describe `self` as a window. */
@@ -42,7 +44,15 @@ const message = (err: unknown) => String((err as Error)?.message ?? err);
 
 self.onmessage = async ({ data: msg }: MessageEvent) => {
   const started = performance.now();
-  if (msg.type === "load") {
+  if (msg.type === "warm") {
+    try {
+      await warmUpRuntime(ort);
+      post({ type: "warmed" });
+    } catch (err) {
+      // ONNX Runtime won't retry a failed start in this worker: the store replaces it.
+      post({ type: "warm-failed", message: message(err) });
+    }
+  } else if (msg.type === "load") {
     try {
       engine ??= load(msg.cache, msg.base);
       await engine;

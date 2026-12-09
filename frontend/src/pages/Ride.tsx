@@ -17,6 +17,7 @@ import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import { useClipListener } from "../hooks/useClipListener";
 import { useConnectivity } from "../hooks/useConnectivity";
 import { useOfflineStt } from "../hooks/useOfflineStt";
+import { warmTranslator } from "../offline";
 import { offlineText } from "../components/OfflineSpeech";
 import { useWatchPosition } from "../hooks/useGeolocation";
 import { useRideConversation } from "../hooks/useRideConversation";
@@ -280,7 +281,9 @@ export function Ride() {
   // No internet: speech is written down on this phone instead (IndicConformer), sentence by
   // sentence, in every language the model knows. The model loads as soon as the connection drops.
   const online = useConnectivity(!conv.ended);
-  const offlineStt = useOfflineStt(!online && !conv.ended);
+  const offlineStt = useOfflineStt(!online && !conv.ended, !conv.ended);
+  // Same for translation: its runtime starts now, while online, so it can start offline later.
+  useEffect(() => (conv.ended ? undefined : warmTranslator()), [conv.ended]);
   const offlineLang = online ? null : offlineStt.langFor(turnLang);
   const regionalTurn = online && isRegional(turnLang) && Boolean(status?.regional_stt_enabled);
   // The mic pauses while the app is speaking so it doesn't hear itself.
