@@ -65,6 +65,15 @@ def test_stop_request():
     assert ta.is_stop_request("Bhaiya yahin rok do")
     assert ta.is_stop_request("Please stop here")
     assert not ta.is_stop_request("Don't stop, keep going")
+    assert ta.is_stop_request("Bhaiya yahin roko na")  # "na" here means "please"
+
+
+def test_negated_stop_request_does_not_end_the_ride():
+    assert not ta.is_stop_request("Don't stop here")
+    assert not ta.is_stop_request("Please do not stop here")
+    assert not ta.is_stop_request("Bhaiya yahan rokiye mat, aage chalo")
+    assert not ta.is_stop_request("यहाँ रोकिए मत")
+    assert not ta.is_stop_request("ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ ಬೇಡ")
 
 
 def test_place_names_skip_sentence_start():

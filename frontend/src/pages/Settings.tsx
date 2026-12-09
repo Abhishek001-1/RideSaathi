@@ -6,6 +6,7 @@ import { ContactsEditor, cleanContacts, contactErrors } from "../components/Cont
 import { Icon, type IconName } from "../components/Icon";
 import { LanguageGrid } from "../components/LanguageGrid";
 import { Notice } from "../components/Notice";
+import { OfflineModelCard } from "../components/OfflineModelCard";
 import { OfflineSpeech, offlineSpeechTitle } from "../components/OfflineSpeech";
 import { OutputToggle } from "../components/OutputToggle";
 import { SafeWordTest } from "../components/SafeWordTest";
@@ -304,6 +305,10 @@ export function Settings() {
           </span>
           <span className="row-label">{ui("clearHistory")}</span>
         </button>
+      </Section>
+
+      <Section title={ui("offlineTranslation")}>
+        <OfflineModelCard lang={lang} />
       </Section>
 
       <Section title={ui("appStatus")}>

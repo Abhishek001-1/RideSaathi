@@ -64,6 +64,7 @@ Copy `.env.example` to `.env` and set:
 | A number changed in translation | Confidence drops and the bubble gets an **amber border** with a warning |
 | Overlapping speech | When one transcript holds both people's scripts (e.g. Devanagari and Kannada in the same sentence), the app keeps only the clearer voice's words, translates those, marks the bubble **overlapping speech** and offers **Ask to repeat**. English mixed with one Indian script is normal code-mixing and is not flagged. Browser speech recognition usually transcribes one voice, so this shows most with server speech-to-text |
 | No internet | The app is installable and its screens load offline. Home shows the quick phrases (cached in advance) as full-screen cards for the driver. The last Driver Card is kept on the device |
+| No internet, translators downloaded | **Settings → Offline translation** downloads AI4Bharat's IndicTrans2 models to the phone (int8): one pack for **between Indian languages** (320M), one for **English ↔ Indian languages** (two 200M models). When the server can't be reached, the destination and the ride conversation are translated on the phone by ONNX Runtime (WebAssembly), between English and the 22 scheduled languages. Bubbles say **Offline**; the number check still applies. See [tools/offline-mt](tools/offline-mt/README.md) |
 | No voice for a language on the device | The app warns you and you show the screen instead |
 
 ---
@@ -103,6 +104,11 @@ frontend/src/
                    useAudioRecorder, useGeolocation, useLongPress
   components/      ChatBubble, DriverCard, QuickPhrases, SafetyShield, NavPanel, …
   pages/           Onboarding, Home, Ride, Settings, Summary, History, SosLog
+  offline/         on-device IndicTrans2 (English and 22 languages): text processing,
+                   SentencePiece, ONNX Runtime decoding in a Web Worker, model download
+                   (fallback with no internet)
+
+tools/offline-mt/  exports the int8 models and the test data (see its README)
 ```
 
 Languages: English and all 22 languages of India's Eighth Schedule: **Hindi, Bengali, Telugu, Marathi, Tamil, Urdu,
@@ -157,11 +163,12 @@ uvicorn app.main:app --reload --port 8000
 cd frontend
 npm install
 npm run dev      # http://localhost:5173
+npm test         # offline translator: text processing, tokenizer, decoding
 ```
 
 ## Hosting the live demo (optional)
 
-`docker compose` is the main way to run the app. For free single-container hosts, [`deploy/render.Dockerfile`](deploy/render.Dockerfile) builds one image where FastAPI also serves the built app (switched on by `STATIC_DIR`). On Render: **New → Blueprint → this repo**. It reads [`render.yaml`](render.yaml) and asks for `GEMINI_API_KEY` (optional). The free plan sleeps when idle, so the first visit takes about a minute, and ride history resets on restart. The microphone needs HTTPS, which Render provides.
+`docker compose` is the main way to run the app. For free single-container hosts, [`deploy/render.Dockerfile`](deploy/render.Dockerfile) builds one image where FastAPI also serves the built app (switched on by `STATIC_DIR`). On Render: **New → Blueprint → this repo**. It reads [`render.yaml`](render.yaml), creates a free Postgres database (so profiles, rides and alerts survive restarts; it expires after 30 days) and asks for `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` (both optional). The free plan sleeps when idle, so the first visit takes about a minute: open the app a few minutes before a demo. The microphone needs HTTPS, which Render provides.
 
 ## Prototype limits (stated honestly)
 

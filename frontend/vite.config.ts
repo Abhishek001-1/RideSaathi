@@ -7,6 +7,7 @@ const isolation = { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-E
 // In development the API runs on :8000; in Docker nginx proxies /api instead.
 export default defineConfig({
   plugins: [react()],
+  // The offline translator runs in a module worker (onnxruntime-web is an ES module).
   // onnxruntime-web (offline speech) loads its own .wasm/.mjs files: don't pre-bundle it.
   optimizeDeps: { exclude: ["onnxruntime-web"] },
   worker: { format: "es" },

@@ -97,6 +97,9 @@ export default function SplashCursor() {
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // It only follows a mouse. On phones it would draw nothing yet run the simulation every
+    // frame for the whole ride, costing battery and CPU next to speech recognition.
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const canvas = ref.current!;
     const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, depth: false, stencil: false, antialias: false });
     if (!gl || !gl.getExtension("EXT_color_buffer_float")) return; // no float render targets: skip the effect

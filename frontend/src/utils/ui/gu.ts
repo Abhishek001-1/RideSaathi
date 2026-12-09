@@ -197,4 +197,13 @@ export const gu: Record<UIKey, string> = {
   triggerTest: "ટેસ્ટ એલર્ટ",
   markedSafe: "સુરક્ષિત જાહેર કર્યું",
   locationUpdated: "{time} એ અપડેટ",
+  offlineTranslation: "ઇન્ટરનેટ વિના અનુવાદ",
+  offlineModelHint: "અનુવાદક આ ફોનમાં ડાઉનલોડ કરો, પછી ઇન્ટરનેટ વિના પણ વાતચીતનો અનુવાદ થશે.",
+  offlinePackIndic: "ભારતીય ભાષાઓ વચ્ચે",
+  offlinePackEnglish: "અંગ્રેજી ↔ ભારતીય ભાષાઓ",
+  offlineDownload: "ડાઉનલોડ કરો ({size})",
+  offlineDownloading: "ડાઉનલોડ થઈ રહ્યું છે… {pct}%",
+  offlineReady: "આ ફોનમાં તૈયાર ({size})",
+  offlineRemove: "આ ફોનમાંથી દૂર કરો",
+  offlineWifiHint: "મોટી ફાઇલ છે: શક્ય હોય તો Wi-Fi વાપરો.",
 };

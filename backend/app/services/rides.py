@@ -164,10 +164,10 @@ async def post_message(
     # the app is listening for the driver.
     if data.kind == "speech" and profile:
         if ta.contains_any_safe_word(text, profile.safe_word, profile.safe_word_variants):
-            sos_service.raise_sos(
+            event = sos_service.raise_sos(
                 db, ride.device_id, trigger="safe_word", ride_id=ride.id, lat=data.lat, lng=data.lng
             )
-            return MessageResult(message=None, sos_triggered=True)
+            return MessageResult(message=None, sos_triggered=True, sos_id=event.id)
 
     speaker = data.speaker
     lang_hint = data.lang

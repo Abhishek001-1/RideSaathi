@@ -59,14 +59,34 @@ export function AppProvider({ children }: { children: ReactNode }) {
   setEnglishScreens(profile?.english_screens ?? false);
   useEffect(() => applyDocumentLanguage(profile?.passenger_lang), [profile?.passenger_lang, profile?.english_screens]);
 
+  // A sleeping host (Render's free tier) can take longer to wake than one request waits, and the
+  // phone may come back online later: keep checking while the server is out of reach, so the app
+  // doesn't stay in offline mode for the whole session.
   useEffect(() => {
-    api
-      .status()
-      .then((s) => {
-        setStatus(s);
-        setApiReachable(true);
-      })
-      .catch(() => setApiReachable(false));
+    let stop = false;
+    let timer = 0;
+    const check = () => {
+      window.clearTimeout(timer);
+      api
+        .status()
+        .then((s) => {
+          if (stop) return;
+          setStatus(s);
+          setApiReachable(true);
+        })
+        .catch(() => {
+          if (stop) return;
+          setApiReachable(false);
+          timer = window.setTimeout(check, 15_000);
+        });
+    };
+    check();
+    window.addEventListener("online", check);
+    return () => {
+      stop = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("online", check);
+    };
   }, []);
 
   // Re-sync a locally saved profile to the server (e.g. after the DB was reset).

@@ -259,9 +259,34 @@ def contains_any_safe_word(text: str, safe_word: str | None, variants: list[str]
     )
 
 
+# Words that turn "stop here" into "don't stop here". Only unambiguous ones: "na" (Hindi) and
+# "না" (Bengali) after a verb usually mean "please" ("yahin roko na"), so they are not listed.
+_NEGATIONS = frozenset(
+    {
+        "don", "dont", "not", "never", "mat", "nahi", "nahin", "nai",
+        "मत", "नहीं", "नही", "ಬೇಡ", "ಬೇಡಿ", "வேண்டாம்", "వద్దు", "नको", "नका",
+        "નહીં", "નહિ", "വേണ്ട", "ਨਹੀਂ", "ਮਤ", "ନାହିଁ", "مت", "نہیں",
+    }
+)
+_NEGATION_WINDOW = 3  # words either side of the stop phrase
+
+
 def is_stop_request(text: str) -> bool:
+    """"Stop here" in any language, but not "don't stop here" / "yahan rokiye mat"."""
     norm = normalize_for_match(text)
-    return any(normalize_for_match(trigger) in norm for trigger in STOP_TRIGGERS)
+    for trigger in STOP_TRIGGERS:
+        needle = normalize_for_match(trigger)
+        at = norm.find(needle)
+        if at == -1:
+            continue
+        before = norm[:at].split()[-_NEGATION_WINDOW:]
+        # The trigger may end mid-word ("yahan rok" in "yahan rokiye"): skip the rest of that word.
+        after = norm[at + len(needle) :].split()
+        if after and not norm[at + len(needle) : at + len(needle) + 1].isspace():
+            after = after[1:]
+        if not _NEGATIONS.intersection(before + after[:_NEGATION_WINDOW]):
+            return True
+    return False
 
 
 def latin_place_names(text: str) -> list[str]:

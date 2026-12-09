@@ -93,6 +93,23 @@ def test_test_alert_is_marked_as_a_test(client, passenger):
         assert "टेस्ट अलर्ट" in sos_alerts.call_twiml(event, None)
 
 
+def test_raising_again_keeps_the_open_alert_and_contacts_once(client, passenger):
+    first = client.post("/api/sos", json={"trigger": "safe_word"}, headers=DEVICE).json()
+    sent = len(_deliveries(first["id"]))
+    again = client.post("/api/sos", json={"trigger": "long_press", "lat": 12.9, "lng": 77.5}, headers=DEVICE).json()
+    assert again["id"] == first["id"]
+    assert again["share_url"].startswith("https://maps.google.com/?q=12.9")  # the newer position is kept
+    assert len(_deliveries(first["id"])) == sent
+    assert len(client.get("/api/sos", headers=DEVICE).json()) == 1
+
+
+def test_after_im_safe_a_new_alert_starts_afresh(client, passenger):
+    first = client.post("/api/sos", json={"trigger": "long_press"}, headers=DEVICE).json()
+    client.post(f"/api/sos/{first['id']}/cancel", headers=DEVICE)
+    second = client.post("/api/sos", json={"trigger": "long_press"}, headers=DEVICE).json()
+    assert second["id"] != first["id"]
+
+
 def test_location_updates_send_nothing(client, passenger):
     sos = client.post("/api/sos", json={"trigger": "long_press", "lat": 12.9, "lng": 77.5}, headers=DEVICE).json()
     before = len(_deliveries(sos["id"]))
@@ -404,3 +421,74 @@ def test_one_alert_is_private_to_its_device(client, passenger):
     sos = client.post("/api/sos", json={"trigger": "test"}, headers=DEVICE).json()
     assert client.get(f"/api/sos/{sos['id']}", headers=DEVICE).status_code == 200
     assert client.get(f"/api/sos/{sos['id']}", headers={"X-Device-Id": "someone-else-123"}).status_code == 404
+
+
+# --- Picking up alerts after a restart ------------------------------------------------
+
+
+def _raise_then_crash(client, monkeypatch, **body) -> str:
+    """Raise an alert whose background work dies at once, as when the server restarts."""
+    monkeypatch.setattr(sos_alerts, "run_in_background", lambda fn, *args: None)
+    sos = client.post("/api/sos", json={"trigger": "long_press", **body}, headers=DEVICE).json()
+    monkeypatch.setattr(sos_alerts, "run_in_background", lambda fn, *args: fn(*args))
+    return sos["id"]
+
+
+def _done_before_crash(sos_id: str, *rows: tuple) -> None:
+    with SessionLocal() as db:
+        for index, phone, channel, attempt, status in rows:
+            db.add(SosDelivery(sos_id=sos_id, purpose="alert", channel=channel, contact_index=index,
+                               phone=phone, attempt=attempt, status=status))
+        db.commit()
+
+
+def test_restart_carries_on_an_alert_from_where_it_stopped(client, passenger, monkeypatch):
+    fake = FakeTwilio(monkeypatch, {ASHA: ["busy"], RAVI: ["completed"]})
+    sos_id = _raise_then_crash(client, monkeypatch)
+    # Before the restart: Asha's texts went out and her first call wasn't answered.
+    _done_before_crash(sos_id, (0, ASHA, "sms", 1, "simulated"), (0, ASHA, "whatsapp", 1, "simulated"),
+                       (0, ASHA, "call", 1, "no-answer"))
+
+    assert sos_alerts.resume_open_alerts() == 1
+
+    # Asha is called once more (second attempt), then Ravi; nobody is called twice for the same attempt.
+    assert [to for to, _, _ in fake.calls] == [ASHA, RAVI]
+    deliveries = _deliveries(sos_id)
+    texts = sorted((d.phone, d.channel) for d in deliveries if d.channel != "call")
+    assert texts == sorted([(ASHA, "sms"), (ASHA, "whatsapp"), (RAVI, "sms"), (RAVI, "whatsapp")])
+    calls = [(d.phone, d.attempt) for d in deliveries if d.channel == "call"]
+    assert sorted(calls) == sorted([(ASHA, 1), (ASHA, 2), (RAVI, 1)])
+    with SessionLocal() as db:
+        assert db.get(SosEvent, sos_id).delivery == "confirmed"
+
+
+def test_restart_does_not_resume_finished_cancelled_or_old_alerts(client, passenger, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+
+    fake = FakeTwilio(monkeypatch, {ASHA: ["no-answer"] * 4, RAVI: ["no-answer"] * 4})
+    sos_id = _raise_then_crash(client, monkeypatch)
+    with SessionLocal() as db:
+        db.get(SosEvent, sos_id).created_at = datetime.now(timezone.utc) - timedelta(hours=1)
+        db.commit()
+    assert sos_alerts.resume_open_alerts() == 0
+
+    with SessionLocal() as db:
+        event = db.get(SosEvent, sos_id)
+        event.created_at, event.delivery = datetime.now(timezone.utc), "confirmed"
+        db.commit()
+    assert sos_alerts.resume_open_alerts() == 0
+    assert fake.calls == []
+
+
+def test_restart_finishes_im_safe_messages_without_calling(client, passenger, monkeypatch):
+    fake = FakeTwilio(monkeypatch, {})
+    sos_id = _raise_then_crash(client, monkeypatch)
+    monkeypatch.setattr(sos_alerts, "run_in_background", lambda fn, *args: None)
+    assert client.post(f"/api/sos/{sos_id}/cancel", headers=DEVICE).status_code == 200
+    monkeypatch.setattr(sos_alerts, "run_in_background", lambda fn, *args: fn(*args))
+
+    assert sos_alerts.resume_open_alerts() == 1
+    safe = [d for d in _deliveries(sos_id) if d.purpose == "safe"]
+    assert len(safe) == 4 and fake.calls == []
+    # Done now: a second restart sends nothing more.
+    assert sos_alerts.resume_open_alerts() == 0

@@ -193,7 +193,12 @@ export function Ride() {
   const cancelSos = async () => {
     setSosSheet(false);
     try {
-      if (sosEventId) await api.cancelSos(sosEventId);
+      // Without a known id (e.g. its lookup failed), cancel every open alert this ride raised, so
+      // the contacts really do stop being called; never just say "cancelled".
+      const ids = sosEventId
+        ? [sosEventId]
+        : (await api.sosLog()).filter((e) => e.ride_id === id && isActiveAlert(e)).map((e) => e.id);
+      await Promise.all(ids.map((sid) => api.cancelSos(sid)));
       setSos("none");
       setSosEventId(null);
       setSosTrackPath("");
@@ -228,15 +233,19 @@ export function Ride() {
         if (!result) return;
         if (result.sos_triggered) {
           setSos("sent");
-          // The server raised it; pick up its id so the location stays live.
+          // The server raised it; pick up its id so the location stays live and "I'm safe" can cancel it.
+          const sosId = result.sos_id;
           api
             .sosLog()
             .then((log) => {
-              if (!log[0]) return;
-              setSosEventId(log[0].id);
-              setSosTrackPath(log[0].track_path ?? "");
+              const event = log.find((e) => (sosId ? e.id === sosId : e.ride_id === id && isActiveAlert(e)));
+              if (!event) return;
+              setSosEventId(event.id);
+              setSosTrackPath(event.track_path ?? "");
             })
-            .catch(() => undefined);
+            .catch(() => {
+              if (sosId) setSosEventId(sosId);
+            });
           buzz([30, 80, 30]);
           return;
         }
@@ -249,7 +258,7 @@ export function Ride() {
         notify(e instanceof ApiError ? e.message : t("noConnection", passengerLang), "error");
       }
     },
-    [conv, notify, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
+    [conv, id, notify, passengerLang, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
   );
 
   // --- Voice: noise-suppressed mic, "is this speech?", and "whose voice is it?" ---
@@ -528,8 +537,12 @@ export function Ride() {
   const introPhrase = conv.phrases.find((p) => p.key === "intro");
   // SOS: a message with the current location that the passenger can send themselves.
   const sosShare = (() => {
-    const phone = profile?.contact_phone?.trim();
-    if (!phone || !(sosSheet || helpReason)) return null;
+    // Every trusted contact, not just the first (older profiles only have contact_phone).
+    const contacts = (profile?.contacts?.length
+      ? profile.contacts
+      : [{ name: profile?.contact_name ?? "", phone: profile?.contact_phone ?? "" }]
+    ).filter((c) => c.phone.trim());
+    if (!contacts.length || !(sosSheet || helpReason)) return null;
     const pos = positionRef.current;
     // The live map when this app is on a public https address (contacts can't open localhost), else a map pin.
     const hosted = window.location.protocol === "https:" && sosTrackPath;
@@ -539,12 +552,31 @@ export function Ride() {
         ? `https://maps.google.com/?q=${pos.lat.toFixed(6)},${pos.lng.toFixed(6)}`
         : "";
     const body = ui("sosMessage", { link }).trim();
-    const wa = whatsappNumber(phone);
-    return {
-      sms: `sms:${phone.replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(body)}`,
-      whatsapp: wa ? `https://wa.me/${wa}?text=${encodeURIComponent(body)}` : null,
-    };
+    const text = encodeURIComponent(body);
+    // One SMS to everyone (comma-separated recipients); WhatsApp links take one number each.
+    const smsTo = contacts.map((c) => c.phone.replace(/[^\d+]/g, "")).join(",");
+    const whatsapp = contacts.flatMap((c) => {
+      const wa = whatsappNumber(c.phone);
+      return wa ? [{ name: c.name.trim(), href: `https://wa.me/${wa}?text=${text}` }] : [];
+    });
+    return { sms: `sms:${smsTo}?&body=${text}`, whatsapp };
   })();
+  const sosShareButtons = sosShare && (
+    <div className="sos-share">
+      <span className="small muted">{ui("sosAlsoSend")}</span>
+      <div className="row">
+        <a className="btn btn-small" href={sosShare.sms}>
+          <Icon name="message" size={16} /> {ui("shareSms")}
+        </a>
+        {sosShare.whatsapp.map((w, i) => (
+          <a key={w.href} className="btn btn-small" href={w.href} target="_blank" rel="noreferrer">
+            <Icon name="message" size={16} /> {ui("shareWhatsApp")}
+            {sosShare.whatsapp.length > 1 && ` · ${w.name || i + 1}`}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
   // Replies are offered only under the newest message, when the driver said it.
   const lastMessage = conv.messages[conv.messages.length - 1];
   const replies =
@@ -772,21 +804,7 @@ export function Ride() {
           <a className="btn btn-danger btn-call112" href="tel:112">
             📞 {ui("call112")}
           </a>
-          {sosShare && (
-            <div className="sos-share">
-              <span className="small muted">{ui("sosAlsoSend")}</span>
-              <div className="row">
-                <a className="btn btn-small" href={sosShare.sms}>
-                  <Icon name="message" size={16} /> {ui("shareSms")}
-                </a>
-                {sosShare.whatsapp && (
-                  <a className="btn btn-small" href={sosShare.whatsapp} target="_blank" rel="noreferrer">
-                    <Icon name="message" size={16} /> {ui("shareWhatsApp")}
-                  </a>
-                )}
-              </div>
-            </div>
-          )}
+          {sosShareButtons}
           {helpReason === "not_sent" && (
             <button
               type="button"
@@ -812,21 +830,7 @@ export function Ride() {
               ? ui("sosLive", { name: profile.contact_name || profile.contact_phone })
               : ui("sosLiveNoContact")}
           </p>
-          {sosShare && (
-            <div className="sos-share">
-              <span className="small muted">{ui("sosAlsoSend")}</span>
-              <div className="row">
-                <a className="btn btn-small" href={sosShare.sms}>
-                  <Icon name="message" size={16} /> {ui("shareSms")}
-                </a>
-                {sosShare.whatsapp && (
-                  <a className="btn btn-small" href={sosShare.whatsapp} target="_blank" rel="noreferrer">
-                    <Icon name="message" size={16} /> {ui("shareWhatsApp")}
-                  </a>
-                )}
-              </div>
-            </div>
-          )}
+          {sosShareButtons}
           <button type="button" className="btn btn-primary" onClick={() => void cancelSos()}>
             <Icon name="check" size={18} /> {ui("imSafe")}
           </button>

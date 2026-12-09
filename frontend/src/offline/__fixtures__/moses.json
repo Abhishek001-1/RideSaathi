@@ -1,0 +1,16060 @@
+{
+"sacremoses": "0.2.0",
+"cases": [
+{
+"text": "Please stop here.",
+"normalized": "Please stop here.",
+"tokens": [
+"Please",
+"stop",
+"here",
+"."
+],
+"tokensOfNormalized": [
+"Please",
+"stop",
+"here",
+"."
+],
+"detokTokens": "Please stop here.",
+"detokSplit": "Please stop here."
+},
+{
+"text": "Please go slowly.",
+"normalized": "Please go slowly.",
+"tokens": [
+"Please",
+"go",
+"slowly",
+"."
+],
+"tokensOfNormalized": [
+"Please",
+"go",
+"slowly",
+"."
+],
+"detokTokens": "Please go slowly.",
+"detokSplit": "Please go slowly."
+},
+{
+"text": "How much is the fare?",
+"normalized": "How much is the fare?",
+"tokens": [
+"How",
+"much",
+"is",
+"the",
+"fare",
+"?"
+],
+"tokensOfNormalized": [
+"How",
+"much",
+"is",
+"the",
+"fare",
+"?"
+],
+"detokTokens": "How much is the fare?",
+"detokSplit": "How much is the fare?"
+},
+{
+"text": "Please wait 5 minutes.",
+"normalized": "Please wait 5 minutes.",
+"tokens": [
+"Please",
+"wait",
+"5",
+"minutes",
+"."
+],
+"tokensOfNormalized": [
+"Please",
+"wait",
+"5",
+"minutes",
+"."
+],
+"detokTokens": "Please wait 5 minutes.",
+"detokSplit": "Please wait 5 minutes."
+},
+{
+"text": "Why are we going this way?",
+"normalized": "Why are we going this way?",
+"tokens": [
+"Why",
+"are",
+"we",
+"going",
+"this",
+"way",
+"?"
+],
+"tokensOfNormalized": [
+"Why",
+"are",
+"we",
+"going",
+"this",
+"way",
+"?"
+],
+"detokTokens": "Why are we going this way?",
+"detokSplit": "Why are we going this way?"
+},
+{
+"text": "Hello! I don't speak your language, so this phone translates for us. Please speak normally, one sentence at a time.",
+"normalized": "Hello! I don't speak your language, so this phone translates for us. Please speak normally, one sentence at a time.",
+"tokens": [
+"Hello",
+"!",
+"I",
+"don",
+"'t",
+"speak",
+"your",
+"language",
+",",
+"so",
+"this",
+"phone",
+"translates",
+"for",
+"us",
+".",
+"Please",
+"speak",
+"normally",
+",",
+"one",
+"sentence",
+"at",
+"a",
+"time",
+"."
+],
+"tokensOfNormalized": [
+"Hello",
+"!",
+"I",
+"don",
+"'t",
+"speak",
+"your",
+"language",
+",",
+"so",
+"this",
+"phone",
+"translates",
+"for",
+"us",
+".",
+"Please",
+"speak",
+"normally",
+",",
+"one",
+"sentence",
+"at",
+"a",
+"time",
+"."
+],
+"detokTokens": "Hello! I don't speak your language, so this phone translates for us. Please speak normally, one sentence at a time.",
+"detokSplit": "Hello! I don't speak your language, so this phone translates for us. Please speak normally, one sentence at a time."
+},
+{
+"text": "Yes, okay.",
+"normalized": "Yes, okay.",
+"tokens": [
+"Yes",
+",",
+"okay",
+"."
+],
+"tokensOfNormalized": [
+"Yes",
+",",
+"okay",
+"."
+],
+"detokTokens": "Yes, okay.",
+"detokSplit": "Yes, okay."
+},
+{
+"text": "No.",
+"normalized": "No.",
+"tokens": [
+"No",
+"."
+],
+"tokensOfNormalized": [
+"No",
+"."
+],
+"detokTokens": "No.",
+"detokSplit": "No."
+},
+{
+"text": "That's too much. Please make it a little less.",
+"normalized": "That's too much. Please make it a little less.",
+"tokens": [
+"That",
+"'s",
+"too",
+"much",
+".",
+"Please",
+"make",
+"it",
+"a",
+"little",
+"less",
+"."
+],
+"tokensOfNormalized": [
+"That",
+"'s",
+"too",
+"much",
+".",
+"Please",
+"make",
+"it",
+"a",
+"little",
+"less",
+"."
+],
+"detokTokens": "That's too much. Please make it a little less.",
+"detokSplit": "That's too much. Please make it a little less."
+},
+{
+"text": "Please say that again.",
+"normalized": "Please say that again.",
+"tokens": [
+"Please",
+"say",
+"that",
+"again",
+"."
+],
+"tokensOfNormalized": [
+"Please",
+"say",
+"that",
+"again",
+"."
+],
+"detokTokens": "Please say that again.",
+"detokSplit": "Please say that again."
+},
+{
+"text": "Turn left ahead.",
+"normalized": "Turn left ahead.",
+"tokens": [
+"Turn",
+"left",
+"ahead",
+"."
+],
+"tokensOfNormalized": [
+"Turn",
+"left",
+"ahead",
+"."
+],
+"detokTokens": "Turn left ahead.",
+"detokSplit": "Turn left ahead."
+},
+{
+"text": "Turn right ahead.",
+"normalized": "Turn right ahead.",
+"tokens": [
+"Turn",
+"right",
+"ahead",
+"."
+],
+"tokensOfNormalized": [
+"Turn",
+"right",
+"ahead",
+"."
+],
+"detokTokens": "Turn right ahead.",
+"detokSplit": "Turn right ahead."
+},
+{
+"text": "Go straight ahead.",
+"normalized": "Go straight ahead.",
+"tokens": [
+"Go",
+"straight",
+"ahead",
+"."
+],
+"tokensOfNormalized": [
+"Go",
+"straight",
+"ahead",
+"."
+],
+"detokTokens": "Go straight ahead.",
+"detokSplit": "Go straight ahead."
+},
+{
+"text": "Take a U-turn ahead.",
+"normalized": "Take a U-turn ahead.",
+"tokens": [
+"Take",
+"a",
+"U-turn",
+"ahead",
+"."
+],
+"tokensOfNormalized": [
+"Take",
+"a",
+"U-turn",
+"ahead",
+"."
+],
+"detokTokens": "Take a U-turn ahead.",
+"detokSplit": "Take a U-turn ahead."
+},
+{
+"text": "Thank you.",
+"normalized": "Thank you.",
+"tokens": [
+"Thank",
+"you",
+"."
+],
+"tokensOfNormalized": [
+"Thank",
+"you",
+"."
+],
+"detokTokens": "Thank you.",
+"detokSplit": "Thank you."
+},
+{
+"text": "Please go near Koramangala Forum Mall.",
+"normalized": "Please go near Koramangala Forum Mall.",
+"tokens": [
+"Please",
+"go",
+"near",
+"Koramangala",
+"Forum",
+"Mall",
+"."
+],
+"tokensOfNormalized": [
+"Please",
+"go",
+"near",
+"Koramangala",
+"Forum",
+"Mall",
+"."
+],
+"detokTokens": "Please go near Koramangala Forum Mall.",
+"detokSplit": "Please go near Koramangala Forum Mall."
+},
+{
+"text": "Please stop here.",
+"normalized": "Please stop here.",
+"tokens": [
+"Please",
+"stop",
+"here",
+"."
+],
+"tokensOfNormalized": [
+"Please",
+"stop",
+"here",
+"."
+],
+"detokTokens": "Please stop here.",
+"detokSplit": "Please stop here."
+},
+{
+"text": "Stop here, please!",
+"normalized": "Stop here, please!",
+"tokens": [
+"Stop",
+"here",
+",",
+"please",
+"!"
+],
+"tokensOfNormalized": [
+"Stop",
+"here",
+",",
+"please",
+"!"
+],
+"detokTokens": "Stop here, please!",
+"detokSplit": "Stop here, please!"
+},
+{
+"text": "How much? 250 rupees.",
+"normalized": "How much? 250 rupees.",
+"tokens": [
+"How",
+"much",
+"?",
+"250",
+"rupees",
+"."
+],
+"tokensOfNormalized": [
+"How",
+"much",
+"?",
+"250",
+"rupees",
+"."
+],
+"detokTokens": "How much? 250 rupees.",
+"detokSplit": "How much? 250 rupees."
+},
+{
+"text": "I'll pay ₹250, OK?",
+"normalized": "I'll pay ₹250, OK?",
+"tokens": [
+"I",
+"'ll",
+"pay",
+"₹",
+"250",
+",",
+"OK",
+"?"
+],
+"tokensOfNormalized": [
+"I",
+"'ll",
+"pay",
+"₹",
+"250",
+",",
+"OK",
+"?"
+],
+"detokTokens": "I'll pay ₹250, OK?",
+"detokSplit": "I'll pay ₹250, OK?"
+},
+{
+"text": "Don't go there; it's closed.",
+"normalized": "Don't go there; it's closed.",
+"tokens": [
+"Don",
+"'t",
+"go",
+"there",
+";",
+"it",
+"'s",
+"closed",
+"."
+],
+"tokensOfNormalized": [
+"Don",
+"'t",
+"go",
+"there",
+";",
+"it",
+"'s",
+"closed",
+"."
+],
+"detokTokens": "Don't go there; it's closed.",
+"detokSplit": "Don't go there; it's closed."
+},
+{
+"text": "We're late, aren't we?",
+"normalized": "We're late, aren't we?",
+"tokens": [
+"We",
+"'re",
+"late",
+",",
+"aren",
+"'t",
+"we",
+"?"
+],
+"tokensOfNormalized": [
+"We",
+"'re",
+"late",
+",",
+"aren",
+"'t",
+"we",
+"?"
+],
+"detokTokens": "We're late, aren't we?",
+"detokSplit": "We're late, aren't we?"
+},
+{
+"text": "I've got it. You'd better hurry.",
+"normalized": "I've got it. You'd better hurry.",
+"tokens": [
+"I",
+"'ve",
+"got",
+"it",
+".",
+"You",
+"'d",
+"better",
+"hurry",
+"."
+],
+"tokensOfNormalized": [
+"I",
+"'ve",
+"got",
+"it",
+".",
+"You",
+"'d",
+"better",
+"hurry",
+"."
+],
+"detokTokens": "I've got it. You'd better hurry.",
+"detokSplit": "I've got it. You'd better hurry."
+},
+{
+"text": "The driver's car is at Gate No. 5.",
+"normalized": "The driver's car is at Gate No. 5.",
+"tokens": [
+"The",
+"driver",
+"'s",
+"car",
+"is",
+"at",
+"Gate",
+"No.",
+"5",
+"."
+],
+"tokensOfNormalized": [
+"The",
+"driver",
+"'s",
+"car",
+"is",
+"at",
+"Gate",
+"No.",
+"5",
+"."
+],
+"detokTokens": "The driver's car is at Gate No. 5.",
+"detokSplit": "The driver's car is at Gate No. 5."
+},
+{
+"text": "Mr. Sharma and Dr. Rao live on St. Mark's Rd.",
+"normalized": "Mr. Sharma and Dr. Rao live on St. Mark's Rd.",
+"tokens": [
+"Mr.",
+"Sharma",
+"and",
+"Dr.",
+"Rao",
+"live",
+"on",
+"St.",
+"Mark",
+"'s",
+"Rd",
+"."
+],
+"tokensOfNormalized": [
+"Mr.",
+"Sharma",
+"and",
+"Dr.",
+"Rao",
+"live",
+"on",
+"St.",
+"Mark",
+"'s",
+"Rd",
+"."
+],
+"detokTokens": "Mr. Sharma and Dr. Rao live on St. Mark's Rd.",
+"detokSplit": "Mr. Sharma and Dr. Rao live on St. Mark's Rd."
+},
+{
+"text": "Meet at 9:30 a.m. near the U.S. consulate.",
+"normalized": "Meet at 9:30 a.m. near the U.S. consulate.",
+"tokens": [
+"Meet",
+"at",
+"9",
+":",
+"30",
+"a.m.",
+"near",
+"the",
+"U.S.",
+"consulate",
+"."
+],
+"tokensOfNormalized": [
+"Meet",
+"at",
+"9",
+":",
+"30",
+"a.m.",
+"near",
+"the",
+"U.S.",
+"consulate",
+"."
+],
+"detokTokens": "Meet at 9: 30 a.m. near the U.S. consulate.",
+"detokSplit": "Meet at 9:30 a.m. near the U.S. consulate."
+},
+{
+"text": "It costs $5,300.50 (approx.) or 5.3k...",
+"normalized": "It costs $5,300.50 (approx.) or 5.3k...",
+"tokens": [
+"It",
+"costs",
+"$",
+"5,300.50",
+"(",
+"approx",
+".",
+")",
+"or",
+"5.3k",
+"..."
+],
+"tokensOfNormalized": [
+"It",
+"costs",
+"$",
+"5,300.50",
+"(",
+"approx",
+".",
+")",
+"or",
+"5.3k",
+"..."
+],
+"detokTokens": "It costs $5,300.50 (approx.) or 5.3k...",
+"detokSplit": "It costs $5,300.50 (approx.) or 5.3k..."
+},
+{
+"text": "Wait...what?! Really??",
+"normalized": "Wait...what?! Really??",
+"tokens": [
+"Wait",
+"...",
+"what",
+"?",
+"!",
+"Really",
+"?",
+"?"
+],
+"tokensOfNormalized": [
+"Wait",
+"...",
+"what",
+"?",
+"!",
+"Really",
+"?",
+"?"
+],
+"detokTokens": "Wait... what?! Really??",
+"detokSplit": "Wait...what?! Really??"
+},
+{
+"text": "He said \"go left\" and then 'right'.",
+"normalized": "He said \"go left\" and then 'right'.",
+"tokens": [
+"He",
+"said",
+"\"",
+"go",
+"left",
+"\"",
+"and",
+"then",
+"'",
+"right",
+"'",
+"."
+],
+"tokensOfNormalized": [
+"He",
+"said",
+"\"",
+"go",
+"left",
+"\"",
+"and",
+"then",
+"'",
+"right",
+"'",
+"."
+],
+"detokTokens": "He said \"go left\" and then 'right'.",
+"detokSplit": "He said \"go left\" and then'right'."
+},
+{
+"text": "``Quoted'' text with `ticks'",
+"normalized": "\" Quoted \" text with 'ticks'",
+"tokens": [
+"``Quoted",
+"'",
+"'",
+"text",
+"with",
+"`ticks'"
+],
+"tokensOfNormalized": [
+"\"",
+"Quoted",
+"\"",
+"text",
+"with",
+"'",
+"ticks'"
+],
+"detokTokens": "\"Quoted\" text with 'ticks'",
+"detokSplit": "``Quoted'' text with `ticks'"
+},
+{
+"text": "“Smart quotes” – en dash — em dash… ‘single’ ’tis",
+"normalized": "\"Smart quotes\" - en dash - em dash... 'single' 'tis",
+"tokens": [
+"“",
+"Smart",
+"quotes",
+"”",
+"–",
+"en",
+"dash",
+"—",
+"em",
+"dash",
+"…",
+"‘",
+"single",
+"’",
+"’",
+"tis"
+],
+"tokensOfNormalized": [
+"\"",
+"Smart",
+"quotes",
+"\"",
+"-",
+"en",
+"dash",
+"-",
+"em",
+"dash",
+"...",
+"'",
+"single",
+"'",
+"'",
+"tis"
+],
+"detokTokens": "\"Smart quotes\" - en dash - em dash... 'single' 'tis",
+"detokSplit": "“Smart quotes” – en dash — em dash… ‘single’ ’tis"
+},
+{
+"text": "foo-bar and/or x/y -- double dashes",
+"normalized": "foo-bar and/or x/y -- double dashes",
+"tokens": [
+"foo-bar",
+"and",
+"/",
+"or",
+"x",
+"/",
+"y",
+"--",
+"double",
+"dashes"
+],
+"tokensOfNormalized": [
+"foo-bar",
+"and",
+"/",
+"or",
+"x",
+"/",
+"y",
+"--",
+"double",
+"dashes"
+],
+"detokTokens": "foo-bar and / or x / y -- double dashes",
+"detokSplit": "foo-bar and/or x/y -- double dashes"
+},
+{
+"text": "Email me at a.b@example.com or visit https://ridesaathi.in/help.",
+"normalized": "Email me at a.b@example.com or visit https://ridesaathi.in/help.",
+"tokens": [
+"Email",
+"me",
+"at",
+"a.b",
+"@",
+"example.com",
+"or",
+"visit",
+"https",
+":",
+"/",
+"/",
+"ridesaathi.in",
+"/",
+"help",
+"."
+],
+"tokensOfNormalized": [
+"Email",
+"me",
+"at",
+"a.b",
+"@",
+"example.com",
+"or",
+"visit",
+"https",
+":",
+"/",
+"/",
+"ridesaathi.in",
+"/",
+"help",
+"."
+],
+"detokTokens": "Email me at a.b @ example.com or visit https: / / ridesaathi.in / help.",
+"detokSplit": "Email me at a.b@example.com or visit https://ridesaathi.in/help."
+},
+{
+"text": "#ride @driver 50% off & more | pipes < > [ ] { }",
+"normalized": "#ride @driver 50% off & more | pipes < > [ ] { }",
+"tokens": [
+"#",
+"ride",
+"@",
+"driver",
+"50",
+"%",
+"off",
+"&",
+"more",
+"|",
+"pipes",
+"<",
+">",
+"[",
+"]",
+"{",
+"}"
+],
+"tokensOfNormalized": [
+"#",
+"ride",
+"@",
+"driver",
+"50",
+"%",
+"off",
+"&",
+"more",
+"|",
+"pipes",
+"<",
+">",
+"[",
+"]",
+"{",
+"}"
+],
+"detokTokens": "# ride @ driver 50% off & more | pipes < > [] {}",
+"detokSplit": "#ride @driver 50% off & more | pipes < > [] {}"
+},
+{
+"text": "cannot gonna gotta wanna lemme gimme d'ye more'n",
+"normalized": "cannot gonna gotta wanna lemme gimme d'ye more'n",
+"tokens": [
+"cannot",
+"gonna",
+"gotta",
+"wanna",
+"lemme",
+"gimme",
+"d",
+"'ye",
+"more",
+"'n"
+],
+"tokensOfNormalized": [
+"cannot",
+"gonna",
+"gotta",
+"wanna",
+"lemme",
+"gimme",
+"d",
+"'ye",
+"more",
+"'n"
+],
+"detokTokens": "cannot gonna gotta wanna lemme gimme d'ye more'n",
+"detokSplit": "cannot gonna gotta wanna lemme gimme d'ye more'n"
+},
+{
+"text": "'Tis true, 'twas so.",
+"normalized": "'Tis true, 'twas so.",
+"tokens": [
+"'Tis",
+"true",
+",",
+"'",
+"twas",
+"so",
+"."
+],
+"tokensOfNormalized": [
+"'Tis",
+"true",
+",",
+"'",
+"twas",
+"so",
+"."
+],
+"detokTokens": "'Tis true, 'twas so.",
+"detokSplit": "'Tis true,'twas so."
+},
+{
+"text": "The boys' bags. James' car. 1990's music.",
+"normalized": "The boys' bags. James' car. 1990's music.",
+"tokens": [
+"The",
+"boys",
+"'",
+"bags",
+".",
+"James",
+"'",
+"car",
+".",
+"1990",
+"'s",
+"music",
+"."
+],
+"tokensOfNormalized": [
+"The",
+"boys",
+"'",
+"bags",
+".",
+"James",
+"'",
+"car",
+".",
+"1990",
+"'s",
+"music",
+"."
+],
+"detokTokens": "The boys' bags. James' car. 1990's music.",
+"detokSplit": "The boys' bags. James' car. 1990's music."
+},
+{
+"text": "It's 3 o'clock.",
+"normalized": "It's 3 o'clock.",
+"tokens": [
+"It",
+"'s",
+"3",
+"o",
+"'clock",
+"."
+],
+"tokensOfNormalized": [
+"It",
+"'s",
+"3",
+"o",
+"'clock",
+"."
+],
+"detokTokens": "It's 3 o'clock.",
+"detokSplit": "It's 3 o'clock."
+},
+{
+"text": "e.g. this, i.e. that, etc. and so on.",
+"normalized": "e.g. this, i.e. that, etc. and so on.",
+"tokens": [
+"e.g.",
+"this",
+",",
+"i.e.",
+"that",
+",",
+"etc.",
+"and",
+"so",
+"on",
+"."
+],
+"tokensOfNormalized": [
+"e.g.",
+"this",
+",",
+"i.e.",
+"that",
+",",
+"etc.",
+"and",
+"so",
+"on",
+"."
+],
+"detokTokens": "e.g. this, i.e. that, etc. and so on.",
+"detokSplit": "e.g. this, i.e. that, etc. and so on."
+},
+{
+"text": "No. 5 is next. No. it is not.",
+"normalized": "No. 5 is next. No. it is not.",
+"tokens": [
+"No.",
+"5",
+"is",
+"next",
+".",
+"No.",
+"it",
+"is",
+"not",
+"."
+],
+"tokensOfNormalized": [
+"No.",
+"5",
+"is",
+"next",
+".",
+"No.",
+"it",
+"is",
+"not",
+"."
+],
+"detokTokens": "No. 5 is next. No. it is not.",
+"detokSplit": "No. 5 is next. No. it is not."
+},
+{
+"text": "Pages 5-10 are torn.",
+"normalized": "Pages 5-10 are torn.",
+"tokens": [
+"Pages",
+"5-10",
+"are",
+"torn",
+"."
+],
+"tokensOfNormalized": [
+"Pages",
+"5-10",
+"are",
+"torn",
+"."
+],
+"detokTokens": "Pages 5-10 are torn.",
+"detokSplit": "Pages 5-10 are torn."
+},
+{
+"text": "A.B.C. Ltd. is here.",
+"normalized": "A.B.C. Ltd. is here.",
+"tokens": [
+"A.B.C.",
+"Ltd.",
+"is",
+"here",
+"."
+],
+"tokensOfNormalized": [
+"A.B.C.",
+"Ltd.",
+"is",
+"here",
+"."
+],
+"detokTokens": "A.B.C. Ltd. is here.",
+"detokSplit": "A.B.C. Ltd. is here."
+},
+{
+"text": "Ends with a quote.'",
+"normalized": "Ends with a quote.'",
+"tokens": [
+"Ends",
+"with",
+"a",
+"quote",
+".",
+"'"
+],
+"tokensOfNormalized": [
+"Ends",
+"with",
+"a",
+"quote",
+".",
+"'"
+],
+"detokTokens": "Ends with a quote. '",
+"detokSplit": "Ends with a quote.'"
+},
+{
+"text": "Ends with dot and bracket.)",
+"normalized": "Ends with dot and bracket.)",
+"tokens": [
+"Ends",
+"with",
+"dot",
+"and",
+"bracket",
+".",
+")"
+],
+"tokensOfNormalized": [
+"Ends",
+"with",
+"dot",
+"and",
+"bracket",
+".",
+")"
+],
+"detokTokens": "Ends with dot and bracket.)",
+"detokSplit": "Ends with dot and bracket.)"
+},
+{
+"text": "Trailing period .",
+"normalized": "Trailing period .",
+"tokens": [
+"Trailing",
+"period",
+"."
+],
+"tokensOfNormalized": [
+"Trailing",
+"period",
+"."
+],
+"detokTokens": "Trailing period.",
+"detokSplit": "Trailing period."
+},
+{
+"text": "  Extra   spaces\there  ",
+"normalized": "Extra spaces\there",
+"tokens": [
+"Extra",
+"spaces",
+"here"
+],
+"tokensOfNormalized": [
+"Extra",
+"spaces",
+"here"
+],
+"detokTokens": "Extra spaces here",
+"detokSplit": "Extra spaces here"
+},
+{
+"text": "Tab\tand\nnewline",
+"normalized": "Tab\tand\nnewline",
+"tokens": [
+"Tab",
+"and",
+"newline"
+],
+"tokensOfNormalized": [
+"Tab",
+"and",
+"newline"
+],
+"detokTokens": "Tab and newline",
+"detokSplit": "Tab and newline"
+},
+{
+"text": "nº 5 at 20 ºC, 5 cm ? !",
+"normalized": "nº 5 at 20 ºC, 5 cm?!",
+"tokens": [
+"nº",
+"5",
+"at",
+"20",
+"ºC",
+",",
+"5",
+"cm",
+"?",
+"!"
+],
+"tokensOfNormalized": [
+"nº",
+"5",
+"at",
+"20",
+"ºC",
+",",
+"5",
+"cm",
+"?",
+"!"
+],
+"detokTokens": "nº 5 at 20 ºC, 5 cm?!",
+"detokSplit": "nº 5 at 20 ºC, 5 cm?!"
+},
+{
+"text": "3 000 people ; «quoted» and  « spaced » ",
+"normalized": "3.000 people; \"quoted\" and \"spaced\"",
+"tokens": [
+"3",
+"000",
+"people",
+";",
+"«",
+"quoted",
+"»",
+"and",
+"«",
+"spaced",
+"»"
+],
+"tokensOfNormalized": [
+"3.000",
+"people",
+";",
+"\"",
+"quoted",
+"\"",
+"and",
+"\"",
+"spaced",
+"\""
+],
+"detokTokens": "3.000 people; \"quoted\" and \"spaced\"",
+"detokSplit": "3 000 people; «quoted» and « spaced »"
+},
+{
+"text": "( spaced ) parens ( ok ) .",
+"normalized": "(spaced) parens (ok).",
+"tokens": [
+"(",
+"spaced",
+")",
+"parens",
+"(",
+"ok",
+")",
+"."
+],
+"tokensOfNormalized": [
+"(",
+"spaced",
+")",
+"parens",
+"(",
+"ok",
+")",
+"."
+],
+"detokTokens": "(spaced) parens (ok).",
+"detokSplit": "(spaced) parens (ok)."
+},
+{
+"text": "100 % sure : yes ; no",
+"normalized": "100% sure: yes; no",
+"tokens": [
+"100",
+"%",
+"sure",
+":",
+"yes",
+";",
+"no"
+],
+"tokensOfNormalized": [
+"100",
+"%",
+"sure",
+":",
+"yes",
+";",
+"no"
+],
+"detokTokens": "100% sure: yes; no",
+"detokSplit": "100% sure: yes; no"
+},
+{
+"text": "‚low quote‚ and ´accent´´",
+"normalized": "'low quote' and 'accent\"",
+"tokens": [
+"‚",
+"low",
+"quote",
+"‚",
+"and",
+"´",
+"accent",
+"´",
+"´"
+],
+"tokensOfNormalized": [
+"'low",
+"quote",
+"'",
+"and",
+"'",
+"accent",
+"\""
+],
+"detokTokens": "'low quote 'and' accent \"",
+"detokSplit": "‚low quote‚ and ´accent´´"
+},
+{
+"text": "It's 9.30, not 9,30.",
+"normalized": "It's 9.30, not 9,30.",
+"tokens": [
+"It",
+"'s",
+"9.30",
+",",
+"not",
+"9,30",
+"."
+],
+"tokensOfNormalized": [
+"It",
+"'s",
+"9.30",
+",",
+"not",
+"9,30",
+"."
+],
+"detokTokens": "It's 9.30, not 9,30.",
+"detokSplit": "It's 9.30, not 9,30."
+},
+{
+"text": "I'm at <ID1>, near <ID2>.",
+"normalized": "I'm at <ID1>, near <ID2>.",
+"tokens": [
+"I",
+"'m",
+"at",
+"<",
+"ID1",
+">",
+",",
+"near",
+"<",
+"ID2",
+">",
+"."
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+"at",
+"<",
+"ID1",
+">",
+",",
+"near",
+"<",
+"ID2",
+">",
+"."
+],
+"detokTokens": "I'm at < ID1 >, near < ID2 >.",
+"detokSplit": "I'm at <ID1>, near <ID2>."
+},
+{
+"text": "Go to Koramangala Forum Mall",
+"normalized": "Go to Koramangala Forum Mall",
+"tokens": [
+"Go",
+"to",
+"Koramangala",
+"Forum",
+"Mall"
+],
+"tokensOfNormalized": [
+"Go",
+"to",
+"Koramangala",
+"Forum",
+"Mall"
+],
+"detokTokens": "Go to Koramangala Forum Mall",
+"detokSplit": "Go to Koramangala Forum Mall"
+},
+{
+"text": "Turn left at the signal",
+"normalized": "Turn left at the signal",
+"tokens": [
+"Turn",
+"left",
+"at",
+"the",
+"signal"
+],
+"tokensOfNormalized": [
+"Turn",
+"left",
+"at",
+"the",
+"signal"
+],
+"detokTokens": "Turn left at the signal",
+"detokSplit": "Turn left at the signal"
+},
+{
+"text": "UPPER CASE TEXT. Next.",
+"normalized": "UPPER CASE TEXT. Next.",
+"tokens": [
+"UPPER",
+"CASE",
+"TEXT",
+".",
+"Next",
+"."
+],
+"tokensOfNormalized": [
+"UPPER",
+"CASE",
+"TEXT",
+".",
+"Next",
+"."
+],
+"detokTokens": "UPPER CASE TEXT. Next.",
+"detokSplit": "UPPER CASE TEXT. Next."
+},
+{
+"text": "a.b.c",
+"normalized": "a.b.c",
+"tokens": [
+"a.b.c"
+],
+"tokensOfNormalized": [
+"a.b.c"
+],
+"detokTokens": "a.b.c",
+"detokSplit": "a.b.c"
+},
+{
+"text": "Hmm... ok.... fine..",
+"normalized": "Hmm... ok.... fine..",
+"tokens": [
+"Hmm",
+"...",
+"ok",
+"....",
+"fine",
+".."
+],
+"tokensOfNormalized": [
+"Hmm",
+"...",
+"ok",
+"....",
+"fine",
+".."
+],
+"detokTokens": "Hmm... ok.... fine..",
+"detokSplit": "Hmm... ok.... fine.."
+},
+{
+"text": "Is it ₹50 or Rs. 50?",
+"normalized": "Is it ₹50 or Rs. 50?",
+"tokens": [
+"Is",
+"it",
+"₹",
+"50",
+"or",
+"Rs.",
+"50",
+"?"
+],
+"tokensOfNormalized": [
+"Is",
+"it",
+"₹",
+"50",
+"or",
+"Rs.",
+"50",
+"?"
+],
+"detokTokens": "Is it ₹50 or Rs. 50?",
+"detokSplit": "Is it ₹50 or Rs. 50?"
+},
+{
+"text": "Call 98765-43210 now!",
+"normalized": "Call 98765-43210 now!",
+"tokens": [
+"Call",
+"98765-43210",
+"now",
+"!"
+],
+"tokensOfNormalized": [
+"Call",
+"98765-43210",
+"now",
+"!"
+],
+"detokTokens": "Call 98765-43210 now!",
+"detokSplit": "Call 98765-43210 now!"
+},
+{
+"text": "1,000,000 and 1.000,5",
+"normalized": "1,000,000 and 1.000,5",
+"tokens": [
+"1,000,000",
+"and",
+"1.000,5"
+],
+"tokensOfNormalized": [
+"1,000,000",
+"and",
+"1.000,5"
+],
+"detokTokens": "1,000,000 and 1.000,5",
+"detokSplit": "1,000,000 and 1.000,5"
+},
+{
+"text": "O'Brien's dog",
+"normalized": "O'Brien's dog",
+"tokens": [
+"O",
+"'Brien",
+"'s",
+"dog"
+],
+"tokensOfNormalized": [
+"O",
+"'Brien",
+"'s",
+"dog"
+],
+"detokTokens": "O'Brien's dog",
+"detokSplit": "O'Brien's dog"
+},
+{
+"text": "rock 'n' roll",
+"normalized": "rock 'n' roll",
+"tokens": [
+"rock",
+"'",
+"n",
+"'",
+"roll"
+],
+"tokensOfNormalized": [
+"rock",
+"'",
+"n",
+"'",
+"roll"
+],
+"detokTokens": "rock 'n' roll",
+"detokSplit": "rock'n' roll"
+},
+{
+"text": "'quoted at start' then",
+"normalized": "'quoted at start' then",
+"tokens": [
+"'quoted",
+"at",
+"start",
+"'",
+"then"
+],
+"tokensOfNormalized": [
+"'quoted",
+"at",
+"start",
+"'",
+"then"
+],
+"detokTokens": "'quoted at start 'then",
+"detokSplit": "'quoted at start' then"
+},
+{
+"text": "\"Start quote",
+"normalized": "\"Start quote",
+"tokens": [
+"\"",
+"Start",
+"quote"
+],
+"tokensOfNormalized": [
+"\"",
+"Start",
+"quote"
+],
+"detokTokens": "\"Start quote",
+"detokSplit": "\"Start quote"
+},
+{
+"text": "end quote\"",
+"normalized": "end quote\"",
+"tokens": [
+"end",
+"quote",
+"\""
+],
+"tokensOfNormalized": [
+"end",
+"quote",
+"\""
+],
+"detokTokens": "end quote \"",
+"detokSplit": "end quote\""
+},
+{
+"text": "ellipsis… unicode",
+"normalized": "ellipsis... unicode",
+"tokens": [
+"ellipsis",
+"…",
+"unicode"
+],
+"tokensOfNormalized": [
+"ellipsis",
+"...",
+"unicode"
+],
+"detokTokens": "ellipsis... unicode",
+"detokSplit": "ellipsis… unicode"
+},
+{
+"text": "ﬁ ligature and ½ fraction ² super",
+"normalized": "ﬁ ligature and ½ fraction ² super",
+"tokens": [
+"ﬁ",
+"ligature",
+"and",
+"½",
+"fraction",
+"²",
+"super"
+],
+"tokensOfNormalized": [
+"ﬁ",
+"ligature",
+"and",
+"½",
+"fraction",
+"²",
+"super"
+],
+"detokTokens": "ﬁ ligature and ½ fraction ² super",
+"detokSplit": "ﬁ ligature and ½ fraction ² super"
+},
+{
+"text": "CJK 中文 mixed 한국어 text",
+"normalized": "CJK 中文 mixed 한국어 text",
+"tokens": [
+"CJK",
+"中",
+"文",
+"mixed",
+"한",
+"국",
+"어",
+"text"
+],
+"tokensOfNormalized": [
+"CJK",
+"中",
+"文",
+"mixed",
+"한",
+"국",
+"어",
+"text"
+],
+"detokTokens": "CJK 中文 mixed 한국어 text",
+"detokSplit": "CJK 中文 mixed 한국어 text"
+},
+{
+"text": "Ünïcödé àccents café's menu.",
+"normalized": "Ünïcödé àccents café's menu.",
+"tokens": [
+"Ünïcödé",
+"àccents",
+"café",
+"'s",
+"menu",
+"."
+],
+"tokensOfNormalized": [
+"Ünïcödé",
+"àccents",
+"café",
+"'s",
+"menu",
+"."
+],
+"detokTokens": "Ünïcödé àccents café's menu.",
+"detokSplit": "Ünïcödé àccents café's menu."
+},
+{
+"text": "Done.\"",
+"normalized": "Done.\"",
+"tokens": [
+"Done",
+".",
+"\""
+],
+"tokensOfNormalized": [
+"Done",
+".",
+"\""
+],
+"detokTokens": "Done. \"",
+"detokSplit": "Done.\""
+},
+{
+"text": "He's here.'",
+"normalized": "He's here.'",
+"tokens": [
+"He",
+"'s",
+"here",
+".",
+"'"
+],
+"tokensOfNormalized": [
+"He",
+"'s",
+"here",
+".",
+"'"
+],
+"detokTokens": "He's here. '",
+"detokSplit": "He's here.'"
+},
+{
+"text": "Mt. Everest vs. K2.",
+"normalized": "Mt. Everest vs. K2.",
+"tokens": [
+"Mt",
+".",
+"Everest",
+"vs.",
+"K2",
+"."
+],
+"tokensOfNormalized": [
+"Mt",
+".",
+"Everest",
+"vs.",
+"K2",
+"."
+],
+"detokTokens": "Mt. Everest vs. K2.",
+"detokSplit": "Mt. Everest vs. K2."
+},
+{
+"text": "; ’300 9.30हिंदी %",
+"normalized": "; '300 9.30हिंदी %",
+"tokens": [
+";",
+"’",
+"300",
+"9.30हिंदी",
+"%"
+],
+"tokensOfNormalized": [
+";",
+"'",
+"300",
+"9.30हिंदी",
+"%"
+],
+"detokTokens": "; '300 9.30हिंदी%",
+"detokSplit": "; ’300 9.30हिंदी%"
+},
+{
+"text": "²» ",
+"normalized": "²\"",
+"tokens": [
+"²",
+"»"
+],
+"tokensOfNormalized": [
+"²",
+"\""
+],
+"detokTokens": "² \"",
+"detokSplit": "²»"
+},
+{
+"text": "a@b.co 5,300 www.a.ina@b.co ",
+"normalized": "a@b.co 5,300 www.a.ina@b.co",
+"tokens": [
+"a",
+"@",
+"b.co",
+"5,300",
+"www.a.ina",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+"a",
+"@",
+"b.co",
+"5,300",
+"www.a.ina",
+"@",
+"b.co"
+],
+"detokTokens": "a @ b.co 5,300 www.a.ina @ b.co",
+"detokSplit": "a@b.co 5,300 www.a.ina@b.co"
+},
+{
+"text": "« , 中. www.a.in ",
+"normalized": "\" , 中. www.a.in",
+"tokens": [
+"«",
+",",
+"中",
+".",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"\"",
+",",
+"中",
+".",
+"www.a.in"
+],
+"detokTokens": "\", 中. www.a.in",
+"detokSplit": "«, 中. www.a.in"
+},
+{
+"text": "% ² 9:30 <ID1> 5,300 `` ",
+"normalized": "% ² 9:30 <ID1> 5,300 \"",
+"tokens": [
+"%",
+"²",
+"9",
+":",
+"30",
+"<",
+"ID1",
+">",
+"5,300",
+"``"
+],
+"tokensOfNormalized": [
+"%",
+"²",
+"9",
+":",
+"30",
+"<",
+"ID1",
+">",
+"5,300",
+"\""
+],
+"detokTokens": "% ² 9: 30 < ID1 > 5,300 \"",
+"detokSplit": "% ² 9:30 <ID1> 5,300 ``"
+},
+{
+"text": "' ] ₹ www.a.in ",
+"normalized": "' ] ₹ www.a.in",
+"tokens": [
+"'",
+"]",
+"₹",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"'",
+"]",
+"₹",
+"www.a.in"
+],
+"detokTokens": "'] ₹www.a.in",
+"detokSplit": "'] ₹www.a.in"
+},
+{
+"text": "9.30 .Q « ? e.g. ; boys' « 5",
+"normalized": "9.30 .Q \" ? e.g.; boys' \" 5",
+"tokens": [
+"9.30",
+".Q",
+"«",
+"?",
+"e.g.",
+";",
+"boys",
+"'",
+"«",
+"5"
+],
+"tokensOfNormalized": [
+"9.30",
+".Q",
+"\"",
+"?",
+"e.g.",
+";",
+"boys",
+"'",
+"\"",
+"5"
+],
+"detokTokens": "9.30 .Q \"? e.g.; boys'\" 5",
+"detokSplit": "9.30 .Q «? e.g.; boys' « 5"
+},
+{
+"text": "< gonna",
+"normalized": "< gonna",
+"tokens": [
+"<",
+"gonna"
+],
+"tokensOfNormalized": [
+"<",
+"gonna"
+],
+"detokTokens": "< gonna",
+"detokSplit": "< gonna"
+},
+{
+"text": "@www.a.in   -‘ U.S. it'scannot Rd. ? | s' ",
+"normalized": "@www.a.in -' U.S. it'scannot Rd. ? | s'",
+"tokens": [
+"@",
+"www.a.in",
+"-",
+"‘",
+"U.S.",
+"it",
+"'scannot",
+"Rd",
+".",
+"?",
+"|",
+"s'"
+],
+"tokensOfNormalized": [
+"@",
+"www.a.in",
+"-",
+"'",
+"U.S.",
+"it",
+"'scannot",
+"Rd",
+".",
+"?",
+"|",
+"s'"
+],
+"detokTokens": "@ www.a.in - 'U.S. it'scannot Rd.? | s'",
+"detokSplit": "@www.a.in -‘ U.S. it'scannot Rd.? | s'"
+},
+{
+"text": "«Rd.” ); ",
+"normalized": "\"Rd.\");",
+"tokens": [
+"«",
+"Rd",
+".",
+"”",
+")",
+";"
+],
+"tokensOfNormalized": [
+"\"",
+"Rd",
+".",
+"\"",
+")",
+";"
+],
+"detokTokens": "\"Rd.\");",
+"detokSplit": "«Rd.”);"
+},
+{
+"text": "}- a ",
+"normalized": "}- a",
+"tokens": [
+"}",
+"-",
+"a"
+],
+"tokensOfNormalized": [
+"}",
+"-",
+"a"
+],
+"detokTokens": "} - a",
+"detokSplit": "}- a"
+},
+{
+"text": ".. Q 300 \t ½’ ",
+"normalized": ".. Q 300 \t ½'",
+"tokens": [
+"..",
+"Q",
+"300",
+"½",
+"’"
+],
+"tokensOfNormalized": [
+"..",
+"Q",
+"300",
+"½",
+"'"
+],
+"detokTokens": ".. Q 300 ½ '",
+"detokSplit": ".. Q 300 ½’"
+},
+{
+"text": ":|e.g. °C300 & a<ID1>",
+"normalized": ":|e.g. °C300 & a<ID1>",
+"tokens": [
+":",
+"|",
+"e.g.",
+"°",
+"C300",
+"&",
+"a",
+"<",
+"ID1",
+">"
+],
+"tokensOfNormalized": [
+":",
+"|",
+"e.g.",
+"°",
+"C300",
+"&",
+"a",
+"<",
+"ID1",
+">"
+],
+"detokTokens": ": | e.g. ° C300 & a < ID1 >",
+"detokSplit": ":|e.g. °C300 & a<ID1>"
+},
+{
+"text": "… gonna .| boys' cannot ",
+"normalized": "... gonna .| boys' cannot",
+"tokens": [
+"…",
+"gonna",
+".",
+"|",
+"boys",
+"'",
+"cannot"
+],
+"tokensOfNormalized": [
+"...",
+"gonna",
+".",
+"|",
+"boys",
+"'",
+"cannot"
+],
+"detokTokens": "... gonna. | boys' cannot",
+"detokSplit": "… gonna .| boys' cannot"
+},
+{
+"text": ": abit's ``café … , 中 don'tcafé / $ ",
+"normalized": ": abit's \" café ... , 中 don'tcafé / $",
+"tokens": [
+":",
+"abit",
+"'s",
+"``café",
+"…",
+",",
+"中",
+"don",
+"'tcafé",
+"/",
+"$"
+],
+"tokensOfNormalized": [
+":",
+"abit",
+"'s",
+"\"",
+"café",
+"...",
+",",
+"中",
+"don",
+"'tcafé",
+"/",
+"$"
+],
+"detokTokens": ": abit's \"café..., 中 don'tcafé / $",
+"detokSplit": ": abit's ``café …, 中 don'tcafé / $"
+},
+{
+"text": "– ) ` ab ",
+"normalized": "-) ' ab",
+"tokens": [
+"–",
+")",
+"`",
+"ab"
+],
+"tokensOfNormalized": [
+"-",
+")",
+"'",
+"ab"
+],
+"detokTokens": "-) 'ab",
+"detokSplit": "–) `ab"
+},
+{
+"text": "}\" U.S.    U.S. … ₹( ",
+"normalized": "}\" U.S. U.S. ... ₹ (",
+"tokens": [
+"}",
+"\"",
+"U.S.",
+"U.S.",
+"…",
+"₹",
+"("
+],
+"tokensOfNormalized": [
+"}",
+"\"",
+"U.S.",
+"U.S.",
+"...",
+"₹",
+"("
+],
+"detokTokens": "} \"U.S. U.S.... ₹(",
+"detokSplit": "}\" U.S. U.S. … ₹("
+},
+{
+"text": "₹ . ‘` 'tis ! ",
+"normalized": "₹ . \" 'tis !",
+"tokens": [
+"₹",
+".",
+"‘",
+"`",
+"'",
+"tis",
+"!"
+],
+"tokensOfNormalized": [
+"₹",
+".",
+"\"",
+"'",
+"tis",
+"!"
+],
+"detokTokens": "₹. \"'tis!",
+"detokSplit": "₹. ‘`'tis!"
+},
+{
+"text": "₹: ?.. don't ;€ cannot, °Cgonna U.S.",
+"normalized": "₹: ?.. don't;€ cannot, °Cgonna U.S.",
+"tokens": [
+"₹",
+":",
+"?",
+"..",
+"don",
+"'t",
+";",
+"€",
+"cannot",
+",",
+"°",
+"Cgonna",
+"U.S."
+],
+"tokensOfNormalized": [
+"₹",
+":",
+"?",
+"..",
+"don",
+"'t",
+";",
+"€",
+"cannot",
+",",
+"°",
+"Cgonna",
+"U.S."
+],
+"detokTokens": "₹:?.. don't; €cannot, ° Cgonna U.S.",
+"detokSplit": "₹:?.. don't ;€ cannot, °Cgonna U.S."
+},
+{
+"text": "-- x [ €",
+"normalized": "-- x [ €",
+"tokens": [
+"--",
+"x",
+"[",
+"€"
+],
+"tokensOfNormalized": [
+"--",
+"x",
+"[",
+"€"
+],
+"detokTokens": "-- x [€",
+"detokSplit": "-- x [€"
+},
+{
+"text": "Rd. \t a@b.co ab «x.. हिंदी;café Q it's ",
+"normalized": "Rd. \t a@b.co ab \"x.. हिंदी;café Q it's",
+"tokens": [
+"Rd.",
+"a",
+"@",
+"b.co",
+"ab",
+"«",
+"x",
+"..",
+"हिंदी",
+";",
+"café",
+"Q",
+"it",
+"'s"
+],
+"tokensOfNormalized": [
+"Rd.",
+"a",
+"@",
+"b.co",
+"ab",
+"\"",
+"x",
+"..",
+"हिंदी",
+";",
+"café",
+"Q",
+"it",
+"'s"
+],
+"detokTokens": "Rd. a @ b.co ab \"x.. हिंदी; café Q it's",
+"detokSplit": "Rd. a@b.co ab «x.. हिंदी;café Q it's"
+},
+{
+"text": "½5,300",
+"normalized": "½5,300",
+"tokens": [
+"½",
+"5,300"
+],
+"tokensOfNormalized": [
+"½",
+"5,300"
+],
+"detokTokens": "½ 5,300",
+"detokSplit": "½5,300"
+},
+{
+"text": "x    ",
+"normalized": "x",
+"tokens": [
+"x"
+],
+"tokensOfNormalized": [
+"x"
+],
+"detokTokens": "x",
+"detokSplit": "x"
+},
+{
+"text": "  Mr. ",
+"normalized": "Mr.",
+"tokens": [
+"Mr."
+],
+"tokensOfNormalized": [
+"Mr."
+],
+"detokTokens": "Mr.",
+"detokSplit": "Mr."
+},
+{
+"text": "` >   Q हिंदी 'tis x]ab ",
+"normalized": "' > Q हिंदी 'tis x]ab",
+"tokens": [
+"`",
+">",
+"Q",
+"हिंदी",
+"'",
+"tis",
+"x",
+"]",
+"ab"
+],
+"tokensOfNormalized": [
+"'",
+">",
+"Q",
+"हिंदी",
+"'",
+"tis",
+"x",
+"]",
+"ab"
+],
+"detokTokens": "'> Q हिंदी' tis x] ab",
+"detokSplit": "`> Q हिंदी'tis x]ab"
+},
+{
+"text": "[» ",
+"normalized": "[\"",
+"tokens": [
+"[",
+"»"
+],
+"tokensOfNormalized": [
+"[",
+"\""
+],
+"detokTokens": "[\"",
+"detokSplit": "[»"
+},
+{
+"text": ";… ",
+"normalized": ";...",
+"tokens": [
+";",
+"…"
+],
+"tokensOfNormalized": [
+";",
+"..."
+],
+"detokTokens": ";...",
+"detokSplit": ";…"
+},
+{
+"text": "( % ’ boys' :( :   ",
+"normalized": "(% ' boys': (:",
+"tokens": [
+"(",
+"%",
+"’",
+"boys",
+"'",
+":",
+"(",
+":"
+],
+"tokensOfNormalized": [
+"(",
+"%",
+"'",
+"boys",
+"'",
+":",
+"(",
+":"
+],
+"detokTokens": "(% 'boys': (:",
+"detokSplit": "(% ’ boys' :(:"
+},
+{
+"text": "it's‘ No.ab -- Q 9:30 | ) & ₹ } ",
+"normalized": "it's' No.ab -- Q 9:30 |) & ₹ }",
+"tokens": [
+"it",
+"'s",
+"‘",
+"No.ab",
+"--",
+"Q",
+"9",
+":",
+"30",
+"|",
+")",
+"&",
+"₹",
+"}"
+],
+"tokensOfNormalized": [
+"it",
+"'s",
+"'",
+"No.ab",
+"--",
+"Q",
+"9",
+":",
+"30",
+"|",
+")",
+"&",
+"₹",
+"}"
+],
+"detokTokens": "it's' No.ab -- Q 9: 30 |) & ₹}",
+"detokSplit": "it's‘ No.ab -- Q 9:30 |) & ₹}"
+},
+{
+"text": "$>5,300'» 9.30",
+"normalized": "$>5,300'\" 9.30",
+"tokens": [
+"$",
+">",
+"5,300",
+"'",
+"»",
+"9.30"
+],
+"tokensOfNormalized": [
+"$",
+">",
+"5,300",
+"'",
+"\"",
+"9.30"
+],
+"detokTokens": "$> 5,300 '\"9.30",
+"detokSplit": "$>5,300'» 9.30"
+},
+{
+"text": ". \t Go e.g.² ",
+"normalized": ". \t Go e.g.²",
+"tokens": [
+".",
+"Go",
+"e.g.",
+"²"
+],
+"tokensOfNormalized": [
+".",
+"Go",
+"e.g.",
+"²"
+],
+"detokTokens": ". Go e.g. ²",
+"detokSplit": ". Go e.g.²"
+},
+{
+"text": ":}",
+"normalized": ":}",
+"tokens": [
+":",
+"}"
+],
+"tokensOfNormalized": [
+":",
+"}"
+],
+"detokTokens": ":}",
+"detokSplit": ":}"
+},
+{
+"text": "@ café`` --  ",
+"normalized": "@ café \" --",
+"tokens": [
+"@",
+"café``",
+"--"
+],
+"tokensOfNormalized": [
+"@",
+"café",
+"\"",
+"--"
+],
+"detokTokens": "@ café \"--",
+"detokSplit": "@ café`` --"
+},
+{
+"text": "it's ",
+"normalized": "it's",
+"tokens": [
+"it",
+"'s"
+],
+"tokensOfNormalized": [
+"it",
+"'s"
+],
+"detokTokens": "it's",
+"detokSplit": "it's"
+},
+{
+"text": "\" Q gonna ]    &   s' 中 ",
+"normalized": "\" Q gonna ] &   s' 中",
+"tokens": [
+"\"",
+"Q",
+"gonna",
+"]",
+"&",
+"s",
+"'",
+"中"
+],
+"tokensOfNormalized": [
+"\"",
+"Q",
+"gonna",
+"]",
+"&",
+"s",
+"'",
+"中"
+],
+"detokTokens": "\"Q gonna] & s' 中",
+"detokSplit": "\"Q gonna] & s' 中"
+},
+{
+"text": "U.S.300.. Go 9.30 { ",
+"normalized": "U.S.300.. Go 9.30 {",
+"tokens": [
+"U.S.300",
+"..",
+"Go",
+"9.30",
+"{"
+],
+"tokensOfNormalized": [
+"U.S.300",
+"..",
+"Go",
+"9.30",
+"{"
+],
+"detokTokens": "U.S.300.. Go 9.30 {",
+"detokSplit": "U.S.300.. Go 9.30 {"
+},
+{
+"text": "5 \t' : < ",
+"normalized": "5 \t': <",
+"tokens": [
+"5",
+"'",
+":",
+"<"
+],
+"tokensOfNormalized": [
+"5",
+"'",
+":",
+"<"
+],
+"detokTokens": "5 ': <",
+"detokSplit": "5 ': <"
+},
+{
+"text": "I'm@ ''Rd.",
+"normalized": "I'm@ \" Rd.",
+"tokens": [
+"I",
+"'m",
+"@",
+"'",
+"'",
+"Rd",
+"."
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+"@",
+"\"",
+"Rd",
+"."
+],
+"detokTokens": "I'm @ \"Rd.",
+"detokSplit": "I'm@ ''Rd."
+},
+{
+"text": "` ]x a$ } $, – € 5 ",
+"normalized": "' ]x a$ } $, - € 5",
+"tokens": [
+"`",
+"]",
+"x",
+"a",
+"$",
+"}",
+"$",
+",",
+"–",
+"€",
+"5"
+],
+"tokensOfNormalized": [
+"'",
+"]",
+"x",
+"a",
+"$",
+"}",
+"$",
+",",
+"-",
+"€",
+"5"
+],
+"detokTokens": "'] x a $} $, - €5",
+"detokSplit": "`]x a$} $, – €5"
+},
+{
+"text": "s' ; - , 5 Q » x...caféx <ID1>",
+"normalized": "s'; - , 5 Q \" x...caféx <ID1>",
+"tokens": [
+"s",
+"'",
+";",
+"-",
+",",
+"5",
+"Q",
+"»",
+"x",
+"...",
+"caféx",
+"<",
+"ID1",
+">"
+],
+"tokensOfNormalized": [
+"s",
+"'",
+";",
+"-",
+",",
+"5",
+"Q",
+"\"",
+"x",
+"...",
+"caféx",
+"<",
+"ID1",
+">"
+],
+"detokTokens": "s'; -, 5 Q \"x... caféx < ID1 >",
+"detokSplit": "s'; -, 5 Q » x...caféx <ID1>"
+},
+{
+"text": "½ 300it's हिंदी ]boys' } a ",
+"normalized": "½ 300it's हिंदी ]boys' } a",
+"tokens": [
+"½",
+"300it",
+"'s",
+"हिंदी",
+"]",
+"boys",
+"'",
+"}",
+"a"
+],
+"tokensOfNormalized": [
+"½",
+"300it",
+"'s",
+"हिंदी",
+"]",
+"boys",
+"'",
+"}",
+"a"
+],
+"detokTokens": "½ 300it's हिंदी] boys'} a",
+"detokSplit": "½ 300it's हिंदी ]boys'} a"
+},
+{
+"text": "} [",
+"normalized": "} [",
+"tokens": [
+"}",
+"["
+],
+"tokensOfNormalized": [
+"}",
+"["
+],
+"detokTokens": "} [",
+"detokSplit": "} ["
+},
+{
+"text": "\ts' ” 9.30 'tis-5` 9.30 °C ,No. ",
+"normalized": "s' \" 9.30 'tis-5' 9.30 °C ,No.",
+"tokens": [
+"s",
+"'",
+"”",
+"9.30",
+"'",
+"tis-5`",
+"9.30",
+"°",
+"C",
+",",
+"No",
+"."
+],
+"tokensOfNormalized": [
+"s",
+"'",
+"\"",
+"9.30",
+"'",
+"tis-5",
+"'",
+"9.30",
+"°",
+"C",
+",",
+"No",
+"."
+],
+"detokTokens": "s' \"9.30 'tis-5' 9.30 ° C, No.",
+"detokSplit": "s' ” 9.30'tis-5` 9.30 °C ,No."
+},
+{
+"text": "cannotcannot . ² ` @₹gonna ",
+"normalized": "cannotcannot . ² ' @₹gonna",
+"tokens": [
+"cannotcannot",
+".",
+"²",
+"`",
+"@",
+"₹",
+"gonna"
+],
+"tokensOfNormalized": [
+"cannotcannot",
+".",
+"²",
+"'",
+"@",
+"₹",
+"gonna"
+],
+"detokTokens": "cannotcannot. ² '@ ₹gonna",
+"detokSplit": "cannotcannot. ² `@₹gonna"
+},
+{
+"text": "9.30 a@b.co$ , ",
+"normalized": "9.30 a@b.co$ ,",
+"tokens": [
+"9.30",
+"a",
+"@",
+"b.co",
+"$",
+","
+],
+"tokensOfNormalized": [
+"9.30",
+"a",
+"@",
+"b.co",
+"$",
+","
+],
+"detokTokens": "9.30 a @ b.co $,",
+"detokSplit": "9.30 a@b.co$,"
+},
+{
+"text": "Q > | … ) s' boys'’ don't : a ",
+"normalized": "Q > | ...) s' boys\" don't: a",
+"tokens": [
+"Q",
+">",
+"|",
+"…",
+")",
+"s",
+"'",
+"boys",
+"'",
+"’",
+"don",
+"'t",
+":",
+"a"
+],
+"tokensOfNormalized": [
+"Q",
+">",
+"|",
+"...",
+")",
+"s",
+"'",
+"boys",
+"\"",
+"don",
+"'t",
+":",
+"a"
+],
+"detokTokens": "Q > |...) s' boys \"don't: a",
+"detokSplit": "Q > | …) s' boys'’ don't: a"
+},
+{
+"text": "Go-- { “",
+"normalized": "Go-- { \"",
+"tokens": [
+"Go--",
+"{",
+"“"
+],
+"tokensOfNormalized": [
+"Go--",
+"{",
+"\""
+],
+"detokTokens": "Go-- {\"",
+"detokSplit": "Go-- {“"
+},
+{
+"text": ">300> &300 - ; ",
+"normalized": ">300> &300 -;",
+"tokens": [
+">",
+"300",
+">",
+"&",
+"300",
+"-",
+";"
+],
+"tokensOfNormalized": [
+">",
+"300",
+">",
+"&",
+"300",
+"-",
+";"
+],
+"detokTokens": "> 300 > & 300 -;",
+"detokSplit": ">300> &300 -;"
+},
+{
+"text": "–² ²`` ₹ 300—    ...- boys' ",
+"normalized": "-² ² \" ₹ 300 - ...- boys'",
+"tokens": [
+"–",
+"²",
+"²",
+"``",
+"₹",
+"300",
+"—",
+"...",
+"-",
+"boys'"
+],
+"tokensOfNormalized": [
+"-",
+"²",
+"²",
+"\"",
+"₹",
+"300",
+"-",
+"...",
+"-",
+"boys'"
+],
+"detokTokens": "- ² ² \"₹300 -... - boys'",
+"detokSplit": "–² ²`` ₹300— ...- boys'"
+},
+{
+"text": "’. ? : 9.30``xs' ²",
+"normalized": "'. ?: 9.30 \" xs' ²",
+"tokens": [
+"’",
+".",
+"?",
+":",
+"9.30``xs",
+"'",
+"²"
+],
+"tokensOfNormalized": [
+"'",
+".",
+"?",
+":",
+"9.30",
+"\"",
+"xs",
+"'",
+"²"
+],
+"detokTokens": "'.?: 9.30 \"xs' ²",
+"detokSplit": "’.?: 9.30``xs' ²"
+},
+{
+"text": "“ } <ID1> ` ",
+"normalized": "\" } <ID1> '",
+"tokens": [
+"“",
+"}",
+"<",
+"ID1",
+">",
+"`"
+],
+"tokensOfNormalized": [
+"\"",
+"}",
+"<",
+"ID1",
+">",
+"'"
+],
+"detokTokens": "\"} < ID1 > '",
+"detokSplit": "“} <ID1> `"
+},
+{
+"text": "``” < e.g. 5,300s'>www.a.in … ",
+"normalized": "\" \" < e.g. 5,300s'>www.a.in ...",
+"tokens": [
+"``",
+"”",
+"<",
+"e.g.",
+"5,300s",
+"'",
+">",
+"www.a.in",
+"…"
+],
+"tokensOfNormalized": [
+"\"",
+"\"",
+"<",
+"e.g.",
+"5,300s",
+"'",
+">",
+"www.a.in",
+"..."
+],
+"detokTokens": "\"\" < e.g. 5,300s' > www.a.in...",
+"detokSplit": "``” < e.g. 5,300s'>www.a.in …"
+},
+{
+"text": "it's .. I'm» gonna ",
+"normalized": "it's .. I'm\" gonna",
+"tokens": [
+"it",
+"'s",
+"..",
+"I",
+"'m",
+"»",
+"gonna"
+],
+"tokensOfNormalized": [
+"it",
+"'s",
+"..",
+"I",
+"'m",
+"\"",
+"gonna"
+],
+"detokTokens": "it's.. I'm \"gonna",
+"detokSplit": "it's.. I'm» gonna"
+},
+{
+"text": "cannot    ] & ( ; ;ab &",
+"normalized": "cannot ] & (;;ab &",
+"tokens": [
+"cannot",
+"]",
+"&",
+"(",
+";",
+";",
+"ab",
+"&"
+],
+"tokensOfNormalized": [
+"cannot",
+"]",
+"&",
+"(",
+";",
+";",
+"ab",
+"&"
+],
+"detokTokens": "cannot] & (;; ab &",
+"detokSplit": "cannot] & (; ;ab &"
+},
+{
+"text": "/ ",
+"normalized": "/",
+"tokens": [
+"/"
+],
+"tokensOfNormalized": [
+"/"
+],
+"detokTokens": "/",
+"detokSplit": "/"
+},
+{
+"text": "{café  | % 9.30/ café a@b.co\" ‘ ",
+"normalized": "{café  | % 9.30/ café a@b.co\" '",
+"tokens": [
+"{",
+"café",
+"|",
+"%",
+"9.30",
+"/",
+"café",
+"a",
+"@",
+"b.co",
+"\"",
+"‘"
+],
+"tokensOfNormalized": [
+"{",
+"café",
+"|",
+"%",
+"9.30",
+"/",
+"café",
+"a",
+"@",
+"b.co",
+"\"",
+"'"
+],
+"detokTokens": "{café |% 9.30 / café a @ b.co \"'",
+"detokSplit": "{café |% 9.30/ café a@b.co\" ‘"
+},
+{
+"text": "— ",
+"normalized": "-",
+"tokens": [
+"—"
+],
+"tokensOfNormalized": [
+"-"
+],
+"detokTokens": "-",
+"detokSplit": "—"
+},
+{
+"text": "5,300it's\" s' « ",
+"normalized": "5,300it's\" s' \"",
+"tokens": [
+"5,300it",
+"'s",
+"\"",
+"s",
+"'",
+"«"
+],
+"tokensOfNormalized": [
+"5,300it",
+"'s",
+"\"",
+"s",
+"'",
+"\""
+],
+"detokTokens": "5,300it's \"s'\"",
+"detokSplit": "5,300it's\" s' «"
+},
+{
+"text": "e.g. « …’` a-- x 9:30``s' ` ",
+"normalized": "e.g. \" ...\" a-- x 9:30 \" s' '",
+"tokens": [
+"e.g.",
+"«",
+"…",
+"’",
+"`",
+"a--",
+"x",
+"9",
+":",
+"30``s",
+"'",
+"`"
+],
+"tokensOfNormalized": [
+"e.g.",
+"\"",
+"...",
+"\"",
+"a--",
+"x",
+"9",
+":",
+"30",
+"\"",
+"s",
+"'",
+"'"
+],
+"detokTokens": "e.g. \"...\" a-- x 9: 30 \"s' '",
+"detokSplit": "e.g. « …’` a-- x 9:30``s' `"
+},
+{
+"text": ",’ 300 '' don't°C,«300 5,300 ",
+"normalized": ",' 300 \" don't°C,\"300 5,300",
+"tokens": [
+",",
+"’",
+"300",
+"'",
+"'",
+"don",
+"'t",
+"°",
+"C",
+",",
+"«",
+"300",
+"5,300"
+],
+"tokensOfNormalized": [
+",",
+"'",
+"300",
+"\"",
+"don",
+"'t",
+"°",
+"C",
+",",
+"\"",
+"300",
+"5,300"
+],
+"detokTokens": ", '300 \"don't ° C,\" 300 5,300",
+"detokSplit": ",’ 300 ''don't°C,«300 5,300"
+},
+{
+"text": "I'm@” “ No.  ?& ",
+"normalized": "I'm@\" \" No. ?&",
+"tokens": [
+"I",
+"'m",
+"@",
+"”",
+"“",
+"No",
+".",
+"?",
+"&"
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+"@",
+"\"",
+"\"",
+"No",
+".",
+"?",
+"&"
+],
+"detokTokens": "I'm @ \"\" No.? &",
+"detokSplit": "I'm@” “No. ?&"
+},
+{
+"text": "  $ 300gonna ` ",
+"normalized": "$ 300gonna '",
+"tokens": [
+"$",
+"300gonna",
+"`"
+],
+"tokensOfNormalized": [
+"$",
+"300gonna",
+"'"
+],
+"detokTokens": "$300gonna '",
+"detokSplit": "$300gonna `"
+},
+{
+"text": "—",
+"normalized": "-",
+"tokens": [
+"—"
+],
+"tokensOfNormalized": [
+"-"
+],
+"detokTokens": "-",
+"detokSplit": "—"
+},
+{
+"text": "– 5 ” I'mcannot 9:30 5,300 {\" 9:30 e.g. ",
+"normalized": "- 5 \" I'mcannot 9:30 5,300 {\" 9:30 e.g.",
+"tokens": [
+"–",
+"5",
+"”",
+"I",
+"'mcannot",
+"9",
+":",
+"30",
+"5,300",
+"{",
+"\"",
+"9",
+":",
+"30",
+"e.g."
+],
+"tokensOfNormalized": [
+"-",
+"5",
+"\"",
+"I",
+"'mcannot",
+"9",
+":",
+"30",
+"5,300",
+"{",
+"\"",
+"9",
+":",
+"30",
+"e.g."
+],
+"detokTokens": "- 5 \"I'mcannot 9: 30 5,300 {\" 9: 30 e.g.",
+"detokSplit": "– 5 ” I'mcannot 9:30 5,300 {\" 9:30 e.g."
+},
+{
+"text": "don't) ",
+"normalized": "don't)",
+"tokens": [
+"don",
+"'t",
+")"
+],
+"tokensOfNormalized": [
+"don",
+"'t",
+")"
+],
+"detokTokens": "don't)",
+"detokSplit": "don't)"
+},
+{
+"text": "‘ {   s' .. s' ' Go ",
+"normalized": "' {   s' .. s' ' Go",
+"tokens": [
+"‘",
+"{",
+"s",
+"'",
+"..",
+"s",
+"'",
+"'",
+"Go"
+],
+"tokensOfNormalized": [
+"'",
+"{",
+"s",
+"'",
+"..",
+"s",
+"'",
+"'",
+"Go"
+],
+"detokTokens": "'{s'.. s' 'Go",
+"detokSplit": "‘ {s'.. s' 'Go"
+},
+{
+"text": "₹ Q ` ’ : ]—9:30I'm 'tis ",
+"normalized": "₹ Q ' ': ] - 9:30I'm 'tis",
+"tokens": [
+"₹",
+"Q",
+"`",
+"’",
+":",
+"]",
+"—",
+"9",
+":",
+"30I",
+"'m",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+"₹",
+"Q",
+"'",
+"'",
+":",
+"]",
+"-",
+"9",
+":",
+"30I",
+"'m",
+"'",
+"tis"
+],
+"detokTokens": "₹Q '':] - 9: 30I'm 'tis",
+"detokSplit": "₹Q `’: ]—9:30I'm'tis"
+},
+{
+"text": "! )...«\t[हिंदी .",
+"normalized": "!)...\"\t[हिंदी .",
+"tokens": [
+"!",
+")",
+"...",
+"«",
+"[",
+"हिंदी",
+"."
+],
+"tokensOfNormalized": [
+"!",
+")",
+"...",
+"\"",
+"[",
+"हिंदी",
+"."
+],
+"detokTokens": "!)... \"[हिंदी.",
+"detokSplit": "! )...« [हिंदी."
+},
+{
+"text": "; - a@b.co \" ",
+"normalized": "; - a@b.co \"",
+"tokens": [
+";",
+"-",
+"a",
+"@",
+"b.co",
+"\""
+],
+"tokensOfNormalized": [
+";",
+"-",
+"a",
+"@",
+"b.co",
+"\""
+],
+"detokTokens": "; - a @ b.co \"",
+"detokSplit": "; - a@b.co \""
+},
+{
+"text": "%cannot I'm& ",
+"normalized": "%cannot I'm&",
+"tokens": [
+"%",
+"cannot",
+"I",
+"'m",
+"&"
+],
+"tokensOfNormalized": [
+"%",
+"cannot",
+"I",
+"'m",
+"&"
+],
+"detokTokens": "% cannot I'm &",
+"detokSplit": "%cannot I'm&"
+},
+{
+"text": "5 -- ).300 \"",
+"normalized": "5 --).300 \"",
+"tokens": [
+"5",
+"--",
+")",
+".300",
+"\""
+],
+"tokensOfNormalized": [
+"5",
+"--",
+")",
+".300",
+"\""
+],
+"detokTokens": "5 --) .300 \"",
+"detokSplit": "5 -- ).300 \""
+},
+{
+"text": "}a &°C U.S. '' I'm “ e.g. , ",
+"normalized": "}a &°C U.S. \" I'm \" e.g. ,",
+"tokens": [
+"}",
+"a",
+"&",
+"°",
+"C",
+"U.S.",
+"'",
+"'",
+"I",
+"'m",
+"“",
+"e.g.",
+","
+],
+"tokensOfNormalized": [
+"}",
+"a",
+"&",
+"°",
+"C",
+"U.S.",
+"\"",
+"I",
+"'m",
+"\"",
+"e.g.",
+","
+],
+"detokTokens": "} a & ° C U.S. \"I'm\" e.g.,",
+"detokSplit": "}a &°C U.S. ''I'm “e.g.,"
+},
+{
+"text": "`` I'm ",
+"normalized": "\" I'm",
+"tokens": [
+"``",
+"I",
+"'m"
+],
+"tokensOfNormalized": [
+"\"",
+"I",
+"'m"
+],
+"detokTokens": "\"I'm",
+"detokSplit": "``I'm"
+},
+{
+"text": "— % ",
+"normalized": "- %",
+"tokens": [
+"—",
+"%"
+],
+"tokensOfNormalized": [
+"-",
+"%"
+],
+"detokTokens": "-%",
+"detokSplit": "—%"
+},
+{
+"text": "हिंदी $: ",
+"normalized": "हिंदी $:",
+"tokens": [
+"हिंदी",
+"$",
+":"
+],
+"tokensOfNormalized": [
+"हिंदी",
+"$",
+":"
+],
+"detokTokens": "हिंदी $:",
+"detokSplit": "हिंदी $:"
+},
+{
+"text": "@ « 300 @ <ID1>Rd.«« it's … `",
+"normalized": "@ \" 300 @ <ID1>Rd.\"\" it's ... '",
+"tokens": [
+"@",
+"«",
+"300",
+"@",
+"<",
+"ID1",
+">",
+"Rd",
+".",
+"«",
+"«",
+"it",
+"'s",
+"…",
+"`"
+],
+"tokensOfNormalized": [
+"@",
+"\"",
+"300",
+"@",
+"<",
+"ID1",
+">",
+"Rd",
+".",
+"\"",
+"\"",
+"it",
+"'s",
+"...",
+"'"
+],
+"detokTokens": "@ \"300 @ < ID1 > Rd.\" \"it's... '",
+"detokSplit": "@ « 300 @ <ID1>Rd.«« it's … `"
+},
+{
+"text": "²",
+"normalized": "²",
+"tokens": [
+"²"
+],
+"tokensOfNormalized": [
+"²"
+],
+"detokTokens": "²",
+"detokSplit": "²"
+},
+{
+"text": "$www.a.in “ x? , U.S. ",
+"normalized": "$www.a.in \" x? , U.S.",
+"tokens": [
+"$",
+"www.a.in",
+"“",
+"x",
+"?",
+",",
+"U.S."
+],
+"tokensOfNormalized": [
+"$",
+"www.a.in",
+"\"",
+"x",
+"?",
+",",
+"U.S."
+],
+"detokTokens": "$www.a.in \"x?, U.S.",
+"detokSplit": "$www.a.in “x?, U.S."
+},
+{
+"text": "/ .. 5 'tis",
+"normalized": "/ .. 5 'tis",
+"tokens": [
+"/",
+"..",
+"5",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+"/",
+"..",
+"5",
+"'",
+"tis"
+],
+"detokTokens": "/.. 5 'tis",
+"detokSplit": "/.. 5'tis"
+},
+{
+"text": ": (–` gonna '<ID1> '' 5– ab: ",
+"normalized": ": (-' gonna '<ID1> \" 5- ab:",
+"tokens": [
+":",
+"(",
+"–",
+"`",
+"gonna",
+"'",
+"<",
+"ID1",
+">",
+"'",
+"'",
+"5",
+"–",
+"ab",
+":"
+],
+"tokensOfNormalized": [
+":",
+"(",
+"-",
+"'",
+"gonna",
+"'",
+"<",
+"ID1",
+">",
+"\"",
+"5-",
+"ab",
+":"
+],
+"detokTokens": ": (- 'gonna' < ID1 > \"5- ab:",
+"detokSplit": ": (–` gonna '<ID1> ''5– ab:"
+},
+{
+"text": "@ «@a@b.co ] » ‘ “    ",
+"normalized": "@ \"@a@b.co ] \" ' \"",
+"tokens": [
+"@",
+"«",
+"@",
+"a",
+"@",
+"b.co",
+"]",
+"»",
+"‘",
+"“"
+],
+"tokensOfNormalized": [
+"@",
+"\"",
+"@",
+"a",
+"@",
+"b.co",
+"]",
+"\"",
+"'",
+"\""
+],
+"detokTokens": "@ \"@ a @ b.co]\" '\"",
+"detokSplit": "@ «@a@b.co] » ‘ “"
+},
+{
+"text": "– & 9:30 ..Rd.  … $ ",
+"normalized": "- & 9:30 ..Rd.  ... $",
+"tokens": [
+"–",
+"&",
+"9",
+":",
+"30",
+"..",
+"Rd",
+".",
+"…",
+"$"
+],
+"tokensOfNormalized": [
+"-",
+"&",
+"9",
+":",
+"30",
+"..",
+"Rd",
+".",
+"...",
+"$"
+],
+"detokTokens": "- & 9: 30.. Rd.... $",
+"detokSplit": "– & 9:30 ..Rd. … $"
+},
+{
+"text": "300 x ",
+"normalized": "300 x",
+"tokens": [
+"300",
+"x"
+],
+"tokensOfNormalized": [
+"300",
+"x"
+],
+"detokTokens": "300 x",
+"detokSplit": "300 x"
+},
+{
+"text": "don't9:30 | ",
+"normalized": "don't9:30 |",
+"tokens": [
+"don",
+"'t9",
+":",
+"30",
+"|"
+],
+"tokensOfNormalized": [
+"don",
+"'t9",
+":",
+"30",
+"|"
+],
+"detokTokens": "don't9: 30 |",
+"detokSplit": "don't9:30 |"
+},
+{
+"text": "( 9:30U.S. ",
+"normalized": "(9:30U.S.",
+"tokens": [
+"(",
+"9",
+":",
+"30U.S."
+],
+"tokensOfNormalized": [
+"(",
+"9",
+":",
+"30U.S."
+],
+"detokTokens": "(9: 30U.S.",
+"detokSplit": "(9:30U.S."
+},
+{
+"text": ">\t ,{ x 'tis`` € } x",
+"normalized": ">\t ,{ x 'tis \" € } x",
+"tokens": [
+">",
+",",
+"{",
+"x",
+"'",
+"tis``",
+"€",
+"}",
+"x"
+],
+"tokensOfNormalized": [
+">",
+",",
+"{",
+"x",
+"'",
+"tis",
+"\"",
+"€",
+"}",
+"x"
+],
+"detokTokens": ">, {x 'tis \"€} x",
+"detokSplit": "> ,{ x'tis`` €} x"
+},
+{
+"text": "300 …    ½ab a@b.co & { हिंदी ",
+"normalized": "300 ... ½ab a@b.co & { हिंदी",
+"tokens": [
+"300",
+"…",
+"½",
+"ab",
+"a",
+"@",
+"b.co",
+"&",
+"{",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"300",
+"...",
+"½",
+"ab",
+"a",
+"@",
+"b.co",
+"&",
+"{",
+"हिंदी"
+],
+"detokTokens": "300... ½ ab a @ b.co & {हिंदी",
+"detokSplit": "300 … ½ab a@b.co & {हिंदी"
+},
+{
+"text": "300-- ab ",
+"normalized": "300-- ab",
+"tokens": [
+"300--",
+"ab"
+],
+"tokensOfNormalized": [
+"300--",
+"ab"
+],
+"detokTokens": "300-- ab",
+"detokSplit": "300-- ab"
+},
+{
+"text": "# aI'm( ;--  «Q …",
+"normalized": "# aI'm (;--  \"Q ...",
+"tokens": [
+"#",
+"aI",
+"'m",
+"(",
+";",
+"--",
+"«",
+"Q",
+"…"
+],
+"tokensOfNormalized": [
+"#",
+"aI",
+"'m",
+"(",
+";",
+"--",
+"\"",
+"Q",
+"..."
+],
+"detokTokens": "# aI'm (; -- \"Q...",
+"detokSplit": "# aI'm( ;-- «Q …"
+},
+{
+"text": "/ € ...``… gonna: ... Go] ",
+"normalized": "/ € ... \" ... gonna: ... Go]",
+"tokens": [
+"/",
+"€",
+"...",
+"``",
+"…",
+"gonna",
+":",
+"...",
+"Go",
+"]"
+],
+"tokensOfNormalized": [
+"/",
+"€",
+"...",
+"\"",
+"...",
+"gonna",
+":",
+"...",
+"Go",
+"]"
+],
+"detokTokens": "/ €... \"... gonna:... Go]",
+"detokSplit": "/ €...``… gonna:... Go]"
+},
+{
+"text": "°Ca@b.co abs']",
+"normalized": "°Ca@b.co abs']",
+"tokens": [
+"°",
+"Ca",
+"@",
+"b.co",
+"abs",
+"'",
+"]"
+],
+"tokensOfNormalized": [
+"°",
+"Ca",
+"@",
+"b.co",
+"abs",
+"'",
+"]"
+],
+"detokTokens": "° Ca @ b.co abs']",
+"detokSplit": "°Ca@b.co abs']"
+},
+{
+"text": "Go ²",
+"normalized": "Go ²",
+"tokens": [
+"Go",
+"²"
+],
+"tokensOfNormalized": [
+"Go",
+"²"
+],
+"detokTokens": "Go ²",
+"detokSplit": "Go ²"
+},
+{
+"text": "`ab x « ! Q @ ",
+"normalized": "'ab x \" ! Q @",
+"tokens": [
+"`ab",
+"x",
+"«",
+"!",
+"Q",
+"@"
+],
+"tokensOfNormalized": [
+"'ab",
+"x",
+"\"",
+"!",
+"Q",
+"@"
+],
+"detokTokens": "'ab x \"! Q @",
+"detokSplit": "`ab x «! Q @"
+},
+{
+"text": "cannot₹   ! ( & } ",
+"normalized": "cannot₹ ! (& }",
+"tokens": [
+"cannot",
+"₹",
+"!",
+"(",
+"&",
+"}"
+],
+"tokensOfNormalized": [
+"cannot",
+"₹",
+"!",
+"(",
+"&",
+"}"
+],
+"detokTokens": "cannot ₹! (&}",
+"detokSplit": "cannot₹! (&}"
+},
+{
+"text": "²   ab} --",
+"normalized": "²   ab} --",
+"tokens": [
+"²",
+"ab",
+"}",
+"--"
+],
+"tokensOfNormalized": [
+"²",
+"ab",
+"}",
+"--"
+],
+"detokTokens": "² ab} --",
+"detokSplit": "² ab} --"
+},
+{
+"text": "[ ` :Mr. \" ",
+"normalized": "[ ':Mr. \"",
+"tokens": [
+"[",
+"`",
+":",
+"Mr.",
+"\""
+],
+"tokensOfNormalized": [
+"[",
+"'",
+":",
+"Mr.",
+"\""
+],
+"detokTokens": "[': Mr. \"",
+"detokSplit": "[`:Mr. \""
+},
+{
+"text": "हिंदी gonnagonna caféadon't  ) www.a.in@''’ ",
+"normalized": "हिंदी gonnagonna caféadon't ) www.a.in@ \" '",
+"tokens": [
+"हिंदी",
+"gonnagonna",
+"caféadon",
+"'t",
+")",
+"www.a.in",
+"@",
+"'",
+"'",
+"’"
+],
+"tokensOfNormalized": [
+"हिंदी",
+"gonnagonna",
+"caféadon",
+"'t",
+")",
+"www.a.in",
+"@",
+"\"",
+"'"
+],
+"detokTokens": "हिंदी gonnagonna caféadon't) www.a.in @ \"'",
+"detokSplit": "हिंदी gonnagonna caféadon't) www.a.in@''’"
+},
+{
+"text": "59:3059:30 € … `हिंदी 9:30 ‘ &",
+"normalized": "59:3059:30 € ... 'हिंदी 9:30 ' &",
+"tokens": [
+"59",
+":",
+"3059",
+":",
+"30",
+"€",
+"…",
+"`हिंदी",
+"9",
+":",
+"30",
+"‘",
+"&"
+],
+"tokensOfNormalized": [
+"59",
+":",
+"3059",
+":",
+"30",
+"€",
+"...",
+"'",
+"हिंदी",
+"9",
+":",
+"30",
+"'",
+"&"
+],
+"detokTokens": "59: 3059: 30 €... 'हिंदी 9: 30' &",
+"detokSplit": "59:3059:30 €… `हिंदी 9:30 ‘ &"
+},
+{
+"text": "`` -- # e.g. » } it's U.S.{ - 300 ",
+"normalized": "\" -- # e.g. \" } it's U.S.{ - 300",
+"tokens": [
+"``",
+"--",
+"#",
+"e.g.",
+"»",
+"}",
+"it",
+"'s",
+"U.S.",
+"{",
+"-",
+"300"
+],
+"tokensOfNormalized": [
+"\"",
+"--",
+"#",
+"e.g.",
+"\"",
+"}",
+"it",
+"'s",
+"U.S.",
+"{",
+"-",
+"300"
+],
+"detokTokens": "\"-- # e.g.\"} it's U.S. {- 300",
+"detokSplit": "``-- # e.g. »} it's U.S.{ - 300"
+},
+{
+"text": "gonna 300हिंदी <ID1> ''$ ",
+"normalized": "gonna 300हिंदी <ID1> \" $",
+"tokens": [
+"gonna",
+"300हिंदी",
+"<",
+"ID1",
+">",
+"'",
+"'",
+"$"
+],
+"tokensOfNormalized": [
+"gonna",
+"300हिंदी",
+"<",
+"ID1",
+">",
+"\"",
+"$"
+],
+"detokTokens": "gonna 300हिंदी < ID1 > \"$",
+"detokSplit": "gonna 300हिंदी <ID1> ''$"
+},
+{
+"text": "a ",
+"normalized": "a",
+"tokens": [
+"a"
+],
+"tokensOfNormalized": [
+"a"
+],
+"detokTokens": "a",
+"detokSplit": "a"
+},
+{
+"text": "boys' ' ",
+"normalized": "boys' '",
+"tokens": [
+"boys",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+"boys",
+"'",
+"'"
+],
+"detokTokens": "boys' '",
+"detokSplit": "boys' '"
+},
+{
+"text": "} www.a.in : - '' )s' ?| ",
+"normalized": "} www.a.in: - \" ) s' ?|",
+"tokens": [
+"}",
+"www.a.in",
+":",
+"-",
+"'",
+"'",
+")",
+"s",
+"'",
+"?",
+"|"
+],
+"tokensOfNormalized": [
+"}",
+"www.a.in",
+":",
+"-",
+"\"",
+")",
+"s",
+"'",
+"?",
+"|"
+],
+"detokTokens": "} www.a.in: - \") s'? |",
+"detokSplit": "} www.a.in: - '')s' ?|"
+},
+{
+"text": "$ » don't “`` / } »中 x ? ” ",
+"normalized": "$ \" don't \" \" / } \"中 x ? \"",
+"tokens": [
+"$",
+"»",
+"don",
+"'t",
+"“",
+"``",
+"/",
+"}",
+"»",
+"中",
+"x",
+"?",
+"”"
+],
+"tokensOfNormalized": [
+"$",
+"\"",
+"don",
+"'t",
+"\"",
+"\"",
+"/",
+"}",
+"\"",
+"中",
+"x",
+"?",
+"\""
+],
+"detokTokens": "$\"don't\" \"/}\" 中 x? \"",
+"detokSplit": "$» don't “``/} »中 x? ”"
+},
+{
+"text": "Mr. ? cannot { a@b.co ) ..No.",
+"normalized": "Mr. ? cannot { a@b.co)..No.",
+"tokens": [
+"Mr.",
+"?",
+"cannot",
+"{",
+"a",
+"@",
+"b.co",
+")",
+"..",
+"No",
+"."
+],
+"tokensOfNormalized": [
+"Mr.",
+"?",
+"cannot",
+"{",
+"a",
+"@",
+"b.co",
+")",
+"..",
+"No",
+"."
+],
+"detokTokens": "Mr.? cannot {a @ b.co).. No.",
+"detokSplit": "Mr.? cannot {a@b.co) ..No."
+},
+{
+"text": "Mr.ab U.S.: ",
+"normalized": "Mr.ab U.S.:",
+"tokens": [
+"Mr.ab",
+"U.S.",
+":"
+],
+"tokensOfNormalized": [
+"Mr.ab",
+"U.S.",
+":"
+],
+"detokTokens": "Mr.ab U.S.:",
+"detokSplit": "Mr.ab U.S.:"
+},
+{
+"text": "?&",
+"normalized": "?&",
+"tokens": [
+"?",
+"&"
+],
+"tokensOfNormalized": [
+"?",
+"&"
+],
+"detokTokens": "? &",
+"detokSplit": "?&"
+},
+{
+"text": "//  ",
+"normalized": "//",
+"tokens": [
+"/",
+"/"
+],
+"tokensOfNormalized": [
+"/",
+"/"
+],
+"detokTokens": "/ /",
+"detokSplit": "//"
+},
+{
+"text": "`` ‘ cannot I'm Go ",
+"normalized": "\" ' cannot I'm Go",
+"tokens": [
+"``",
+"‘",
+"cannot",
+"I",
+"'m",
+"Go"
+],
+"tokensOfNormalized": [
+"\"",
+"'",
+"cannot",
+"I",
+"'m",
+"Go"
+],
+"detokTokens": "\"'cannot I'm Go",
+"detokSplit": "``‘ cannot I'm Go"
+},
+{
+"text": "it's , { – a ]   www.a.in ",
+"normalized": "it's , { - a ]   www.a.in",
+"tokens": [
+"it",
+"'s",
+",",
+"{",
+"–",
+"a",
+"]",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"it",
+"'s",
+",",
+"{",
+"-",
+"a",
+"]",
+"www.a.in"
+],
+"detokTokens": "it's, {- a] www.a.in",
+"detokSplit": "it's, {– a] www.a.in"
+},
+{
+"text": "' . \t  ",
+"normalized": "' .",
+"tokens": [
+"'",
+"."
+],
+"tokensOfNormalized": [
+"'",
+"."
+],
+"detokTokens": "'.",
+"detokSplit": "'."
+},
+{
+"text": ": { » 'tis \t it's— ",
+"normalized": ": { \" 'tis \t it's -",
+"tokens": [
+":",
+"{",
+"»",
+"'",
+"tis",
+"it",
+"'s",
+"—"
+],
+"tokensOfNormalized": [
+":",
+"{",
+"\"",
+"'",
+"tis",
+"it",
+"'s",
+"-"
+],
+"detokTokens": ": {\"'tis it's -",
+"detokSplit": ": {»'tis it's—"
+},
+{
+"text": "I'm {",
+"normalized": "I'm {",
+"tokens": [
+"I",
+"'m",
+"{"
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+"{"
+],
+"detokTokens": "I'm {",
+"detokSplit": "I'm {"
+},
+{
+"text": "ab U.S.% www.a.in",
+"normalized": "ab U.S.% www.a.in",
+"tokens": [
+"ab",
+"U.S.",
+"%",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"ab",
+"U.S.",
+"%",
+"www.a.in"
+],
+"detokTokens": "ab U.S.% www.a.in",
+"detokSplit": "ab U.S.% www.a.in"
+},
+{
+"text": "ab e.g. —\t `` '",
+"normalized": "ab e.g. - \t \" '",
+"tokens": [
+"ab",
+"e.g.",
+"—",
+"``",
+"'"
+],
+"tokensOfNormalized": [
+"ab",
+"e.g.",
+"-",
+"\"",
+"'"
+],
+"detokTokens": "ab e.g. - \"'",
+"detokSplit": "ab e.g. — ``'"
+},
+{
+"text": "” – 5,300 Go 9.30",
+"normalized": "\" - 5,300 Go 9.30",
+"tokens": [
+"”",
+"–",
+"5,300",
+"Go",
+"9.30"
+],
+"tokensOfNormalized": [
+"\"",
+"-",
+"5,300",
+"Go",
+"9.30"
+],
+"detokTokens": "\"- 5,300 Go 9.30",
+"detokSplit": "” – 5,300 Go 9.30"
+},
+{
+"text": "/ – café (",
+"normalized": "/ - café (",
+"tokens": [
+"/",
+"–",
+"café",
+"("
+],
+"tokensOfNormalized": [
+"/",
+"-",
+"café",
+"("
+],
+"detokTokens": "/ - café (",
+"detokSplit": "/ – café ("
+},
+{
+"text": "\" gonna ",
+"normalized": "\" gonna",
+"tokens": [
+"\"",
+"gonna"
+],
+"tokensOfNormalized": [
+"\"",
+"gonna"
+],
+"detokTokens": "\"gonna",
+"detokSplit": "\"gonna"
+},
+{
+"text": "Rd. — cannot ",
+"normalized": "Rd. - cannot",
+"tokens": [
+"Rd",
+".",
+"—",
+"cannot"
+],
+"tokensOfNormalized": [
+"Rd",
+".",
+"-",
+"cannot"
+],
+"detokTokens": "Rd. - cannot",
+"detokSplit": "Rd. — cannot"
+},
+{
+"text": "Rd.) <”{ » ' 'tis ",
+"normalized": "Rd.) <\"{ \" ' 'tis",
+"tokens": [
+"Rd",
+".",
+")",
+"<",
+"”",
+"{",
+"»",
+"'",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+"Rd",
+".",
+")",
+"<",
+"\"",
+"{",
+"\"",
+"'",
+"'",
+"tis"
+],
+"detokTokens": "Rd.) < \"{\" '' tis",
+"detokSplit": "Rd.) <”{ » ''tis"
+},
+{
+"text": "… ;/‘ 5,300 ₹<ID1>Mr....café U.S. ",
+"normalized": "...;/' 5,300 ₹<ID1>Mr....café U.S.",
+"tokens": [
+"…",
+";",
+"/",
+"‘",
+"5,300",
+"₹",
+"<",
+"ID1",
+">",
+"Mr",
+"....",
+"café",
+"U.S."
+],
+"tokensOfNormalized": [
+"...",
+";",
+"/",
+"'",
+"5,300",
+"₹",
+"<",
+"ID1",
+">",
+"Mr",
+"....",
+"café",
+"U.S."
+],
+"detokTokens": "...; / '5,300 ₹< ID1 > Mr.... café U.S.",
+"detokSplit": "… ;/‘ 5,300 ₹<ID1>Mr....café U.S."
+},
+{
+"text": "``– हिंदी ",
+"normalized": "\" - हिंदी",
+"tokens": [
+"``",
+"–",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"\"",
+"-",
+"हिंदी"
+],
+"detokTokens": "\"- हिंदी",
+"detokSplit": "``– हिंदी"
+},
+{
+"text": "²/ ",
+"normalized": "²/",
+"tokens": [
+"²",
+"/"
+],
+"tokensOfNormalized": [
+"²",
+"/"
+],
+"detokTokens": "² /",
+"detokSplit": "²/"
+},
+{
+"text": "₹   | ½ . }«) ... ",
+"normalized": "₹ | ½ . }\")...",
+"tokens": [
+"₹",
+"|",
+"½",
+".",
+"}",
+"«",
+")",
+"..."
+],
+"tokensOfNormalized": [
+"₹",
+"|",
+"½",
+".",
+"}",
+"\"",
+")",
+"..."
+],
+"detokTokens": "₹| ½.} \")...",
+"detokSplit": "₹| ½. }«)..."
+},
+{
+"text": "Mr. cannot<ID1> ",
+"normalized": "Mr. cannot<ID1>",
+"tokens": [
+"Mr.",
+"cannot",
+"<",
+"ID1",
+">"
+],
+"tokensOfNormalized": [
+"Mr.",
+"cannot",
+"<",
+"ID1",
+">"
+],
+"detokTokens": "Mr. cannot < ID1 >",
+"detokSplit": "Mr. cannot<ID1>"
+},
+{
+"text": "« 9.30 ' … don't it's 5 ",
+"normalized": "\" 9.30 ' ... don't it's 5",
+"tokens": [
+"«",
+"9.30",
+"'",
+"…",
+"don",
+"'t",
+"it",
+"'s",
+"5"
+],
+"tokensOfNormalized": [
+"\"",
+"9.30",
+"'",
+"...",
+"don",
+"'t",
+"it",
+"'s",
+"5"
+],
+"detokTokens": "\"9.30 '... don't it's 5",
+"detokSplit": "« 9.30 '… don't it's 5"
+},
+{
+"text": "'' ",
+"normalized": "\"",
+"tokens": [
+"''"
+],
+"tokensOfNormalized": [
+"\""
+],
+"detokTokens": "\"",
+"detokSplit": "''"
+},
+{
+"text": ".. e.g.%…e.g. gonna café ² `` -  ",
+"normalized": ".. e.g.%...e.g. gonna café ² \" -",
+"tokens": [
+"..",
+"e.g.",
+"%",
+"…",
+"e.g.",
+"gonna",
+"café",
+"²",
+"``",
+"-"
+],
+"tokensOfNormalized": [
+"..",
+"e.g.",
+"%",
+"...",
+"e.g.",
+"gonna",
+"café",
+"²",
+"\"",
+"-"
+],
+"detokTokens": ".. e.g.%... e.g. gonna café ² \"-",
+"detokSplit": ".. e.g.%…e.g. gonna café ² ``-"
+},
+{
+"text": ". No.\" # / ..€ $",
+"normalized": ". No.\" # / ..€ $",
+"tokens": [
+".",
+"No",
+".",
+"\"",
+"#",
+"/",
+"..",
+"€",
+"$"
+],
+"tokensOfNormalized": [
+".",
+"No",
+".",
+"\"",
+"#",
+"/",
+"..",
+"€",
+"$"
+],
+"detokTokens": ". No. \"# /.. €$",
+"detokSplit": ". No.\" # / ..€ $"
+},
+{
+"text": "gonna 5,300 x 中 ",
+"normalized": "gonna 5,300 x 中",
+"tokens": [
+"gonna",
+"5,300",
+"x",
+"中"
+],
+"tokensOfNormalized": [
+"gonna",
+"5,300",
+"x",
+"中"
+],
+"detokTokens": "gonna 5,300 x 中",
+"detokSplit": "gonna 5,300 x 中"
+},
+{
+"text": "₹ '' 5 \t ! % 'I'm « % ",
+"normalized": "₹ \" 5 \t ! % 'I'm \" %",
+"tokens": [
+"₹",
+"'",
+"'",
+"5",
+"!",
+"%",
+"'",
+"I",
+"'m",
+"«",
+"%"
+],
+"tokensOfNormalized": [
+"₹",
+"\"",
+"5",
+"!",
+"%",
+"'",
+"I",
+"'m",
+"\"",
+"%"
+],
+"detokTokens": "₹\"5!% 'I'm\"%",
+"detokSplit": "₹''5!%'I'm «%"
+},
+{
+"text": "<ID1> a@b.co 300 s' <ID1> ab5 ",
+"normalized": "<ID1> a@b.co 300 s' <ID1> ab5",
+"tokens": [
+"<",
+"ID1",
+">",
+"a",
+"@",
+"b.co",
+"300",
+"s",
+"'",
+"<",
+"ID1",
+">",
+"ab5"
+],
+"tokensOfNormalized": [
+"<",
+"ID1",
+">",
+"a",
+"@",
+"b.co",
+"300",
+"s",
+"'",
+"<",
+"ID1",
+">",
+"ab5"
+],
+"detokTokens": "< ID1 > a @ b.co 300 s' < ID1 > ab5",
+"detokSplit": "<ID1> a@b.co 300 s' <ID1> ab5"
+},
+{
+"text": "€ ; gonna— ² & ₹gonna'' ;",
+"normalized": "€; gonna - ² & ₹gonna \" ;",
+"tokens": [
+"€",
+";",
+"gonna",
+"—",
+"²",
+"&",
+"₹",
+"gonna",
+"'",
+"'",
+";"
+],
+"tokensOfNormalized": [
+"€",
+";",
+"gonna",
+"-",
+"²",
+"&",
+"₹",
+"gonna",
+"\"",
+";"
+],
+"detokTokens": "€; gonna - ² & ₹gonna \";",
+"detokSplit": "€; gonna— ² & ₹gonna'';"
+},
+{
+"text": "]    '300 … ,₹-- ½ s'",
+"normalized": "] '300 ... ,₹-- ½ s'",
+"tokens": [
+"]",
+"'",
+"300",
+"…",
+",",
+"₹",
+"--",
+"½",
+"s'"
+],
+"tokensOfNormalized": [
+"]",
+"'",
+"300",
+"...",
+",",
+"₹",
+"--",
+"½",
+"s'"
+],
+"detokTokens": "] '300..., ₹-- ½ s'",
+"detokSplit": "] '300 … ,₹-- ½ s'"
+},
+{
+"text": "@ °C ? boys' 5,300",
+"normalized": "@ °C ? boys' 5,300",
+"tokens": [
+"@",
+"°",
+"C",
+"?",
+"boys",
+"'",
+"5,300"
+],
+"tokensOfNormalized": [
+"@",
+"°",
+"C",
+"?",
+"boys",
+"'",
+"5,300"
+],
+"detokTokens": "@ ° C? boys' 5,300",
+"detokSplit": "@ °C? boys' 5,300"
+},
+{
+"text": "… : ",
+"normalized": "...:",
+"tokens": [
+"…",
+":"
+],
+"tokensOfNormalized": [
+"...",
+":"
+],
+"detokTokens": "...:",
+"detokSplit": "…:"
+},
+{
+"text": "   < <ID1> No. -- > 5,300",
+"normalized": "< <ID1> No. -- > 5,300",
+"tokens": [
+"<",
+"<",
+"ID1",
+">",
+"No",
+".",
+"--",
+">",
+"5,300"
+],
+"tokensOfNormalized": [
+"<",
+"<",
+"ID1",
+">",
+"No",
+".",
+"--",
+">",
+"5,300"
+],
+"detokTokens": "< < ID1 > No. -- > 5,300",
+"detokSplit": "< <ID1> No. -- > 5,300"
+},
+{
+"text": "°C @ a@b.co ",
+"normalized": "°C @ a@b.co",
+"tokens": [
+"°",
+"C",
+"@",
+"a",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+"°",
+"C",
+"@",
+"a",
+"@",
+"b.co"
+],
+"detokTokens": "° C @ a @ b.co",
+"detokSplit": "°C @ a@b.co"
+},
+{
+"text": "” )    -aMr. } <» : € ",
+"normalized": "\") -aMr. } <\": €",
+"tokens": [
+"”",
+")",
+"-aMr",
+".",
+"}",
+"<",
+"»",
+":",
+"€"
+],
+"tokensOfNormalized": [
+"\"",
+")",
+"-aMr",
+".",
+"}",
+"<",
+"\"",
+":",
+"€"
+],
+"detokTokens": "\") -aMr.} <\": €",
+"detokSplit": "”) -aMr.} <»: €"
+},
+{
+"text": "U.S. हिंदी ₹ 中 ²boys' ” ` ",
+"normalized": "U.S. हिंदी ₹ 中 ²boys' \" '",
+"tokens": [
+"U.S.",
+"हिंदी",
+"₹",
+"中",
+"²",
+"boys",
+"'",
+"”",
+"`"
+],
+"tokensOfNormalized": [
+"U.S.",
+"हिंदी",
+"₹",
+"中",
+"²",
+"boys",
+"'",
+"\"",
+"'"
+],
+"detokTokens": "U.S. हिंदी ₹中 ² boys' \"'",
+"detokSplit": "U.S. हिंदी ₹中 ²boys' ” `"
+},
+{
+"text": "Go ‘ \t 中 $ हिंदी Rd.9:30)’ ",
+"normalized": "Go ' \t 中 $ हिंदी Rd.9:30) '",
+"tokens": [
+"Go",
+"‘",
+"中",
+"$",
+"हिंदी",
+"Rd.9",
+":",
+"30",
+")",
+"’"
+],
+"tokensOfNormalized": [
+"Go",
+"'",
+"中",
+"$",
+"हिंदी",
+"Rd.9",
+":",
+"30",
+")",
+"'"
+],
+"detokTokens": "Go '中 $हिंदी Rd.9: 30)'",
+"detokSplit": "Go ‘ 中 $हिंदी Rd.9:30)’"
+},
+{
+"text": "www.a.in<ID1> Rd. – ab ; ",
+"normalized": "www.a.in<ID1> Rd. - ab;",
+"tokens": [
+"www.a.in",
+"<",
+"ID1",
+">",
+"Rd",
+".",
+"–",
+"ab",
+";"
+],
+"tokensOfNormalized": [
+"www.a.in",
+"<",
+"ID1",
+">",
+"Rd",
+".",
+"-",
+"ab",
+";"
+],
+"detokTokens": "www.a.in < ID1 > Rd. - ab;",
+"detokSplit": "www.a.in<ID1> Rd. – ab;"
+},
+{
+"text": "; # ",
+"normalized": "; #",
+"tokens": [
+";",
+"#"
+],
+"tokensOfNormalized": [
+";",
+"#"
+],
+"detokTokens": "; #",
+"detokSplit": "; #"
+},
+{
+"text": "it's% I'm `` <ID1> boys' € <ID1>''",
+"normalized": "it's% I'm \" <ID1> boys' € <ID1> \"",
+"tokens": [
+"it",
+"'s",
+"%",
+"I",
+"'m",
+"``",
+"<",
+"ID1",
+">",
+"boys",
+"'",
+"€",
+"<",
+"ID1",
+">",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+"it",
+"'s",
+"%",
+"I",
+"'m",
+"\"",
+"<",
+"ID1",
+">",
+"boys",
+"'",
+"€",
+"<",
+"ID1",
+">",
+"\""
+],
+"detokTokens": "it's% I'm \"< ID1 > boys' €< ID1 >\"",
+"detokSplit": "it's% I'm ``<ID1> boys' €<ID1>''"
+},
+{
+"text": "'” ₹ don't ",
+"normalized": "'\" ₹ don't",
+"tokens": [
+"'",
+"”",
+"₹",
+"don",
+"'t"
+],
+"tokensOfNormalized": [
+"'",
+"\"",
+"₹",
+"don",
+"'t"
+],
+"detokTokens": "'\"₹don't",
+"detokSplit": "'” ₹don't"
+},
+{
+"text": "°C ’ ",
+"normalized": "°C '",
+"tokens": [
+"°",
+"C",
+"’"
+],
+"tokensOfNormalized": [
+"°",
+"C",
+"'"
+],
+"detokTokens": "° C '",
+"detokSplit": "°C ’"
+},
+{
+"text": "{ # ",
+"normalized": "{ #",
+"tokens": [
+"{",
+"#"
+],
+"tokensOfNormalized": [
+"{",
+"#"
+],
+"detokTokens": "{#",
+"detokSplit": "{#"
+},
+{
+"text": "x ’'   : “[ ( ! I'm {",
+"normalized": "x \": \"[ (! I'm {",
+"tokens": [
+"x",
+"’",
+"'",
+":",
+"“",
+"[",
+"(",
+"!",
+"I",
+"'m",
+"{"
+],
+"tokensOfNormalized": [
+"x",
+"\"",
+":",
+"\"",
+"[",
+"(",
+"!",
+"I",
+"'m",
+"{"
+],
+"detokTokens": "x \":\" [(! I'm {",
+"detokSplit": "x ’': “[ (! I'm {"
+},
+{
+"text": "a `/ €€  ",
+"normalized": "a '/ €€",
+"tokens": [
+"a",
+"`",
+"/",
+"€",
+"€"
+],
+"tokensOfNormalized": [
+"a",
+"'",
+"/",
+"€",
+"€"
+],
+"detokTokens": "a '/ €€",
+"detokSplit": "a `/ €€"
+},
+{
+"text": "  [ , ",
+"normalized": "[ ,",
+"tokens": [
+"[",
+","
+],
+"tokensOfNormalized": [
+"[",
+","
+],
+"detokTokens": "[,",
+"detokSplit": "[,"
+},
+{
+"text": "I'm : ( 9.30",
+"normalized": "I'm: (9.30",
+"tokens": [
+"I",
+"'m",
+":",
+"(",
+"9.30"
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+":",
+"(",
+"9.30"
+],
+"detokTokens": "I'm: (9.30",
+"detokSplit": "I'm: (9.30"
+},
+{
+"text": "% ‘ it's9.30  e.g. Mr. )",
+"normalized": "% ' it's9.30 e.g. Mr.)",
+"tokens": [
+"%",
+"‘",
+"it",
+"'s9.30",
+"e.g.",
+"Mr.",
+")"
+],
+"tokensOfNormalized": [
+"%",
+"'",
+"it",
+"'s9.30",
+"e.g.",
+"Mr.",
+")"
+],
+"detokTokens": "% 'it's9.30 e.g. Mr.)",
+"detokSplit": "% ‘ it's9.30 e.g. Mr.)"
+},
+{
+"text": "<«— ",
+"normalized": "<\" -",
+"tokens": [
+"<",
+"«",
+"—"
+],
+"tokensOfNormalized": [
+"<",
+"\"",
+"-"
+],
+"detokTokens": "< \"-",
+"detokSplit": "<«—"
+},
+{
+"text": "No. ? }boys' &",
+"normalized": "No. ? }boys' &",
+"tokens": [
+"No",
+".",
+"?",
+"}",
+"boys",
+"'",
+"&"
+],
+"tokensOfNormalized": [
+"No",
+".",
+"?",
+"}",
+"boys",
+"'",
+"&"
+],
+"detokTokens": "No.?} boys' &",
+"detokSplit": "No.? }boys' &"
+},
+{
+"text": "'' ½'tis- .{ `…  } [ ",
+"normalized": "\" ½'tis- .{ '...  } [",
+"tokens": [
+"'",
+"'",
+"½",
+"'",
+"tis-",
+".",
+"{",
+"`",
+"…",
+"}",
+"["
+],
+"tokensOfNormalized": [
+"\"",
+"½",
+"'",
+"tis-",
+".",
+"{",
+"'",
+"...",
+"}",
+"["
+],
+"detokTokens": "\"½ 'tis-. {'...} [",
+"detokSplit": "''½'tis- .{ `…} ["
+},
+{
+"text": " a café",
+"normalized": "a café",
+"tokens": [
+"a",
+"café"
+],
+"tokensOfNormalized": [
+"a",
+"café"
+],
+"detokTokens": "a café",
+"detokSplit": "a café"
+},
+{
+"text": "'' > www.a.in'...' ab ",
+"normalized": "\" > www.a.in'...' ab",
+"tokens": [
+"'",
+"'",
+">",
+"www.a.in",
+"'",
+"...",
+"'",
+"ab"
+],
+"tokensOfNormalized": [
+"\"",
+">",
+"www.a.in",
+"'",
+"...",
+"'",
+"ab"
+],
+"detokTokens": "\"> www.a.in '...' ab",
+"detokSplit": "''> www.a.in'...' ab"
+},
+{
+"text": "! ``... \" a@b.co ",
+"normalized": "! \" ... \" a@b.co",
+"tokens": [
+"!",
+"``",
+"...",
+"\"",
+"a",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+"!",
+"\"",
+"...",
+"\"",
+"a",
+"@",
+"b.co"
+],
+"detokTokens": "! \"...\" a @ b.co",
+"detokSplit": "! ``... \"a@b.co"
+},
+{
+"text": "ab ",
+"normalized": "ab",
+"tokens": [
+"ab"
+],
+"tokensOfNormalized": [
+"ab"
+],
+"detokTokens": "ab",
+"detokSplit": "ab"
+},
+{
+"text": "-s' $Go — 'tis",
+"normalized": "-s' $Go - 'tis",
+"tokens": [
+"-s",
+"'",
+"$",
+"Go",
+"—",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+"-s",
+"'",
+"$",
+"Go",
+"-",
+"'",
+"tis"
+],
+"detokTokens": "-s' $Go - 'tis",
+"detokSplit": "-s' $Go —'tis"
+},
+{
+"text": "“ www.a.in °C a Rd. ab   ab 9.30 . Rd. ] ",
+"normalized": "\" www.a.in °C a Rd. ab ab 9.30 . Rd. ]",
+"tokens": [
+"“",
+"www.a.in",
+"°",
+"C",
+"a",
+"Rd.",
+"ab",
+"ab",
+"9.30",
+".",
+"Rd",
+".",
+"]"
+],
+"tokensOfNormalized": [
+"\"",
+"www.a.in",
+"°",
+"C",
+"a",
+"Rd.",
+"ab",
+"ab",
+"9.30",
+".",
+"Rd",
+".",
+"]"
+],
+"detokTokens": "\"www.a.in ° C a Rd. ab ab 9.30. Rd.]",
+"detokSplit": "“www.a.in °C a Rd. ab ab 9.30. Rd.]"
+},
+{
+"text": "...it's ]$( '?& @ ",
+"normalized": "...it's ]$ ('?& @",
+"tokens": [
+"...",
+"it",
+"'s",
+"]",
+"$",
+"(",
+"'",
+"?",
+"&",
+"@"
+],
+"tokensOfNormalized": [
+"...",
+"it",
+"'s",
+"]",
+"$",
+"(",
+"'",
+"?",
+"&",
+"@"
+],
+"detokTokens": "... it's] $('? & @",
+"detokSplit": "...it's ]$( '?& @"
+},
+{
+"text": "[   & U.S.%! 5 <.",
+"normalized": "[ & U.S.%! 5 <.",
+"tokens": [
+"[",
+"&",
+"U.S.",
+"%",
+"!",
+"5",
+"<",
+"."
+],
+"tokensOfNormalized": [
+"[",
+"&",
+"U.S.",
+"%",
+"!",
+"5",
+"<",
+"."
+],
+"detokTokens": "[& U.S.%! 5 <.",
+"detokSplit": "[& U.S.%! 5 <."
+},
+{
+"text": "www.a.in cannot’ ? it's ‘ « °C café I'm ’ ",
+"normalized": "www.a.in cannot' ? it's ' \" °C café I'm '",
+"tokens": [
+"www.a.in",
+"cannot",
+"’",
+"?",
+"it",
+"'s",
+"‘",
+"«",
+"°",
+"C",
+"café",
+"I",
+"'m",
+"’"
+],
+"tokensOfNormalized": [
+"www.a.in",
+"cannot",
+"'",
+"?",
+"it",
+"'s",
+"'",
+"\"",
+"°",
+"C",
+"café",
+"I",
+"'m",
+"'"
+],
+"detokTokens": "www.a.in cannot '? it's' \"° C café I'm '",
+"detokSplit": "www.a.in cannot’? it's ‘ « °C café I'm ’"
+},
+{
+"text": "300Mr.ab ,Rd. ]» Go … ",
+"normalized": "300Mr.ab ,Rd. ]\" Go ...",
+"tokens": [
+"300Mr.ab",
+",",
+"Rd",
+".",
+"]",
+"»",
+"Go",
+"…"
+],
+"tokensOfNormalized": [
+"300Mr.ab",
+",",
+"Rd",
+".",
+"]",
+"\"",
+"Go",
+"..."
+],
+"detokTokens": "300Mr.ab, Rd.] \"Go...",
+"detokSplit": "300Mr.ab ,Rd. ]» Go …"
+},
+{
+"text": "55 I'm < <中 I'm %",
+"normalized": "55 I'm < <中 I'm %",
+"tokens": [
+"55",
+"I",
+"'m",
+"<",
+"<",
+"中",
+"I",
+"'m",
+"%"
+],
+"tokensOfNormalized": [
+"55",
+"I",
+"'m",
+"<",
+"<",
+"中",
+"I",
+"'m",
+"%"
+],
+"detokTokens": "55 I'm < < 中 I'm%",
+"detokSplit": "55 I'm < <中 I'm%"
+},
+{
+"text": "Q<₹ cannot€हिंदी,   . Q ",
+"normalized": "Q<₹ cannot€हिंदी, . Q",
+"tokens": [
+"Q",
+"<",
+"₹",
+"cannot",
+"€",
+"हिंदी",
+",",
+".",
+"Q"
+],
+"tokensOfNormalized": [
+"Q",
+"<",
+"₹",
+"cannot",
+"€",
+"हिंदी",
+",",
+".",
+"Q"
+],
+"detokTokens": "Q < ₹cannot €हिंदी,. Q",
+"detokSplit": "Q<₹ cannot€हिंदी,. Q"
+},
+{
+"text": "‘`² … \t ²/ 'tis gonna@ don't ",
+"normalized": "\"² ... \t ²/ 'tis gonna@ don't",
+"tokens": [
+"‘",
+"`",
+"²",
+"…",
+"²",
+"/",
+"'",
+"tis",
+"gonna",
+"@",
+"don",
+"'t"
+],
+"tokensOfNormalized": [
+"\"",
+"²",
+"...",
+"²",
+"/",
+"'",
+"tis",
+"gonna",
+"@",
+"don",
+"'t"
+],
+"detokTokens": "\"²... ² / 'tis gonna @ don't",
+"detokSplit": "‘`² … ²/'tis gonna@ don't"
+},
+{
+"text": "'' -- 5,300 it's : ",
+"normalized": "\" -- 5,300 it's:",
+"tokens": [
+"'",
+"'",
+"--",
+"5,300",
+"it",
+"'s",
+":"
+],
+"tokensOfNormalized": [
+"\"",
+"--",
+"5,300",
+"it",
+"'s",
+":"
+],
+"detokTokens": "\"-- 5,300 it's:",
+"detokSplit": "''-- 5,300 it's:"
+},
+{
+"text": "Rd.&ab (; «e.g. Rd. ",
+"normalized": "Rd.&ab (; \"e.g. Rd.",
+"tokens": [
+"Rd",
+".",
+"&",
+"ab",
+"(",
+";",
+"«",
+"e.g.",
+"Rd",
+"."
+],
+"tokensOfNormalized": [
+"Rd",
+".",
+"&",
+"ab",
+"(",
+";",
+"\"",
+"e.g.",
+"Rd",
+"."
+],
+"detokTokens": "Rd. & ab (; \"e.g. Rd.",
+"detokSplit": "Rd.&ab (; «e.g. Rd."
+},
+{
+"text": "<.. — &a —² a@b.co",
+"normalized": "<.. - &a - ² a@b.co",
+"tokens": [
+"<",
+"..",
+"—",
+"&",
+"a",
+"—",
+"²",
+"a",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+"<",
+"..",
+"-",
+"&",
+"a",
+"-",
+"²",
+"a",
+"@",
+"b.co"
+],
+"detokTokens": "<.. - & a - ² a @ b.co",
+"detokSplit": "<.. — &a —² a@b.co"
+},
+{
+"text": "\t - Rd.-- Rd. ’ café ½ ",
+"normalized": "- Rd.-- Rd. ' café ½",
+"tokens": [
+"-",
+"Rd.--",
+"Rd",
+".",
+"’",
+"café",
+"½"
+],
+"tokensOfNormalized": [
+"-",
+"Rd.--",
+"Rd",
+".",
+"'",
+"café",
+"½"
+],
+"detokTokens": "- Rd.-- Rd. 'café ½",
+"detokSplit": "- Rd.-- Rd. ’ café ½"
+},
+{
+"text": "  www.a.in” ",
+"normalized": "www.a.in\"",
+"tokens": [
+"www.a.in",
+"”"
+],
+"tokensOfNormalized": [
+"www.a.in",
+"\""
+],
+"detokTokens": "www.a.in \"",
+"detokSplit": "www.a.in”"
+},
+{
+"text": "]Mr. `` » Go don't ",
+"normalized": "]Mr. \" \" Go don't",
+"tokens": [
+"]",
+"Mr.",
+"``",
+"»",
+"Go",
+"don",
+"'t"
+],
+"tokensOfNormalized": [
+"]",
+"Mr.",
+"\"",
+"\"",
+"Go",
+"don",
+"'t"
+],
+"detokTokens": "] Mr. \"\" Go don't",
+"detokSplit": "]Mr. ``» Go don't"
+},
+{
+"text": "ab ab   ‘ cannot Rd.5 ",
+"normalized": "ab ab   ' cannot Rd.5",
+"tokens": [
+"ab",
+"ab",
+"‘",
+"cannot",
+"Rd.5"
+],
+"tokensOfNormalized": [
+"ab",
+"ab",
+"'",
+"cannot",
+"Rd.5"
+],
+"detokTokens": "ab ab 'cannot Rd.5",
+"detokSplit": "ab ab ‘ cannot Rd.5"
+},
+{
+"text": "½ www.a.in ; \" « boys' –",
+"normalized": "½ www.a.in; \" \" boys' -",
+"tokens": [
+"½",
+"www.a.in",
+";",
+"\"",
+"«",
+"boys",
+"'",
+"–"
+],
+"tokensOfNormalized": [
+"½",
+"www.a.in",
+";",
+"\"",
+"\"",
+"boys",
+"'",
+"-"
+],
+"detokTokens": "½ www.a.in; \"\" boys' -",
+"detokSplit": "½ www.a.in; \"« boys' –"
+},
+{
+"text": "… 9.30@ Q ! | ",
+"normalized": "... 9.30@ Q ! |",
+"tokens": [
+"…",
+"9.30",
+"@",
+"Q",
+"!",
+"|"
+],
+"tokensOfNormalized": [
+"...",
+"9.30",
+"@",
+"Q",
+"!",
+"|"
+],
+"detokTokens": "... 9.30 @ Q! |",
+"detokSplit": "… 9.30@ Q! |"
+},
+{
+"text": ": café -- Q ``x \" — ' 5,300<ID1> ",
+"normalized": ": café -- Q \" x \" - ' 5,300<ID1>",
+"tokens": [
+":",
+"café",
+"--",
+"Q",
+"``x",
+"\"",
+"—",
+"'",
+"5,300",
+"<",
+"ID1",
+">"
+],
+"tokensOfNormalized": [
+":",
+"café",
+"--",
+"Q",
+"\"",
+"x",
+"\"",
+"-",
+"'",
+"5,300",
+"<",
+"ID1",
+">"
+],
+"detokTokens": ": café -- Q \"x\" - '5,300 < ID1 >",
+"detokSplit": ": café -- Q ``x \"— '5,300<ID1>"
+},
+{
+"text": "€ Go",
+"normalized": "€ Go",
+"tokens": [
+"€",
+"Go"
+],
+"tokensOfNormalized": [
+"€",
+"Go"
+],
+"detokTokens": "€Go",
+"detokSplit": "€Go"
+},
+{
+"text": "² <ID1><हिंदी Q,www.a.in` ",
+"normalized": "² <ID1><हिंदी Q,www.a.in'",
+"tokens": [
+"²",
+"<",
+"ID1",
+">",
+"<",
+"हिंदी",
+"Q",
+",",
+"www.a.in`"
+],
+"tokensOfNormalized": [
+"²",
+"<",
+"ID1",
+">",
+"<",
+"हिंदी",
+"Q",
+",",
+"www.a.in'"
+],
+"detokTokens": "² < ID1 > < हिंदी Q, www.a.in'",
+"detokSplit": "² <ID1><हिंदी Q,www.a.in`"
+},
+{
+"text": " 5,300Go a@b.co Mr. ,[Rd. ",
+"normalized": "5,300Go a@b.co Mr. ,[Rd.",
+"tokens": [
+"5,300Go",
+"a",
+"@",
+"b.co",
+"Mr.",
+",",
+"[",
+"Rd",
+"."
+],
+"tokensOfNormalized": [
+"5,300Go",
+"a",
+"@",
+"b.co",
+"Mr.",
+",",
+"[",
+"Rd",
+"."
+],
+"detokTokens": "5,300Go a @ b.co Mr., [Rd.",
+"detokSplit": "5,300Go a@b.co Mr. ,[Rd."
+},
+{
+"text": "300",
+"normalized": "300",
+"tokens": [
+"300"
+],
+"tokensOfNormalized": [
+"300"
+],
+"detokTokens": "300",
+"detokSplit": "300"
+},
+{
+"text": "a@b.co5   300 [ ] ( ",
+"normalized": "a@b.co5 300 [ ] (",
+"tokens": [
+"a",
+"@",
+"b.co5",
+"300",
+"[",
+"]",
+"("
+],
+"tokensOfNormalized": [
+"a",
+"@",
+"b.co5",
+"300",
+"[",
+"]",
+"("
+],
+"detokTokens": "a @ b.co5 300 [] (",
+"detokSplit": "a@b.co5 300 [] ("
+},
+{
+"text": "{ s' 9:30 ]‘a@b.co (— @– ",
+"normalized": "{ s' 9:30 ]'a@b.co ( - @-",
+"tokens": [
+"{",
+"s",
+"'",
+"9",
+":",
+"30",
+"]",
+"‘",
+"a",
+"@",
+"b.co",
+"(",
+"—",
+"@",
+"–"
+],
+"tokensOfNormalized": [
+"{",
+"s",
+"'",
+"9",
+":",
+"30",
+"]",
+"'",
+"a",
+"@",
+"b.co",
+"(",
+"-",
+"@",
+"-"
+],
+"detokTokens": "{s' 9: 30] 'a @ b.co (- @ -",
+"detokSplit": "{s' 9:30 ]‘a@b.co (— @–"
+},
+{
+"text": "No. हिंदी ",
+"normalized": "No. हिंदी",
+"tokens": [
+"No",
+".",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"No",
+".",
+"हिंदी"
+],
+"detokTokens": "No. हिंदी",
+"detokSplit": "No. हिंदी"
+},
+{
+"text": "9:30.» U.S. ²] ‘\"cannot -U.S. ",
+"normalized": "9:30.\" U.S. ²] '\"cannot -U.S.",
+"tokens": [
+"9",
+":",
+"30",
+".",
+"»",
+"U.S.",
+"²",
+"]",
+"‘",
+"\"",
+"cannot",
+"-U.S."
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+".",
+"\"",
+"U.S.",
+"²",
+"]",
+"'",
+"\"",
+"cannot",
+"-U.S."
+],
+"detokTokens": "9: 30. \"U.S. ²] '\" cannot -U.S.",
+"detokSplit": "9:30.» U.S. ²] ‘\"cannot -U.S."
+},
+{
+"text": ": “ Rd. ''",
+"normalized": ": \" Rd. \"",
+"tokens": [
+":",
+"“",
+"Rd",
+".",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+":",
+"\"",
+"Rd",
+".",
+"\""
+],
+"detokTokens": ": \"Rd.\"",
+"detokSplit": ": “Rd. ''"
+},
+{
+"text": "x `` )   ..} °C  ",
+"normalized": "x \" )..} °C",
+"tokens": [
+"x",
+"``",
+")",
+"..",
+"}",
+"°",
+"C"
+],
+"tokensOfNormalized": [
+"x",
+"\"",
+")",
+"..",
+"}",
+"°",
+"C"
+],
+"detokTokens": "x \")..} ° C",
+"detokSplit": "x ``)..} °C"
+},
+{
+"text": "< ‘ don't<ID1>, @Go ‘ $ ",
+"normalized": "< ' don't<ID1>, @Go ' $",
+"tokens": [
+"<",
+"‘",
+"don",
+"'t",
+"<",
+"ID1",
+">",
+",",
+"@",
+"Go",
+"‘",
+"$"
+],
+"tokensOfNormalized": [
+"<",
+"'",
+"don",
+"'t",
+"<",
+"ID1",
+">",
+",",
+"@",
+"Go",
+"'",
+"$"
+],
+"detokTokens": "< 'don't < ID1 >, @ Go' $",
+"detokSplit": "< ‘ don't<ID1>, @Go ‘ $"
+},
+{
+"text": "9:30@ $ ( ",
+"normalized": "9:30@ $ (",
+"tokens": [
+"9",
+":",
+"30",
+"@",
+"$",
+"("
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+"@",
+"$",
+"("
+],
+"detokTokens": "9: 30 @ $(",
+"detokSplit": "9:30@ $("
+},
+{
+"text": ".. > !don't … U.S. —don't",
+"normalized": ".. > !don't ... U.S. - don't",
+"tokens": [
+"..",
+">",
+"!",
+"don",
+"'t",
+"…",
+"U.S.",
+"—",
+"don",
+"'t"
+],
+"tokensOfNormalized": [
+"..",
+">",
+"!",
+"don",
+"'t",
+"...",
+"U.S.",
+"-",
+"don",
+"'t"
+],
+"detokTokens": ".. >! don't... U.S. - don't",
+"detokSplit": ".. > !don't … U.S. —don't"
+},
+{
+"text": "( 5 – 5 :  ` / ; ” ",
+"normalized": "(5 - 5:  ' /; \"",
+"tokens": [
+"(",
+"5",
+"–",
+"5",
+":",
+"`",
+"/",
+";",
+"”"
+],
+"tokensOfNormalized": [
+"(",
+"5",
+"-",
+"5",
+":",
+"'",
+"/",
+";",
+"\""
+],
+"detokTokens": "(5 - 5: '/; \"",
+"detokSplit": "(5 – 5: `/; ”"
+},
+{
+"text": "U.S. a| - 5a@b.co 300 ] | I'm",
+"normalized": "U.S. a| - 5a@b.co 300 ] | I'm",
+"tokens": [
+"U.S.",
+"a",
+"|",
+"-",
+"5a",
+"@",
+"b.co",
+"300",
+"]",
+"|",
+"I",
+"'m"
+],
+"tokensOfNormalized": [
+"U.S.",
+"a",
+"|",
+"-",
+"5a",
+"@",
+"b.co",
+"300",
+"]",
+"|",
+"I",
+"'m"
+],
+"detokTokens": "U.S. a | - 5a @ b.co 300] | I'm",
+"detokSplit": "U.S. a| - 5a@b.co 300] | I'm"
+},
+{
+"text": "U.S. » ",
+"normalized": "U.S. \"",
+"tokens": [
+"U.S.",
+"»"
+],
+"tokensOfNormalized": [
+"U.S.",
+"\""
+],
+"detokTokens": "U.S. \"",
+"detokSplit": "U.S. »"
+},
+{
+"text": "  Q 300 ``» Q .. boys' \"",
+"normalized": "Q 300 \" \" Q .. boys' \"",
+"tokens": [
+"Q",
+"300",
+"``",
+"»",
+"Q",
+"..",
+"boys",
+"'",
+"\""
+],
+"tokensOfNormalized": [
+"Q",
+"300",
+"\"",
+"\"",
+"Q",
+"..",
+"boys",
+"'",
+"\""
+],
+"detokTokens": "Q 300 \"\" Q.. boys' \"",
+"detokSplit": "Q 300 ``» Q.. boys' \""
+},
+{
+"text": "? ",
+"normalized": "?",
+"tokens": [
+"?"
+],
+"tokensOfNormalized": [
+"?"
+],
+"detokTokens": "?",
+"detokSplit": "?"
+},
+{
+"text": "$`@ ... ... boys' 'tis",
+"normalized": "$'@ ... ... boys' 'tis",
+"tokens": [
+"$",
+"`",
+"@",
+"...",
+"...",
+"boys",
+"'",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+"$",
+"'",
+"@",
+"...",
+"...",
+"boys",
+"'",
+"'",
+"tis"
+],
+"detokTokens": "$'@...... boys' 'tis",
+"detokSplit": "$`@...... boys''tis"
+},
+{
+"text": ", € <ID1>[ No.. ²» ? ;°C cannot ",
+"normalized": ", € <ID1>[ No.. ²\" ?;°C cannot",
+"tokens": [
+",",
+"€",
+"<",
+"ID1",
+">",
+"[",
+"No",
+"..",
+"²",
+"»",
+"?",
+";",
+"°",
+"C",
+"cannot"
+],
+"tokensOfNormalized": [
+",",
+"€",
+"<",
+"ID1",
+">",
+"[",
+"No",
+"..",
+"²",
+"\"",
+"?",
+";",
+"°",
+"C",
+"cannot"
+],
+"detokTokens": ", €< ID1 > [No.. ² \"?; ° C cannot",
+"detokSplit": ", €<ID1>[ No.. ²»? ;°C cannot"
+},
+{
+"text": "Mr.  cannot ",
+"normalized": "Mr. cannot",
+"tokens": [
+"Mr.",
+"cannot"
+],
+"tokensOfNormalized": [
+"Mr.",
+"cannot"
+],
+"detokTokens": "Mr. cannot",
+"detokSplit": "Mr. cannot"
+},
+{
+"text": "Go ",
+"normalized": "Go",
+"tokens": [
+"Go"
+],
+"tokensOfNormalized": [
+"Go"
+],
+"detokTokens": "Go",
+"detokSplit": "Go"
+},
+{
+"text": "₹No. <ID1>} & boys'   boys' ",
+"normalized": "₹No. <ID1>} & boys'   boys'",
+"tokens": [
+"₹",
+"No",
+".",
+"<",
+"ID1",
+">",
+"}",
+"&",
+"boys",
+"'",
+"boys'"
+],
+"tokensOfNormalized": [
+"₹",
+"No",
+".",
+"<",
+"ID1",
+">",
+"}",
+"&",
+"boys",
+"'",
+"boys'"
+],
+"detokTokens": "₹No. < ID1 >} & boys' boys'",
+"detokSplit": "₹No. <ID1>} & boys' boys'"
+},
+{
+"text": "] ₹ ...don'tdon't ",
+"normalized": "] ₹ ...don'tdon't",
+"tokens": [
+"]",
+"₹",
+"...",
+"don",
+"'tdon",
+"'t"
+],
+"tokensOfNormalized": [
+"]",
+"₹",
+"...",
+"don",
+"'tdon",
+"'t"
+],
+"detokTokens": "] ₹... don'tdon't",
+"detokSplit": "] ₹...don'tdon't"
+},
+{
+"text": "? & @ Mr.”' Rd. # ) “ ... ",
+"normalized": "? & @ Mr.\"' Rd. #) \" ...",
+"tokens": [
+"?",
+"&",
+"@",
+"Mr.",
+"”",
+"'",
+"Rd",
+".",
+"#",
+")",
+"“",
+"..."
+],
+"tokensOfNormalized": [
+"?",
+"&",
+"@",
+"Mr.",
+"\"",
+"'",
+"Rd",
+".",
+"#",
+")",
+"\"",
+"..."
+],
+"detokTokens": "? & @ Mr. \"'Rd. #)\"...",
+"detokSplit": "? & @ Mr.”' Rd. #) “..."
+},
+{
+"text": "»s' : /a@b.co₹ ,) ",
+"normalized": "\"s': /a@b.co₹ ,)",
+"tokens": [
+"»",
+"s",
+"'",
+":",
+"/",
+"a",
+"@",
+"b.co",
+"₹",
+",",
+")"
+],
+"tokensOfNormalized": [
+"\"",
+"s",
+"'",
+":",
+"/",
+"a",
+"@",
+"b.co",
+"₹",
+",",
+")"
+],
+"detokTokens": "\"s': / a @ b.co ₹,)",
+"detokSplit": "»s': /a@b.co₹,)"
+},
+{
+"text": "I'm ",
+"normalized": "I'm",
+"tokens": [
+"I",
+"'m"
+],
+"tokensOfNormalized": [
+"I",
+"'m"
+],
+"detokTokens": "I'm",
+"detokSplit": "I'm"
+},
+{
+"text": "» , - 9.30 5,300Q« e.g. 9:30 ",
+"normalized": "\" , - 9.30 5,300Q\" e.g. 9:30",
+"tokens": [
+"»",
+",",
+"-",
+"9.30",
+"5,300Q",
+"«",
+"e.g.",
+"9",
+":",
+"30"
+],
+"tokensOfNormalized": [
+"\"",
+",",
+"-",
+"9.30",
+"5,300Q",
+"\"",
+"e.g.",
+"9",
+":",
+"30"
+],
+"detokTokens": "\", - 9.30 5,300Q\" e.g. 9: 30",
+"detokSplit": "», - 9.30 5,300Q« e.g. 9:30"
+},
+{
+"text": "gonna ₹ 中 Mr. ",
+"normalized": "gonna ₹ 中 Mr.",
+"tokens": [
+"gonna",
+"₹",
+"中",
+"Mr."
+],
+"tokensOfNormalized": [
+"gonna",
+"₹",
+"中",
+"Mr."
+],
+"detokTokens": "gonna ₹中 Mr.",
+"detokSplit": "gonna ₹中 Mr."
+},
+{
+"text": "– ₹ 5,300 ",
+"normalized": "- ₹ 5,300",
+"tokens": [
+"–",
+"₹",
+"5,300"
+],
+"tokensOfNormalized": [
+"-",
+"₹",
+"5,300"
+],
+"detokTokens": "- ₹5,300",
+"detokSplit": "– ₹5,300"
+},
+{
+"text": "www.a.in« “ 'tis... / e.g. café don't\" ",
+"normalized": "www.a.in\" \" 'tis... / e.g. café don't\"",
+"tokens": [
+"www.a.in",
+"«",
+"“",
+"'",
+"tis",
+"...",
+"/",
+"e.g.",
+"café",
+"don",
+"'t",
+"\""
+],
+"tokensOfNormalized": [
+"www.a.in",
+"\"",
+"\"",
+"'",
+"tis",
+"...",
+"/",
+"e.g.",
+"café",
+"don",
+"'t",
+"\""
+],
+"detokTokens": "www.a.in \"\" 'tis... / e.g. café don't \"",
+"detokSplit": "www.a.in« “'tis... / e.g. café don't\""
+},
+{
+"text": "| )' ` ²",
+"normalized": "|) ' ' ²",
+"tokens": [
+"|",
+")",
+"'",
+"`",
+"²"
+],
+"tokensOfNormalized": [
+"|",
+")",
+"'",
+"'",
+"²"
+],
+"detokTokens": "|) '' ²",
+"detokSplit": "| )' `²"
+},
+{
+"text": "{ boys' ) ² \t( 中 www.a.in | Q € ",
+"normalized": "{ boys') ² \t (中 www.a.in | Q €",
+"tokens": [
+"{",
+"boys",
+"'",
+")",
+"²",
+"(",
+"中",
+"www.a.in",
+"|",
+"Q",
+"€"
+],
+"tokensOfNormalized": [
+"{",
+"boys",
+"'",
+")",
+"²",
+"(",
+"中",
+"www.a.in",
+"|",
+"Q",
+"€"
+],
+"detokTokens": "{boys') ² (中 www.a.in | Q €",
+"detokSplit": "{boys') ² (中 www.a.in | Q €"
+},
+{
+"text": "&\t ’中? \"<ID1> gonna$",
+"normalized": "&\t '中? \"<ID1> gonna$",
+"tokens": [
+"&",
+"’",
+"中",
+"?",
+"\"",
+"<",
+"ID1",
+">",
+"gonna",
+"$"
+],
+"tokensOfNormalized": [
+"&",
+"'",
+"中",
+"?",
+"\"",
+"<",
+"ID1",
+">",
+"gonna",
+"$"
+],
+"detokTokens": "& '中? \"< ID1 > gonna $",
+"detokSplit": "& ’中? \"<ID1> gonna$"
+},
+{
+"text": "...» $ ` <ID1> |Rd. ?… e.g. Go{ ",
+"normalized": "...\" $ ' <ID1> |Rd. ?... e.g. Go{",
+"tokens": [
+"...",
+"»",
+"$",
+"`",
+"<",
+"ID1",
+">",
+"|",
+"Rd",
+".",
+"?",
+"…",
+"e.g.",
+"Go",
+"{"
+],
+"tokensOfNormalized": [
+"...",
+"\"",
+"$",
+"'",
+"<",
+"ID1",
+">",
+"|",
+"Rd",
+".",
+"?",
+"...",
+"e.g.",
+"Go",
+"{"
+],
+"detokTokens": "... \"$'< ID1 > | Rd.?... e.g. Go {",
+"detokSplit": "...» $`<ID1> |Rd. ?… e.g. Go{"
+},
+{
+"text": "]{ Rd.\"   it's a@b.co  | it's boys' ",
+"normalized": "]{ Rd.\" it's a@b.co | it's boys'",
+"tokens": [
+"]",
+"{",
+"Rd",
+".",
+"\"",
+"it",
+"'s",
+"a",
+"@",
+"b.co",
+"|",
+"it",
+"'s",
+"boys'"
+],
+"tokensOfNormalized": [
+"]",
+"{",
+"Rd",
+".",
+"\"",
+"it",
+"'s",
+"a",
+"@",
+"b.co",
+"|",
+"it",
+"'s",
+"boys'"
+],
+"detokTokens": "] {Rd. \"it's a @ b.co | it's boys'",
+"detokSplit": "]{ Rd.\" it's a@b.co | it's boys'"
+},
+{
+"text": "  Go don'te.g. ;",
+"normalized": "Go don'te.g.;",
+"tokens": [
+"Go",
+"don",
+"'te.g.",
+";"
+],
+"tokensOfNormalized": [
+"Go",
+"don",
+"'te.g.",
+";"
+],
+"detokTokens": "Go don'te.g.;",
+"detokSplit": "Go don'te.g.;"
+},
+{
+"text": "°C ’gonna :   ’) ab 9.30 … ",
+"normalized": "°C 'gonna: ') ab 9.30 ...",
+"tokens": [
+"°",
+"C",
+"’",
+"gonna",
+":",
+"’",
+")",
+"ab",
+"9.30",
+"…"
+],
+"tokensOfNormalized": [
+"°",
+"C",
+"'",
+"gonna",
+":",
+"'",
+")",
+"ab",
+"9.30",
+"..."
+],
+"detokTokens": "° C 'gonna:') ab 9.30...",
+"detokSplit": "°C ’gonna: ’) ab 9.30 …"
+},
+{
+"text": "#aNo. a@b.co 'tis No. ",
+"normalized": "#aNo. a@b.co 'tis No.",
+"tokens": [
+"#",
+"aNo.",
+"a",
+"@",
+"b.co",
+"'",
+"tis",
+"No",
+"."
+],
+"tokensOfNormalized": [
+"#",
+"aNo.",
+"a",
+"@",
+"b.co",
+"'",
+"tis",
+"No",
+"."
+],
+"detokTokens": "# aNo. a @ b.co 'tis No.",
+"detokSplit": "#aNo. a@b.co'tis No."
+},
+{
+"text": "<‘ < ",
+"normalized": "<' <",
+"tokens": [
+"<",
+"‘",
+"<"
+],
+"tokensOfNormalized": [
+"<",
+"'",
+"<"
+],
+"detokTokens": "< '<",
+"detokSplit": "<‘ <"
+},
+{
+"text": "café a@b.co... I'm ½ % ` » www.a.in % ",
+"normalized": "café a@b.co... I'm ½ % ' \" www.a.in %",
+"tokens": [
+"café",
+"a",
+"@",
+"b.co",
+"...",
+"I",
+"'m",
+"½",
+"%",
+"`",
+"»",
+"www.a.in",
+"%"
+],
+"tokensOfNormalized": [
+"café",
+"a",
+"@",
+"b.co",
+"...",
+"I",
+"'m",
+"½",
+"%",
+"'",
+"\"",
+"www.a.in",
+"%"
+],
+"detokTokens": "café a @ b.co... I'm ½% '\"www.a.in%",
+"detokSplit": "café a@b.co... I'm ½% `» www.a.in%"
+},
+{
+"text": "] U.S. ² –No.5,300 e.g. Mr. 'tis x “ ",
+"normalized": "] U.S. ² -No.5,300 e.g. Mr. 'tis x \"",
+"tokens": [
+"]",
+"U.S.",
+"²",
+"–",
+"No.5,300",
+"e.g.",
+"Mr.",
+"'",
+"tis",
+"x",
+"“"
+],
+"tokensOfNormalized": [
+"]",
+"U.S.",
+"²",
+"-No.5,300",
+"e.g.",
+"Mr.",
+"'",
+"tis",
+"x",
+"\""
+],
+"detokTokens": "] U.S. ² -No.5,300 e.g. Mr. 'tis x \"",
+"detokSplit": "] U.S. ² –No.5,300 e.g. Mr.'tis x “"
+},
+{
+"text": "9:30 ,/@ { www.a.in ² e.g. 9.30 \"",
+"normalized": "9:30 ,/@ { www.a.in ² e.g. 9.30 \"",
+"tokens": [
+"9",
+":",
+"30",
+",",
+"/",
+"@",
+"{",
+"www.a.in",
+"²",
+"e.g.",
+"9.30",
+"\""
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+",",
+"/",
+"@",
+"{",
+"www.a.in",
+"²",
+"e.g.",
+"9.30",
+"\""
+],
+"detokTokens": "9: 30, / @ {www.a.in ² e.g. 9.30 \"",
+"detokSplit": "9:30 ,/@ {www.a.in ² e.g. 9.30 \""
+},
+{
+"text": "#!>{ 中 it's? <",
+"normalized": "#!>{ 中 it's? <",
+"tokens": [
+"#",
+"!",
+">",
+"{",
+"中",
+"it",
+"'s",
+"?",
+"<"
+],
+"tokensOfNormalized": [
+"#",
+"!",
+">",
+"{",
+"中",
+"it",
+"'s",
+"?",
+"<"
+],
+"detokTokens": "#! > {中 it's? <",
+"detokSplit": "#!>{ 中 it's? <"
+},
+{
+"text": "5,300.. °C 300 ",
+"normalized": "5,300.. °C 300",
+"tokens": [
+"5,300",
+"..",
+"°",
+"C",
+"300"
+],
+"tokensOfNormalized": [
+"5,300",
+"..",
+"°",
+"C",
+"300"
+],
+"detokTokens": "5,300.. ° C 300",
+"detokSplit": "5,300.. °C 300"
+},
+{
+"text": "a \" < ",
+"normalized": "a \" <",
+"tokens": [
+"a",
+"\"",
+"<"
+],
+"tokensOfNormalized": [
+"a",
+"\"",
+"<"
+],
+"detokTokens": "a \"<",
+"detokSplit": "a \"<"
+},
+{
+"text": "'' ",
+"normalized": "\"",
+"tokens": [
+"''"
+],
+"tokensOfNormalized": [
+"\""
+],
+"detokTokens": "\"",
+"detokSplit": "''"
+},
+{
+"text": "don't boys' – e.g.! 5,300 « 5 $ No. s'°C",
+"normalized": "don't boys' - e.g.! 5,300 \" 5 $ No. s'°C",
+"tokens": [
+"don",
+"'t",
+"boys",
+"'",
+"–",
+"e.g.",
+"!",
+"5,300",
+"«",
+"5",
+"$",
+"No.",
+"s",
+"'",
+"°",
+"C"
+],
+"tokensOfNormalized": [
+"don",
+"'t",
+"boys",
+"'",
+"-",
+"e.g.",
+"!",
+"5,300",
+"\"",
+"5",
+"$",
+"No.",
+"s",
+"'",
+"°",
+"C"
+],
+"detokTokens": "don't boys' - e.g.! 5,300 \"5 $No. s' ° C",
+"detokSplit": "don't boys' – e.g.! 5,300 « 5 $No. s'°C"
+},
+{
+"text": ", café $ Rd. ",
+"normalized": ", café $ Rd.",
+"tokens": [
+",",
+"café",
+"$",
+"Rd",
+"."
+],
+"tokensOfNormalized": [
+",",
+"café",
+"$",
+"Rd",
+"."
+],
+"detokTokens": ", café $Rd.",
+"detokSplit": ", café $Rd."
+},
+{
+"text": "; www.a.in No.) } 'tisI'm@ ² ",
+"normalized": "; www.a.in No.) } 'tisI'm@ ²",
+"tokens": [
+";",
+"www.a.in",
+"No",
+".",
+")",
+"}",
+"'",
+"tisI",
+"'m",
+"@",
+"²"
+],
+"tokensOfNormalized": [
+";",
+"www.a.in",
+"No",
+".",
+")",
+"}",
+"'",
+"tisI",
+"'m",
+"@",
+"²"
+],
+"detokTokens": "; www.a.in No.)} 'tisI'm @ ²",
+"detokSplit": "; www.a.in No.)}'tisI'm@ ²"
+},
+{
+"text": ";) –$ don't... ",
+"normalized": ";) -$ don't...",
+"tokens": [
+";",
+")",
+"–",
+"$",
+"don",
+"'t",
+"..."
+],
+"tokensOfNormalized": [
+";",
+")",
+"-",
+"$",
+"don",
+"'t",
+"..."
+],
+"detokTokens": ";) - $don't...",
+"detokSplit": ";) –$ don't..."
+},
+{
+"text": "; ! : cafédon't U.S.]   s' ''U.S. ‘ ",
+"normalized": "; !: cafédon't U.S.] s' \" U.S. '",
+"tokens": [
+";",
+"!",
+":",
+"cafédon",
+"'t",
+"U.S.",
+"]",
+"s",
+"'",
+"'",
+"'",
+"U.S.",
+"‘"
+],
+"tokensOfNormalized": [
+";",
+"!",
+":",
+"cafédon",
+"'t",
+"U.S.",
+"]",
+"s",
+"'",
+"\"",
+"U.S.",
+"'"
+],
+"detokTokens": ";!: cafédon't U.S.] s' \"U.S. '",
+"detokSplit": ";!: cafédon't U.S.] s' ''U.S. ‘"
+},
+{
+"text": "(don't{ it's }  [",
+"normalized": "(don't{ it's }  [",
+"tokens": [
+"(",
+"don",
+"'t",
+"{",
+"it",
+"'s",
+"}",
+"["
+],
+"tokensOfNormalized": [
+"(",
+"don",
+"'t",
+"{",
+"it",
+"'s",
+"}",
+"["
+],
+"detokTokens": "(don't {it's} [",
+"detokSplit": "(don't{ it's} ["
+},
+{
+"text": ": 'tis< ... / -$No. a boys' ",
+"normalized": ": 'tis< ... / -$No. a boys'",
+"tokens": [
+":",
+"'",
+"tis",
+"<",
+"...",
+"/",
+"-",
+"$",
+"No.",
+"a",
+"boys'"
+],
+"tokensOfNormalized": [
+":",
+"'",
+"tis",
+"<",
+"...",
+"/",
+"-",
+"$",
+"No.",
+"a",
+"boys'"
+],
+"detokTokens": ": 'tis <... / - $No. a boys'",
+"detokSplit": ":'tis<... / -$No. a boys'"
+},
+{
+"text": " ",
+"normalized": "",
+"tokens": [],
+"tokensOfNormalized": [],
+"detokTokens": "",
+"detokSplit": ""
+},
+{
+"text": "/don't |",
+"normalized": "/don't |",
+"tokens": [
+"/",
+"don",
+"'t",
+"|"
+],
+"tokensOfNormalized": [
+"/",
+"don",
+"'t",
+"|"
+],
+"detokTokens": "/ don't |",
+"detokSplit": "/don't |"
+},
+{
+"text": "; x Rd. % ? ",
+"normalized": "; x Rd. % ?",
+"tokens": [
+";",
+"x",
+"Rd",
+".",
+"%",
+"?"
+],
+"tokensOfNormalized": [
+";",
+"x",
+"Rd",
+".",
+"%",
+"?"
+],
+"detokTokens": "; x Rd.%?",
+"detokSplit": "; x Rd.%?"
+},
+{
+"text": "No.I'm a@b.co [ ` GoI'm ",
+"normalized": "No.I'm a@b.co [ ' GoI'm",
+"tokens": [
+"No.I",
+"'m",
+"a",
+"@",
+"b.co",
+"[",
+"`",
+"GoI",
+"'m"
+],
+"tokensOfNormalized": [
+"No.I",
+"'m",
+"a",
+"@",
+"b.co",
+"[",
+"'",
+"GoI",
+"'m"
+],
+"detokTokens": "No.I'm a @ b.co ['GoI'm",
+"detokSplit": "No.I'm a@b.co [`GoI'm"
+},
+{
+"text": "| . ",
+"normalized": "| .",
+"tokens": [
+"|",
+"."
+],
+"tokensOfNormalized": [
+"|",
+"."
+],
+"detokTokens": "|.",
+"detokSplit": "|."
+},
+{
+"text": "» a ! (中 , 中 x|",
+"normalized": "\" a ! (中 , 中 x|",
+"tokens": [
+"»",
+"a",
+"!",
+"(",
+"中",
+",",
+"中",
+"x",
+"|"
+],
+"tokensOfNormalized": [
+"\"",
+"a",
+"!",
+"(",
+"中",
+",",
+"中",
+"x",
+"|"
+],
+"detokTokens": "\"a! (中, 中 x |",
+"detokSplit": "» a! (中, 中 x|"
+},
+{
+"text": "!Go }< 9:305 ` Q 300 —½ … ",
+"normalized": "!Go }< 9:305 ' Q 300 - ½ ...",
+"tokens": [
+"!",
+"Go",
+"}",
+"<",
+"9",
+":",
+"305",
+"`",
+"Q",
+"300",
+"—",
+"½",
+"…"
+],
+"tokensOfNormalized": [
+"!",
+"Go",
+"}",
+"<",
+"9",
+":",
+"305",
+"'",
+"Q",
+"300",
+"-",
+"½",
+"..."
+],
+"detokTokens": "! Go} < 9: 305 'Q 300 - ½...",
+"detokSplit": "!Go }< 9:305 `Q 300 —½ …"
+},
+{
+"text": "; ‘ ‘— , a[",
+"normalized": "; ' ' - , a[",
+"tokens": [
+";",
+"‘",
+"‘",
+"—",
+",",
+"a",
+"["
+],
+"tokensOfNormalized": [
+";",
+"'",
+"'",
+"-",
+",",
+"a",
+"["
+],
+"detokTokens": "; '' -, a [",
+"detokSplit": "; ‘ ‘—, a["
+},
+{
+"text": "$ I'm",
+"normalized": "$ I'm",
+"tokens": [
+"$",
+"I",
+"'m"
+],
+"tokensOfNormalized": [
+"$",
+"I",
+"'m"
+],
+"detokTokens": "$I'm",
+"detokSplit": "$I'm"
+},
+{
+"text": "½ Mr.  ² # \t www.a.in a gonna gonna Q e.g. ",
+"normalized": "½ Mr. ² # \t www.a.in a gonna gonna Q e.g.",
+"tokens": [
+"½",
+"Mr.",
+"²",
+"#",
+"www.a.in",
+"a",
+"gonna",
+"gonna",
+"Q",
+"e.g."
+],
+"tokensOfNormalized": [
+"½",
+"Mr.",
+"²",
+"#",
+"www.a.in",
+"a",
+"gonna",
+"gonna",
+"Q",
+"e.g."
+],
+"detokTokens": "½ Mr. ² # www.a.in a gonna gonna Q e.g.",
+"detokSplit": "½ Mr. ² # www.a.in a gonna gonna Q e.g."
+},
+{
+"text": "中 (} } gonnaU.S.ab € 'tiswww.a.in (",
+"normalized": "中 (} } gonnaU.S.ab € 'tiswww.a.in (",
+"tokens": [
+"中",
+"(",
+"}",
+"}",
+"gonnaU.S.ab",
+"€",
+"'",
+"tiswww.a.in",
+"("
+],
+"tokensOfNormalized": [
+"中",
+"(",
+"}",
+"}",
+"gonnaU.S.ab",
+"€",
+"'",
+"tiswww.a.in",
+"("
+],
+"detokTokens": "中 (}} gonnaU.S.ab €'tiswww.a.in (",
+"detokSplit": "中 (}} gonnaU.S.ab €'tiswww.a.in ("
+},
+{
+"text": "5 Mr. ” … » .—; {” & ",
+"normalized": "5 Mr. \" ... \" . - ; {\" &",
+"tokens": [
+"5",
+"Mr.",
+"”",
+"…",
+"»",
+".",
+"—",
+";",
+"{",
+"”",
+"&"
+],
+"tokensOfNormalized": [
+"5",
+"Mr.",
+"\"",
+"...",
+"\"",
+".",
+"-",
+";",
+"{",
+"\"",
+"&"
+],
+"detokTokens": "5 Mr. \"...\". -; {\"&",
+"detokSplit": "5 Mr. ” … » .—; {” &"
+},
+{
+"text": "ab ; a ",
+"normalized": "ab; a",
+"tokens": [
+"ab",
+";",
+"a"
+],
+"tokensOfNormalized": [
+"ab",
+";",
+"a"
+],
+"detokTokens": "ab; a",
+"detokSplit": "ab; a"
+},
+{
+"text": "“ab e.g.”",
+"normalized": "\"ab e.g.\"",
+"tokens": [
+"“",
+"ab",
+"e.g.",
+"”"
+],
+"tokensOfNormalized": [
+"\"",
+"ab",
+"e.g.",
+"\""
+],
+"detokTokens": "\"ab e.g.\"",
+"detokSplit": "“ab e.g.”"
+},
+{
+"text": "! @ 中>Mr. {[ }   $ ",
+"normalized": "! @ 中>Mr. {[ } $",
+"tokens": [
+"!",
+"@",
+"中",
+">",
+"Mr.",
+"{",
+"[",
+"}",
+"$"
+],
+"tokensOfNormalized": [
+"!",
+"@",
+"中",
+">",
+"Mr.",
+"{",
+"[",
+"}",
+"$"
+],
+"detokTokens": "! @ 中 > Mr. {[} $",
+"detokSplit": "! @ 中>Mr. {[} $"
+},
+{
+"text": "-- ",
+"normalized": "--",
+"tokens": [
+"--"
+],
+"tokensOfNormalized": [
+"--"
+],
+"detokTokens": "--",
+"detokSplit": "--"
+},
+{
+"text": "{ Rd. [ ‘a@b.co.. \"",
+"normalized": "{ Rd. [ 'a@b.co.. \"",
+"tokens": [
+"{",
+"Rd",
+".",
+"[",
+"‘",
+"a",
+"@",
+"b.co",
+"..",
+"\""
+],
+"tokensOfNormalized": [
+"{",
+"Rd",
+".",
+"[",
+"'",
+"a",
+"@",
+"b.co",
+"..",
+"\""
+],
+"detokTokens": "{Rd. ['a @ b.co.. \"",
+"detokSplit": "{Rd. [‘a@b.co.. \""
+},
+{
+"text": "” ’ café « s' don't&€ ",
+"normalized": "\" ' café \" s' don't&€",
+"tokens": [
+"”",
+"’",
+"café",
+"«",
+"s",
+"'",
+"don",
+"'t",
+"&",
+"€"
+],
+"tokensOfNormalized": [
+"\"",
+"'",
+"café",
+"\"",
+"s",
+"'",
+"don",
+"'t",
+"&",
+"€"
+],
+"detokTokens": "\"'café\" s' don't & €",
+"detokSplit": "” ’ café « s' don't&€"
+},
+{
+"text": "Q Go )",
+"normalized": "Q Go)",
+"tokens": [
+"Q",
+"Go",
+")"
+],
+"tokensOfNormalized": [
+"Q",
+"Go",
+")"
+],
+"detokTokens": "Q Go)",
+"detokSplit": "Q Go)"
+},
+{
+"text": "--²No. ‘ \t. $ ( 9.30www.a.in Go ",
+"normalized": "--²No. ' \t. $ (9.30www.a.in Go",
+"tokens": [
+"--",
+"²",
+"No",
+".",
+"‘",
+".",
+"$",
+"(",
+"9.30www.a.in",
+"Go"
+],
+"tokensOfNormalized": [
+"--",
+"²",
+"No",
+".",
+"'",
+".",
+"$",
+"(",
+"9.30www.a.in",
+"Go"
+],
+"detokTokens": "-- ² No. '. $(9.30www.a.in Go",
+"detokSplit": "--²No. ‘. $(9.30www.a.in Go"
+},
+{
+"text": "... —300, Mr.No. \" ab a '",
+"normalized": "... - 300, Mr.No. \" ab a '",
+"tokens": [
+"...",
+"—",
+"300",
+",",
+"Mr.No.",
+"\"",
+"ab",
+"a",
+"'"
+],
+"tokensOfNormalized": [
+"...",
+"-",
+"300",
+",",
+"Mr.No.",
+"\"",
+"ab",
+"a",
+"'"
+],
+"detokTokens": "... - 300, Mr.No. \"ab a '",
+"detokSplit": "... —300, Mr.No. \"ab a '"
+},
+{
+"text": "] ” 中 { ",
+"normalized": "] \" 中 {",
+"tokens": [
+"]",
+"”",
+"中",
+"{"
+],
+"tokensOfNormalized": [
+"]",
+"\"",
+"中",
+"{"
+],
+"detokTokens": "] \"中 {",
+"detokSplit": "] ” 中 {"
+},
+{
+"text": "boys' a@b.co , … e.g.` \t½ 300 # Go ",
+"normalized": "boys' a@b.co , ... e.g.' \t½ 300 # Go",
+"tokens": [
+"boys",
+"'",
+"a",
+"@",
+"b.co",
+",",
+"…",
+"e.g.`",
+"½",
+"300",
+"#",
+"Go"
+],
+"tokensOfNormalized": [
+"boys",
+"'",
+"a",
+"@",
+"b.co",
+",",
+"...",
+"e.g.",
+"'",
+"½",
+"300",
+"#",
+"Go"
+],
+"detokTokens": "boys' a @ b.co,... e.g. '½ 300 # Go",
+"detokSplit": "boys' a@b.co, … e.g.` ½ 300 # Go"
+},
+{
+"text": " `` `` 5,300 '   . 300...9.30 °Cs' ",
+"normalized": "\" \" 5,300 '   . 300...9.30 °Cs'",
+"tokens": [
+"``",
+"``",
+"5,300",
+"'",
+".",
+"300",
+"...",
+"9.30",
+"°",
+"Cs'"
+],
+"tokensOfNormalized": [
+"\"",
+"\"",
+"5,300",
+"'",
+".",
+"300",
+"...",
+"9.30",
+"°",
+"Cs'"
+],
+"detokTokens": "\"\" 5,300 '. 300... 9.30 ° Cs'",
+"detokSplit": "```` 5,300 '. 300...9.30 °Cs'"
+},
+{
+"text": "ab%cannot%",
+"normalized": "ab%cannot%",
+"tokens": [
+"ab",
+"%",
+"cannot",
+"%"
+],
+"tokensOfNormalized": [
+"ab",
+"%",
+"cannot",
+"%"
+],
+"detokTokens": "ab% cannot%",
+"detokSplit": "ab%cannot%"
+},
+{
+"text": " » ;5,300... ",
+"normalized": "\";5,300...",
+"tokens": [
+"»",
+";",
+"5,300",
+"..."
+],
+"tokensOfNormalized": [
+"\"",
+";",
+"5,300",
+"..."
+],
+"detokTokens": "\"; 5,300...",
+"detokSplit": "» ;5,300..."
+},
+{
+"text": "½ ;@ } Mr. ²",
+"normalized": "½;@ } Mr. ²",
+"tokens": [
+"½",
+";",
+"@",
+"}",
+"Mr.",
+"²"
+],
+"tokensOfNormalized": [
+"½",
+";",
+"@",
+"}",
+"Mr.",
+"²"
+],
+"detokTokens": "½; @} Mr. ²",
+"detokSplit": "½ ;@} Mr. ²"
+},
+{
+"text": ";--( 中 $` cannot ",
+"normalized": ";-- (中 $' cannot",
+"tokens": [
+";",
+"--",
+"(",
+"中",
+"$",
+"`",
+"cannot"
+],
+"tokensOfNormalized": [
+";",
+"--",
+"(",
+"中",
+"$",
+"'",
+"cannot"
+],
+"detokTokens": "; -- (中 $'cannot",
+"detokSplit": ";--( 中 $` cannot"
+},
+{
+"text": "café café9.30 -- ",
+"normalized": "café café9.30 --",
+"tokens": [
+"café",
+"café9.30",
+"--"
+],
+"tokensOfNormalized": [
+"café",
+"café9.30",
+"--"
+],
+"detokTokens": "café café9.30 --",
+"detokSplit": "café café9.30 --"
+},
+{
+"text": "`boys' ",
+"normalized": "'boys'",
+"tokens": [
+"`boys'"
+],
+"tokensOfNormalized": [
+"'boys'"
+],
+"detokTokens": "'boys'",
+"detokSplit": "`boys'"
+},
+{
+"text": "中 $`...gonna< )a@b.co / I'm ",
+"normalized": "中 $'...gonna<) a@b.co / I'm",
+"tokens": [
+"中",
+"$",
+"`",
+"...",
+"gonna",
+"<",
+")",
+"a",
+"@",
+"b.co",
+"/",
+"I",
+"'m"
+],
+"tokensOfNormalized": [
+"中",
+"$",
+"'",
+"...",
+"gonna",
+"<",
+")",
+"a",
+"@",
+"b.co",
+"/",
+"I",
+"'m"
+],
+"detokTokens": "中 $'... gonna <) a @ b.co / I'm",
+"detokSplit": "中 $`...gonna< )a@b.co / I'm"
+},
+{
+"text": "!| / 9:30 ½ \t",
+"normalized": "!| / 9:30 ½",
+"tokens": [
+"!",
+"|",
+"/",
+"9",
+":",
+"30",
+"½"
+],
+"tokensOfNormalized": [
+"!",
+"|",
+"/",
+"9",
+":",
+"30",
+"½"
+],
+"detokTokens": "! | / 9: 30 ½",
+"detokSplit": "!| / 9:30 ½"
+},
+{
+"text": "a@b.co % — .. «www.a.inRd. 9.30 “ ",
+"normalized": "a@b.co % - .. \"www.a.inRd. 9.30 \"",
+"tokens": [
+"a",
+"@",
+"b.co",
+"%",
+"—",
+"..",
+"«",
+"www.a.inRd.",
+"9.30",
+"“"
+],
+"tokensOfNormalized": [
+"a",
+"@",
+"b.co",
+"%",
+"-",
+"..",
+"\"",
+"www.a.inRd.",
+"9.30",
+"\""
+],
+"detokTokens": "a @ b.co% -.. \"www.a.inRd. 9.30\"",
+"detokSplit": "a@b.co% —.. «www.a.inRd. 9.30 “"
+},
+{
+"text": "% & [| ;",
+"normalized": "% & [|;",
+"tokens": [
+"%",
+"&",
+"[",
+"|",
+";"
+],
+"tokensOfNormalized": [
+"%",
+"&",
+"[",
+"|",
+";"
+],
+"detokTokens": "% & [|;",
+"detokSplit": "% & [|;"
+},
+{
+"text": "5 x { … `-–½`` ",
+"normalized": "5 x { ... '--½ \"",
+"tokens": [
+"5",
+"x",
+"{",
+"…",
+"`-",
+"–",
+"½",
+"``"
+],
+"tokensOfNormalized": [
+"5",
+"x",
+"{",
+"...",
+"'",
+"--",
+"½",
+"\""
+],
+"detokTokens": "5 x {... '-- ½ \"",
+"detokSplit": "5 x {… `-–½``"
+},
+{
+"text": "www.a.in`` )$ ?; } don't »’ab | ",
+"normalized": "www.a.in \" ) $ ?; } don't \"'ab |",
+"tokens": [
+"www.a.in``",
+")",
+"$",
+"?",
+";",
+"}",
+"don",
+"'t",
+"»",
+"’",
+"ab",
+"|"
+],
+"tokensOfNormalized": [
+"www.a.in",
+"\"",
+")",
+"$",
+"?",
+";",
+"}",
+"don",
+"'t",
+"\"",
+"'",
+"ab",
+"|"
+],
+"detokTokens": "www.a.in \") $?;} don't\" 'ab |",
+"detokSplit": "www.a.in`` )$?;} don't »’ab |"
+},
+{
+"text": "'' ",
+"normalized": "\"",
+"tokens": [
+"''"
+],
+"tokensOfNormalized": [
+"\""
+],
+"detokTokens": "\"",
+"detokSplit": "''"
+},
+{
+"text": "!/e.g. ₹ cannot€ 'Go#— — I'm ",
+"normalized": "!/e.g. ₹ cannot€ 'Go# - - I'm",
+"tokens": [
+"!",
+"/",
+"e.g.",
+"₹",
+"cannot",
+"€",
+"'",
+"Go",
+"#",
+"—",
+"—",
+"I",
+"'m"
+],
+"tokensOfNormalized": [
+"!",
+"/",
+"e.g.",
+"₹",
+"cannot",
+"€",
+"'",
+"Go",
+"#",
+"-",
+"-",
+"I",
+"'m"
+],
+"detokTokens": "! / e.g. ₹cannot €'Go # - - I'm",
+"detokSplit": "!/e.g. ₹cannot€'Go#— — I'm"
+},
+{
+"text": "I'm s' caféNo. 9:30 9:30` 300 ",
+"normalized": "I'm s' caféNo. 9:30 9:30' 300",
+"tokens": [
+"I",
+"'m",
+"s",
+"'",
+"caféNo",
+".",
+"9",
+":",
+"30",
+"9",
+":",
+"30`",
+"300"
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+"s",
+"'",
+"caféNo",
+".",
+"9",
+":",
+"30",
+"9",
+":",
+"30",
+"'",
+"300"
+],
+"detokTokens": "I'm s' caféNo. 9: 30 9: 30 '300",
+"detokSplit": "I'm s' caféNo. 9:30 9:30` 300"
+},
+{
+"text": "s' ... } / 300cannot € ?   ‘Q / ",
+"normalized": "s' ... } / 300cannot € ?   'Q /",
+"tokens": [
+"s",
+"'",
+"...",
+"}",
+"/",
+"300cannot",
+"€",
+"?",
+"‘",
+"Q",
+"/"
+],
+"tokensOfNormalized": [
+"s",
+"'",
+"...",
+"}",
+"/",
+"300cannot",
+"€",
+"?",
+"'",
+"Q",
+"/"
+],
+"detokTokens": "s'...} / 300cannot €? 'Q /",
+"detokSplit": "s'...} / 300cannot €? ‘Q /"
+},
+{
+"text": "www.a.in300 ’ ’ e.g. ” – $ ",
+"normalized": "www.a.in300 ' ' e.g. \" - $",
+"tokens": [
+"www.a.in300",
+"’",
+"’",
+"e.g.",
+"”",
+"–",
+"$"
+],
+"tokensOfNormalized": [
+"www.a.in300",
+"'",
+"'",
+"e.g.",
+"\"",
+"-",
+"$"
+],
+"detokTokens": "www.a.in300 '' e.g. \"- $",
+"detokSplit": "www.a.in300 ’ ’ e.g. ” – $"
+},
+{
+"text": "it's| gonna « —/\t, No. 中 ",
+"normalized": "it's| gonna \" - /\t, No. 中",
+"tokens": [
+"it",
+"'s",
+"|",
+"gonna",
+"«",
+"—",
+"/",
+",",
+"No",
+".",
+"中"
+],
+"tokensOfNormalized": [
+"it",
+"'s",
+"|",
+"gonna",
+"\"",
+"-",
+"/",
+",",
+"No",
+".",
+"中"
+],
+"detokTokens": "it's | gonna \"- /, No. 中",
+"detokSplit": "it's| gonna « —/, No. 中"
+},
+{
+"text": ". ''5” ",
+"normalized": ". \" 5\"",
+"tokens": [
+".",
+"'",
+"'5",
+"”"
+],
+"tokensOfNormalized": [
+".",
+"\"",
+"5",
+"\""
+],
+"detokTokens": ". \"5\"",
+"detokSplit": ". ''5”"
+},
+{
+"text": "? ( U.S. ’ @ s' ",
+"normalized": "? (U.S. ' @ s'",
+"tokens": [
+"?",
+"(",
+"U.S.",
+"’",
+"@",
+"s'"
+],
+"tokensOfNormalized": [
+"?",
+"(",
+"U.S.",
+"'",
+"@",
+"s'"
+],
+"detokTokens": "? (U.S. '@ s'",
+"detokSplit": "? (U.S. ’ @ s'"
+},
+{
+"text": "café Go a ! & ] \t ",
+"normalized": "café Go a ! & ]",
+"tokens": [
+"café",
+"Go",
+"a",
+"!",
+"&",
+"]"
+],
+"tokensOfNormalized": [
+"café",
+"Go",
+"a",
+"!",
+"&",
+"]"
+],
+"detokTokens": "café Go a! &]",
+"detokSplit": "café Go a! &]"
+},
+{
+"text": "” ... { « 9.30 QNo.   < --… ",
+"normalized": "\" ... { \" 9.30 QNo. < --...",
+"tokens": [
+"”",
+"...",
+"{",
+"«",
+"9.30",
+"QNo",
+".",
+"<",
+"--",
+"…"
+],
+"tokensOfNormalized": [
+"\"",
+"...",
+"{",
+"\"",
+"9.30",
+"QNo",
+".",
+"<",
+"--",
+"..."
+],
+"detokTokens": "\"... {\" 9.30 QNo. < --...",
+"detokSplit": "”... {« 9.30 QNo. < --…"
+},
+{
+"text": ".½ ”   @ Q ;\t I'm Mr. 'tis",
+"normalized": ".½ \" @ Q;\t I'm Mr. 'tis",
+"tokens": [
+".",
+"½",
+"”",
+"@",
+"Q",
+";",
+"I",
+"'m",
+"Mr.",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+".",
+"½",
+"\"",
+"@",
+"Q",
+";",
+"I",
+"'m",
+"Mr.",
+"'",
+"tis"
+],
+"detokTokens": ". ½ \"@ Q; I'm Mr. 'tis",
+"detokSplit": ".½ ” @ Q; I'm Mr.'tis"
+},
+{
+"text": "-- 中 don't« ",
+"normalized": "-- 中 don't\"",
+"tokens": [
+"--",
+"中",
+"don",
+"'t",
+"«"
+],
+"tokensOfNormalized": [
+"--",
+"中",
+"don",
+"'t",
+"\""
+],
+"detokTokens": "-- 中 don't \"",
+"detokSplit": "-- 中 don't«"
+},
+{
+"text": "” s'… >Mr. : www.a.in s' 300 हिंदी U.S. ",
+"normalized": "\" s'... >Mr.: www.a.in s' 300 हिंदी U.S.",
+"tokens": [
+"”",
+"s",
+"'",
+"…",
+">",
+"Mr.",
+":",
+"www.a.in",
+"s",
+"'",
+"300",
+"हिंदी",
+"U.S."
+],
+"tokensOfNormalized": [
+"\"",
+"s",
+"'",
+"...",
+">",
+"Mr.",
+":",
+"www.a.in",
+"s",
+"'",
+"300",
+"हिंदी",
+"U.S."
+],
+"detokTokens": "\"s'... > Mr.: www.a.in s' 300 हिंदी U.S.",
+"detokSplit": "” s'… >Mr.: www.a.in s' 300 हिंदी U.S."
+},
+{
+"text": "' < @ gonna ` Mr. ",
+"normalized": "' < @ gonna ' Mr.",
+"tokens": [
+"'",
+"<",
+"@",
+"gonna",
+"`",
+"Mr."
+],
+"tokensOfNormalized": [
+"'",
+"<",
+"@",
+"gonna",
+"'",
+"Mr."
+],
+"detokTokens": "'< @ gonna' Mr.",
+"detokSplit": "'< @ gonna `Mr."
+},
+{
+"text": "<|``    x — :# ",
+"normalized": "<| \" x - :#",
+"tokens": [
+"<",
+"|",
+"``",
+"x",
+"—",
+":",
+"#"
+],
+"tokensOfNormalized": [
+"<",
+"|",
+"\"",
+"x",
+"-",
+":",
+"#"
+],
+"detokTokens": "< | \"x -: #",
+"detokSplit": "<|`` x — :#"
+},
+{
+"text": "’ café - . }   Go 5 हिंदी <ID1> @ Rd.",
+"normalized": "' café - . } Go 5 हिंदी <ID1> @ Rd.",
+"tokens": [
+"’",
+"café",
+"-",
+".",
+"}",
+"Go",
+"5",
+"हिंदी",
+"<",
+"ID1",
+">",
+"@",
+"Rd",
+"."
+],
+"tokensOfNormalized": [
+"'",
+"café",
+"-",
+".",
+"}",
+"Go",
+"5",
+"हिंदी",
+"<",
+"ID1",
+">",
+"@",
+"Rd",
+"."
+],
+"detokTokens": "'café -.} Go 5 हिंदी < ID1 > @ Rd.",
+"detokSplit": "’ café -.} Go 5 हिंदी <ID1> @ Rd."
+},
+{
+"text": ". – ’ ",
+"normalized": ". - '",
+"tokens": [
+".",
+"–",
+"’"
+],
+"tokensOfNormalized": [
+".",
+"-",
+"'"
+],
+"detokTokens": ". - '",
+"detokSplit": ". – ’"
+},
+{
+"text": "’ s' e.g. U.S.', हिंदी ",
+"normalized": "' s' e.g. U.S.', हिंदी",
+"tokens": [
+"’",
+"s",
+"'",
+"e.g.",
+"U.S.",
+"'",
+",",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"'",
+"s",
+"'",
+"e.g.",
+"U.S.",
+"'",
+",",
+"हिंदी"
+],
+"detokTokens": "'s' e.g. U.S. ', हिंदी",
+"detokSplit": "’ s' e.g. U.S.', हिंदी"
+},
+{
+"text": "x a ",
+"normalized": "x a",
+"tokens": [
+"x",
+"a"
+],
+"tokensOfNormalized": [
+"x",
+"a"
+],
+"detokTokens": "x a",
+"detokSplit": "x a"
+},
+{
+"text": " –''www.a.in > .. ;( [ x ",
+"normalized": "- \" www.a.in > ..; ([ x",
+"tokens": [
+"–",
+"'",
+"'",
+"www.a.in",
+">",
+"..",
+";",
+"(",
+"[",
+"x"
+],
+"tokensOfNormalized": [
+"-",
+"\"",
+"www.a.in",
+">",
+"..",
+";",
+"(",
+"[",
+"x"
+],
+"detokTokens": "- \"www.a.in >..; ([x",
+"detokSplit": "–''www.a.in >.. ;( [x"
+},
+{
+"text": "9:30 Q < '' (",
+"normalized": "9:30 Q < \" (",
+"tokens": [
+"9",
+":",
+"30",
+"Q",
+"<",
+"'",
+"'",
+"("
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+"Q",
+"<",
+"\"",
+"("
+],
+"detokTokens": "9: 30 Q < \"(",
+"detokSplit": "9:30 Q < ''("
+},
+{
+"text": "ab",
+"normalized": "ab",
+"tokens": [
+"ab"
+],
+"tokensOfNormalized": [
+"ab"
+],
+"detokTokens": "ab",
+"detokSplit": "ab"
+},
+{
+"text": "'' a \t ...   > ",
+"normalized": "\" a \t ... >",
+"tokens": [
+"'",
+"'",
+"a",
+"...",
+">"
+],
+"tokensOfNormalized": [
+"\"",
+"a",
+"...",
+">"
+],
+"detokTokens": "\"a... >",
+"detokSplit": "''a... >"
+},
+{
+"text": "|'tis ( --e.g. No. café <ID1>",
+"normalized": "|'tis (--e.g. No. café <ID1>",
+"tokens": [
+"|",
+"'",
+"tis",
+"(",
+"--e.g.",
+"No.",
+"café",
+"<",
+"ID1",
+">"
+],
+"tokensOfNormalized": [
+"|",
+"'",
+"tis",
+"(",
+"--e.g.",
+"No.",
+"café",
+"<",
+"ID1",
+">"
+],
+"detokTokens": "| 'tis (--e.g. No. café < ID1 >",
+"detokSplit": "|'tis (--e.g. No. café <ID1>"
+},
+{
+"text": "don't x< ",
+"normalized": "don't x<",
+"tokens": [
+"don",
+"'t",
+"x",
+"<"
+],
+"tokensOfNormalized": [
+"don",
+"'t",
+"x",
+"<"
+],
+"detokTokens": "don't x <",
+"detokSplit": "don't x<"
+},
+{
+"text": "$ a@b.co |– ‘Q € — ( 5,300 “हिंदी ",
+"normalized": "$ a@b.co |- 'Q € - (5,300 \"हिंदी",
+"tokens": [
+"$",
+"a",
+"@",
+"b.co",
+"|",
+"–",
+"‘",
+"Q",
+"€",
+"—",
+"(",
+"5,300",
+"“",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"$",
+"a",
+"@",
+"b.co",
+"|",
+"-",
+"'",
+"Q",
+"€",
+"-",
+"(",
+"5,300",
+"\"",
+"हिंदी"
+],
+"detokTokens": "$a @ b.co | - 'Q €- (5,300 \"हिंदी",
+"detokSplit": "$a@b.co |– ‘Q €— (5,300 “हिंदी"
+},
+{
+"text": "\" 9.30 ab it's  ",
+"normalized": "\" 9.30 ab it's",
+"tokens": [
+"\"",
+"9.30",
+"ab",
+"it",
+"'s"
+],
+"tokensOfNormalized": [
+"\"",
+"9.30",
+"ab",
+"it",
+"'s"
+],
+"detokTokens": "\"9.30 ab it's",
+"detokSplit": "\"9.30 ab it's"
+},
+{
+"text": "-- it's it's 9:30 Rd.`` « Go हिंदी} ½ Rd. ",
+"normalized": "-- it's it's 9:30 Rd. \" \" Go हिंदी} ½ Rd.",
+"tokens": [
+"--",
+"it",
+"'s",
+"it",
+"'s",
+"9",
+":",
+"30",
+"Rd.``",
+"«",
+"Go",
+"हिंदी",
+"}",
+"½",
+"Rd",
+"."
+],
+"tokensOfNormalized": [
+"--",
+"it",
+"'s",
+"it",
+"'s",
+"9",
+":",
+"30",
+"Rd",
+".",
+"\"",
+"\"",
+"Go",
+"हिंदी",
+"}",
+"½",
+"Rd",
+"."
+],
+"detokTokens": "-- it's it's 9: 30 Rd. \"\" Go हिंदी} ½ Rd.",
+"detokSplit": "-- it's it's 9:30 Rd.`` « Go हिंदी} ½ Rd."
+},
+{
+"text": "… gonna boys' ",
+"normalized": "... gonna boys'",
+"tokens": [
+"…",
+"gonna",
+"boys'"
+],
+"tokensOfNormalized": [
+"...",
+"gonna",
+"boys'"
+],
+"detokTokens": "... gonna boys'",
+"detokSplit": "… gonna boys'"
+},
+{
+"text": ".. & café <ID1>{Q ‘ `` ",
+"normalized": ".. & café <ID1>{Q ' \"",
+"tokens": [
+"..",
+"&",
+"café",
+"<",
+"ID1",
+">",
+"{",
+"Q",
+"‘",
+"``"
+],
+"tokensOfNormalized": [
+"..",
+"&",
+"café",
+"<",
+"ID1",
+">",
+"{",
+"Q",
+"'",
+"\""
+],
+"detokTokens": ".. & café < ID1 > {Q '\"",
+"detokSplit": ".. & café <ID1>{Q ‘ ``"
+},
+{
+"text": "‘:   ... ...Go | ''a@b.co हिंदी ” don't ",
+"normalized": "':   ... ...Go | \" a@b.co हिंदी \" don't",
+"tokens": [
+"‘",
+":",
+"...",
+"...",
+"Go",
+"|",
+"'",
+"'",
+"a",
+"@",
+"b.co",
+"हिंदी",
+"”",
+"don",
+"'t"
+],
+"tokensOfNormalized": [
+"'",
+":",
+"...",
+"...",
+"Go",
+"|",
+"\"",
+"a",
+"@",
+"b.co",
+"हिंदी",
+"\"",
+"don",
+"'t"
+],
+"detokTokens": "':...... Go | \"a @ b.co हिंदी\" don't",
+"detokSplit": "‘:... ...Go | ''a@b.co हिंदी ” don't"
+},
+{
+"text": "`` a ] `` Rd. ” & % € ..` ",
+"normalized": "\" a ] \" Rd. \" & % € ..'",
+"tokens": [
+"``",
+"a",
+"]",
+"``",
+"Rd",
+".",
+"”",
+"&",
+"%",
+"€",
+"..",
+"`"
+],
+"tokensOfNormalized": [
+"\"",
+"a",
+"]",
+"\"",
+"Rd",
+".",
+"\"",
+"&",
+"%",
+"€",
+"..",
+"'"
+],
+"detokTokens": "\"a]\" Rd. \"&% €.. '",
+"detokSplit": "``a]`` Rd. ” &% €..`"
+},
+{
+"text": "[ gonna gonna , . s'°C” 9:30 [)a",
+"normalized": "[ gonna gonna , . s'°C\" 9:30 [) a",
+"tokens": [
+"[",
+"gonna",
+"gonna",
+",",
+".",
+"s",
+"'",
+"°",
+"C",
+"”",
+"9",
+":",
+"30",
+"[",
+")",
+"a"
+],
+"tokensOfNormalized": [
+"[",
+"gonna",
+"gonna",
+",",
+".",
+"s",
+"'",
+"°",
+"C",
+"\"",
+"9",
+":",
+"30",
+"[",
+")",
+"a"
+],
+"detokTokens": "[gonna gonna,. s' ° C \"9: 30 [) a",
+"detokSplit": "[gonna gonna,. s'°C” 9:30 [)a"
+},
+{
+"text": "5½www.a.in— ",
+"normalized": "5½www.a.in -",
+"tokens": [
+"5",
+"½",
+"www.a.in",
+"—"
+],
+"tokensOfNormalized": [
+"5",
+"½",
+"www.a.in",
+"-"
+],
+"detokTokens": "5 ½ www.a.in -",
+"detokSplit": "5½www.a.in—"
+},
+{
+"text": "%' ",
+"normalized": "%'",
+"tokens": [
+"%",
+"'"
+],
+"tokensOfNormalized": [
+"%",
+"'"
+],
+"detokTokens": "% '",
+"detokSplit": "%'"
+},
+{
+"text": "Q Mr. & Q ”a9.30 don't½ ₹",
+"normalized": "Q Mr. & Q \"a9.30 don't½ ₹",
+"tokens": [
+"Q",
+"Mr.",
+"&",
+"Q",
+"”",
+"a9.30",
+"don",
+"'t",
+"½",
+"₹"
+],
+"tokensOfNormalized": [
+"Q",
+"Mr.",
+"&",
+"Q",
+"\"",
+"a9.30",
+"don",
+"'t",
+"½",
+"₹"
+],
+"detokTokens": "Q Mr. & Q \"a9.30 don't ½ ₹",
+"detokSplit": "Q Mr. & Q ”a9.30 don't½ ₹"
+},
+{
+"text": "`` don't 'x\t `` .``» |$ 中 ",
+"normalized": "\" don't 'x\t \" . \" \" |$ 中",
+"tokens": [
+"``",
+"don",
+"'t",
+"'",
+"x",
+"``",
+".``",
+"»",
+"|",
+"$",
+"中"
+],
+"tokensOfNormalized": [
+"\"",
+"don",
+"'t",
+"'",
+"x",
+"\"",
+".",
+"\"",
+"\"",
+"|",
+"$",
+"中"
+],
+"detokTokens": "\"don't 'x\". \"\" | $中",
+"detokSplit": "``don't'x`` .``» |$ 中"
+},
+{
+"text": "\" a ₹9.30 5 | ",
+"normalized": "\" a ₹9.30 5 |",
+"tokens": [
+"\"",
+"a",
+"₹",
+"9.30",
+"5",
+"|"
+],
+"tokensOfNormalized": [
+"\"",
+"a",
+"₹",
+"9.30",
+"5",
+"|"
+],
+"detokTokens": "\"a ₹9.30 5 |",
+"detokSplit": "\"a ₹9.30 5 |"
+},
+{
+"text": "`` ₹ it's5,300 don't ...  5,300 ' -- ",
+"normalized": "\" ₹ it's5,300 don't ...  5,300 ' --",
+"tokens": [
+"``",
+"₹",
+"it",
+"'s5,300",
+"don",
+"'t",
+"...",
+"5,300",
+"'",
+"--"
+],
+"tokensOfNormalized": [
+"\"",
+"₹",
+"it",
+"'s5,300",
+"don",
+"'t",
+"...",
+"5,300",
+"'",
+"--"
+],
+"detokTokens": "\"₹it's5,300 don't... 5,300 '--",
+"detokSplit": "``₹it's5,300 don't... 5,300 '--"
+},
+{
+"text": "Mr.> ] Go — हिंदी it's e.g. ",
+"normalized": "Mr.> ] Go - हिंदी it's e.g.",
+"tokens": [
+"Mr.",
+">",
+"]",
+"Go",
+"—",
+"हिंदी",
+"it",
+"'s",
+"e.g."
+],
+"tokensOfNormalized": [
+"Mr.",
+">",
+"]",
+"Go",
+"-",
+"हिंदी",
+"it",
+"'s",
+"e.g."
+],
+"detokTokens": "Mr. >] Go - हिंदी it's e.g.",
+"detokSplit": "Mr.>] Go — हिंदी it's e.g."
+},
+{
+"text": ":& I'm#» e.g.… 9:30 हिंदी ",
+"normalized": ":& I'm#\" e.g.... 9:30 हिंदी",
+"tokens": [
+":",
+"&",
+"I",
+"'m",
+"#",
+"»",
+"e.g.",
+"…",
+"9",
+":",
+"30",
+"हिंदी"
+],
+"tokensOfNormalized": [
+":",
+"&",
+"I",
+"'m",
+"#",
+"\"",
+"e.g",
+"....",
+"9",
+":",
+"30",
+"हिंदी"
+],
+"detokTokens": ": & I'm # \"e.g.... 9: 30 हिंदी",
+"detokSplit": ":& I'm#» e.g.… 9:30 हिंदी"
+},
+{
+"text": "$ '' '' -Go}  .!  ? ",
+"normalized": "$ \" \" -Go}  .! ?",
+"tokens": [
+"$",
+"'",
+"'",
+"'",
+"'",
+"-Go",
+"}",
+".",
+"!",
+"?"
+],
+"tokensOfNormalized": [
+"$",
+"\"",
+"\"",
+"-Go",
+"}",
+".",
+"!",
+"?"
+],
+"detokTokens": "$\"\" -Go}.!?",
+"detokSplit": "$'''' -Go}.!?"
+},
+{
+"text": ",9:30 °C9:30’ / 9.30 9:309:30 हिंदी",
+"normalized": ",9:30 °C9:30' / 9.30 9:309:30 हिंदी",
+"tokens": [
+",9",
+":",
+"30",
+"°",
+"C9",
+":",
+"30",
+"’",
+"/",
+"9.30",
+"9",
+":",
+"309",
+":",
+"30",
+"हिंदी"
+],
+"tokensOfNormalized": [
+",9",
+":",
+"30",
+"°",
+"C9",
+":",
+"30",
+"'",
+"/",
+"9.30",
+"9",
+":",
+"309",
+":",
+"30",
+"हिंदी"
+],
+"detokTokens": ",9: 30 ° C9: 30 '/ 9.30 9: 309: 30 हिंदी",
+"detokSplit": ",9:30 °C9:30’ / 9.30 9:309:30 हिंदी"
+},
+{
+"text": "{ / ",
+"normalized": "{ /",
+"tokens": [
+"{",
+"/"
+],
+"tokensOfNormalized": [
+"{",
+"/"
+],
+"detokTokens": "{/",
+"detokSplit": "{/"
+},
+{
+"text": "  % \t",
+"normalized": "%",
+"tokens": [
+"%"
+],
+"tokensOfNormalized": [
+"%"
+],
+"detokTokens": "%",
+"detokSplit": "%"
+},
+{
+"text": "&``U.S.No. ",
+"normalized": "& \" U.S.No.",
+"tokens": [
+"&",
+"``U.S.No."
+],
+"tokensOfNormalized": [
+"&",
+"\"",
+"U.S.No."
+],
+"detokTokens": "& \"U.S.No.",
+"detokSplit": "&``U.S.No."
+},
+{
+"text": "€@}",
+"normalized": "€@}",
+"tokens": [
+"€",
+"@",
+"}"
+],
+"tokensOfNormalized": [
+"€",
+"@",
+"}"
+],
+"detokTokens": "€@}",
+"detokSplit": "€@}"
+},
+{
+"text": "‘",
+"normalized": "'",
+"tokens": [
+"‘"
+],
+"tokensOfNormalized": [
+"'"
+],
+"detokTokens": "'",
+"detokSplit": "‘"
+},
+{
+"text": "<ID1>a@b.co",
+"normalized": "<ID1>a@b.co",
+"tokens": [
+"<",
+"ID1",
+">",
+"a",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+"<",
+"ID1",
+">",
+"a",
+"@",
+"b.co"
+],
+"detokTokens": "< ID1 > a @ b.co",
+"detokSplit": "<ID1>a@b.co"
+},
+{
+"text": "< ",
+"normalized": "<",
+"tokens": [
+"<"
+],
+"tokensOfNormalized": [
+"<"
+],
+"detokTokens": "<",
+"detokSplit": "<"
+},
+{
+"text": "Rd. …中 ",
+"normalized": "Rd. ...中",
+"tokens": [
+"Rd",
+".",
+"…",
+"中"
+],
+"tokensOfNormalized": [
+"Rd",
+".",
+"...",
+"中"
+],
+"detokTokens": "Rd.... 中",
+"detokSplit": "Rd. …中"
+},
+{
+"text": "“ … ?ab | ",
+"normalized": "\" ... ?ab |",
+"tokens": [
+"“",
+"…",
+"?",
+"ab",
+"|"
+],
+"tokensOfNormalized": [
+"\"",
+"...",
+"?",
+"ab",
+"|"
+],
+"detokTokens": "\"...? ab |",
+"detokSplit": "“… ?ab |"
+},
+{
+"text": "( ",
+"normalized": "(",
+"tokens": [
+"("
+],
+"tokensOfNormalized": [
+"("
+],
+"detokTokens": "(",
+"detokSplit": "("
+},
+{
+"text": "‘…[gonna ",
+"normalized": "'...[gonna",
+"tokens": [
+"‘",
+"…",
+"[",
+"gonna"
+],
+"tokensOfNormalized": [
+"'",
+"...",
+"[",
+"gonna"
+],
+"detokTokens": "'... [gonna",
+"detokSplit": "‘…[gonna"
+},
+{
+"text": "[- don't gonna boys' ",
+"normalized": "[- don't gonna boys'",
+"tokens": [
+"[",
+"-",
+"don",
+"'t",
+"gonna",
+"boys'"
+],
+"tokensOfNormalized": [
+"[",
+"-",
+"don",
+"'t",
+"gonna",
+"boys'"
+],
+"detokTokens": "[- don't gonna boys'",
+"detokSplit": "[- don't gonna boys'"
+},
+{
+"text": ")» ",
+"normalized": ") \"",
+"tokens": [
+")",
+"»"
+],
+"tokensOfNormalized": [
+")",
+"\""
+],
+"detokTokens": ") \"",
+"detokSplit": ")»"
+},
+{
+"text": "gonna [e.g. ½ 5,300 9.30 Q( ",
+"normalized": "gonna [e.g. ½ 5,300 9.30 Q (",
+"tokens": [
+"gonna",
+"[",
+"e.g.",
+"½",
+"5,300",
+"9.30",
+"Q",
+"("
+],
+"tokensOfNormalized": [
+"gonna",
+"[",
+"e.g.",
+"½",
+"5,300",
+"9.30",
+"Q",
+"("
+],
+"detokTokens": "gonna [e.g. ½ 5,300 9.30 Q (",
+"detokSplit": "gonna [e.g. ½ 5,300 9.30 Q("
+},
+{
+"text": "[ ",
+"normalized": "[",
+"tokens": [
+"["
+],
+"tokensOfNormalized": [
+"["
+],
+"detokTokens": "[",
+"detokSplit": "["
+},
+{
+"text": "#'' % ₹'tis } cannot\t .. ",
+"normalized": "# \" % ₹'tis } cannot\t ..",
+"tokens": [
+"#",
+"'",
+"'",
+"%",
+"₹",
+"'",
+"tis",
+"}",
+"cannot",
+".."
+],
+"tokensOfNormalized": [
+"#",
+"\"",
+"%",
+"₹",
+"'",
+"tis",
+"}",
+"cannot",
+".."
+],
+"detokTokens": "# \"% ₹'tis} cannot..",
+"detokSplit": "#''% ₹'tis} cannot.."
+},
+{
+"text": "Q Go Q ",
+"normalized": "Q Go Q",
+"tokens": [
+"Q",
+"Go",
+"Q"
+],
+"tokensOfNormalized": [
+"Q",
+"Go",
+"Q"
+],
+"detokTokens": "Q Go Q",
+"detokSplit": "Q Go Q"
+},
+{
+"text": "हिंदी ",
+"normalized": "हिंदी",
+"tokens": [
+"हिंदी"
+],
+"tokensOfNormalized": [
+"हिंदी"
+],
+"detokTokens": "हिंदी",
+"detokSplit": "हिंदी"
+},
+{
+"text": "... …, ‘ Mr. 5 “' ",
+"normalized": "... ..., ' Mr. 5 \"'",
+"tokens": [
+"...",
+"…",
+",",
+"‘",
+"Mr.",
+"5",
+"“",
+"'"
+],
+"tokensOfNormalized": [
+"...",
+"...",
+",",
+"'",
+"Mr.",
+"5",
+"\"",
+"'"
+],
+"detokTokens": "......, 'Mr. 5 \"'",
+"detokSplit": "... …, ‘ Mr. 5 “'"
+},
+{
+"text": "/ # a@b.co `",
+"normalized": "/ # a@b.co '",
+"tokens": [
+"/",
+"#",
+"a",
+"@",
+"b.co",
+"`"
+],
+"tokensOfNormalized": [
+"/",
+"#",
+"a",
+"@",
+"b.co",
+"'"
+],
+"detokTokens": "/ # a @ b.co '",
+"detokSplit": "/ # a@b.co `"
+},
+{
+"text": ")9:30 'tis “ Qboys' '' ''",
+"normalized": ") 9:30 'tis \" Qboys' \" \"",
+"tokens": [
+")",
+"9",
+":",
+"30",
+"'",
+"tis",
+"“",
+"Qboys",
+"'",
+"'",
+"'",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+")",
+"9",
+":",
+"30",
+"'",
+"tis",
+"\"",
+"Qboys",
+"'",
+"\"",
+"\""
+],
+"detokTokens": ") 9: 30 'tis \"Qboys'\" \"",
+"detokSplit": ")9:30'tis “Qboys' ''''"
+},
+{
+"text": "e.g. — it's",
+"normalized": "e.g. - it's",
+"tokens": [
+"e.g.",
+"—",
+"it",
+"'s"
+],
+"tokensOfNormalized": [
+"e.g.",
+"-",
+"it",
+"'s"
+],
+"detokTokens": "e.g. - it's",
+"detokSplit": "e.g. — it's"
+},
+{
+"text": "; ",
+"normalized": ";",
+"tokens": [
+";"
+],
+"tokensOfNormalized": [
+";"
+],
+"detokTokens": ";",
+"detokSplit": ";"
+},
+{
+"text": "\tgonna½² ‘",
+"normalized": "gonna½² '",
+"tokens": [
+"gonna",
+"½",
+"²",
+"‘"
+],
+"tokensOfNormalized": [
+"gonna",
+"½",
+"²",
+"'"
+],
+"detokTokens": "gonna ½ ² '",
+"detokSplit": "gonna½² ‘"
+},
+{
+"text": "ab ... a@b.co",
+"normalized": "ab ... a@b.co",
+"tokens": [
+"ab",
+"...",
+"a",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+"ab",
+"...",
+"a",
+"@",
+"b.co"
+],
+"detokTokens": "ab... a @ b.co",
+"detokSplit": "ab... a@b.co"
+},
+{
+"text": "? ₹ a@b.co   — { <ID1>",
+"normalized": "? ₹ a@b.co - { <ID1>",
+"tokens": [
+"?",
+"₹",
+"a",
+"@",
+"b.co",
+"—",
+"{",
+"<",
+"ID1",
+">"
+],
+"tokensOfNormalized": [
+"?",
+"₹",
+"a",
+"@",
+"b.co",
+"-",
+"{",
+"<",
+"ID1",
+">"
+],
+"detokTokens": "? ₹a @ b.co - {< ID1 >",
+"detokSplit": "? ₹a@b.co — {<ID1>"
+},
+{
+"text": "it's-- ",
+"normalized": "it's--",
+"tokens": [
+"it",
+"'s--"
+],
+"tokensOfNormalized": [
+"it",
+"'s--"
+],
+"detokTokens": "it's--",
+"detokSplit": "it's--"
+},
+{
+"text": "... « 9.30 ",
+"normalized": "... \" 9.30",
+"tokens": [
+"...",
+"«",
+"9.30"
+],
+"tokensOfNormalized": [
+"...",
+"\"",
+"9.30"
+],
+"detokTokens": "... \"9.30",
+"detokSplit": "... « 9.30"
+},
+{
+"text": "Qa@b.co|    ]s' café€“ ab ½ ",
+"normalized": "Qa@b.co| ]s' café€\" ab ½",
+"tokens": [
+"Qa",
+"@",
+"b.co",
+"|",
+"]",
+"s",
+"'",
+"café",
+"€",
+"“",
+"ab",
+"½"
+],
+"tokensOfNormalized": [
+"Qa",
+"@",
+"b.co",
+"|",
+"]",
+"s",
+"'",
+"café",
+"€",
+"\"",
+"ab",
+"½"
+],
+"detokTokens": "Qa @ b.co |] s' café €\"ab ½",
+"detokSplit": "Qa@b.co| ]s' café€“ ab ½"
+},
+{
+"text": "5,300gonna ",
+"normalized": "5,300gonna",
+"tokens": [
+"5,300gonna"
+],
+"tokensOfNormalized": [
+"5,300gonna"
+],
+"detokTokens": "5,300gonna",
+"detokSplit": "5,300gonna"
+},
+{
+"text": "  ",
+"normalized": "",
+"tokens": [],
+"tokensOfNormalized": [],
+"detokTokens": "",
+"detokSplit": ""
+},
+{
+"text": "' cannotMr. )   $ ``中—–...",
+"normalized": "' cannotMr.)   $ \" 中 - -...",
+"tokens": [
+"'",
+"cannotMr",
+".",
+")",
+"$",
+"``",
+"中",
+"—",
+"–",
+"..."
+],
+"tokensOfNormalized": [
+"'",
+"cannotMr",
+".",
+")",
+"$",
+"\"",
+"中",
+"-",
+"-",
+"..."
+],
+"detokTokens": "'cannotMr.) $\"中 - -...",
+"detokSplit": "'cannotMr.) $``中—–..."
+},
+{
+"text": "– « 9.30 ",
+"normalized": "- \" 9.30",
+"tokens": [
+"–",
+"«",
+"9.30"
+],
+"tokensOfNormalized": [
+"-",
+"\"",
+"9.30"
+],
+"detokTokens": "- \"9.30",
+"detokSplit": "– « 9.30"
+},
+{
+"text": "Rd. U.S.   # ! 'tis it's : ’",
+"normalized": "Rd. U.S.   # ! 'tis it's: '",
+"tokens": [
+"Rd",
+".",
+"U.S.",
+"#",
+"!",
+"'",
+"tis",
+"it",
+"'s",
+":",
+"’"
+],
+"tokensOfNormalized": [
+"Rd",
+".",
+"U.S.",
+"#",
+"!",
+"'",
+"tis",
+"it",
+"'s",
+":",
+"'"
+],
+"detokTokens": "Rd. U.S. #! 'tis it's:'",
+"detokSplit": "Rd. U.S. #!'tis it's: ’"
+},
+{
+"text": "{ : 9:30 °C\t",
+"normalized": "{: 9:30 °C",
+"tokens": [
+"{",
+":",
+"9",
+":",
+"30",
+"°",
+"C"
+],
+"tokensOfNormalized": [
+"{",
+":",
+"9",
+":",
+"30",
+"°",
+"C"
+],
+"detokTokens": "{: 9: 30 ° C",
+"detokSplit": "{: 9:30 °C"
+},
+{
+"text": "—½<don't 9:30 a!₹ ] ",
+"normalized": "- ½<don't 9:30 a!₹ ]",
+"tokens": [
+"—",
+"½",
+"<",
+"don",
+"'t",
+"9",
+":",
+"30",
+"a",
+"!",
+"₹",
+"]"
+],
+"tokensOfNormalized": [
+"-",
+"½",
+"<",
+"don",
+"'t",
+"9",
+":",
+"30",
+"a",
+"!",
+"₹",
+"]"
+],
+"detokTokens": "- ½ < don't 9: 30 a! ₹]",
+"detokSplit": "—½<don't 9:30 a!₹]"
+},
+{
+"text": "gonna No. 9.30 ",
+"normalized": "gonna No. 9.30",
+"tokens": [
+"gonna",
+"No.",
+"9.30"
+],
+"tokensOfNormalized": [
+"gonna",
+"No.",
+"9.30"
+],
+"detokTokens": "gonna No. 9.30",
+"detokSplit": "gonna No. 9.30"
+},
+{
+"text": "}No.5,300 ₹} : } $",
+"normalized": "}No.5,300 ₹}: } $",
+"tokens": [
+"}",
+"No.5,300",
+"₹",
+"}",
+":",
+"}",
+"$"
+],
+"tokensOfNormalized": [
+"}",
+"No.5,300",
+"₹",
+"}",
+":",
+"}",
+"$"
+],
+"detokTokens": "} No.5,300 ₹}:} $",
+"detokSplit": "}No.5,300 ₹}:} $"
+},
+{
+"text": "½ 300; »‘ -- it's )@9.30 ",
+"normalized": "½ 300; \"' -- it's) @9.30",
+"tokens": [
+"½",
+"300",
+";",
+"»",
+"‘",
+"--",
+"it",
+"'s",
+")",
+"@",
+"9.30"
+],
+"tokensOfNormalized": [
+"½",
+"300",
+";",
+"\"",
+"'",
+"--",
+"it",
+"'s",
+")",
+"@",
+"9.30"
+],
+"detokTokens": "½ 300; \"'-- it's) @ 9.30",
+"detokSplit": "½ 300; »‘ -- it's )@9.30"
+},
+{
+"text": "  ... Go \"a@b.co''& \t[ } ",
+"normalized": "... Go \"a@b.co \" & \t[ }",
+"tokens": [
+"...",
+"Go",
+"\"",
+"a",
+"@",
+"b.co",
+"'",
+"'",
+"&",
+"[",
+"}"
+],
+"tokensOfNormalized": [
+"...",
+"Go",
+"\"",
+"a",
+"@",
+"b.co",
+"\"",
+"&",
+"[",
+"}"
+],
+"detokTokens": "... Go \"a @ b.co\" & [}",
+"detokSplit": "... Go \"a@b.co''& [}"
+},
+{
+"text": "'``@ } ",
+"normalized": "\" '@ }",
+"tokens": [
+"'``",
+"@",
+"}"
+],
+"tokensOfNormalized": [
+"\"",
+"'",
+"@",
+"}"
+],
+"detokTokens": "\"'@}",
+"detokSplit": "'``@}"
+},
+{
+"text": "@’# ab@5,300 # $ -- 300 Mr. Q ",
+"normalized": "@'# ab@5,300 # $ -- 300 Mr. Q",
+"tokens": [
+"@",
+"’",
+"#",
+"ab",
+"@",
+"5,300",
+"#",
+"$",
+"--",
+"300",
+"Mr.",
+"Q"
+],
+"tokensOfNormalized": [
+"@",
+"'",
+"#",
+"ab",
+"@",
+"5,300",
+"#",
+"$",
+"--",
+"300",
+"Mr.",
+"Q"
+],
+"detokTokens": "@ '# ab @ 5,300 # $-- 300 Mr. Q",
+"detokSplit": "@’# ab@5,300 # $-- 300 Mr. Q"
+},
+{
+"text": "& 9:30 ",
+"normalized": "& 9:30",
+"tokens": [
+"&",
+"9",
+":",
+"30"
+],
+"tokensOfNormalized": [
+"&",
+"9",
+":",
+"30"
+],
+"detokTokens": "& 9: 30",
+"detokSplit": "& 9:30"
+},
+{
+"text": "{Q ",
+"normalized": "{Q",
+"tokens": [
+"{",
+"Q"
+],
+"tokensOfNormalized": [
+"{",
+"Q"
+],
+"detokTokens": "{Q",
+"detokSplit": "{Q"
+},
+{
+"text": "«“ हिंदी   # 300 &\t ",
+"normalized": "\"\" हिंदी # 300 &",
+"tokens": [
+"«",
+"“",
+"हिंदी",
+"#",
+"300",
+"&"
+],
+"tokensOfNormalized": [
+"\"",
+"\"",
+"हिंदी",
+"#",
+"300",
+"&"
+],
+"detokTokens": "\"\" हिंदी # 300 &",
+"detokSplit": "«“ हिंदी # 300 &"
+},
+{
+"text": "/ ",
+"normalized": "/",
+"tokens": [
+"/"
+],
+"tokensOfNormalized": [
+"/"
+],
+"detokTokens": "/",
+"detokSplit": "/"
+},
+{
+"text": "e.g.   ab ₹ , ’ %300 I'm - ... ",
+"normalized": "e.g.   ab ₹ , ' %300 I'm - ...",
+"tokens": [
+"e.g.",
+"ab",
+"₹",
+",",
+"’",
+"%",
+"300",
+"I",
+"'m",
+"-",
+"..."
+],
+"tokensOfNormalized": [
+"e.g.",
+"ab",
+"₹",
+",",
+"'",
+"%",
+"300",
+"I",
+"'m",
+"-",
+"..."
+],
+"detokTokens": "e.g. ab ₹, '% 300 I'm -...",
+"detokSplit": "e.g. ab ₹, ’ %300 I'm -..."
+},
+{
+"text": "\t² | $ ",
+"normalized": "² | $",
+"tokens": [
+"²",
+"|",
+"$"
+],
+"tokensOfNormalized": [
+"²",
+"|",
+"$"
+],
+"detokTokens": "² | $",
+"detokSplit": "² | $"
+},
+{
+"text": "( ' - cannot ’ `.. \" ",
+"normalized": "(' - cannot ' '.. \"",
+"tokens": [
+"(",
+"'",
+"-",
+"cannot",
+"’",
+"`",
+"..",
+"\""
+],
+"tokensOfNormalized": [
+"(",
+"'",
+"-",
+"cannot",
+"'",
+"'",
+"..",
+"\""
+],
+"detokTokens": "('- cannot' '.. \"",
+"detokSplit": "('- cannot ’ `.. \""
+},
+{
+"text": ";Mr. # ! e.g. \" « 5,300 a) www.a.in U.S. ",
+"normalized": ";Mr. # ! e.g. \" \" 5,300 a) www.a.in U.S.",
+"tokens": [
+";",
+"Mr.",
+"#",
+"!",
+"e.g.",
+"\"",
+"«",
+"5,300",
+"a",
+")",
+"www.a.in",
+"U.S."
+],
+"tokensOfNormalized": [
+";",
+"Mr.",
+"#",
+"!",
+"e.g.",
+"\"",
+"\"",
+"5,300",
+"a",
+")",
+"www.a.in",
+"U.S."
+],
+"detokTokens": "; Mr. #! e.g. \"\" 5,300 a) www.a.in U.S.",
+"detokSplit": ";Mr. #! e.g. \"« 5,300 a) www.a.in U.S."
+},
+{
+"text": "- | )Go —<ID1>] ",
+"normalized": "- |) Go - <ID1>]",
+"tokens": [
+"-",
+"|",
+")",
+"Go",
+"—",
+"<",
+"ID1",
+">",
+"]"
+],
+"tokensOfNormalized": [
+"-",
+"|",
+")",
+"Go",
+"-",
+"<",
+"ID1",
+">",
+"]"
+],
+"detokTokens": "- |) Go - < ID1 >]",
+"detokSplit": "- | )Go —<ID1>]"
+},
+{
+"text": "Mr. ”   @ ...[ 中 e.g. 5,300 ",
+"normalized": "Mr. \"   @ ...[ 中 e.g. 5,300",
+"tokens": [
+"Mr.",
+"”",
+"@",
+"...",
+"[",
+"中",
+"e.g.",
+"5,300"
+],
+"tokensOfNormalized": [
+"Mr.",
+"\"",
+"@",
+"...",
+"[",
+"中",
+"e.g.",
+"5,300"
+],
+"detokTokens": "Mr. \"@... [中 e.g. 5,300",
+"detokSplit": "Mr. ” @ ...[ 中 e.g. 5,300"
+},
+{
+"text": "² ",
+"normalized": "²",
+"tokens": [
+"²"
+],
+"tokensOfNormalized": [
+"²"
+],
+"detokTokens": "²",
+"detokSplit": "²"
+},
+{
+"text": "gonnacannot'' e.g. …] ",
+"normalized": "gonnacannot \" e.g. ...]",
+"tokens": [
+"gonnacannot",
+"'",
+"'",
+"e.g.",
+"…",
+"]"
+],
+"tokensOfNormalized": [
+"gonnacannot",
+"\"",
+"e.g.",
+"...",
+"]"
+],
+"detokTokens": "gonnacannot \"e.g....]",
+"detokSplit": "gonnacannot'' e.g. …]"
+},
+{
+"text": "9:30 s' 300 ` cannot – @ 'tis ” @ ",
+"normalized": "9:30 s' 300 ' cannot - @ 'tis \" @",
+"tokens": [
+"9",
+":",
+"30",
+"s",
+"'",
+"300",
+"`",
+"cannot",
+"–",
+"@",
+"'",
+"tis",
+"”",
+"@"
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+"s",
+"'",
+"300",
+"'",
+"cannot",
+"-",
+"@",
+"'",
+"tis",
+"\"",
+"@"
+],
+"detokTokens": "9: 30 s' 300 'cannot - @' tis \"@",
+"detokSplit": "9:30 s' 300 `cannot – @'tis ” @"
+},
+{
+"text": "9:30 'tis    « Go ) `` `` …",
+"normalized": "9:30 'tis \" Go) \" \" ...",
+"tokens": [
+"9",
+":",
+"30",
+"'",
+"tis",
+"«",
+"Go",
+")",
+"``",
+"``",
+"…"
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+"'",
+"tis",
+"\"",
+"Go",
+")",
+"\"",
+"\"",
+"..."
+],
+"detokTokens": "9: 30 'tis \"Go)\" \"...",
+"detokSplit": "9:30'tis « Go) ```` …"
+},
+{
+"text": "» $ ' ",
+"normalized": "\" $ '",
+"tokens": [
+"»",
+"$",
+"'"
+],
+"tokensOfNormalized": [
+"\"",
+"$",
+"'"
+],
+"detokTokens": "\"$'",
+"detokSplit": "» $'"
+},
+{
+"text": "%( 5,300( …   ",
+"normalized": "% (5,300 (...",
+"tokens": [
+"%",
+"(",
+"5,300",
+"(",
+"…"
+],
+"tokensOfNormalized": [
+"%",
+"(",
+"5,300",
+"(",
+"..."
+],
+"detokTokens": "% (5,300 (...",
+"detokSplit": "%( 5,300( …"
+},
+{
+"text": "'boys' 中 x Go , ” ½?",
+"normalized": "'boys' 中 x Go , \" ½?",
+"tokens": [
+"'boys",
+"'",
+"中",
+"x",
+"Go",
+",",
+"”",
+"½",
+"?"
+],
+"tokensOfNormalized": [
+"'boys",
+"'",
+"中",
+"x",
+"Go",
+",",
+"\"",
+"½",
+"?"
+],
+"detokTokens": "'boys' 中 x Go, \"½?",
+"detokSplit": "'boys' 中 x Go, ” ½?"
+},
+{
+"text": "'' Q cannot ;½'' , ;  ",
+"normalized": "\" Q cannot;½ \" ,;",
+"tokens": [
+"'",
+"'",
+"Q",
+"cannot",
+";",
+"½",
+"'",
+"'",
+",",
+";"
+],
+"tokensOfNormalized": [
+"\"",
+"Q",
+"cannot",
+";",
+"½",
+"\"",
+",",
+";"
+],
+"detokTokens": "\"Q cannot; ½\",;",
+"detokSplit": "''Q cannot ;½'',;"
+},
+{
+"text": "e.g. ",
+"normalized": "e.g.",
+"tokens": [
+"e.g."
+],
+"tokensOfNormalized": [
+"e.g."
+],
+"detokTokens": "e.g.",
+"detokSplit": "e.g."
+},
+{
+"text": "[हिंदी {",
+"normalized": "[हिंदी {",
+"tokens": [
+"[",
+"हिंदी",
+"{"
+],
+"tokensOfNormalized": [
+"[",
+"हिंदी",
+"{"
+],
+"detokTokens": "[हिंदी {",
+"detokSplit": "[हिंदी {"
+},
+{
+"text": "` a@b.co | ",
+"normalized": "' a@b.co |",
+"tokens": [
+"`",
+"a",
+"@",
+"b.co",
+"|"
+],
+"tokensOfNormalized": [
+"'",
+"a",
+"@",
+"b.co",
+"|"
+],
+"detokTokens": "'a @ b.co |",
+"detokSplit": "`a@b.co |"
+},
+{
+"text": "» Q300boys' a ",
+"normalized": "\" Q300boys' a",
+"tokens": [
+"»",
+"Q300boys",
+"'",
+"a"
+],
+"tokensOfNormalized": [
+"\"",
+"Q300boys",
+"'",
+"a"
+],
+"detokTokens": "\"Q300boys' a",
+"detokSplit": "» Q300boys' a"
+},
+{
+"text": "# \t ? ",
+"normalized": "# \t ?",
+"tokens": [
+"#",
+"?"
+],
+"tokensOfNormalized": [
+"#",
+"?"
+],
+"detokTokens": "#?",
+"detokSplit": "#?"
+},
+{
+"text": "]`) : —Rd.   / @ : ''   ",
+"normalized": "]'): - Rd.   / @: \"",
+"tokens": [
+"]",
+"`",
+")",
+":",
+"—",
+"Rd",
+".",
+"/",
+"@",
+":",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+"]",
+"'",
+")",
+":",
+"-",
+"Rd",
+".",
+"/",
+"@",
+":",
+"\""
+],
+"detokTokens": "] '): - Rd. / @: \"",
+"detokSplit": "]`): —Rd. / @: ''"
+},
+{
+"text": "Q, x ? ) 9.30 Rd. ‘ 9:30 –",
+"normalized": "Q, x ?) 9.30 Rd. ' 9:30 -",
+"tokens": [
+"Q",
+",",
+"x",
+"?",
+")",
+"9.30",
+"Rd",
+".",
+"‘",
+"9",
+":",
+"30",
+"–"
+],
+"tokensOfNormalized": [
+"Q",
+",",
+"x",
+"?",
+")",
+"9.30",
+"Rd",
+".",
+"'",
+"9",
+":",
+"30",
+"-"
+],
+"detokTokens": "Q, x?) 9.30 Rd. '9: 30 -",
+"detokSplit": "Q, x?) 9.30 Rd. ‘ 9:30 –"
+},
+{
+"text": "'tis Rd. Q –   / : ²a, … –",
+"normalized": "'tis Rd. Q -   /: ²a, ... -",
+"tokens": [
+"'tis",
+"Rd",
+".",
+"Q",
+"–",
+"/",
+":",
+"²",
+"a",
+",",
+"…",
+"–"
+],
+"tokensOfNormalized": [
+"'tis",
+"Rd",
+".",
+"Q",
+"-",
+"/",
+":",
+"²",
+"a",
+",",
+"...",
+"-"
+],
+"detokTokens": "'tis Rd. Q - /: ² a,... -",
+"detokSplit": "'tis Rd. Q – /: ²a, … –"
+},
+{
+"text": "'tis   s' > … ab ",
+"normalized": "'tis s' > ... ab",
+"tokens": [
+"'tis",
+"s",
+"'",
+">",
+"…",
+"ab"
+],
+"tokensOfNormalized": [
+"'tis",
+"s",
+"'",
+">",
+"...",
+"ab"
+],
+"detokTokens": "'tis s' >... ab",
+"detokSplit": "'tis s' > … ab"
+},
+{
+"text": "{ ‘<ID1> } it's“ ",
+"normalized": "{ '<ID1> } it's\"",
+"tokens": [
+"{",
+"‘",
+"<",
+"ID1",
+">",
+"}",
+"it",
+"'s",
+"“"
+],
+"tokensOfNormalized": [
+"{",
+"'",
+"<",
+"ID1",
+">",
+"}",
+"it",
+"'s",
+"\""
+],
+"detokTokens": "{'< ID1 >} it's \"",
+"detokSplit": "{‘<ID1>} it's“"
+},
+{
+"text": "s':” it's9.30",
+"normalized": "s':\" it's9.30",
+"tokens": [
+"s",
+"'",
+":",
+"”",
+"it",
+"'s9.30"
+],
+"tokensOfNormalized": [
+"s",
+"'",
+":",
+"\"",
+"it",
+"'s9.30"
+],
+"detokTokens": "s': \"it's9.30",
+"detokSplit": "s':” it's9.30"
+},
+{
+"text": " ",
+"normalized": "",
+"tokens": [],
+"tokensOfNormalized": [],
+"detokTokens": "",
+"detokSplit": ""
+},
+{
+"text": "&, ² ² $ ; \"5s' ‘ »",
+"normalized": "&, ² ² $; \"5s' ' \"",
+"tokens": [
+"&",
+",",
+"²",
+"²",
+"$",
+";",
+"\"",
+"5s",
+"'",
+"‘",
+"»"
+],
+"tokensOfNormalized": [
+"&",
+",",
+"²",
+"²",
+"$",
+";",
+"\"",
+"5s",
+"'",
+"'",
+"\""
+],
+"detokTokens": "&, ² ² $; \"5s' '\"",
+"detokSplit": "&, ² ² $; \"5s' ‘ »"
+},
+{
+"text": "& ' ` ",
+"normalized": "& ' '",
+"tokens": [
+"&",
+"'",
+"`"
+],
+"tokensOfNormalized": [
+"&",
+"'",
+"'"
+],
+"detokTokens": "& ''",
+"detokSplit": "& '`"
+},
+{
+"text": ".   Mr.’ — {",
+"normalized": ".   Mr.' - {",
+"tokens": [
+".",
+"Mr.",
+"’",
+"—",
+"{"
+],
+"tokensOfNormalized": [
+".",
+"Mr.",
+"'",
+"-",
+"{"
+],
+"detokTokens": ". Mr. '- {",
+"detokSplit": ". Mr.’ — {"
+},
+{
+"text": "U.S. 5,300   ",
+"normalized": "U.S. 5,300",
+"tokens": [
+"U.S.",
+"5,300"
+],
+"tokensOfNormalized": [
+"U.S.",
+"5,300"
+],
+"detokTokens": "U.S. 5,300",
+"detokSplit": "U.S. 5,300"
+},
+{
+"text": "² www.a.in Go    it's °C e.g. ",
+"normalized": "² www.a.in Go it's °C e.g.",
+"tokens": [
+"²",
+"www.a.in",
+"Go",
+"it",
+"'s",
+"°",
+"C",
+"e.g."
+],
+"tokensOfNormalized": [
+"²",
+"www.a.in",
+"Go",
+"it",
+"'s",
+"°",
+"C",
+"e.g."
+],
+"detokTokens": "² www.a.in Go it's ° C e.g.",
+"detokSplit": "² www.a.in Go it's °C e.g."
+},
+{
+"text": "a x Q ",
+"normalized": "a x Q",
+"tokens": [
+"a",
+"x",
+"Q"
+],
+"tokensOfNormalized": [
+"a",
+"x",
+"Q"
+],
+"detokTokens": "a x Q",
+"detokSplit": "a x Q"
+},
+{
+"text": "\" <ID1>” — No.'tis a@b.co : # ” \" < ",
+"normalized": "\" <ID1>\" - No.'tis a@b.co: # \" \" <",
+"tokens": [
+"\"",
+"<",
+"ID1",
+">",
+"”",
+"—",
+"No",
+".",
+"'",
+"tis",
+"a",
+"@",
+"b.co",
+":",
+"#",
+"”",
+"\"",
+"<"
+],
+"tokensOfNormalized": [
+"\"",
+"<",
+"ID1",
+">",
+"\"",
+"-",
+"No",
+".",
+"'",
+"tis",
+"a",
+"@",
+"b.co",
+":",
+"#",
+"\"",
+"\"",
+"<"
+],
+"detokTokens": "\"< ID1 >\" - No. 'tis a @ b.co: # \"\" <",
+"detokSplit": "\"<ID1>” — No.'tis a@b.co: # ”\" <"
+},
+{
+"text": "boys' >₹ boys' 5; »₹ www.a.in ",
+"normalized": "boys' >₹ boys' 5; \"₹ www.a.in",
+"tokens": [
+"boys",
+"'",
+">",
+"₹",
+"boys",
+"'",
+"5",
+";",
+"»",
+"₹",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"boys",
+"'",
+">",
+"₹",
+"boys",
+"'",
+"5",
+";",
+"\"",
+"₹",
+"www.a.in"
+],
+"detokTokens": "boys' > ₹boys' 5; \"₹www.a.in",
+"detokSplit": "boys' >₹ boys' 5; »₹ www.a.in"
+},
+{
+"text": "   {₹    “ % I'm s' / ",
+"normalized": "{₹ \" % I'm s' /",
+"tokens": [
+"{",
+"₹",
+"“",
+"%",
+"I",
+"'m",
+"s",
+"'",
+"/"
+],
+"tokensOfNormalized": [
+"{",
+"₹",
+"\"",
+"%",
+"I",
+"'m",
+"s",
+"'",
+"/"
+],
+"detokTokens": "{₹\"% I'm s' /",
+"detokSplit": "{₹“% I'm s' /"
+},
+{
+"text": "\t# – gonna. ",
+"normalized": "# - gonna.",
+"tokens": [
+"#",
+"–",
+"gonna",
+"."
+],
+"tokensOfNormalized": [
+"#",
+"-",
+"gonna",
+"."
+],
+"detokTokens": "# - gonna.",
+"detokSplit": "# – gonna."
+},
+{
+"text": "..Rd.” ] }x I'm  'tis",
+"normalized": "..Rd.\" ] }x I'm 'tis",
+"tokens": [
+"..",
+"Rd",
+".",
+"”",
+"]",
+"}",
+"x",
+"I",
+"'m",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+"..",
+"Rd",
+".",
+"\"",
+"]",
+"}",
+"x",
+"I",
+"'m",
+"'",
+"tis"
+],
+"detokTokens": ".. Rd. \"]} x I'm 'tis",
+"detokSplit": "..Rd.”] }x I'm'tis"
+},
+{
+"text": "' ... .' x} e.g. ? : ( ",
+"normalized": "' ... .' x} e.g. ?: (",
+"tokens": [
+"'",
+"...",
+".",
+"'",
+"x",
+"}",
+"e.g.",
+"?",
+":",
+"("
+],
+"tokensOfNormalized": [
+"'",
+"...",
+".",
+"'",
+"x",
+"}",
+"e.g.",
+"?",
+":",
+"("
+],
+"detokTokens": "'....' x} e.g.?: (",
+"detokSplit": "'... .' x} e.g.?: ("
+},
+{
+"text": "  '' % «gonna# 5,300‘ ) ",
+"normalized": "\" % \"gonna# 5,300')",
+"tokens": [
+"'",
+"'",
+"%",
+"«",
+"gonna",
+"#",
+"5,300",
+"‘",
+")"
+],
+"tokensOfNormalized": [
+"\"",
+"%",
+"\"",
+"gonna",
+"#",
+"5,300",
+"'",
+")"
+],
+"detokTokens": "\"%\" gonna # 5,300 ')",
+"detokSplit": "''% «gonna# 5,300‘)"
+},
+{
+"text": "gonna gonna s'",
+"normalized": "gonna gonna s'",
+"tokens": [
+"gonna",
+"gonna",
+"s'"
+],
+"tokensOfNormalized": [
+"gonna",
+"gonna",
+"s'"
+],
+"detokTokens": "gonna gonna s'",
+"detokSplit": "gonna gonna s'"
+},
+{
+"text": "€ No.: e.g. % “ ” |",
+"normalized": "€ No.: e.g. % \" \" |",
+"tokens": [
+"€",
+"No",
+".",
+":",
+"e.g.",
+"%",
+"“",
+"”",
+"|"
+],
+"tokensOfNormalized": [
+"€",
+"No",
+".",
+":",
+"e.g.",
+"%",
+"\"",
+"\"",
+"|"
+],
+"detokTokens": "€No.: e.g.% \"\" |",
+"detokSplit": "€No.: e.g.% “” |"
+},
+{
+"text": "\t . - \t ",
+"normalized": ". -",
+"tokens": [
+".",
+"-"
+],
+"tokensOfNormalized": [
+".",
+"-"
+],
+"detokTokens": ". -",
+"detokSplit": ". -"
+},
+{
+"text": "'tis ` 中 !… \"",
+"normalized": "'tis ' 中 !... \"",
+"tokens": [
+"'tis",
+"`",
+"中",
+"!",
+"…",
+"\""
+],
+"tokensOfNormalized": [
+"'tis",
+"'",
+"中",
+"!",
+"...",
+"\""
+],
+"detokTokens": "'tis' 中!... \"",
+"detokSplit": "'tis `中 !… \""
+},
+{
+"text": "`` ",
+"normalized": "\"",
+"tokens": [
+"``"
+],
+"tokensOfNormalized": [
+"\""
+],
+"detokTokens": "\"",
+"detokSplit": "``"
+},
+{
+"text": "Q x . [ ",
+"normalized": "Q x . [",
+"tokens": [
+"Q",
+"x",
+".",
+"["
+],
+"tokensOfNormalized": [
+"Q",
+"x",
+".",
+"["
+],
+"detokTokens": "Q x. [",
+"detokSplit": "Q x. ["
+},
+{
+"text": "a@b.co a < 300 »$># <ID1>Go Q",
+"normalized": "a@b.co a < 300 \"$># <ID1>Go Q",
+"tokens": [
+"a",
+"@",
+"b.co",
+"a",
+"<",
+"300",
+"»",
+"$",
+">",
+"#",
+"<",
+"ID1",
+">",
+"Go",
+"Q"
+],
+"tokensOfNormalized": [
+"a",
+"@",
+"b.co",
+"a",
+"<",
+"300",
+"\"",
+"$",
+">",
+"#",
+"<",
+"ID1",
+">",
+"Go",
+"Q"
+],
+"detokTokens": "a @ b.co a < 300 \"$> # < ID1 > Go Q",
+"detokSplit": "a@b.co a < 300 »$># <ID1>Go Q"
+},
+{
+"text": "Q Mr. ‘–don't9:30 °C » | < Q, ",
+"normalized": "Q Mr. '-don't9:30 °C \" | < Q,",
+"tokens": [
+"Q",
+"Mr.",
+"‘",
+"–",
+"don",
+"'t9",
+":",
+"30",
+"°",
+"C",
+"»",
+"|",
+"<",
+"Q",
+","
+],
+"tokensOfNormalized": [
+"Q",
+"Mr.",
+"'",
+"-don",
+"'t9",
+":",
+"30",
+"°",
+"C",
+"\"",
+"|",
+"<",
+"Q",
+","
+],
+"detokTokens": "Q Mr. '-don't9: 30 ° C \"| < Q,",
+"detokSplit": "Q Mr. ‘–don't9:30 °C » | < Q,"
+},
+{
+"text": "{中 , :: ; ",
+"normalized": "{中 ,::;",
+"tokens": [
+"{",
+"中",
+",",
+":",
+":",
+";"
+],
+"tokensOfNormalized": [
+"{",
+"中",
+",",
+":",
+":",
+";"
+],
+"detokTokens": "{中,::;",
+"detokSplit": "{中,::;"
+},
+{
+"text": "s'— cannot中 Go5,300[ » ... ",
+"normalized": "s' - cannot中 Go5,300[ \" ...",
+"tokens": [
+"s",
+"'",
+"—",
+"cannot",
+"中",
+"Go5,300",
+"[",
+"»",
+"..."
+],
+"tokensOfNormalized": [
+"s",
+"'",
+"-",
+"cannot",
+"中",
+"Go5,300",
+"[",
+"\"",
+"..."
+],
+"detokTokens": "s' - cannot 中 Go5,300 [\"...",
+"detokSplit": "s'— cannot中 Go5,300[ »..."
+},
+{
+"text": "( ",
+"normalized": "(",
+"tokens": [
+"("
+],
+"tokensOfNormalized": [
+"("
+],
+"detokTokens": "(",
+"detokSplit": "("
+},
+{
+"text": "   ",
+"normalized": "",
+"tokens": [],
+"tokensOfNormalized": [],
+"detokTokens": "",
+"detokSplit": ""
+},
+{
+"text": "I'm' ` 9:30 ",
+"normalized": "I'm' ' 9:30",
+"tokens": [
+"I",
+"'m",
+"'",
+"`",
+"9",
+":",
+"30"
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+"'",
+"'",
+"9",
+":",
+"30"
+],
+"detokTokens": "I'm '' 9: 30",
+"detokSplit": "I'm' `9:30"
+},
+{
+"text": "»@ ",
+"normalized": "\"@",
+"tokens": [
+"»",
+"@"
+],
+"tokensOfNormalized": [
+"\"",
+"@"
+],
+"detokTokens": "\"@",
+"detokSplit": "»@"
+},
+{
+"text": "] ;!@  Mr. &Q ",
+"normalized": "];!@  Mr. &Q",
+"tokens": [
+"]",
+";",
+"!",
+"@",
+"Mr.",
+"&",
+"Q"
+],
+"tokensOfNormalized": [
+"]",
+";",
+"!",
+"@",
+"Mr.",
+"&",
+"Q"
+],
+"detokTokens": "];! @ Mr. & Q",
+"detokSplit": "] ;!@ Mr. &Q"
+},
+{
+"text": "- ",
+"normalized": "-",
+"tokens": [
+"-"
+],
+"tokensOfNormalized": [
+"-"
+],
+"detokTokens": "-",
+"detokSplit": "-"
+},
+{
+"text": "300& ab \" Q– ",
+"normalized": "300& ab \" Q-",
+"tokens": [
+"300",
+"&",
+"ab",
+"\"",
+"Q",
+"–"
+],
+"tokensOfNormalized": [
+"300",
+"&",
+"ab",
+"\"",
+"Q-"
+],
+"detokTokens": "300 & ab \"Q-",
+"detokSplit": "300& ab \"Q–"
+},
+{
+"text": "( ",
+"normalized": "(",
+"tokens": [
+"("
+],
+"tokensOfNormalized": [
+"("
+],
+"detokTokens": "(",
+"detokSplit": "("
+},
+{
+"text": "`— ",
+"normalized": "' -",
+"tokens": [
+"`",
+"—"
+],
+"tokensOfNormalized": [
+"'",
+"-"
+],
+"detokTokens": "'-",
+"detokSplit": "`—"
+},
+{
+"text": "No. ] < No.(I'm ",
+"normalized": "No. ] < No. (I'm",
+"tokens": [
+"No",
+".",
+"]",
+"<",
+"No",
+".",
+"(",
+"I",
+"'m"
+],
+"tokensOfNormalized": [
+"No",
+".",
+"]",
+"<",
+"No",
+".",
+"(",
+"I",
+"'m"
+],
+"detokTokens": "No.] < No. (I'm",
+"detokSplit": "No.] < No.(I'm"
+},
+{
+"text": "%” x boys' {",
+"normalized": "%\" x boys' {",
+"tokens": [
+"%",
+"”",
+"x",
+"boys",
+"'",
+"{"
+],
+"tokensOfNormalized": [
+"%",
+"\"",
+"x",
+"boys",
+"'",
+"{"
+],
+"detokTokens": "% \"x boys' {",
+"detokSplit": "%” x boys' {"
+},
+{
+"text": "gonna .. , 9:30 'tis  ..don't' a@b.co",
+"normalized": "gonna .. , 9:30 'tis  ..don't' a@b.co",
+"tokens": [
+"gonna",
+"..",
+",",
+"9",
+":",
+"30",
+"'",
+"tis",
+"..",
+"don",
+"'t",
+"'",
+"a",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+"gonna",
+"..",
+",",
+"9",
+":",
+"30",
+"'",
+"tis",
+"..",
+"don",
+"'t",
+"'",
+"a",
+"@",
+"b.co"
+],
+"detokTokens": "gonna.., 9: 30 'tis.. don't' a @ b.co",
+"detokSplit": "gonna.., 9:30'tis ..don't' a@b.co"
+},
+{
+"text": "…— >",
+"normalized": "... - >",
+"tokens": [
+"…",
+"—",
+">"
+],
+"tokensOfNormalized": [
+"...",
+"-",
+">"
+],
+"detokTokens": "... - >",
+"detokSplit": "…— >"
+},
+{
+"text": "$ 中  ",
+"normalized": "$ 中",
+"tokens": [
+"$",
+"中"
+],
+"tokensOfNormalized": [
+"$",
+"中"
+],
+"detokTokens": "$中",
+"detokSplit": "$中"
+},
+{
+"text": "||” $ ( ",
+"normalized": "||\" $ (",
+"tokens": [
+"|",
+"|",
+"”",
+"$",
+"("
+],
+"tokensOfNormalized": [
+"|",
+"|",
+"\"",
+"$",
+"("
+],
+"detokTokens": "| | \"$(",
+"detokSplit": "||” $("
+},
+{
+"text": "½ €  <ID1>हिंदी ` ",
+"normalized": "½ € <ID1>हिंदी '",
+"tokens": [
+"½",
+"€",
+"<",
+"ID1",
+">",
+"हिंदी",
+"`"
+],
+"tokensOfNormalized": [
+"½",
+"€",
+"<",
+"ID1",
+">",
+"हिंदी",
+"'"
+],
+"detokTokens": "½ €< ID1 > हिंदी '",
+"detokSplit": "½ €<ID1>हिंदी `"
+},
+{
+"text": ">x .. x",
+"normalized": ">x .. x",
+"tokens": [
+">",
+"x",
+"..",
+"x"
+],
+"tokensOfNormalized": [
+">",
+"x",
+"..",
+"x"
+],
+"detokTokens": "> x.. x",
+"detokSplit": ">x.. x"
+},
+{
+"text": "> .    “ ab ",
+"normalized": "> . \" ab",
+"tokens": [
+">",
+".",
+"“",
+"ab"
+],
+"tokensOfNormalized": [
+">",
+".",
+"\"",
+"ab"
+],
+"detokTokens": ">. \"ab",
+"detokSplit": ">. “ab"
+},
+{
+"text": "– I'm{ 'tis Mr. ",
+"normalized": "- I'm{ 'tis Mr.",
+"tokens": [
+"–",
+"I",
+"'m",
+"{",
+"'",
+"tis",
+"Mr."
+],
+"tokensOfNormalized": [
+"-",
+"I",
+"'m",
+"{",
+"'",
+"tis",
+"Mr."
+],
+"detokTokens": "- I'm {'tis Mr.",
+"detokSplit": "– I'm{'tis Mr."
+},
+{
+"text": "$ … ``)  {",
+"normalized": "$ ... \" )   {",
+"tokens": [
+"$",
+"…",
+"``",
+")",
+"{"
+],
+"tokensOfNormalized": [
+"$",
+"...",
+"\"",
+")",
+"{"
+],
+"detokTokens": "$... \") {",
+"detokSplit": "$… ``) {"
+},
+{
+"text": "café @) e.g. e.g. gonna & ' boys' & ",
+"normalized": "café @) e.g. e.g. gonna & ' boys' &",
+"tokens": [
+"café",
+"@",
+")",
+"e.g.",
+"e.g.",
+"gonna",
+"&",
+"'",
+"boys",
+"'",
+"&"
+],
+"tokensOfNormalized": [
+"café",
+"@",
+")",
+"e.g.",
+"e.g.",
+"gonna",
+"&",
+"'",
+"boys",
+"'",
+"&"
+],
+"detokTokens": "café @) e.g. e.g. gonna & 'boys' &",
+"detokSplit": "café @) e.g. e.g. gonna & 'boys' &"
+},
+{
+"text": "' :Rd. > 5,300]No. I'm ! 300 » ",
+"normalized": "':Rd. > 5,300]No. I'm ! 300 \"",
+"tokens": [
+"'",
+":",
+"Rd",
+".",
+">",
+"5,300",
+"]",
+"No",
+".",
+"I",
+"'m",
+"!",
+"300",
+"»"
+],
+"tokensOfNormalized": [
+"'",
+":",
+"Rd",
+".",
+">",
+"5,300",
+"]",
+"No",
+".",
+"I",
+"'m",
+"!",
+"300",
+"\""
+],
+"detokTokens": "': Rd. > 5,300] No. I'm! 300 \"",
+"detokSplit": "':Rd. > 5,300]No. I'm! 300 »"
+},
+{
+"text": "”Go “",
+"normalized": "\"Go \"",
+"tokens": [
+"”",
+"Go",
+"“"
+],
+"tokensOfNormalized": [
+"\"",
+"Go",
+"\""
+],
+"detokTokens": "\"Go\"",
+"detokSplit": "”Go “"
+},
+{
+"text": "\"",
+"normalized": "\"",
+"tokens": [
+"\""
+],
+"tokensOfNormalized": [
+"\""
+],
+"detokTokens": "\"",
+"detokSplit": "\""
+},
+{
+"text": "www.a.in )-- % ` [) gonna€ www.a.in ",
+"normalized": "www.a.in) -- % ' [) gonna€ www.a.in",
+"tokens": [
+"www.a.in",
+")",
+"--",
+"%",
+"`",
+"[",
+")",
+"gonna",
+"€",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"www.a.in",
+")",
+"--",
+"%",
+"'",
+"[",
+")",
+"gonna",
+"€",
+"www.a.in"
+],
+"detokTokens": "www.a.in) --% '[) gonna €www.a.in",
+"detokSplit": "www.a.in )--% `[) gonna€ www.a.in"
+},
+{
+"text": "Go ) | No.– [ ",
+"normalized": "Go) | No.- [",
+"tokens": [
+"Go",
+")",
+"|",
+"No",
+".",
+"–",
+"["
+],
+"tokensOfNormalized": [
+"Go",
+")",
+"|",
+"No.-",
+"["
+],
+"detokTokens": "Go) | No.- [",
+"detokSplit": "Go) | No.– ["
+},
+{
+"text": "/< gonna 'tis cannot Go 300 ”cannot",
+"normalized": "/< gonna 'tis cannot Go 300 \"cannot",
+"tokens": [
+"/",
+"<",
+"gonna",
+"'",
+"tis",
+"cannot",
+"Go",
+"300",
+"”",
+"cannot"
+],
+"tokensOfNormalized": [
+"/",
+"<",
+"gonna",
+"'",
+"tis",
+"cannot",
+"Go",
+"300",
+"\"",
+"cannot"
+],
+"detokTokens": "/ < gonna 'tis cannot Go 300 \"cannot",
+"detokSplit": "/< gonna'tis cannot Go 300 ”cannot"
+},
+{
+"text": "  $ @cannot '' a 9:30$ $ ' “ a",
+"normalized": "$ @cannot \" a 9:30$ $ ' \" a",
+"tokens": [
+"$",
+"@",
+"cannot",
+"'",
+"'",
+"a",
+"9",
+":",
+"30",
+"$",
+"$",
+"'",
+"“",
+"a"
+],
+"tokensOfNormalized": [
+"$",
+"@",
+"cannot",
+"\"",
+"a",
+"9",
+":",
+"30",
+"$",
+"$",
+"'",
+"\"",
+"a"
+],
+"detokTokens": "$@ cannot \"a 9: 30 $$'\" a",
+"detokSplit": "$@cannot ''a 9:30$ $'“a"
+},
+{
+"text": "Rd. No. ½ <ID1> > - ₹",
+"normalized": "Rd. No. ½ <ID1> > - ₹",
+"tokens": [
+"Rd",
+".",
+"No",
+".",
+"½",
+"<",
+"ID1",
+">",
+">",
+"-",
+"₹"
+],
+"tokensOfNormalized": [
+"Rd",
+".",
+"No",
+".",
+"½",
+"<",
+"ID1",
+">",
+">",
+"-",
+"₹"
+],
+"detokTokens": "Rd. No. ½ < ID1 > > - ₹",
+"detokSplit": "Rd. No. ½ <ID1> > - ₹"
+},
+{
+"text": "| e.g. : «it's … ( – a :`",
+"normalized": "| e.g.: \"it's ... (- a:'",
+"tokens": [
+"|",
+"e.g.",
+":",
+"«",
+"it",
+"'s",
+"…",
+"(",
+"–",
+"a",
+":",
+"`"
+],
+"tokensOfNormalized": [
+"|",
+"e.g.",
+":",
+"\"",
+"it",
+"'s",
+"...",
+"(",
+"-",
+"a",
+":",
+"'"
+],
+"detokTokens": "| e.g.: \"it's... (- a: '",
+"detokSplit": "| e.g.: «it's … (– a :`"
+},
+{
+"text": "– 5s'中gonna ` ",
+"normalized": "- 5s'中gonna '",
+"tokens": [
+"–",
+"5s",
+"'",
+"中",
+"gonna",
+"`"
+],
+"tokensOfNormalized": [
+"-",
+"5s",
+"'",
+"中",
+"gonna",
+"'"
+],
+"detokTokens": "- 5s' 中 gonna '",
+"detokSplit": "– 5s'中gonna `"
+},
+{
+"text": "? Q# -- ² हिंदी ... 'tis | ...> @ ",
+"normalized": "? Q# -- ² हिंदी ... 'tis | ...> @",
+"tokens": [
+"?",
+"Q",
+"#",
+"--",
+"²",
+"हिंदी",
+"...",
+"'",
+"tis",
+"|",
+"...",
+">",
+"@"
+],
+"tokensOfNormalized": [
+"?",
+"Q",
+"#",
+"--",
+"²",
+"हिंदी",
+"...",
+"'",
+"tis",
+"|",
+"...",
+">",
+"@"
+],
+"detokTokens": "? Q # -- ² हिंदी... 'tis |... > @",
+"detokSplit": "? Q# -- ² हिंदी...'tis | ...> @"
+},
+{
+"text": "? 5,300& ₹ I'm€ Q,< ",
+"normalized": "? 5,300& ₹ I'm€ Q,<",
+"tokens": [
+"?",
+"5,300",
+"&",
+"₹",
+"I",
+"'m",
+"€",
+"Q",
+",",
+"<"
+],
+"tokensOfNormalized": [
+"?",
+"5,300",
+"&",
+"₹",
+"I",
+"'m",
+"€",
+"Q",
+",",
+"<"
+],
+"detokTokens": "? 5,300 & ₹I'm €Q, <",
+"detokSplit": "? 5,300& ₹I'm€ Q,<"
+},
+{
+"text": "हिंदी ['` #e.g.don't..",
+"normalized": "हिंदी [ \" #e.g.don't..",
+"tokens": [
+"हिंदी",
+"[",
+"'",
+"`",
+"#",
+"e.g.don",
+"'t",
+".."
+],
+"tokensOfNormalized": [
+"हिंदी",
+"[",
+"\"",
+"#",
+"e.g.don",
+"'t",
+".."
+],
+"detokTokens": "हिंदी [\"# e.g.don't..",
+"detokSplit": "हिंदी ['` #e.g.don't.."
+},
+{
+"text": "$ ``   > ² a 5,300 - ) @$² ",
+"normalized": "$ \" > ² a 5,300 -) @$²",
+"tokens": [
+"$",
+"``",
+">",
+"²",
+"a",
+"5,300",
+"-",
+")",
+"@",
+"$",
+"²"
+],
+"tokensOfNormalized": [
+"$",
+"\"",
+">",
+"²",
+"a",
+"5,300",
+"-",
+")",
+"@",
+"$",
+"²"
+],
+"detokTokens": "$\"> ² a 5,300 -) @ $²",
+"detokSplit": "$``> ² a 5,300 -) @$²"
+},
+{
+"text": "] ... @ ’ 5( % ''   ",
+"normalized": "] ... @ ' 5 (% \"",
+"tokens": [
+"]",
+"...",
+"@",
+"’",
+"5",
+"(",
+"%",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+"]",
+"...",
+"@",
+"'",
+"5",
+"(",
+"%",
+"\""
+],
+"detokTokens": "]... @ '5 (% \"",
+"detokSplit": "]... @ ’ 5(% ''"
+},
+{
+"text": ":U.S. s' –",
+"normalized": ":U.S. s' -",
+"tokens": [
+":",
+"U.S.",
+"s",
+"'",
+"–"
+],
+"tokensOfNormalized": [
+":",
+"U.S.",
+"s",
+"'",
+"-"
+],
+"detokTokens": ": U.S. s' -",
+"detokSplit": ":U.S. s' –"
+},
+{
+"text": "`` ` ] Rd. www.a.in% }> U.S.",
+"normalized": "\" ' ] Rd. www.a.in% }> U.S.",
+"tokens": [
+"``",
+"`",
+"]",
+"Rd.",
+"www.a.in",
+"%",
+"}",
+">",
+"U.S."
+],
+"tokensOfNormalized": [
+"\"",
+"'",
+"]",
+"Rd.",
+"www.a.in",
+"%",
+"}",
+">",
+"U.S."
+],
+"detokTokens": "\"'] Rd. www.a.in%} > U.S.",
+"detokSplit": "```] Rd. www.a.in% }> U.S."
+},
+{
+"text": "² ² °C ",
+"normalized": "² ² °C",
+"tokens": [
+"²",
+"²",
+"°",
+"C"
+],
+"tokensOfNormalized": [
+"²",
+"²",
+"°",
+"C"
+],
+"detokTokens": "² ² ° C",
+"detokSplit": "² ² °C"
+},
+{
+"text": "-- %   ",
+"normalized": "-- %",
+"tokens": [
+"--",
+"%"
+],
+"tokensOfNormalized": [
+"--",
+"%"
+],
+"detokTokens": "--%",
+"detokSplit": "--%"
+},
+{
+"text": "\" % ; —!Q ; ",
+"normalized": "\" %; - !Q;",
+"tokens": [
+"\"",
+"%",
+";",
+"—",
+"!",
+"Q",
+";"
+],
+"tokensOfNormalized": [
+"\"",
+"%",
+";",
+"-",
+"!",
+"Q",
+";"
+],
+"detokTokens": "\"%; -! Q;",
+"detokSplit": "\"%; —!Q;"
+},
+{
+"text": "gonna€ हिंदी ",
+"normalized": "gonna€ हिंदी",
+"tokens": [
+"gonna",
+"€",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"gonna",
+"€",
+"हिंदी"
+],
+"detokTokens": "gonna €हिंदी",
+"detokSplit": "gonna€ हिंदी"
+},
+{
+"text": "it's ` ",
+"normalized": "it's '",
+"tokens": [
+"it",
+"'s",
+"`"
+],
+"tokensOfNormalized": [
+"it",
+"'s",
+"'"
+],
+"detokTokens": "it's'",
+"detokSplit": "it's `"
+},
+{
+"text": "<ID1> & हिंदी  '' @°C ) www.a.in! U.S. ",
+"normalized": "<ID1> & हिंदी  \" @°C) www.a.in! U.S.",
+"tokens": [
+"<",
+"ID1",
+">",
+"&",
+"हिंदी",
+"'",
+"'",
+"@",
+"°",
+"C",
+")",
+"www.a.in",
+"!",
+"U.S."
+],
+"tokensOfNormalized": [
+"<",
+"ID1",
+">",
+"&",
+"हिंदी",
+"\"",
+"@",
+"°",
+"C",
+")",
+"www.a.in",
+"!",
+"U.S."
+],
+"detokTokens": "< ID1 > & हिंदी \"@ ° C) www.a.in! U.S.",
+"detokSplit": "<ID1> & हिंदी ''@°C) www.a.in! U.S."
+},
+{
+"text": "`",
+"normalized": "'",
+"tokens": [
+"`"
+],
+"tokensOfNormalized": [
+"'"
+],
+"detokTokens": "'",
+"detokSplit": "`"
+},
+{
+"text": "{ {",
+"normalized": "{ {",
+"tokens": [
+"{",
+"{"
+],
+"tokensOfNormalized": [
+"{",
+"{"
+],
+"detokTokens": "{{",
+"detokSplit": "{{"
+},
+{
+"text": "{ a/",
+"normalized": "{ a/",
+"tokens": [
+"{",
+"a",
+"/"
+],
+"tokensOfNormalized": [
+"{",
+"a",
+"/"
+],
+"detokTokens": "{a /",
+"detokSplit": "{a/"
+},
+{
+"text": "— | ( Go | No.&    boys' it's ( `` ",
+"normalized": "- | (Go | No.& boys' it's ( \"",
+"tokens": [
+"—",
+"|",
+"(",
+"Go",
+"|",
+"No",
+".",
+"&",
+"boys",
+"'",
+"it",
+"'s",
+"(",
+"``"
+],
+"tokensOfNormalized": [
+"-",
+"|",
+"(",
+"Go",
+"|",
+"No",
+".",
+"&",
+"boys",
+"'",
+"it",
+"'s",
+"(",
+"\""
+],
+"detokTokens": "- | (Go | No. & boys' it's (\"",
+"detokSplit": "— | (Go | No.& boys' it's (``"
+},
+{
+"text": "gonna > !— — ''300 ½ '' ",
+"normalized": "gonna > ! - - \" 300 ½ \"",
+"tokens": [
+"gonna",
+">",
+"!",
+"—",
+"—",
+"'",
+"'300",
+"½",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+"gonna",
+">",
+"!",
+"-",
+"-",
+"\"",
+"300",
+"½",
+"\""
+],
+"detokTokens": "gonna >! - - \"300 ½\"",
+"detokSplit": "gonna > !— — ''300 ½ ''"
+},
+{
+"text": "} ",
+"normalized": "}",
+"tokens": [
+"}"
+],
+"tokensOfNormalized": [
+"}"
+],
+"detokTokens": "}",
+"detokSplit": "}"
+},
+{
+"text": ":\" gonna .. /  `` ,’ a -- ",
+"normalized": ":\" gonna .. /   \" ,' a --",
+"tokens": [
+":",
+"\"",
+"gonna",
+"..",
+"/",
+"``",
+",",
+"’",
+"a",
+"--"
+],
+"tokensOfNormalized": [
+":",
+"\"",
+"gonna",
+"..",
+"/",
+"\"",
+",",
+"'",
+"a",
+"--"
+],
+"detokTokens": ": \"gonna.. /\", 'a --",
+"detokSplit": ":\" gonna.. / ``,’ a --"
+},
+{
+"text": "| $9:30 ",
+"normalized": "| $9:30",
+"tokens": [
+"|",
+"$",
+"9",
+":",
+"30"
+],
+"tokensOfNormalized": [
+"|",
+"$",
+"9",
+":",
+"30"
+],
+"detokTokens": "| $9: 30",
+"detokSplit": "| $9:30"
+},
+{
+"text": "! ’ x « . .",
+"normalized": "! ' x \" . .",
+"tokens": [
+"!",
+"’",
+"x",
+"«",
+".",
+"."
+],
+"tokensOfNormalized": [
+"!",
+"'",
+"x",
+"\"",
+".",
+"."
+],
+"detokTokens": "! 'x \"..",
+"detokSplit": "! ’ x «.."
+},
+{
+"text": "Mr. 'tis ” ’ ",
+"normalized": "Mr. 'tis \" '",
+"tokens": [
+"Mr.",
+"'",
+"tis",
+"”",
+"’"
+],
+"tokensOfNormalized": [
+"Mr.",
+"'",
+"tis",
+"\"",
+"'"
+],
+"detokTokens": "Mr. 'tis \"'",
+"detokSplit": "Mr.'tis ” ’"
+},
+{
+"text": "   } ` ;  ‘ >… ; ab ? ",
+"normalized": "} '; ' >...; ab ?",
+"tokens": [
+"}",
+"`",
+";",
+"‘",
+">",
+"…",
+";",
+"ab",
+"?"
+],
+"tokensOfNormalized": [
+"}",
+"'",
+";",
+"'",
+">",
+"...",
+";",
+"ab",
+"?"
+],
+"detokTokens": "} ';' >...; ab?",
+"detokSplit": "} `; ‘ >…; ab?"
+},
+{
+"text": "9:30&&–/xit's ”… .. gonna$",
+"normalized": "9:30&&-/xit's ...\" .. gonna$",
+"tokens": [
+"9",
+":",
+"30",
+"&",
+"&",
+"–",
+"/",
+"xit",
+"'s",
+"”",
+"…",
+"..",
+"gonna",
+"$"
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+"&",
+"&",
+"-",
+"/",
+"xit",
+"'s",
+"...",
+"\"",
+"..",
+"gonna",
+"$"
+],
+"detokTokens": "9: 30 & & - / xit's... \".. gonna $",
+"detokSplit": "9:30&&–/xit's ”….. gonna$"
+},
+{
+"text": "<ID1> ",
+"normalized": "<ID1>",
+"tokens": [
+"<",
+"ID1",
+">"
+],
+"tokensOfNormalized": [
+"<",
+"ID1",
+">"
+],
+"detokTokens": "< ID1 >",
+"detokSplit": "<ID1>"
+},
+{
+"text": "中 —",
+"normalized": "中 -",
+"tokens": [
+"中",
+"—"
+],
+"tokensOfNormalized": [
+"中",
+"-"
+],
+"detokTokens": "中 -",
+"detokSplit": "中 —"
+},
+{
+"text": "%» ",
+"normalized": "%\"",
+"tokens": [
+"%",
+"»"
+],
+"tokensOfNormalized": [
+"%",
+"\""
+],
+"detokTokens": "% \"",
+"detokSplit": "%»"
+},
+{
+"text": "> s' -- ' www.a.in  it's - \t a@b.co ",
+"normalized": "> s' -- ' www.a.in  it's - \t a@b.co",
+"tokens": [
+">",
+"s",
+"'",
+"--",
+"'",
+"www.a.in",
+"it",
+"'s",
+"-",
+"a",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+">",
+"s",
+"'",
+"--",
+"'",
+"www.a.in",
+"it",
+"'s",
+"-",
+"a",
+"@",
+"b.co"
+],
+"detokTokens": "> s' -- 'www.a.in it's - a @ b.co",
+"detokSplit": "> s' -- 'www.a.in it's - a@b.co"
+},
+{
+"text": "@“ ] — Q ",
+"normalized": "@\" ] - Q",
+"tokens": [
+"@",
+"“",
+"]",
+"—",
+"Q"
+],
+"tokensOfNormalized": [
+"@",
+"\"",
+"]",
+"-",
+"Q"
+],
+"detokTokens": "@ \"] - Q",
+"detokSplit": "@“] — Q"
+},
+{
+"text": "``...² .. ½ ",
+"normalized": "\" ...² .. ½",
+"tokens": [
+"``",
+"...",
+"²",
+"..",
+"½"
+],
+"tokensOfNormalized": [
+"\"",
+"...",
+"²",
+"..",
+"½"
+],
+"detokTokens": "\"... ².. ½",
+"detokSplit": "``...².. ½"
+},
+{
+"text": "– cannot !% ",
+"normalized": "- cannot !%",
+"tokens": [
+"–",
+"cannot",
+"!",
+"%"
+],
+"tokensOfNormalized": [
+"-",
+"cannot",
+"!",
+"%"
+],
+"detokTokens": "- cannot!%",
+"detokSplit": "– cannot!%"
+},
+{
+"text": "« 5 \" ’ ’ »` “ ½ ",
+"normalized": "\" 5 \" ' ' \"' \" ½",
+"tokens": [
+"«",
+"5",
+"\"",
+"’",
+"’",
+"»",
+"`",
+"“",
+"½"
+],
+"tokensOfNormalized": [
+"\"",
+"5",
+"\"",
+"'",
+"'",
+"\"",
+"'",
+"\"",
+"½"
+],
+"detokTokens": "\"5\" '' \"'\" ½",
+"detokSplit": "« 5 \"’ ’ »`“ ½"
+},
+{
+"text": "cannot I'm ₹ [ 9.30 ½ !… <",
+"normalized": "cannot I'm ₹ [ 9.30 ½ !... <",
+"tokens": [
+"cannot",
+"I",
+"'m",
+"₹",
+"[",
+"9.30",
+"½",
+"!",
+"…",
+"<"
+],
+"tokensOfNormalized": [
+"cannot",
+"I",
+"'m",
+"₹",
+"[",
+"9.30",
+"½",
+"!",
+"...",
+"<"
+],
+"detokTokens": "cannot I'm ₹[9.30 ½!... <",
+"detokSplit": "cannot I'm ₹[9.30 ½ !… <"
+},
+{
+"text": "; <ID1> ",
+"normalized": "; <ID1>",
+"tokens": [
+";",
+"<",
+"ID1",
+">"
+],
+"tokensOfNormalized": [
+";",
+"<",
+"ID1",
+">"
+],
+"detokTokens": "; < ID1 >",
+"detokSplit": "; <ID1>"
+},
+{
+"text": "café; ",
+"normalized": "café;",
+"tokens": [
+"café",
+";"
+],
+"tokensOfNormalized": [
+"café",
+";"
+],
+"detokTokens": "café;",
+"detokSplit": "café;"
+},
+{
+"text": "- / ₹< `` ’ ",
+"normalized": "- / ₹< \" '",
+"tokens": [
+"-",
+"/",
+"₹",
+"<",
+"``",
+"’"
+],
+"tokensOfNormalized": [
+"-",
+"/",
+"₹",
+"<",
+"\"",
+"'"
+],
+"detokTokens": "- / ₹< \"'",
+"detokSplit": "- / ₹< ``’"
+},
+{
+"text": "% ",
+"normalized": "%",
+"tokens": [
+"%"
+],
+"tokensOfNormalized": [
+"%"
+],
+"detokTokens": "%",
+"detokSplit": "%"
+},
+{
+"text": "– { [ don't ",
+"normalized": "- { [ don't",
+"tokens": [
+"–",
+"{",
+"[",
+"don",
+"'t"
+],
+"tokensOfNormalized": [
+"-",
+"{",
+"[",
+"don",
+"'t"
+],
+"detokTokens": "- {[don't",
+"detokSplit": "– {[don't"
+},
+{
+"text": "]   ",
+"normalized": "]",
+"tokens": [
+"]"
+],
+"tokensOfNormalized": [
+"]"
+],
+"detokTokens": "]",
+"detokSplit": "]"
+},
+{
+"text": "www.a.in I'm . € it's€ ",
+"normalized": "www.a.in I'm . € it's€",
+"tokens": [
+"www.a.in",
+"I",
+"'m",
+".",
+"€",
+"it",
+"'s",
+"€"
+],
+"tokensOfNormalized": [
+"www.a.in",
+"I",
+"'m",
+".",
+"€",
+"it",
+"'s",
+"€"
+],
+"detokTokens": "www.a.in I'm. €it's €",
+"detokSplit": "www.a.in I'm. €it's€"
+},
+{
+"text": "U.S. – : \" $ ",
+"normalized": "U.S. -: \" $",
+"tokens": [
+"U.S.",
+"–",
+":",
+"\"",
+"$"
+],
+"tokensOfNormalized": [
+"U.S.",
+"-",
+":",
+"\"",
+"$"
+],
+"detokTokens": "U.S. -: \"$",
+"detokSplit": "U.S. –: \"$"
+},
+{
+"text": "-- <ID1> Mr.300 ",
+"normalized": "-- <ID1> Mr.300",
+"tokens": [
+"--",
+"<",
+"ID1",
+">",
+"Mr.300"
+],
+"tokensOfNormalized": [
+"--",
+"<",
+"ID1",
+">",
+"Mr.300"
+],
+"detokTokens": "-- < ID1 > Mr.300",
+"detokSplit": "-- <ID1> Mr.300"
+},
+{
+"text": "} >  café     cannot cannot <ID1> # | ! ",
+"normalized": "} >  café cannot cannot <ID1> # | !",
+"tokens": [
+"}",
+">",
+"café",
+"cannot",
+"cannot",
+"<",
+"ID1",
+">",
+"#",
+"|",
+"!"
+],
+"tokensOfNormalized": [
+"}",
+">",
+"café",
+"cannot",
+"cannot",
+"<",
+"ID1",
+">",
+"#",
+"|",
+"!"
+],
+"detokTokens": "} > café cannot cannot < ID1 > # |!",
+"detokSplit": "} > café cannot cannot <ID1> # |!"
+},
+{
+"text": "! 5,300!  9.309:30    don't it's 'tis— ",
+"normalized": "! 5,300! 9.309:30 don't it's 'tis -",
+"tokens": [
+"!",
+"5,300",
+"!",
+"9.309",
+":",
+"30",
+"don",
+"'t",
+"it",
+"'s",
+"'",
+"tis",
+"—"
+],
+"tokensOfNormalized": [
+"!",
+"5,300",
+"!",
+"9.309",
+":",
+"30",
+"don",
+"'t",
+"it",
+"'s",
+"'",
+"tis",
+"-"
+],
+"detokTokens": "! 5,300! 9.309: 30 don't it's' tis -",
+"detokSplit": "! 5,300! 9.309:30 don't it's'tis—"
+},
+{
+"text": "Mr.",
+"normalized": "Mr.",
+"tokens": [
+"Mr."
+],
+"tokensOfNormalized": [
+"Mr."
+],
+"detokTokens": "Mr.",
+"detokSplit": "Mr."
+},
+{
+"text": "` ( No. Go don't %5,300 ",
+"normalized": "' (No. Go don't %5,300",
+"tokens": [
+"`",
+"(",
+"No",
+".",
+"Go",
+"don",
+"'t",
+"%",
+"5,300"
+],
+"tokensOfNormalized": [
+"'",
+"(",
+"No",
+".",
+"Go",
+"don",
+"'t",
+"%",
+"5,300"
+],
+"detokTokens": "'(No. Go don't% 5,300",
+"detokSplit": "`(No. Go don't %5,300"
+},
+{
+"text": "Go ‘ } — 9:30s' ",
+"normalized": "Go ' } - 9:30s'",
+"tokens": [
+"Go",
+"‘",
+"}",
+"—",
+"9",
+":",
+"30s'"
+],
+"tokensOfNormalized": [
+"Go",
+"'",
+"}",
+"-",
+"9",
+":",
+"30s'"
+],
+"detokTokens": "Go '} - 9: 30s'",
+"detokSplit": "Go ‘} — 9:30s'"
+},
+{
+"text": "°Cdon't | °C gonna/ 5 «°C ",
+"normalized": "°Cdon't | °C gonna/ 5 \"°C",
+"tokens": [
+"°",
+"Cdon",
+"'t",
+"|",
+"°",
+"C",
+"gonna",
+"/",
+"5",
+"«",
+"°",
+"C"
+],
+"tokensOfNormalized": [
+"°",
+"Cdon",
+"'t",
+"|",
+"°",
+"C",
+"gonna",
+"/",
+"5",
+"\"",
+"°",
+"C"
+],
+"detokTokens": "° Cdon't | ° C gonna / 5 \"° C",
+"detokSplit": "°Cdon't | °C gonna/ 5 «°C"
+},
+{
+"text": "300 No. @ 中 [ <ID1> – <ID1> don't   ",
+"normalized": "300 No. @ 中 [ <ID1> - <ID1> don't",
+"tokens": [
+"300",
+"No",
+".",
+"@",
+"中",
+"[",
+"<",
+"ID1",
+">",
+"–",
+"<",
+"ID1",
+">",
+"don",
+"'t"
+],
+"tokensOfNormalized": [
+"300",
+"No",
+".",
+"@",
+"中",
+"[",
+"<",
+"ID1",
+">",
+"-",
+"<",
+"ID1",
+">",
+"don",
+"'t"
+],
+"detokTokens": "300 No. @ 中 [< ID1 > - < ID1 > don't",
+"detokSplit": "300 No. @ 中 [<ID1> – <ID1> don't"
+},
+{
+"text": ", ",
+"normalized": ",",
+"tokens": [
+","
+],
+"tokensOfNormalized": [
+","
+],
+"detokTokens": ",",
+"detokSplit": ","
+},
+{
+"text": "5,300 ] don't ?} [ ” ( caféMr. € , ",
+"normalized": "5,300 ] don't ?} [ \" (caféMr. € ,",
+"tokens": [
+"5,300",
+"]",
+"don",
+"'t",
+"?",
+"}",
+"[",
+"”",
+"(",
+"caféMr",
+".",
+"€",
+","
+],
+"tokensOfNormalized": [
+"5,300",
+"]",
+"don",
+"'t",
+"?",
+"}",
+"[",
+"\"",
+"(",
+"caféMr",
+".",
+"€",
+","
+],
+"detokTokens": "5,300] don't?} [\"(caféMr. €,",
+"detokSplit": "5,300] don't?} [” (caféMr. €,"
+},
+{
+"text": "café",
+"normalized": "café",
+"tokens": [
+"café"
+],
+"tokensOfNormalized": [
+"café"
+],
+"detokTokens": "café",
+"detokSplit": "café"
+},
+{
+"text": "300 .:a ’ ² 9:30Mr. ",
+"normalized": "300 .:a ' ² 9:30Mr.",
+"tokens": [
+"300",
+".",
+":",
+"a",
+"’",
+"²",
+"9",
+":",
+"30Mr",
+"."
+],
+"tokensOfNormalized": [
+"300",
+".",
+":",
+"a",
+"'",
+"²",
+"9",
+":",
+"30Mr",
+"."
+],
+"detokTokens": "300.: a '² 9: 30Mr.",
+"detokSplit": "300 .:a ’ ² 9:30Mr."
+},
+{
+"text": ", boys' .'' ; @ ) a 300 ",
+"normalized": ", boys' . \" ; @) a 300",
+"tokens": [
+",",
+"boys",
+"'",
+".",
+"'",
+"'",
+";",
+"@",
+")",
+"a",
+"300"
+],
+"tokensOfNormalized": [
+",",
+"boys",
+"'",
+".",
+"\"",
+";",
+"@",
+")",
+"a",
+"300"
+],
+"detokTokens": ", boys'. \"; @) a 300",
+"detokSplit": ", boys' .''; @) a 300"
+},
+{
+"text": "' # ’ ",
+"normalized": "' # '",
+"tokens": [
+"'",
+"#",
+"’"
+],
+"tokensOfNormalized": [
+"'",
+"#",
+"'"
+],
+"detokTokens": "'#'",
+"detokSplit": "'# ’"
+},
+{
+"text": "{ 中' ... “",
+"normalized": "{ 中' ... \"",
+"tokens": [
+"{",
+"中",
+"'",
+"...",
+"“"
+],
+"tokensOfNormalized": [
+"{",
+"中",
+"'",
+"...",
+"\""
+],
+"detokTokens": "{中 '... \"",
+"detokSplit": "{中'... “"
+},
+{
+"text": "a @ Mr. % - ",
+"normalized": "a @ Mr. % -",
+"tokens": [
+"a",
+"@",
+"Mr.",
+"%",
+"-"
+],
+"tokensOfNormalized": [
+"a",
+"@",
+"Mr.",
+"%",
+"-"
+],
+"detokTokens": "a @ Mr.% -",
+"detokSplit": "a @ Mr.% -"
+},
+{
+"text": "U.S. –",
+"normalized": "U.S. -",
+"tokens": [
+"U.S.",
+"–"
+],
+"tokensOfNormalized": [
+"U.S.",
+"-"
+],
+"detokTokens": "U.S. -",
+"detokSplit": "U.S. –"
+},
+{
+"text": "a $ ",
+"normalized": "a $",
+"tokens": [
+"a",
+"$"
+],
+"tokensOfNormalized": [
+"a",
+"$"
+],
+"detokTokens": "a $",
+"detokSplit": "a $"
+},
+{
+"text": "] \t 300 ",
+"normalized": "] \t 300",
+"tokens": [
+"]",
+"300"
+],
+"tokensOfNormalized": [
+"]",
+"300"
+],
+"detokTokens": "] 300",
+"detokSplit": "] 300"
+},
+{
+"text": "’ ",
+"normalized": "'",
+"tokens": [
+"’"
+],
+"tokensOfNormalized": [
+"'"
+],
+"detokTokens": "'",
+"detokSplit": "’"
+},
+{
+"text": "€   U.S.\t ",
+"normalized": "€   U.S.",
+"tokens": [
+"€",
+"U.S."
+],
+"tokensOfNormalized": [
+"€",
+"U.S."
+],
+"detokTokens": "€U.S.",
+"detokSplit": "€U.S."
+},
+{
+"text": "« - --. '' ",
+"normalized": "\" - --. \"",
+"tokens": [
+"«",
+"-",
+"--",
+".",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+"\"",
+"-",
+"--",
+".",
+"\""
+],
+"detokTokens": "\"- --.\"",
+"detokSplit": "« - --. ''"
+},
+{
+"text": "” $ .  9:30",
+"normalized": "\" $ . 9:30",
+"tokens": [
+"”",
+"$",
+".",
+"9",
+":",
+"30"
+],
+"tokensOfNormalized": [
+"\"",
+"$",
+".",
+"9",
+":",
+"30"
+],
+"detokTokens": "\"$. 9: 30",
+"detokSplit": "” $. 9:30"
+},
+{
+"text": ": Q   \"a 'tis” e.g.” ",
+"normalized": ": Q   \"a 'tis\" e.g.\"",
+"tokens": [
+":",
+"Q",
+"\"",
+"a",
+"'",
+"tis",
+"”",
+"e.g.",
+"”"
+],
+"tokensOfNormalized": [
+":",
+"Q",
+"\"",
+"a",
+"'",
+"tis",
+"\"",
+"e.g.",
+"\""
+],
+"detokTokens": ": Q \"a 'tis\" e.g. \"",
+"detokSplit": ": Q \"a'tis” e.g.”"
+},
+{
+"text": "- € 'tis... ! { x it's",
+"normalized": "- € 'tis... ! { x it's",
+"tokens": [
+"-",
+"€",
+"'",
+"tis",
+"...",
+"!",
+"{",
+"x",
+"it",
+"'s"
+],
+"tokensOfNormalized": [
+"-",
+"€",
+"'",
+"tis",
+"...",
+"!",
+"{",
+"x",
+"it",
+"'s"
+],
+"detokTokens": "- €'tis...! {x it's",
+"detokSplit": "- €'tis...! {x it's"
+},
+{
+"text": "cannot ",
+"normalized": "cannot",
+"tokens": [
+"cannot"
+],
+"tokensOfNormalized": [
+"cannot"
+],
+"detokTokens": "cannot",
+"detokSplit": "cannot"
+},
+{
+"text": "` $$( @ ” ` « “ www.a.in \t  ",
+"normalized": "' $$ (@ \" ' \" \" www.a.in",
+"tokens": [
+"`",
+"$",
+"$",
+"(",
+"@",
+"”",
+"`",
+"«",
+"“",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"'",
+"$",
+"$",
+"(",
+"@",
+"\"",
+"'",
+"\"",
+"\"",
+"www.a.in"
+],
+"detokTokens": "'$$(@ \"'\" \"www.a.in",
+"detokSplit": "`$$(@ ”` « “www.a.in"
+},
+{
+"text": "x 中 »No.{‘ # s'   I'm ",
+"normalized": "x 中 \"No.{' # s' I'm",
+"tokens": [
+"x",
+"中",
+"»",
+"No",
+".",
+"{",
+"‘",
+"#",
+"s",
+"'",
+"I",
+"'m"
+],
+"tokensOfNormalized": [
+"x",
+"中",
+"\"",
+"No",
+".",
+"{",
+"'",
+"#",
+"s",
+"'",
+"I",
+"'m"
+],
+"detokTokens": "x 中 \"No. {'# s' I'm",
+"detokSplit": "x 中 »No.{‘ # s' I'm"
+},
+{
+"text": "हिंदी — हिंदी 9.30 5 9:30! `` ",
+"normalized": "हिंदी - हिंदी 9.30 5 9:30! \"",
+"tokens": [
+"हिंदी",
+"—",
+"हिंदी",
+"9.30",
+"5",
+"9",
+":",
+"30",
+"!",
+"``"
+],
+"tokensOfNormalized": [
+"हिंदी",
+"-",
+"हिंदी",
+"9.30",
+"5",
+"9",
+":",
+"30",
+"!",
+"\""
+],
+"detokTokens": "हिंदी - हिंदी 9.30 5 9: 30! \"",
+"detokSplit": "हिंदी — हिंदी 9.30 5 9:30! ``"
+},
+{
+"text": ". 5 ₹ boys' ",
+"normalized": ". 5 ₹ boys'",
+"tokens": [
+".",
+"5",
+"₹",
+"boys'"
+],
+"tokensOfNormalized": [
+".",
+"5",
+"₹",
+"boys'"
+],
+"detokTokens": ". 5 ₹boys'",
+"detokSplit": ". 5 ₹boys'"
+},
+{
+"text": "  ) < ' cannot '",
+"normalized": ") < ' cannot '",
+"tokens": [
+")",
+"<",
+"'",
+"cannot",
+"'"
+],
+"tokensOfNormalized": [
+")",
+"<",
+"'",
+"cannot",
+"'"
+],
+"detokTokens": ") < 'cannot'",
+"detokSplit": ") < 'cannot'"
+},
+{
+"text": "’ ½ 9:30 \"/ … > हिंदी [ % ½No.",
+"normalized": "' ½ 9:30 \"/ ... > हिंदी [ % ½No.",
+"tokens": [
+"’",
+"½",
+"9",
+":",
+"30",
+"\"",
+"/",
+"…",
+">",
+"हिंदी",
+"[",
+"%",
+"½",
+"No",
+"."
+],
+"tokensOfNormalized": [
+"'",
+"½",
+"9",
+":",
+"30",
+"\"",
+"/",
+"...",
+">",
+"हिंदी",
+"[",
+"%",
+"½",
+"No",
+"."
+],
+"detokTokens": "'½ 9: 30 \"/... > हिंदी [% ½ No.",
+"detokSplit": "’ ½ 9:30 \"/ … > हिंदी [% ½No."
+},
+{
+"text": "U.S. ½ 'tis www.a.in Rd.” ₹ Go www.a.in don't€ ",
+"normalized": "U.S. ½ 'tis www.a.in Rd.\" ₹ Go www.a.in don't€",
+"tokens": [
+"U.S.",
+"½",
+"'",
+"tis",
+"www.a.in",
+"Rd",
+".",
+"”",
+"₹",
+"Go",
+"www.a.in",
+"don",
+"'t",
+"€"
+],
+"tokensOfNormalized": [
+"U.S.",
+"½",
+"'",
+"tis",
+"www.a.in",
+"Rd",
+".",
+"\"",
+"₹",
+"Go",
+"www.a.in",
+"don",
+"'t",
+"€"
+],
+"detokTokens": "U.S. ½ 'tis www.a.in Rd. \"₹Go www.a.in don't €",
+"detokSplit": "U.S. ½'tis www.a.in Rd.” ₹Go www.a.in don't€"
+},
+{
+"text": "Mr.gonna a} ",
+"normalized": "Mr.gonna a}",
+"tokens": [
+"Mr.gonna",
+"a",
+"}"
+],
+"tokensOfNormalized": [
+"Mr.gonna",
+"a",
+"}"
+],
+"detokTokens": "Mr.gonna a}",
+"detokSplit": "Mr.gonna a}"
+},
+{
+"text": "``- हिंदीboys'°C '` @ ’ e.g. it's % ",
+"normalized": "\" - हिंदीboys'°C \" @ ' e.g. it's %",
+"tokens": [
+"``-",
+"हिंदीboys",
+"'",
+"°",
+"C",
+"'",
+"`",
+"@",
+"’",
+"e.g.",
+"it",
+"'s",
+"%"
+],
+"tokensOfNormalized": [
+"\"",
+"-",
+"हिंदीboys",
+"'",
+"°",
+"C",
+"\"",
+"@",
+"'",
+"e.g.",
+"it",
+"'s",
+"%"
+],
+"detokTokens": "\"- हिंदीboys' ° C\" @ 'e.g. it's%",
+"detokSplit": "``- हिंदीboys'°C '`@ ’ e.g. it's%"
+},
+{
+"text": "\t -½ e.g. { Go( No. )Mr. ` ",
+"normalized": "-½ e.g. { Go (No.) Mr. '",
+"tokens": [
+"-",
+"½",
+"e.g.",
+"{",
+"Go",
+"(",
+"No",
+".",
+")",
+"Mr.",
+"`"
+],
+"tokensOfNormalized": [
+"-",
+"½",
+"e.g.",
+"{",
+"Go",
+"(",
+"No",
+".",
+")",
+"Mr.",
+"'"
+],
+"detokTokens": "- ½ e.g. {Go (No.) Mr. '",
+"detokSplit": "-½ e.g. {Go( No. )Mr. `"
+},
+{
+"text": ". Q ' » { $ ",
+"normalized": ". Q ' \" { $",
+"tokens": [
+".",
+"Q",
+"'",
+"»",
+"{",
+"$"
+],
+"tokensOfNormalized": [
+".",
+"Q",
+"'",
+"\"",
+"{",
+"$"
+],
+"detokTokens": ". Q '\"{$",
+"detokSplit": ". Q '» {$"
+},
+{
+"text": "« }½ ' gonnas' ",
+"normalized": "\" }½ ' gonnas'",
+"tokens": [
+"«",
+"}",
+"½",
+"'",
+"gonnas'"
+],
+"tokensOfNormalized": [
+"\"",
+"}",
+"½",
+"'",
+"gonnas'"
+],
+"detokTokens": "\"} ½ 'gonnas'",
+"detokSplit": "« }½ 'gonnas'"
+},
+{
+"text": "I'm` café [ ",
+"normalized": "I'm' café [",
+"tokens": [
+"I",
+"'m`",
+"café",
+"["
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+"'",
+"café",
+"["
+],
+"detokTokens": "I'm 'café [",
+"detokSplit": "I'm` café ["
+},
+{
+"text": "5,300\" )»abgonna",
+"normalized": "5,300\") \"abgonna",
+"tokens": [
+"5,300",
+"\"",
+")",
+"»",
+"abgonna"
+],
+"tokensOfNormalized": [
+"5,300",
+"\"",
+")",
+"\"",
+"abgonna"
+],
+"detokTokens": "5,300 \")\" abgonna",
+"detokSplit": "5,300\" )»abgonna"
+},
+{
+"text": "! % ab ; ” .. / '' a@b.co ",
+"normalized": "! % ab; \" .. / \" a@b.co",
+"tokens": [
+"!",
+"%",
+"ab",
+";",
+"”",
+"..",
+"/",
+"'",
+"'",
+"a",
+"@",
+"b.co"
+],
+"tokensOfNormalized": [
+"!",
+"%",
+"ab",
+";",
+"\"",
+"..",
+"/",
+"\"",
+"a",
+"@",
+"b.co"
+],
+"detokTokens": "!% ab; \".. /\" a @ b.co",
+"detokSplit": "!% ab; ”.. / ''a@b.co"
+},
+{
+"text": "` 中 x .",
+"normalized": "' 中 x .",
+"tokens": [
+"`",
+"中",
+"x",
+"."
+],
+"tokensOfNormalized": [
+"'",
+"中",
+"x",
+"."
+],
+"detokTokens": "'中 x.",
+"detokSplit": "`中 x."
+},
+{
+"text": "e.g.; ",
+"normalized": "e.g.;",
+"tokens": [
+"e.g.",
+";"
+],
+"tokensOfNormalized": [
+"e.g.",
+";"
+],
+"detokTokens": "e.g.;",
+"detokSplit": "e.g.;"
+},
+{
+"text": "# … ₹ —& 中5 / ‘ cannot gonna < ",
+"normalized": "# ... ₹ - & 中5 / ' cannot gonna <",
+"tokens": [
+"#",
+"…",
+"₹",
+"—",
+"&",
+"中",
+"5",
+"/",
+"‘",
+"cannot",
+"gonna",
+"<"
+],
+"tokensOfNormalized": [
+"#",
+"...",
+"₹",
+"-",
+"&",
+"中",
+"5",
+"/",
+"'",
+"cannot",
+"gonna",
+"<"
+],
+"detokTokens": "#... ₹- & 中 5 / 'cannot gonna <",
+"detokSplit": "# … ₹—& 中5 / ‘ cannot gonna <"
+},
+{
+"text": "café 5",
+"normalized": "café 5",
+"tokens": [
+"café",
+"5"
+],
+"tokensOfNormalized": [
+"café",
+"5"
+],
+"detokTokens": "café 5",
+"detokSplit": "café 5"
+},
+{
+"text": "  °C{ >don't —<ID1>< ",
+"normalized": "°C{ >don't - <ID1><",
+"tokens": [
+"°",
+"C",
+"{",
+">",
+"don",
+"'t",
+"—",
+"<",
+"ID1",
+">",
+"<"
+],
+"tokensOfNormalized": [
+"°",
+"C",
+"{",
+">",
+"don",
+"'t",
+"-",
+"<",
+"ID1",
+">",
+"<"
+],
+"detokTokens": "° C {> don't - < ID1 > <",
+"detokSplit": "°C{ >don't —<ID1><"
+},
+{
+"text": "a@b.co <.. boys' — …a   « 5,300x ",
+"normalized": "a@b.co <.. boys' - ...a   \" 5,300x",
+"tokens": [
+"a",
+"@",
+"b.co",
+"<",
+"..",
+"boys",
+"'",
+"—",
+"…",
+"a",
+"«",
+"5,300x"
+],
+"tokensOfNormalized": [
+"a",
+"@",
+"b.co",
+"<",
+"..",
+"boys",
+"'",
+"-",
+"...",
+"a",
+"\"",
+"5,300x"
+],
+"detokTokens": "a @ b.co <.. boys' -... a \"5,300x",
+"detokSplit": "a@b.co <.. boys' — …a « 5,300x"
+},
+{
+"text": "x«> ",
+"normalized": "x\">",
+"tokens": [
+"x",
+"«",
+">"
+],
+"tokensOfNormalized": [
+"x",
+"\"",
+">"
+],
+"detokTokens": "x \">",
+"detokSplit": "x«>"
+},
+{
+"text": "…<ID1>%QहिंदीQ' ab '' ... it's",
+"normalized": "...<ID1>%QहिंदीQ' ab \" ... it's",
+"tokens": [
+"…",
+"<",
+"ID1",
+">",
+"%",
+"QहिंदीQ",
+"'",
+"ab",
+"'",
+"'",
+"...",
+"it",
+"'s"
+],
+"tokensOfNormalized": [
+"...",
+"<",
+"ID1",
+">",
+"%",
+"QहिंदीQ",
+"'",
+"ab",
+"\"",
+"...",
+"it",
+"'s"
+],
+"detokTokens": "... < ID1 >% QहिंदीQ 'ab \"... it's",
+"detokSplit": "…<ID1>%QहिंदीQ' ab ''... it's"
+},
+{
+"text": "/`` , ½ °C cannotgonna",
+"normalized": "/ \" , ½ °C cannotgonna",
+"tokens": [
+"/",
+"``",
+",",
+"½",
+"°",
+"C",
+"cannotgonna"
+],
+"tokensOfNormalized": [
+"/",
+"\"",
+",",
+"½",
+"°",
+"C",
+"cannotgonna"
+],
+"detokTokens": "/ \", ½ ° C cannotgonna",
+"detokSplit": "/``, ½ °C cannotgonna"
+},
+{
+"text": ". No. ",
+"normalized": ". No.",
+"tokens": [
+".",
+"No",
+"."
+],
+"tokensOfNormalized": [
+".",
+"No",
+"."
+],
+"detokTokens": ". No.",
+"detokSplit": ". No."
+},
+{
+"text": "a@b.co ½ ,300 < € a s' www.a.in ",
+"normalized": "a@b.co ½ ,300 < € a s' www.a.in",
+"tokens": [
+"a",
+"@",
+"b.co",
+"½",
+",",
+"300",
+"<",
+"€",
+"a",
+"s",
+"'",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"a",
+"@",
+"b.co",
+"½",
+",",
+"300",
+"<",
+"€",
+"a",
+"s",
+"'",
+"www.a.in"
+],
+"detokTokens": "a @ b.co ½, 300 < €a s' www.a.in",
+"detokSplit": "a@b.co ½ ,300 < €a s' www.a.in"
+},
+{
+"text": "} “ / $   it'sMr.",
+"normalized": "} \" / $ it'sMr.",
+"tokens": [
+"}",
+"“",
+"/",
+"$",
+"it",
+"'sMr",
+"."
+],
+"tokensOfNormalized": [
+"}",
+"\"",
+"/",
+"$",
+"it",
+"'sMr",
+"."
+],
+"detokTokens": "} \"/ $it'sMr.",
+"detokSplit": "} “/ $it'sMr."
+},
+{
+"text": "- ",
+"normalized": "-",
+"tokens": [
+"-"
+],
+"tokensOfNormalized": [
+"-"
+],
+"detokTokens": "-",
+"detokSplit": "-"
+},
+{
+"text": "Mr.5,300 [ [    { gonna   ‘ | ) ",
+"normalized": "Mr.5,300 [ [ { gonna ' |)",
+"tokens": [
+"Mr.5,300",
+"[",
+"[",
+"{",
+"gonna",
+"‘",
+"|",
+")"
+],
+"tokensOfNormalized": [
+"Mr.5,300",
+"[",
+"[",
+"{",
+"gonna",
+"'",
+"|",
+")"
+],
+"detokTokens": "Mr.5,300 [[{gonna '|)",
+"detokSplit": "Mr.5,300 [[{gonna ‘ |)"
+},
+{
+"text": "9:30   a@b.co gonna",
+"normalized": "9:30 a@b.co gonna",
+"tokens": [
+"9",
+":",
+"30",
+"a",
+"@",
+"b.co",
+"gonna"
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+"a",
+"@",
+"b.co",
+"gonna"
+],
+"detokTokens": "9: 30 a @ b.co gonna",
+"detokSplit": "9:30 a@b.co gonna"
+},
+{
+"text": "€ Go « — ]x . € )   e.g. ''",
+"normalized": "€ Go \" - ]x . €) e.g. \"",
+"tokens": [
+"€",
+"Go",
+"«",
+"—",
+"]",
+"x",
+".",
+"€",
+")",
+"e.g.",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+"€",
+"Go",
+"\"",
+"-",
+"]",
+"x",
+".",
+"€",
+")",
+"e.g.",
+"\""
+],
+"detokTokens": "€Go \"-] x. €) e.g.\"",
+"detokSplit": "€Go « — ]x. €) e.g. ''"
+},
+{
+"text": "! xe.g. I'm    . Mr.",
+"normalized": "! xe.g. I'm . Mr.",
+"tokens": [
+"!",
+"xe.g.",
+"I",
+"'m",
+".",
+"Mr."
+],
+"tokensOfNormalized": [
+"!",
+"xe.g.",
+"I",
+"'m",
+".",
+"Mr."
+],
+"detokTokens": "! xe.g. I'm. Mr.",
+"detokSplit": "! xe.g. I'm. Mr."
+},
+{
+"text": ">    ; --}   '' ? €\" ",
+"normalized": ">; --} \" ? €\"",
+"tokens": [
+">",
+";",
+"--",
+"}",
+"'",
+"'",
+"?",
+"€",
+"\""
+],
+"tokensOfNormalized": [
+">",
+";",
+"--",
+"}",
+"\"",
+"?",
+"€",
+"\""
+],
+"detokTokens": ">; --} \"? €\"",
+"detokSplit": ">; --} ''? €\""
+},
+{
+"text": "» ",
+"normalized": "\"",
+"tokens": [
+"»"
+],
+"tokensOfNormalized": [
+"\""
+],
+"detokTokens": "\"",
+"detokSplit": "»"
+},
+{
+"text": "{ ! caféNo. `` ” <... .. …\t ",
+"normalized": "{ ! caféNo. \" \" <... .. ...",
+"tokens": [
+"{",
+"!",
+"caféNo",
+".",
+"``",
+"”",
+"<",
+"...",
+"..",
+"…"
+],
+"tokensOfNormalized": [
+"{",
+"!",
+"caféNo",
+".",
+"\"",
+"\"",
+"<",
+"...",
+"..",
+"..."
+],
+"detokTokens": "{! caféNo. \"\" <........",
+"detokSplit": "{! caféNo. ``” <..... …"
+},
+{
+"text": "'' & ",
+"normalized": "\" &",
+"tokens": [
+"'",
+"'",
+"&"
+],
+"tokensOfNormalized": [
+"\"",
+"&"
+],
+"detokTokens": "\"&",
+"detokSplit": "''&"
+},
+{
+"text": "°C ] -- >U.S.300",
+"normalized": "°C ] -- >U.S.300",
+"tokens": [
+"°",
+"C",
+"]",
+"--",
+">",
+"U.S.300"
+],
+"tokensOfNormalized": [
+"°",
+"C",
+"]",
+"--",
+">",
+"U.S.300"
+],
+"detokTokens": "° C] -- > U.S.300",
+"detokSplit": "°C] -- >U.S.300"
+},
+{
+"text": "café₹ a@b.co   \"",
+"normalized": "café₹ a@b.co   \"",
+"tokens": [
+"café",
+"₹",
+"a",
+"@",
+"b.co",
+"\""
+],
+"tokensOfNormalized": [
+"café",
+"₹",
+"a",
+"@",
+"b.co",
+"\""
+],
+"detokTokens": "café ₹a @ b.co \"",
+"detokSplit": "café₹ a@b.co \""
+},
+{
+"text": "{.’Rd. ² ",
+"normalized": "{.'Rd. ²",
+"tokens": [
+"{",
+".",
+"’",
+"Rd",
+".",
+"²"
+],
+"tokensOfNormalized": [
+"{",
+".",
+"'",
+"Rd",
+".",
+"²"
+],
+"detokTokens": "{. 'Rd. ²",
+"detokSplit": "{.’Rd. ²"
+},
+{
+"text": "Mr.- > <$) 5 ₹ ”U.S. www.a.in",
+"normalized": "Mr.- > <$) 5 ₹ \"U.S. www.a.in",
+"tokens": [
+"Mr.-",
+">",
+"<",
+"$",
+")",
+"5",
+"₹",
+"”",
+"U.S.",
+"www.a.in"
+],
+"tokensOfNormalized": [
+"Mr.-",
+">",
+"<",
+"$",
+")",
+"5",
+"₹",
+"\"",
+"U.S.",
+"www.a.in"
+],
+"detokTokens": "Mr.- > < $) 5 ₹\"U.S. www.a.in",
+"detokSplit": "Mr.- > <$) 5 ₹”U.S. www.a.in"
+},
+{
+"text": "don't [ “ ",
+"normalized": "don't [ \"",
+"tokens": [
+"don",
+"'t",
+"[",
+"“"
+],
+"tokensOfNormalized": [
+"don",
+"'t",
+"[",
+"\""
+],
+"detokTokens": "don't [\"",
+"detokSplit": "don't [“"
+},
+{
+"text": "« a@b.cocannot? 5 “$ it's # ,don't 5,300 ",
+"normalized": "\" a@b.cocannot? 5 \"$ it's # ,don't 5,300",
+"tokens": [
+"«",
+"a",
+"@",
+"b.cocannot",
+"?",
+"5",
+"“",
+"$",
+"it",
+"'s",
+"#",
+",",
+"don",
+"'t",
+"5,300"
+],
+"tokensOfNormalized": [
+"\"",
+"a",
+"@",
+"b.cocannot",
+"?",
+"5",
+"\"",
+"$",
+"it",
+"'s",
+"#",
+",",
+"don",
+"'t",
+"5,300"
+],
+"detokTokens": "\"a @ b.cocannot? 5\" $it's #, don't 5,300",
+"detokSplit": "« a@b.cocannot? 5 “$ it's # ,don't 5,300"
+},
+{
+"text": "   ?   ",
+"normalized": "?",
+"tokens": [
+"?"
+],
+"tokensOfNormalized": [
+"?"
+],
+"detokTokens": "?",
+"detokSplit": "?"
+},
+{
+"text": "Mr. ² [ – “ $ caféNo.\t",
+"normalized": "Mr. ² [ - \" $ caféNo.",
+"tokens": [
+"Mr.",
+"²",
+"[",
+"–",
+"“",
+"$",
+"caféNo",
+"."
+],
+"tokensOfNormalized": [
+"Mr.",
+"²",
+"[",
+"-",
+"\"",
+"$",
+"caféNo",
+"."
+],
+"detokTokens": "Mr. ² [- \"$caféNo.",
+"detokSplit": "Mr. ² [– “$caféNo."
+},
+{
+"text": "Mr.— it's हिंदी %%",
+"normalized": "Mr. - it's हिंदी %%",
+"tokens": [
+"Mr.",
+"—",
+"it",
+"'s",
+"हिंदी",
+"%",
+"%"
+],
+"tokensOfNormalized": [
+"Mr.",
+"-",
+"it",
+"'s",
+"हिंदी",
+"%",
+"%"
+],
+"detokTokens": "Mr. - it's हिंदी%%",
+"detokSplit": "Mr.— it's हिंदी%%"
+},
+{
+"text": "> .“ U.S.e.g. ; \t \t 5 e.g. / Mr.",
+"normalized": "> .\" U.S.e.g.; \t \t 5 e.g. / Mr.",
+"tokens": [
+">",
+".",
+"“",
+"U.S.e.g.",
+";",
+"5",
+"e.g.",
+"/",
+"Mr."
+],
+"tokensOfNormalized": [
+">",
+".",
+"\"",
+"U.S.e.g.",
+";",
+"5",
+"e.g.",
+"/",
+"Mr."
+],
+"detokTokens": ">. \"U.S.e.g.; 5 e.g. / Mr.",
+"detokSplit": "> .“ U.S.e.g.; 5 e.g. / Mr."
+},
+{
+"text": "@ ₹ ",
+"normalized": "@ ₹",
+"tokens": [
+"@",
+"₹"
+],
+"tokensOfNormalized": [
+"@",
+"₹"
+],
+"detokTokens": "@ ₹",
+"detokSplit": "@ ₹"
+},
+{
+"text": "5 5 café- ²中' ",
+"normalized": "5 5 café- ²中'",
+"tokens": [
+"5",
+"5",
+"café-",
+"²",
+"中",
+"'"
+],
+"tokensOfNormalized": [
+"5",
+"5",
+"café-",
+"²",
+"中",
+"'"
+],
+"detokTokens": "5 5 café- ² 中 '",
+"detokSplit": "5 5 café- ²中'"
+},
+{
+"text": "a [ 300 ( Go [ ;” हिंदी; : ",
+"normalized": "a [ 300 (Go [;\" हिंदी;:",
+"tokens": [
+"a",
+"[",
+"300",
+"(",
+"Go",
+"[",
+";",
+"”",
+"हिंदी",
+";",
+":"
+],
+"tokensOfNormalized": [
+"a",
+"[",
+"300",
+"(",
+"Go",
+"[",
+";",
+"\"",
+"हिंदी",
+";",
+":"
+],
+"detokTokens": "a [300 (Go [; \"हिंदी;:",
+"detokSplit": "a [300 (Go [;” हिंदी;:"
+},
+{
+"text": "I'm …   ..   .. <ID1> °C ",
+"normalized": "I'm ...   .. .. <ID1> °C",
+"tokens": [
+"I",
+"'m",
+"…",
+"..",
+"..",
+"<",
+"ID1",
+">",
+"°",
+"C"
+],
+"tokensOfNormalized": [
+"I",
+"'m",
+"...",
+"..",
+"..",
+"<",
+"ID1",
+">",
+"°",
+"C"
+],
+"detokTokens": "I'm....... < ID1 > ° C",
+"detokSplit": "I'm ….... <ID1> °C"
+},
+{
+"text": "Go e.g. 'tis ",
+"normalized": "Go e.g. 'tis",
+"tokens": [
+"Go",
+"e.g.",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+"Go",
+"e.g.",
+"'",
+"tis"
+],
+"detokTokens": "Go e.g. 'tis",
+"detokSplit": "Go e.g.'tis"
+},
+{
+"text": "s'",
+"normalized": "s'",
+"tokens": [
+"s'"
+],
+"tokensOfNormalized": [
+"s'"
+],
+"detokTokens": "s'",
+"detokSplit": "s'"
+},
+{
+"text": "gonna9.30 ",
+"normalized": "gonna9.30",
+"tokens": [
+"gonna9.30"
+],
+"tokensOfNormalized": [
+"gonna9.30"
+],
+"detokTokens": "gonna9.30",
+"detokSplit": "gonna9.30"
+},
+{
+"text": "}    ₹   ",
+"normalized": "} ₹",
+"tokens": [
+"}",
+"₹"
+],
+"tokensOfNormalized": [
+"}",
+"₹"
+],
+"detokTokens": "} ₹",
+"detokSplit": "} ₹"
+},
+{
+"text": "café 中U.S.boys' ''",
+"normalized": "café 中U.S.boys' \"",
+"tokens": [
+"café",
+"中",
+"U.S.boys",
+"'",
+"'",
+"'"
+],
+"tokensOfNormalized": [
+"café",
+"中",
+"U.S.boys",
+"'",
+"\""
+],
+"detokTokens": "café 中 U.S.boys' \"",
+"detokSplit": "café 中U.S.boys' ''"
+},
+{
+"text": "`` [([ ( e.g. it's ",
+"normalized": "\" [ ([ (e.g. it's",
+"tokens": [
+"``",
+"[",
+"(",
+"[",
+"(",
+"e.g.",
+"it",
+"'s"
+],
+"tokensOfNormalized": [
+"\"",
+"[",
+"(",
+"[",
+"(",
+"e.g.",
+"it",
+"'s"
+],
+"detokTokens": "\"[([(e.g. it's",
+"detokSplit": "``[([(e.g. it's"
+},
+{
+"text": "/www.a.in ? gonna \t cannot -–5 % cannotMr.",
+"normalized": "/www.a.in ? gonna \t cannot --5% cannotMr.",
+"tokens": [
+"/",
+"www.a.in",
+"?",
+"gonna",
+"cannot",
+"-",
+"–",
+"5",
+"%",
+"cannotMr",
+"."
+],
+"tokensOfNormalized": [
+"/",
+"www.a.in",
+"?",
+"gonna",
+"cannot",
+"--5",
+"%",
+"cannotMr",
+"."
+],
+"detokTokens": "/ www.a.in? gonna cannot --5% cannotMr.",
+"detokSplit": "/www.a.in? gonna cannot -–5% cannotMr."
+},
+{
+"text": "U.S. ‘ °C |e.g. No. ",
+"normalized": "U.S. ' °C |e.g. No.",
+"tokens": [
+"U.S.",
+"‘",
+"°",
+"C",
+"|",
+"e.g.",
+"No",
+"."
+],
+"tokensOfNormalized": [
+"U.S.",
+"'",
+"°",
+"C",
+"|",
+"e.g.",
+"No",
+"."
+],
+"detokTokens": "U.S. '° C | e.g. No.",
+"detokSplit": "U.S. ‘ °C |e.g. No."
+},
+{
+"text": "cannot 中 ",
+"normalized": "cannot 中",
+"tokens": [
+"cannot",
+"中"
+],
+"tokensOfNormalized": [
+"cannot",
+"中"
+],
+"detokTokens": "cannot 中",
+"detokSplit": "cannot 中"
+},
+{
+"text": "x& a“ ",
+"normalized": "x& a\"",
+"tokens": [
+"x",
+"&",
+"a",
+"“"
+],
+"tokensOfNormalized": [
+"x",
+"&",
+"a",
+"\""
+],
+"detokTokens": "x & a \"",
+"detokSplit": "x& a“"
+},
+{
+"text": "don't 9.30 हिंदी }½ …9.30 www.a.in ½",
+"normalized": "don't 9.30 हिंदी }½ ...9.30 www.a.in ½",
+"tokens": [
+"don",
+"'t",
+"9.30",
+"हिंदी",
+"}",
+"½",
+"…",
+"9.30",
+"www.a.in",
+"½"
+],
+"tokensOfNormalized": [
+"don",
+"'t",
+"9.30",
+"हिंदी",
+"}",
+"½",
+"...",
+"9.30",
+"www.a.in",
+"½"
+],
+"detokTokens": "don't 9.30 हिंदी} ½... 9.30 www.a.in ½",
+"detokSplit": "don't 9.30 हिंदी }½ …9.30 www.a.in ½"
+},
+{
+"text": "300 a@b.co5,300 [² café ",
+"normalized": "300 a@b.co5,300 [² café",
+"tokens": [
+"300",
+"a",
+"@",
+"b.co5,300",
+"[",
+"²",
+"café"
+],
+"tokensOfNormalized": [
+"300",
+"a",
+"@",
+"b.co5,300",
+"[",
+"²",
+"café"
+],
+"detokTokens": "300 a @ b.co5,300 [² café",
+"detokSplit": "300 a@b.co5,300 [² café"
+},
+{
+"text": "9.30 \t    ",
+"normalized": "9.30",
+"tokens": [
+"9.30"
+],
+"tokensOfNormalized": [
+"9.30"
+],
+"detokTokens": "9.30",
+"detokSplit": "9.30"
+},
+{
+"text": ">ab e.g. gonna {— ½ www.a.in ` ",
+"normalized": ">ab e.g. gonna { - ½ www.a.in '",
+"tokens": [
+">",
+"ab",
+"e.g.",
+"gonna",
+"{",
+"—",
+"½",
+"www.a.in",
+"`"
+],
+"tokensOfNormalized": [
+">",
+"ab",
+"e.g.",
+"gonna",
+"{",
+"-",
+"½",
+"www.a.in",
+"'"
+],
+"detokTokens": "> ab e.g. gonna {- ½ www.a.in '",
+"detokSplit": ">ab e.g. gonna {— ½ www.a.in `"
+},
+{
+"text": "-- » \" a$中 .. .. {  ",
+"normalized": "-- \" \" a$中 .. .. {",
+"tokens": [
+"--",
+"»",
+"\"",
+"a",
+"$",
+"中",
+"..",
+"..",
+"{"
+],
+"tokensOfNormalized": [
+"--",
+"\"",
+"\"",
+"a",
+"$",
+"中",
+"..",
+"..",
+"{"
+],
+"detokTokens": "-- \"\" a $中.... {",
+"detokSplit": "-- » \"a$中.... {"
+},
+{
+"text": "[€&   ",
+"normalized": "[€&",
+"tokens": [
+"[",
+"€",
+"&"
+],
+"tokensOfNormalized": [
+"[",
+"€",
+"&"
+],
+"detokTokens": "[€&",
+"detokSplit": "[€&"
+},
+{
+"text": "%   a@b.co |",
+"normalized": "% a@b.co |",
+"tokens": [
+"%",
+"a",
+"@",
+"b.co",
+"|"
+],
+"tokensOfNormalized": [
+"%",
+"a",
+"@",
+"b.co",
+"|"
+],
+"detokTokens": "% a @ b.co |",
+"detokSplit": "% a@b.co |"
+},
+{
+"text": "gonna: Mr. ”   ' हिंदी ",
+"normalized": "gonna: Mr. \" ' हिंदी",
+"tokens": [
+"gonna",
+":",
+"Mr.",
+"”",
+"'",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"gonna",
+":",
+"Mr.",
+"\"",
+"'",
+"हिंदी"
+],
+"detokTokens": "gonna: Mr. \"'हिंदी",
+"detokSplit": "gonna: Mr. ” 'हिंदी"
+},
+{
+"text": ".. ₹ — gonnagonna ” ",
+"normalized": ".. ₹ - gonnagonna \"",
+"tokens": [
+"..",
+"₹",
+"—",
+"gonnagonna",
+"”"
+],
+"tokensOfNormalized": [
+"..",
+"₹",
+"-",
+"gonnagonna",
+"\""
+],
+"detokTokens": ".. ₹- gonnagonna \"",
+"detokSplit": ".. ₹— gonnagonna ”"
+},
+{
+"text": "½ : No. “ (°C[ ]   ’",
+"normalized": "½: No. \" (°C[ ] '",
+"tokens": [
+"½",
+":",
+"No",
+".",
+"“",
+"(",
+"°",
+"C",
+"[",
+"]",
+"’"
+],
+"tokensOfNormalized": [
+"½",
+":",
+"No",
+".",
+"\"",
+"(",
+"°",
+"C",
+"[",
+"]",
+"'"
+],
+"detokTokens": "½: No. \"(° C [] '",
+"detokSplit": "½: No. “(°C[] ’"
+},
+{
+"text": "cannot cannot a ",
+"normalized": "cannot cannot a",
+"tokens": [
+"cannot",
+"cannot",
+"a"
+],
+"tokensOfNormalized": [
+"cannot",
+"cannot",
+"a"
+],
+"detokTokens": "cannot cannot a",
+"detokSplit": "cannot cannot a"
+},
+{
+"text": "don't café .. `",
+"normalized": "don't café .. '",
+"tokens": [
+"don",
+"'t",
+"café",
+"..",
+"`"
+],
+"tokensOfNormalized": [
+"don",
+"'t",
+"café",
+"..",
+"'"
+],
+"detokTokens": "don't café.. '",
+"detokSplit": "don't café.. `"
+},
+{
+"text": "\"中 } `a ] Mr. x 5,300 I'm /",
+"normalized": "\"中 } 'a ] Mr. x 5,300 I'm /",
+"tokens": [
+"\"",
+"中",
+"}",
+"`a",
+"]",
+"Mr.",
+"x",
+"5,300",
+"I",
+"'m",
+"/"
+],
+"tokensOfNormalized": [
+"\"",
+"中",
+"}",
+"'",
+"a",
+"]",
+"Mr.",
+"x",
+"5,300",
+"I",
+"'m",
+"/"
+],
+"detokTokens": "\"中} 'a] Mr. x 5,300 I'm /",
+"detokSplit": "\"中} `a] Mr. x 5,300 I'm /"
+},
+{
+"text": "  , € I'm: cannot # www.a.in< हिंदीcannot ",
+"normalized": ", € I'm: cannot # www.a.in< हिंदीcannot",
+"tokens": [
+",",
+"€",
+"I",
+"'m",
+":",
+"cannot",
+"#",
+"www.a.in",
+"<",
+"हिंदीcannot"
+],
+"tokensOfNormalized": [
+",",
+"€",
+"I",
+"'m",
+":",
+"cannot",
+"#",
+"www.a.in",
+"<",
+"हिंदीcannot"
+],
+"detokTokens": ", €I'm: cannot # www.a.in < हिंदीcannot",
+"detokSplit": ", €I'm: cannot # www.a.in< हिंदीcannot"
+},
+{
+"text": ".<",
+"normalized": ".<",
+"tokens": [
+".",
+"<"
+],
+"tokensOfNormalized": [
+".",
+"<"
+],
+"detokTokens": ". <",
+"detokSplit": ".<"
+},
+{
+"text": "ab [ ’ (. Mr. a ab«",
+"normalized": "ab [ ' (. Mr. a ab\"",
+"tokens": [
+"ab",
+"[",
+"’",
+"(",
+".",
+"Mr.",
+"a",
+"ab",
+"«"
+],
+"tokensOfNormalized": [
+"ab",
+"[",
+"'",
+"(",
+".",
+"Mr.",
+"a",
+"ab",
+"\""
+],
+"detokTokens": "ab ['(. Mr. a ab \"",
+"detokSplit": "ab [’ (. Mr. a ab«"
+},
+{
+"text": "( ! Mr. e.g. ",
+"normalized": "(! Mr. e.g.",
+"tokens": [
+"(",
+"!",
+"Mr.",
+"e.g."
+],
+"tokensOfNormalized": [
+"(",
+"!",
+"Mr.",
+"e.g."
+],
+"detokTokens": "(! Mr. e.g.",
+"detokSplit": "(! Mr. e.g."
+},
+{
+"text": "s' ` / ab a ` e.g. — `` ",
+"normalized": "s' ' / ab a ' e.g. - \"",
+"tokens": [
+"s",
+"'",
+"`",
+"/",
+"ab",
+"a",
+"`",
+"e.g.",
+"—",
+"``"
+],
+"tokensOfNormalized": [
+"s",
+"'",
+"'",
+"/",
+"ab",
+"a",
+"'",
+"e.g.",
+"-",
+"\""
+],
+"detokTokens": "s' '/ ab a' e.g. - \"",
+"detokSplit": "s' `/ ab a` e.g. — ``"
+},
+{
+"text": "$% ",
+"normalized": "$%",
+"tokens": [
+"$",
+"%"
+],
+"tokensOfNormalized": [
+"$",
+"%"
+],
+"detokTokens": "$%",
+"detokSplit": "$%"
+},
+{
+"text": "300 $ I'm`` I'm .. café ) ",
+"normalized": "300 $ I'm \" I'm .. café)",
+"tokens": [
+"300",
+"$",
+"I",
+"'m``",
+"I",
+"'m",
+"..",
+"café",
+")"
+],
+"tokensOfNormalized": [
+"300",
+"$",
+"I",
+"'m",
+"\"",
+"I",
+"'m",
+"..",
+"café",
+")"
+],
+"detokTokens": "300 $I'm \"I'm.. café)",
+"detokSplit": "300 $I'm`` I'm.. café)"
+},
+{
+"text": "} Q cannot 5,300 / '' 中 )",
+"normalized": "} Q cannot 5,300 / \" 中)",
+"tokens": [
+"}",
+"Q",
+"cannot",
+"5,300",
+"/",
+"'",
+"'",
+"中",
+")"
+],
+"tokensOfNormalized": [
+"}",
+"Q",
+"cannot",
+"5,300",
+"/",
+"\"",
+"中",
+")"
+],
+"detokTokens": "} Q cannot 5,300 / \"中)",
+"detokSplit": "} Q cannot 5,300 / ''中)"
+},
+{
+"text": "..9.30| (..it's:s' : ",
+"normalized": "..9.30| (..it's:s':",
+"tokens": [
+"..",
+"9.30",
+"|",
+"(",
+"..",
+"it",
+"'s",
+":",
+"s",
+"'",
+":"
+],
+"tokensOfNormalized": [
+"..",
+"9.30",
+"|",
+"(",
+"..",
+"it",
+"'s",
+":",
+"s",
+"'",
+":"
+],
+"detokTokens": ".. 9.30 | (.. it's: s':",
+"detokSplit": "..9.30| (..it's:s':"
+},
+{
+"text": "Mr. Mr. ,it'sx @ ",
+"normalized": "Mr. Mr. ,it'sx @",
+"tokens": [
+"Mr.",
+"Mr.",
+",",
+"it",
+"'sx",
+"@"
+],
+"tokensOfNormalized": [
+"Mr.",
+"Mr.",
+",",
+"it",
+"'sx",
+"@"
+],
+"detokTokens": "Mr. Mr., it'sx @",
+"detokSplit": "Mr. Mr. ,it'sx @"
+},
+{
+"text": "'tis ... .x",
+"normalized": "'tis ... .x",
+"tokens": [
+"'tis",
+"...",
+".x"
+],
+"tokensOfNormalized": [
+"'tis",
+"...",
+".x"
+],
+"detokTokens": "'tis... .x",
+"detokSplit": "'tis... .x"
+},
+{
+"text": "\" ”café 9:30it's ` www.a.in / 9.30",
+"normalized": "\" \"café 9:30it's ' www.a.in / 9.30",
+"tokens": [
+"\"",
+"”",
+"café",
+"9",
+":",
+"30it",
+"'s",
+"`",
+"www.a.in",
+"/",
+"9.30"
+],
+"tokensOfNormalized": [
+"\"",
+"\"",
+"café",
+"9",
+":",
+"30it",
+"'s",
+"'",
+"www.a.in",
+"/",
+"9.30"
+],
+"detokTokens": "\"\" café 9: 30it's' www.a.in / 9.30",
+"detokSplit": "\"”café 9:30it's `www.a.in / 9.30"
+},
+{
+"text": "} –www.a.in |",
+"normalized": "} -www.a.in |",
+"tokens": [
+"}",
+"–",
+"www.a.in",
+"|"
+],
+"tokensOfNormalized": [
+"}",
+"-www.a.in",
+"|"
+],
+"detokTokens": "} -www.a.in |",
+"detokSplit": "} –www.a.in |"
+},
+{
+"text": "' :...>;, café `` s'",
+"normalized": "':...>;, café \" s'",
+"tokens": [
+"'",
+":",
+"...",
+">",
+";",
+",",
+"café",
+"``",
+"s'"
+],
+"tokensOfNormalized": [
+"'",
+":",
+"...",
+">",
+";",
+",",
+"café",
+"\"",
+"s'"
+],
+"detokTokens": "':... >;, café \"s'",
+"detokSplit": "':...>;, café ``s'"
+},
+{
+"text": "9:30€café it's ",
+"normalized": "9:30€café it's",
+"tokens": [
+"9",
+":",
+"30",
+"€",
+"café",
+"it",
+"'s"
+],
+"tokensOfNormalized": [
+"9",
+":",
+"30",
+"€",
+"café",
+"it",
+"'s"
+],
+"detokTokens": "9: 30 €café it's",
+"detokSplit": "9:30€café it's"
+},
+{
+"text": "&“ ",
+"normalized": "&\"",
+"tokens": [
+"&",
+"“"
+],
+"tokensOfNormalized": [
+"&",
+"\""
+],
+"detokTokens": "& \"",
+"detokSplit": "&“"
+},
+{
+"text": "e.g. “ ’ <ID1>»½中: हिंदी ",
+"normalized": "e.g. \" ' <ID1>\"½中: हिंदी",
+"tokens": [
+"e.g.",
+"“",
+"’",
+"<",
+"ID1",
+">",
+"»",
+"½",
+"中",
+":",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"e.g.",
+"\"",
+"'",
+"<",
+"ID1",
+">",
+"\"",
+"½",
+"中",
+":",
+"हिंदी"
+],
+"detokTokens": "e.g. \"'< ID1 >\" ½ 中: हिंदी",
+"detokSplit": "e.g. “’ <ID1>»½中: हिंदी"
+},
+{
+"text": "gonna ( 9.30 boys' »— < ",
+"normalized": "gonna (9.30 boys' \" - <",
+"tokens": [
+"gonna",
+"(",
+"9.30",
+"boys",
+"'",
+"»",
+"—",
+"<"
+],
+"tokensOfNormalized": [
+"gonna",
+"(",
+"9.30",
+"boys",
+"'",
+"\"",
+"-",
+"<"
+],
+"detokTokens": "gonna (9.30 boys' \"- <",
+"detokSplit": "gonna (9.30 boys' »— <"
+},
+{
+"text": "   ",
+"normalized": "",
+"tokens": [],
+"tokensOfNormalized": [],
+"detokTokens": "",
+"detokSplit": ""
+},
+{
+"text": "don'tgonna : हिंदी @ /& boys' 'tis ",
+"normalized": "don'tgonna: हिंदी @ /& boys' 'tis",
+"tokens": [
+"don",
+"'tgonna",
+":",
+"हिंदी",
+"@",
+"/",
+"&",
+"boys",
+"'",
+"'",
+"tis"
+],
+"tokensOfNormalized": [
+"don",
+"'tgonna",
+":",
+"हिंदी",
+"@",
+"/",
+"&",
+"boys",
+"'",
+"'",
+"tis"
+],
+"detokTokens": "don'tgonna: हिंदी @ / & boys' 'tis",
+"detokSplit": "don'tgonna: हिंदी @ /& boys''tis"
+},
+{
+"text": "½$ … -; Rd.# Mr. — s'a ",
+"normalized": "½$ ... -; Rd.# Mr. - s'a",
+"tokens": [
+"½",
+"$",
+"…",
+"-",
+";",
+"Rd",
+".",
+"#",
+"Mr.",
+"—",
+"s",
+"'a"
+],
+"tokensOfNormalized": [
+"½",
+"$",
+"...",
+"-",
+";",
+"Rd",
+".",
+"#",
+"Mr.",
+"-",
+"s",
+"'a"
+],
+"detokTokens": "½ $... -; Rd. # Mr. - s'a",
+"detokSplit": "½$ … -; Rd.# Mr. — s'a"
+},
+{
+"text": "No. I'm , हिंदी ",
+"normalized": "No. I'm , हिंदी",
+"tokens": [
+"No",
+".",
+"I",
+"'m",
+",",
+"हिंदी"
+],
+"tokensOfNormalized": [
+"No",
+".",
+"I",
+"'m",
+",",
+"हिंदी"
+],
+"detokTokens": "No. I'm, हिंदी",
+"detokSplit": "No. I'm, हिंदी"
+}
+]
+}

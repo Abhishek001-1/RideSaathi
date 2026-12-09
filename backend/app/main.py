@@ -13,7 +13,9 @@ from app.api.router import api_router
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
+from app.core.ratelimit import rate_limit_middleware
 from app.db.session import init_db
+from app.services.sos_alerts import resume_open_alerts
 from app.web import mount_frontend
 
 settings = get_settings()
@@ -30,6 +32,8 @@ async def lifespan(_: FastAPI):
         settings.translation_provider,
         "server" if settings.stt_enabled else "browser",
     )
+    # Alerts a restart interrupted carry on (their messages and calls run in background threads).
+    resume_open_alerts()
     yield
 
 
@@ -42,11 +46,14 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 
+# Limits on the endpoints that spend AI credit or contact people (see app/core/ratelimit.py).
+# Added before CORS, so CORS (the outer layer) also marks a "too many requests" answer.
+app.middleware("http")(rate_limit_middleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "PUT"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type", "X-Device-Id"],
 )
 register_error_handlers(app)

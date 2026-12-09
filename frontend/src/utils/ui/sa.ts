@@ -197,4 +197,13 @@ export const sa: Record<UIKey, string> = {
   triggerTest: "परीक्षासूचना",
   markedSafe: "सुरक्षितः इति सूचितम्",
   locationUpdated: "{time} समये नवीकृतम्",
+  offlineTranslation: "अन्तर्जालं विना अनुवादः",
+  offlineModelHint: "अनुवादकान् अस्यां दूरवाण्याम् अवतारयतु, ततः अन्तर्जालं विना अपि संवादस्य अनुवादः भविष्यति।",
+  offlinePackIndic: "भारतीयभाषाणां मध्ये",
+  offlinePackEnglish: "आङ्ग्लभाषा ↔ भारतीयभाषाः",
+  offlineDownload: "अवतारयतु ({size})",
+  offlineDownloading: "अवतार्यते… {pct}%",
+  offlineReady: "अस्यां दूरवाण्यां सज्जम् ({size})",
+  offlineRemove: "अस्याः दूरवाण्याः अपनयतु",
+  offlineWifiHint: "बृहत् सञ्चिका: शक्यं चेत् Wi-Fi उपयुङ्क्ताम्।",
 };

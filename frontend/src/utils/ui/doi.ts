@@ -197,4 +197,13 @@ export const doi: Record<UIKey, string> = {
   triggerTest: "टेस्ट अलर्ट",
   markedSafe: "सुरक्षत दस्सेआ",
   locationUpdated: "{time} पर अपडेट",
+  offlineTranslation: "बिना इंटरनेट अनुवाद",
+  offlineModelHint: "अनुवादक इस फ़ोन च डाउनलोड करो, फ्ही गल्लबात दा अनुवाद बिना इंटरनेट बी होग।",
+  offlinePackIndic: "भारती भाशाएं बिच्च",
+  offlinePackEnglish: "अंग्रेज़ी ↔ भारती भाशाएं",
+  offlineDownload: "डाउनलोड करो ({size})",
+  offlineDownloading: "डाउनलोड होआ करदा ऐ… {pct}%",
+  offlineReady: "इस फ़ोन च त्यार ({size})",
+  offlineRemove: "इस फ़ोन थमां हटाओ",
+  offlineWifiHint: "बड्डी फ़ाइल ऐ: होई सकै तां Wi-Fi बरतो।",
 };

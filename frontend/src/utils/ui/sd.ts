@@ -197,4 +197,13 @@ export const sd: Record<UIKey, string> = {
   triggerTest: "ٽيسٽ الرٽ",
   markedSafe: "محفوظ ٻڌايو",
   locationUpdated: "{time} تي اپڊيٽ",
+  offlineTranslation: "انٽرنيٽ کان سواءِ ترجمو",
+  offlineModelHint: "ترجمو ڪندڙ هن فون ۾ ڊائون لوڊ ڪريو، پوءِ انٽرنيٽ کان سواءِ به ڳالهه ٻولهه جو ترجمو ٿيندو.",
+  offlinePackIndic: "هندستاني ٻولين وچ ۾",
+  offlinePackEnglish: "انگريزي ↔ هندستاني ٻوليون",
+  offlineDownload: "ڊائون لوڊ ڪريو ({size})",
+  offlineDownloading: "ڊائون لوڊ ٿي رهيو آهي… {pct}%",
+  offlineReady: "هن فون ۾ تيار ({size})",
+  offlineRemove: "هن فون مان هٽايو",
+  offlineWifiHint: "وڏي فائل: ٿي سگهي ته Wi-Fi استعمال ڪريو.",
 };

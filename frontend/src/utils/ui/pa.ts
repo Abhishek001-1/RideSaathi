@@ -197,4 +197,13 @@ export const pa: Record<UIKey, string> = {
   triggerTest: "ਟੈਸਟ ਅਲਰਟ",
   markedSafe: "ਸੁਰੱਖਿਅਤ ਦੱਸਿਆ",
   locationUpdated: "{time} 'ਤੇ ਅਪਡੇਟ",
+  offlineTranslation: "ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਅਨੁਵਾਦ",
+  offlineModelHint: "ਅਨੁਵਾਦਕ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਡਾਊਨਲੋਡ ਕਰੋ, ਫਿਰ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਗੱਲਬਾਤ ਦਾ ਅਨੁਵਾਦ ਹੋਵੇਗਾ।",
+  offlinePackIndic: "ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ ਵਿਚਕਾਰ",
+  offlinePackEnglish: "ਅੰਗਰੇਜ਼ੀ ↔ ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ",
+  offlineDownload: "ਡਾਊਨਲੋਡ ਕਰੋ ({size})",
+  offlineDownloading: "ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… {pct}%",
+  offlineReady: "ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਤਿਆਰ ({size})",
+  offlineRemove: "ਇਸ ਫ਼ੋਨ ਤੋਂ ਹਟਾਓ",
+  offlineWifiHint: "ਵੱਡੀ ਫ਼ਾਈਲ: ਹੋ ਸਕੇ ਤਾਂ Wi-Fi ਵਰਤੋ।",
 };

@@ -1,0 +1,5022 @@
+{
+ "preprocess": [
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Please stop here.",
+   "output": "eng_Latn hin_Deva Please stop here ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Please go slowly.",
+   "output": "eng_Latn hin_Deva Please go slowly ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "How much is the fare?",
+   "output": "eng_Latn hin_Deva How much is the fare ?"
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Please wait 5 minutes.",
+   "output": "eng_Latn hin_Deva Please wait 5 minutes ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Why are we going this way?",
+   "output": "eng_Latn hin_Deva Why are we going this way ?"
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Hello! I don't speak your language, so this phone translates for us. Please speak normally, one sentence at a time.",
+   "output": "eng_Latn hin_Deva Hello ! I don 't speak your language , so this phone translates for us . Please speak normally , one sentence at a time ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Yes, okay.",
+   "output": "eng_Latn hin_Deva Yes , okay ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "No.",
+   "output": "eng_Latn hin_Deva No ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "That's too much. Please make it a little less.",
+   "output": "eng_Latn hin_Deva That 's too much . Please make it a little less ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Please say that again.",
+   "output": "eng_Latn hin_Deva Please say that again ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Turn left ahead.",
+   "output": "eng_Latn hin_Deva Turn left ahead ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Turn right ahead.",
+   "output": "eng_Latn hin_Deva Turn right ahead ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Go straight ahead.",
+   "output": "eng_Latn hin_Deva Go straight ahead ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Take a U-turn ahead.",
+   "output": "eng_Latn hin_Deva Take a U-turn ahead ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Thank you.",
+   "output": "eng_Latn hin_Deva Thank you ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Please go near Koramangala Forum Mall.",
+   "output": "eng_Latn hin_Deva Please go near Koramangala Forum Mall ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Brother, I'll pay ₹250. OK?  Don't go via the flyover.",
+   "output": "eng_Latn hin_Deva Brother , I 'll pay ₹ 250 . OK ? Don 't go via the flyover ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Mr. Rao's car is at Gate No. 5, near the U.S. consulate (approx. 2 km).",
+   "output": "eng_Latn hin_Deva Mr. Rao 's car is at Gate No. 5 , near the U.S. consulate ( approx . 2 km ) ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "My number is 98-765-43210, email a.b@example.com",
+   "output": "eng_Latn hin_Deva My number is < ID2 > , email < ID1 >"
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Reach by 10:30... (quickly) - it's 25% more? No!",
+   "output": "eng_Latn hin_Deva Reach by < ID1 > ... ( quickly ) - it 's 25 % more ? No !"
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Koramangala Forum Mall | go straight, then 'left'",
+   "output": "eng_Latn hin_Deva Koramangala Forum Mall | go straight , then ' left'"
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "“Hurry” – ‘now’ — fine…",
+   "output": "eng_Latn hin_Deva \" Hurry \" - ' now ' - fine ..."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "Visit www.ridesaathi.in #ride @driver",
+   "output": "eng_Latn hin_Deva Visit < ID1 > < ID2 > < ID3 >"
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "1,500 rupees or 1500? 9:30 a.m.",
+   "output": "eng_Latn hin_Deva 1,500 rupees or 1500 ? 9 : 30 a.m."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "We're late, aren't we? I can't wait.",
+   "output": "eng_Latn hin_Deva We 're late , aren 't we ? I can 't wait ."
+  },
+  {
+   "src": "eng_Latn",
+   "tgt": "hin_Deva",
+   "input": "3 4 and 3 %, OK ? yes, go nº 5  ºC",
+   "output": "eng_Latn hin_Deva 3.4 and 3 % , OK ? yes , go nº 5 ºC"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, ইয়াতে ৰখক।",
+   "output": "asm_Beng hin_Deva दादा , इय़ाते ৰखक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, লাহে লাহে চলাওক।",
+   "output": "asm_Beng hin_Deva दादा , लाहे लाहे चलाओक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, ভাড়া কিমান হ'ল?",
+   "output": "asm_Beng hin_Deva दादा , भाड़ा किमान ह ' ल ?"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, 5 মিনিট অপেক্ষা কৰক।",
+   "output": "asm_Beng hin_Deva दादा , 5 मिनिट अपेक्षा कৰक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, এই বাটেৰে কিয় গৈ আছোঁ?",
+   "output": "asm_Beng hin_Deva दादा , एइ बाटेৰे किय़ गै आछोँ ?"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "নমস্কাৰ দাদা! মই আপোনাৰ ভাষা নাজানো, সেয়ে এই ফোনটোৱে আমাৰ বাবে অনুবাদ কৰিব। অনুগ্ৰহ কৰি স্বাভাৱিকভাৱে, এটা এটা বাক্যকৈ কওক।",
+   "output": "asm_Beng hin_Deva नमस्काৰ दादा ! मइ आपोनाৰ भाषा नाजानो , सेय़े एइ फोनटोৱे आमाৰ बाबे अनुबाद कৰिब । अनुग्ৰह कৰि स्बाभाৱिकभाৱे , एटा एटा बाक्यकै कओक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "হয় দাদা, ঠিক আছে।",
+   "output": "asm_Beng hin_Deva हय़ दादा , ठिक आछे ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "নহয় দাদা।",
+   "output": "asm_Beng hin_Deva नहय़ दादा ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, এইটো বেছি হ'ল। অলপ কম কৰক।",
+   "output": "asm_Beng hin_Deva दादा , एइटो बेछि ह ' ल । अलप कम कৰक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, আকৌ কওক।",
+   "output": "asm_Beng hin_Deva दादा , आकौ कओक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "আগত বাওঁফালে ঘূৰক।",
+   "output": "asm_Beng hin_Deva आगत बाओँफाले घूৰक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "আগত সোঁফালে ঘূৰক।",
+   "output": "asm_Beng hin_Deva आगत सोँफाले घूৰक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "পোনে পোনে যাওক।",
+   "output": "asm_Beng hin_Deva पोने पोने याओक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "আগত ইউ-টাৰ্ণ লওক।",
+   "output": "asm_Beng hin_Deva आगत इउ - टाৰ्ण लओक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "ধন্যবাদ, দাদা।",
+   "output": "asm_Beng hin_Deva धन्यबाद , दादा ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, Koramangala Forum Mallৰ ওচৰলৈ যাওক।",
+   "output": "asm_Beng hin_Deva दादा , Koramangala Forum Mallৰ ओचৰलै याओक ।"
+  },
+  {
+   "src": "asm_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, ₹৯০ দিম।",
+   "output": "asm_Beng hin_Deva दादा , ₹90 दिम ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, এখানে থামান।",
+   "output": "ben_Beng hin_Deva दादा , एखाने थामान ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, আস্তে চালান।",
+   "output": "ben_Beng hin_Deva दादा , आस्ते चालान ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, ভাড়া কত হলো?",
+   "output": "ben_Beng hin_Deva दादा , भाड़ा कत हलो ?"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, 5 মিনিট অপেক্ষা করুন।",
+   "output": "ben_Beng hin_Deva दादा , 5 मिनिट अपेक्षा करुन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, এই রাস্তা দিয়ে কেন যাচ্ছি?",
+   "output": "ben_Beng hin_Deva दादा , एइ रास्ता दिय़े केन याच्छि ?"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "নমস্কার দাদা! আমি আপনার ভাষা জানি না, তাই এই ফোন আমাদের জন্য অনুবাদ করবে। দয়া করে স্বাভাবিকভাবে, একটা একটা বাক্য বলুন।",
+   "output": "ben_Beng hin_Deva नमस्कार दादा ! आमि आपनार भाषा जानि ना , ताइ एइ फोन आमादेर जन्य अनुबाद करबे । दय़ा करे स्बाभाबिकभाबे , एकटा एकटा बाक्य बलुन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "হ্যাঁ দাদা, ঠিক আছে।",
+   "output": "ben_Beng hin_Deva ह्याँ दादा , ठिक आछे ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "না দাদা।",
+   "output": "ben_Beng hin_Deva ना दादा ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, এটা বেশি হয়ে গেল। একটু কম করুন।",
+   "output": "ben_Beng hin_Deva दादा , एटा बेशि हय़े गेल । एकटु कम करुन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, আবার বলুন।",
+   "output": "ben_Beng hin_Deva दादा , आबार बलुन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "সামনে বাঁ দিকে ঘুরুন।",
+   "output": "ben_Beng hin_Deva सामने बाँ दिके घुरुन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "সামনে ডান দিকে ঘুরুন।",
+   "output": "ben_Beng hin_Deva सामने डान दिके घुरुन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "সোজা চলুন।",
+   "output": "ben_Beng hin_Deva सोजा चलुन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "সামনে ইউ-টার্ন নিন।",
+   "output": "ben_Beng hin_Deva सामने इउ - टार्न निन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "ধন্যবাদ, দাদা।",
+   "output": "ben_Beng hin_Deva धन्यबाद , दादा ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, Koramangala Forum Mall-এর কাছে চলুন।",
+   "output": "ben_Beng hin_Deva दादा , Koramangala Forum Mall - एर काछे चलुन ।"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "দাদা, ₹80 দেব। ঠিক আছে?",
+   "output": "ben_Beng hin_Deva दादा , ₹80 देब । ठिक आछे ?"
+  },
+  {
+   "src": "ben_Beng",
+   "tgt": "hin_Deva",
+   "input": "ড় ঢ় য় ৷ ো ১২৩",
+   "output": "ben_Beng hin_Deva ड़ ढ़ य़ । ो 123"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "आदा, बेयावनो थादो।",
+   "output": "brx_Deva hin_Deva आदा , बेयावनो थादो ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "आदा, लासै लासै थां।",
+   "output": "brx_Deva hin_Deva आदा , लासै लासै थां ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "आदा, भाड़ा बेसेबां जादों?",
+   "output": "brx_Deva hin_Deva आदा , भाड़ा बेसेबां जादों ?"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "आदा, 5 मिनिट नेथो।",
+   "output": "brx_Deva hin_Deva आदा , 5 मिनिट नेथो ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "आदा, बे लामाजों मानो थांदों?",
+   "output": "brx_Deva hin_Deva आदा , बे लामाजों मानो थांदों ?"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "खुलुमबाय आदा! आं नोंथांनि राव मिथिया, बेनि थाखाय बे फोननाया जोंनि थाखाय राव सोलायगोन। अननानै, मोनसे मोनसे बाथ्रा बुङो।",
+   "output": "brx_Deva hin_Deva खुलुमबाय आदा ! आं नोंथांनि राव मिथिया , बेनि थाखाय बे फोननाया जोंनि थाखाय राव सोलायगोन । अननानै , मोनसे मोनसे बाथ्रा बुङो ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "नंगौ आदा, मोजां।",
+   "output": "brx_Deva hin_Deva नंगौ आदा , मोजां ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "नङा आदा।",
+   "output": "brx_Deva hin_Deva नङा आदा ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "आदा, बेयो बांसिन जादों। एसे खम खालाम।",
+   "output": "brx_Deva hin_Deva आदा , बेयो बांसिन जादों । एसे खम खालाम ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "आदा, फिन बुङो।",
+   "output": "brx_Deva hin_Deva आदा , फिन बुङो ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "सिगाङाव आगसि फारसे गिदिं।",
+   "output": "brx_Deva hin_Deva सिगाङाव आगसि फारसे गिदिं ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "सिगाङाव आगदा फारसे गिदिं।",
+   "output": "brx_Deva hin_Deva सिगाङाव आगदा फारसे गिदिं ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "सोजा थां।",
+   "output": "brx_Deva hin_Deva सोजा थां ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "सिगाङाव यू-टार्न ला।",
+   "output": "brx_Deva hin_Deva सिगाङाव यू - टार्न ला ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "सबाय, आदा।",
+   "output": "brx_Deva hin_Deva सबाय , आदा ।"
+  },
+  {
+   "src": "brx_Deva",
+   "tgt": "hin_Deva",
+   "input": "आदा, Koramangala Forum Mall नि खाथियाव थां।",
+   "output": "brx_Deva hin_Deva आदा , Koramangala Forum Mall नि खाथियाव थां ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "भाई जी, इत्थें गै रोकी देओ।",
+   "output": "doi_Deva hin_Deva भाई जी , इत्थें गै रोकी देओ ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "भाई जी, होलें चलाओ।",
+   "output": "doi_Deva hin_Deva भाई जी , होलें चलाओ ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "भाई जी, किन्ना किराया होआ?",
+   "output": "doi_Deva hin_Deva भाई जी , किन्ना किराया होआ ?"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "भाई जी, 5 मिंट रुको।",
+   "output": "doi_Deva hin_Deva भाई जी , 5 मिंट रुको ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "भाई जी, इस रस्ते कैह् जा करदे ओ?",
+   "output": "doi_Deva hin_Deva भाई जी , इस रस्ते कैह् जा करदे ओ ?"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "नमस्ते भाई जी! मिगी तुंदी भाशा नेईं औंदी, इस करी एह् फोन साढ़े आस्तै अनुवाद करग। किरपा करियै अराम कन्नै, इक-इक वाक्य बोलो।",
+   "output": "doi_Deva hin_Deva नमस्ते भाई जी ! मिगी तुंदी भाशा नेईं औंदी , इस करी एह् फोन साढ़े आस्तै अनुवाद करग । किरपा करियै अराम कन्नै , इक - इक वाक्य बोलो ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "हां भाई जी, ठीक ऐ।",
+   "output": "doi_Deva hin_Deva हां भाई जी , ठीक ऐ ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "नेईं भाई जी।",
+   "output": "doi_Deva hin_Deva नेईं भाई जी ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "भाई जी, एह् मता ऐ। थोढ़ा घट्ट करो।",
+   "output": "doi_Deva hin_Deva भाई जी , एह् मता ऐ । थोढ़ा घट्ट करो ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "भाई जी, फ्ही बोलो।",
+   "output": "doi_Deva hin_Deva भाई जी , फ्ही बोलो ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "अग्गें खब्बे मुड़ो।",
+   "output": "doi_Deva hin_Deva अग्गें खब्बे मुड़ो ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "अग्गें सज्जे मुड़ो।",
+   "output": "doi_Deva hin_Deva अग्गें सज्जे मुड़ो ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "सिद्धे चलो।",
+   "output": "doi_Deva hin_Deva सिद्धे चलो ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "अग्गें यू-टर्न लैओ।",
+   "output": "doi_Deva hin_Deva अग्गें यू - टर्न लैओ ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "धन्नवाद, भाई जी।",
+   "output": "doi_Deva hin_Deva धन्नवाद , भाई जी ।"
+  },
+  {
+   "src": "doi_Deva",
+   "tgt": "hin_Deva",
+   "input": "भाई जी, Koramangala Forum Mall कोल चलो।",
+   "output": "doi_Deva hin_Deva भाई जी , Koramangala Forum Mall कोल चलो ।"
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, અહીં જ ઊભી રાખો.",
+   "output": "guj_Gujr hin_Deva भाई , अहीं ज ऊभी राखो ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, ધીમે ચલાવો.",
+   "output": "guj_Gujr hin_Deva भाई , धीमे चलावो ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, કેટલું ભાડું થયું?",
+   "output": "guj_Gujr hin_Deva भाई , केटलुं भाडुं थयुं ?"
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, 5 મિનિટ રાહ જુઓ.",
+   "output": "guj_Gujr hin_Deva भाई , 5 मिनिट राह जुओ ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, આ રસ્તે કેમ જઈએ છીએ?",
+   "output": "guj_Gujr hin_Deva भाई , आ रस्ते केम जईए छीए ?"
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "નમસ્તે ભાઈ! મને તમારી ભાષા આવડતી નથી, એટલે આ ફોન આપણા માટે અનુવાદ કરશે. કૃપા કરીને સહજ રીતે, એક સમયે એક વાક્ય બોલો.",
+   "output": "guj_Gujr hin_Deva नमस्ते भाई ! मने तमारी भाषा आवडती नथी , एटले आ फोन आपणा माटे अनुवाद करशे . कृपा करीने सहज रीते , एक समये एक वाक्य बोलो ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "હા ભાઈ, બરાબર.",
+   "output": "guj_Gujr hin_Deva हा भाई , बराबर ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ના ભાઈ.",
+   "output": "guj_Gujr hin_Deva ना भाई ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, આ વધારે છે. થોડું ઓછું કરો.",
+   "output": "guj_Gujr hin_Deva भाई , आ वधारे छे . थोडुं ओछुं करो ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, ફરીથી કહો.",
+   "output": "guj_Gujr hin_Deva भाई , फरीथी कहो ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "આગળ ડાબી બાજુ વળો.",
+   "output": "guj_Gujr hin_Deva आगळ डाबी बाजु वळो ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "આગળ જમણી બાજુ વળો.",
+   "output": "guj_Gujr hin_Deva आगळ जमणी बाजु वळो ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "સીધા જાઓ.",
+   "output": "guj_Gujr hin_Deva सीधा जाओ ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "આગળ યુ-ટર્ન લો.",
+   "output": "guj_Gujr hin_Deva आगळ यु - टर्न लो ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "આભાર, ભાઈ.",
+   "output": "guj_Gujr hin_Deva आभार , भाई ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, Koramangala Forum Mall પાસે લઈ જાઓ.",
+   "output": "guj_Gujr hin_Deva भाई , Koramangala Forum Mall पासे लई जाओ ."
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "ભાઈ, ₹70 આપીશ. બરાબર?",
+   "output": "guj_Gujr hin_Deva भाई , ₹70 आपीश . बराबर ?"
+  },
+  {
+   "src": "guj_Gujr",
+   "tgt": "hin_Deva",
+   "input": "૤ રામ:શ્યામ ૧૫",
+   "output": "guj_Gujr hin_Deva । रामःश्याम 15"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, यहीं रोक दीजिए।",
+   "output": "hin_Deva kan_Knda भैया , यहीं रोक दीजिए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, धीरे चलाइए।",
+   "output": "hin_Deva kan_Knda भैया , धीरे चलाइए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, कितना किराया हुआ?",
+   "output": "hin_Deva kan_Knda भैया , कितना किराया हुआ ?"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, 5 मिनट रुकिए।",
+   "output": "hin_Deva kan_Knda भैया , 5 मिनट रुकिए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, इस रास्ते से क्यों जा रहे हैं?",
+   "output": "hin_Deva kan_Knda भैया , इस रास्ते से क्यों जा रहे हैं ?"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "नमस्ते भैया! मुझे आपकी भाषा नहीं आती, इसलिए यह फ़ोन हमारे लिए अनुवाद करेगा। कृपया आराम से, एक-एक वाक्य बोलिए।",
+   "output": "hin_Deva kan_Knda नमस्ते भैया ! मुझे आपकी भाषा नहीं आती , इसलिए यह फ़ोन हमारे लिए अनुवाद करेगा । कृपया आराम से , एक - एक वाक्य बोलिए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "हाँ भैया, ठीक है।",
+   "output": "hin_Deva kan_Knda हाँ भैया , ठीक है ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "नहीं भैया।",
+   "output": "hin_Deva kan_Knda नहीं भैया ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, यह ज़्यादा है। थोड़ा कम कीजिए।",
+   "output": "hin_Deva kan_Knda भैया , यह ज़्यादा है । थोड़ा कम कीजिए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, फिर से बोलिए।",
+   "output": "hin_Deva kan_Knda भैया , फिर से बोलिए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "आगे बाएँ मुड़िए।",
+   "output": "hin_Deva kan_Knda आगे बाएँ मुड़िए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "आगे दाएँ मुड़िए।",
+   "output": "hin_Deva kan_Knda आगे दाएँ मुड़िए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "सीधे चलिए।",
+   "output": "hin_Deva kan_Knda सीधे चलिए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "आगे यू-टर्न लीजिए।",
+   "output": "hin_Deva kan_Knda आगे यू - टर्न लीजिए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "धन्यवाद, भैया।",
+   "output": "hin_Deva kan_Knda धन्यवाद , भैया ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, Koramangala Forum Mall के पास चलिए।",
+   "output": "hin_Deva kan_Knda भैया , Koramangala Forum Mall के पास चलिए ।"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, ₹250 दूंगा।  ठीक है?",
+   "output": "hin_Deva kan_Knda भैया , ₹250 दूंगा । ठीक है ?"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, ₹२५० दूंगा। १० मिनट रुकिए",
+   "output": "hin_Deva kan_Knda भैया , ₹250 दूंगा । 10 मिनट रुकिए"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "मेरा नंबर 98-765-43210 है, ईमेल a.b@example.com",
+   "output": "hin_Deva kan_Knda मेरा नंबर < ID2 > है , ईमेल < ID1 >"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "10:30 बजे तक पहुँचना है... (जल्दी)",
+   "output": "hin_Deva kan_Knda < ID1 > बजे तक पहुँचना है . . . ( जल्दी )"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "25% ज़्यादा? नहीं!  2-3 मिनट लगेंगे",
+   "output": "hin_Deva kan_Knda 25 % ज़्यादा ? नहीं ! 2 - 3 मिनट लगेंगे"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "कोरमंगला फ़ोरम मॉल के पास | सीधे चलो",
+   "output": "hin_Deva kan_Knda कोरमंगला फ़ोरम मॉल के पास । सीधे चलो"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "क़ख़ग़ज़ड़ढ़फ़य़ऩऱऴ क़ ख़",
+   "output": "hin_Deva kan_Knda क़ख़ग़ज़ड़ढ़फ़य़ऩऱऴ क़ ख़"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "“जल्दी” – ‘अभी’ — ठीक…",
+   "output": "hin_Deva kan_Knda \" जल्दी \" - ' अभी ' - ठीक . . ."
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "राम:श्याम  www.ridesaathi.in देखो #ride @driver",
+   "output": "hin_Deva kan_Knda रामःश्याम < ID1 > देखो < ID2 > < ID3 >"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "3 4 और 3 %",
+   "output": "hin_Deva kan_Knda 3 4 और 3 %"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "भैया, 9:30 बजे आना। A: ठीक",
+   "output": "hin_Deva kan_Knda भैया , 9:30 बजे आना । A : ठीक"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "3 4 और 3 %, ठीक ? हाँ, चलो nº 5  ºC",
+   "output": "hin_Deva kan_Knda 3.4 और 3 % , ठीक ? हाँ , चलो nº 5 ºC"
+  },
+  {
+   "src": "hin_Deva",
+   "tgt": "kan_Knda",
+   "input": "‍क्‌ष​ त्र﻿",
+   "output": "hin_Deva kan_Knda क्ष त्र"
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ.",
+   "output": "kan_Knda hin_Deva अण्ण , इल्ले निल्लिसि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, ನಿಧಾನವಾಗಿ ಹೋಗಿ.",
+   "output": "kan_Knda hin_Deva अण्ण , निधानवागि होगि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, ಎಷ್ಟು ಆಯ್ತು?",
+   "output": "kan_Knda hin_Deva अण्ण , ऎष्टु आय्तु ?"
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, 5 ನಿಮಿಷ ಕಾಯಿರಿ.",
+   "output": "kan_Knda hin_Deva अण्ण , 5 निमिष कायिरि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, ಈ ದಾರಿಯಲ್ಲಿ ಯಾಕೆ ಹೋಗ್ತಿದ್ದೀರಾ?",
+   "output": "kan_Knda hin_Deva अण्ण , ई दारियल्लि याकॆ होग्तिद्दीरा ?"
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ನಮಸ್ಕಾರ ಅಣ್ಣ! ನನಗೆ ನಿಮ್ಮ ಭಾಷೆ ಬರುವುದಿಲ್ಲ, ಈ ಫೋನ್ ನಮಗಾಗಿ ಅನುವಾದ ಮಾಡುತ್ತದೆ. ದಯವಿಟ್ಟು ಸಹಜವಾಗಿ, ಒಂದೊಂದೇ ವಾಕ್ಯ ಮಾತನಾಡಿ.",
+   "output": "kan_Knda hin_Deva नमस्कार अण्ण ! ननगॆ निम्म भाषॆ बरुवुदिल्ल , ई फोन् नमगागि अनुवाद माडुत्तदॆ . दयविट्टु सहजवागि , ऒंदॊंदे वाक्य मातनाडि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಹೌದು ಅಣ್ಣ, ಸರಿ.",
+   "output": "kan_Knda hin_Deva हौदु अण्ण , सरि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಇಲ್ಲ ಅಣ್ಣ.",
+   "output": "kan_Knda hin_Deva इल्ल अण्ण ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, ಇದು ಜಾಸ್ತಿ ಆಯ್ತು. ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ.",
+   "output": "kan_Knda hin_Deva अण्ण , इदु जास्ति आय्तु . स्वल्प कडिमॆ माडि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.",
+   "output": "kan_Knda hin_Deva अण्ण , इन्नॊम्मॆ हेळि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಮುಂದೆ ಎಡಕ್ಕೆ ತಿರುಗಿ.",
+   "output": "kan_Knda hin_Deva मुंदॆ ऎडक्कॆ तिरुगि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಮುಂದೆ ಬಲಕ್ಕೆ ತಿರುಗಿ.",
+   "output": "kan_Knda hin_Deva मुंदॆ बलक्कॆ तिरुगि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ನೇರವಾಗಿ ಹೋಗಿ.",
+   "output": "kan_Knda hin_Deva नेरवागि होगि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಮುಂದೆ ಯು-ಟರ್ನ್ ತೆಗೆದುಕೊಳ್ಳಿ.",
+   "output": "kan_Knda hin_Deva मुंदॆ यु - टर्न् तॆगॆदुकॊळ्ळि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಧನ್ಯವಾದಗಳು, ಅಣ್ಣ.",
+   "output": "kan_Knda hin_Deva धन्यवादगळु , अण्ण ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, Koramangala Forum Mall ಹತ್ತಿರ ಹೋಗಿ.",
+   "output": "kan_Knda hin_Deva अण्ण , Koramangala Forum Mall हत्तिर होगि ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಅಣ್ಣ, ₹250 ಕೊಡ್ತೀನಿ. ಸರಿನಾ?",
+   "output": "kan_Knda hin_Deva अण्ण , ₹250 कॊड्तीनि . सरिना ?"
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ಕೊರಮಂಗಲ ಫೋರಂ ಮಾಲ್ ಹತ್ತಿರ ಇಳಿಸಿ, 5 ನಿಮಿಷ.",
+   "output": "kan_Knda hin_Deva कॊरमंगल फोरं माल् हत्तिर इळिसि , 5 निमिष ."
+  },
+  {
+   "src": "kan_Knda",
+   "tgt": "hin_Deva",
+   "input": "ೀ ೇ ೈ ೊ ೧೦ ರೂಪಾಯಿ",
+   "output": "kan_Knda hin_Deva ी े ै ॊ 10 रूपायि"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، یتی ٹھہرٲوِو۔",
+   "output": "kas_Arab hin_Deva بٲے ، یتی ٹھہرٲوو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، آہستہ چلٲوِو۔",
+   "output": "kas_Arab hin_Deva بٲے ، آہستہ چلٲوو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، کوتاہ کِرایہ گوٚو؟",
+   "output": "kas_Arab hin_Deva بٲے ، کوتاہ کرایہ گوٚو ؟"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، 5 مِنَٹ پرارِو۔",
+   "output": "kas_Arab hin_Deva بٲے ، 5 منٹ پرارو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، یِتھ وَتہِ کیازِ چھِو گژھان؟",
+   "output": "kas_Arab hin_Deva بٲے ، یتھ وتہ کیاز چھو گژھان ؟"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "السلام علیکم بٲے! بہٕ چھُس نہٕ تُہنٛز زَبان زانان، امہِ مۄکھہٕ کرِ یہِ فون سانہِ خٲطرٕ ترجمہ۔ مہربٲنی کٔرِتھ آرامہٕ سان، اکھ اکھ جُملہ ونِو۔",
+   "output": "kas_Arab hin_Deva السلام علیکم بٲے ! بہٕ چھس نہٕ تہنٛز زبان زانان ، امہ مۄکھہٕ کر یہ فون سانہ خٲطرٕ ترجمہ ۔ مہربٲنی کٔرتھ آرامہٕ سان ، اکھ اکھ جملہ ونو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "آ بٲے، ٹھیک چھُ۔",
+   "output": "kas_Arab hin_Deva آ بٲے ، ٹھیک چھ ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "نہ بٲے۔",
+   "output": "kas_Arab hin_Deva نہ بٲے ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، یہِ چھُ زیادٕ۔ کینٛہہ کم کٔرِو۔",
+   "output": "kas_Arab hin_Deva بٲے ، یہ چھ زیادٕ ۔ کینٛہہ کم کٔرو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، بییہ ونِو۔",
+   "output": "kas_Arab hin_Deva بٲے ، بییہ ونو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "برونٛہہ کُن کھوَرِ کُن پھیرِو۔",
+   "output": "kas_Arab hin_Deva برونٛہہ کن کھور کن پھیرو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "برونٛہہ کُن دَچھِنہِ کُن پھیرِو۔",
+   "output": "kas_Arab hin_Deva برونٛہہ کن دچھنہ کن پھیرو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "سیزٕ گژھِو۔",
+   "output": "kas_Arab hin_Deva سیزٕ گژھو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "برونٛہہ کُن یو ٹرن ہیٚو۔",
+   "output": "kas_Arab hin_Deva برونٛہہ کن یو ٹرن ہیٚو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "شُکریہ، بٲے۔",
+   "output": "kas_Arab hin_Deva شکریہ ، بٲے ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، Koramangala Forum Mall نزدیٖک گژھِو۔",
+   "output": "kas_Arab hin_Deva بٲے ، Koramangala Forum Mall نزدیٖک گژھو ۔"
+  },
+  {
+   "src": "kas_Arab",
+   "tgt": "hin_Deva",
+   "input": "بٲے، ₹100 دِمہٕ۔",
+   "output": "kas_Arab hin_Deva بٲے ، ₹100 دمہٕ ۔"
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "भावा, हांगाच रावय.",
+   "output": "gom_Deva hin_Deva भावा , हांगाच रावय ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "भावा, सावकाश चलय.",
+   "output": "gom_Deva hin_Deva भावा , सावकाश चलय ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "भावा, भाडें कितलें जालें?",
+   "output": "gom_Deva hin_Deva भावा , भाडें कितलें जालें ?"
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "भावा, 5 मिनटां रावय.",
+   "output": "gom_Deva hin_Deva भावा , 5 मिनटां रावय ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "भावा, ह्या वाटेन कित्याक वतात?",
+   "output": "gom_Deva hin_Deva भावा , ह्या वाटेन कित्याक वतात ?"
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "नमस्कार भावा! म्हाका तुमची भास येना, देखून हो फोन आमचे खातीर अणकार करतलो. उपकार करून सहज, एक-एक वाक्य उलयात.",
+   "output": "gom_Deva hin_Deva नमस्कार भावा ! म्हाका तुमची भास येना , देखून हो फोन आमचे खातीर अणकार करतलो . उपकार करून सहज , एक - एक वाक्य उलयात ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "व्हय भावा, बरें.",
+   "output": "gom_Deva hin_Deva व्हय भावा , बरें ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "ना भावा.",
+   "output": "gom_Deva hin_Deva ना भावा ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "भावा, हें चड जालें. थोडें उणें कर.",
+   "output": "gom_Deva hin_Deva भावा , हें चड जालें . थोडें उणें कर ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "भावा, परत सांग.",
+   "output": "gom_Deva hin_Deva भावा , परत सांग ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "मुखार दाव्यान वळ.",
+   "output": "gom_Deva hin_Deva मुखार दाव्यान वळ ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "मुखार उजव्यान वळ.",
+   "output": "gom_Deva hin_Deva मुखार उजव्यान वळ ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "सरळ वच.",
+   "output": "gom_Deva hin_Deva सरळ वच ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "मुखार यू-टर्न घे.",
+   "output": "gom_Deva hin_Deva मुखार यू - टर्न घे ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "देव बरें करूं, भावा.",
+   "output": "gom_Deva hin_Deva देव बरें करूं , भावा ."
+  },
+  {
+   "src": "gom_Deva",
+   "tgt": "hin_Deva",
+   "input": "भावा, Koramangala Forum Mall लागीं वच.",
+   "output": "gom_Deva hin_Deva भावा , Koramangala Forum Mall लागीं वच ."
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "भैया, एतहि रोकू।",
+   "output": "mai_Deva hin_Deva भैया , एतहि रोकू ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "भैया, धीरे चलाउ।",
+   "output": "mai_Deva hin_Deva भैया , धीरे चलाउ ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "भैया, कतेक भाड़ा भेल?",
+   "output": "mai_Deva hin_Deva भैया , कतेक भाड़ा भेल ?"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "भैया, 5 मिनट रुकू।",
+   "output": "mai_Deva hin_Deva भैया , 5 मिनट रुकू ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "भैया, एहि बाटे किएक जा रहल छी?",
+   "output": "mai_Deva hin_Deva भैया , एहि बाटे किएक जा रहल छी ?"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "प्रणाम भैया! हमरा अहाँक भाषा नहि अबैत अछि, तेँ ई फोन हमरा सभक लेल अनुवाद करत। कृपया सहज रूपसँ, एक-एक वाक्य बाजू।",
+   "output": "mai_Deva hin_Deva प्रणाम भैया ! हमरा अहाँक भाषा नहि अबैत अछि , तेँ ई फोन हमरा सभक लेल अनुवाद करत । कृपया सहज रूपसँ , एक - एक वाक्य बाजू ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "हँ भैया, ठीक अछि।",
+   "output": "mai_Deva hin_Deva हँ भैया , ठीक अछि ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "नहि भैया।",
+   "output": "mai_Deva hin_Deva नहि भैया ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "भैया, ई बेसी भेल। कनी कम करू।",
+   "output": "mai_Deva hin_Deva भैया , ई बेसी भेल । कनी कम करू ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "भैया, फेर सँ बाजू।",
+   "output": "mai_Deva hin_Deva भैया , फेर सँ बाजू ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "आगाँ बामा दिस मुड़ू।",
+   "output": "mai_Deva hin_Deva आगाँ बामा दिस मुड़ू ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "आगाँ दहिना दिस मुड़ू।",
+   "output": "mai_Deva hin_Deva आगाँ दहिना दिस मुड़ू ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "सोझे चलू।",
+   "output": "mai_Deva hin_Deva सोझे चलू ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "आगाँ यू-टर्न लिअ।",
+   "output": "mai_Deva hin_Deva आगाँ यू - टर्न लिअ ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "धन्यवाद, भैया।",
+   "output": "mai_Deva hin_Deva धन्यवाद , भैया ।"
+  },
+  {
+   "src": "mai_Deva",
+   "tgt": "hin_Deva",
+   "input": "भैया, Koramangala Forum Mall लग चलू।",
+   "output": "mai_Deva hin_Deva भैया , Koramangala Forum Mall लग चलू ।"
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, ഇവിടെ നിർത്തൂ.",
+   "output": "mal_Mlym hin_Deva चेट्टा , इविटॆ निർत्तू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, പതുക്കെ പോകൂ.",
+   "output": "mal_Mlym hin_Deva चेट्टा , पतुक्कॆ पोकू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, എത്ര ആയി?",
+   "output": "mal_Mlym hin_Deva चेट्टा , ऎत्र आयि ?"
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, 5 മിനിറ്റ് കാത്തിരിക്കൂ.",
+   "output": "mal_Mlym hin_Deva चेट्टा , 5 मिनिऱ्ऱ् कात्तिरिक्कू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, എന്തിനാ ഈ വഴി പോകുന്നത്?",
+   "output": "mal_Mlym hin_Deva चेट्टा , ऎन्तिना ई वऴि पोकुन्नत् ?"
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "നമസ്കാരം ചേട്ടാ! എനിക്ക് നിങ്ങളുടെ ഭാഷ അറിയില്ല, അതുകൊണ്ട് ഈ ഫോൺ നമുക്കുവേണ്ടി വിവർത്തനം ചെയ്യും. ദയവായി സാധാരണപോലെ, ഓരോ വാക്യമായി സംസാരിക്കൂ.",
+   "output": "mal_Mlym hin_Deva नमस्कारं चेट्टा ! ऎनिक्क् निङ्ङळुटॆ भाष अऱियिल्ल , अतुकॊण्ट् ई फोൺ नमुक्कुवेण्टि विवർत्तनं चॆय्युं . दयवायि साधारणपोलॆ , ओरो वाक्यमायि संसारिक्कू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ശരി ചേട്ടാ.",
+   "output": "mal_Mlym hin_Deva शरि चेट्टा ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ഇല്ല ചേട്ടാ.",
+   "output": "mal_Mlym hin_Deva इल्ल चेट्टा ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, ഇത് കൂടുതലാണ്. കുറച്ച് കുറയ്ക്കൂ.",
+   "output": "mal_Mlym hin_Deva चेट्टा , इत् कूटुतलाण् . कुऱच्च् कुऱय्क्कू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, ഒന്നുകൂടി പറയൂ.",
+   "output": "mal_Mlym hin_Deva चेट्टा , ऒन्नुकूटि पऱयू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "മുന്നിൽ ഇടത്തോട്ട് തിരിയൂ.",
+   "output": "mal_Mlym hin_Deva मुन्निൽ इटत्तोट्ट् तिरियू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "മുന്നിൽ വലത്തോട്ട് തിരിയൂ.",
+   "output": "mal_Mlym hin_Deva मुन्निൽ वलत्तोट्ट् तिरियू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "നേരെ പോകൂ.",
+   "output": "mal_Mlym hin_Deva नेरॆ पोकू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "മുന്നിൽ യു-ടേൺ എടുക്കൂ.",
+   "output": "mal_Mlym hin_Deva मुन्निൽ यु - टेൺ ऎटुक्कू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "നന്ദി, ചേട്ടാ.",
+   "output": "mal_Mlym hin_Deva नन्दि , चेट्टा ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, Koramangala Forum Mall അടുത്തേക്ക് പോകൂ.",
+   "output": "mal_Mlym hin_Deva चेट्टा , Koramangala Forum Mall अटुत्तेक्क् पोकू ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ചേട്ടാ, ₹200 തരാം.",
+   "output": "mal_Mlym hin_Deva चेट्टा , ₹200 तरां ."
+  },
+  {
+   "src": "mal_Mlym",
+   "tgt": "hin_Deva",
+   "input": "ണ്‍ ന്‍ ര്‍ ൌ ൗ",
+   "output": "mal_Mlym hin_Deva ൺ ൻ ർ ौ ौ"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, ꯑꯁꯤꯗ ꯂꯦꯞꯈꯔꯣ꯫",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , ꯑꯁꯤꯗ ꯂꯦꯞꯈꯔꯣ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, ꯅꯦꯝꯅ ꯆꯠꯂꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , ꯅꯦꯝꯅ ꯆꯠꯂꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, ꯁꯦꯜ ꯀꯌꯥ ꯑꯣꯏꯔꯦ?",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , ꯁꯦꯜ ꯀꯌꯥ ꯑꯣꯏꯔꯦ ?"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, 5 ꯃꯤꯅꯤꯠ ꯉꯥꯏꯖꯔꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , 5 ꯃꯤꯅꯤꯠ ꯉꯥꯏꯖꯔꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, ꯂꯝꯕꯤ ꯑꯁꯤꯅ ꯀꯔꯤꯒꯤ ꯆꯠꯂꯤꯕꯒꯦ?",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , ꯂꯝꯕꯤ ꯑꯁꯤꯅ ꯀꯔꯤꯒꯤ ꯆꯠꯂꯤꯕꯒꯦ ?"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯈꯨꯔꯨꯝꯖꯔꯤ ꯏꯕꯨꯡꯉꯣ! ꯑꯩꯅ ꯅꯍꯥꯛꯀꯤ ꯂꯣꯜ ꯈꯉꯗꯦ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯐꯣꯟ ꯑꯁꯤꯅ ꯑꯩꯈꯣꯏꯒꯤꯗꯃꯛ ꯍꯟꯗꯣꯛꯄꯤꯒꯅꯤ꯫ ꯆꯥꯟꯕꯤꯗꯨꯅ, ꯋꯥꯍꯩ ꯑꯃ ꯑꯃ ꯍꯥꯏꯕꯤꯌꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯈꯨꯔꯨꯝꯖꯔꯤ ꯏꯕꯨꯡꯉꯣ ! ꯑꯩꯅ ꯅꯍꯥꯛꯀꯤ ꯂꯣꯜ ꯈꯉꯗꯦ , ꯃꯔꯝ ꯑꯗꯨꯅ ꯐꯣꯟ ꯑꯁꯤꯅ ꯑꯩꯈꯣꯏꯒꯤꯗꯃꯛ ꯍꯟꯗꯣꯛꯄꯤꯒꯅꯤ ꯫ ꯆꯥꯟꯕꯤꯗꯨꯅ , ꯋꯥꯍꯩ ꯑꯃ ꯑꯃ ꯍꯥꯏꯕꯤꯌꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯍꯣꯏ ꯏꯕꯨꯡꯉꯣ, ꯌꯥꯔꯦ꯫",
+   "output": "mni_Mtei hin_Deva ꯍꯣꯏ ꯏꯕꯨꯡꯉꯣ , ꯌꯥꯔꯦ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯅꯠꯇꯦ ꯏꯕꯨꯡꯉꯣ꯫",
+   "output": "mni_Mtei hin_Deva ꯅꯠꯇꯦ ꯏꯕꯨꯡꯉꯣ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, ꯃꯁꯤ ꯍꯦꯟꯅ ꯌꯥꯝꯂꯦ꯫ ꯈꯔ ꯍꯟꯊꯍꯟꯕꯤꯌꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , ꯃꯁꯤ ꯍꯦꯟꯅ ꯌꯥꯝꯂꯦ ꯫ ꯈꯔ ꯍꯟꯊꯍꯟꯕꯤꯌꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯥꯏꯕꯤꯌꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯥꯏꯕꯤꯌꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯃꯥꯡꯗ ꯑꯣꯏ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯃꯥꯡꯗ ꯑꯣꯏ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯃꯥꯡꯗ ꯌꯦꯠ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯃꯥꯡꯗ ꯌꯦꯠ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯆꯨꯝꯅ ꯆꯠꯂꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯆꯨꯝꯅ ꯆꯠꯂꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯃꯥꯡꯗ ꯌꯨ-ꯇꯔꯟ ꯂꯧꯕꯤꯌꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯃꯥꯡꯗ ꯌꯨ - ꯇꯔꯟ ꯂꯧꯕꯤꯌꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯊꯒꯠꯆꯔꯤ, ꯏꯕꯨꯡꯉꯣ꯫",
+   "output": "mni_Mtei hin_Deva ꯊꯒꯠꯆꯔꯤ , ꯏꯕꯨꯡꯉꯣ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, Koramangala Forum Mall ꯃꯅꯥꯛꯇ ꯆꯠꯂꯨ꯫",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , Koramangala Forum Mall ꯃꯅꯥꯛꯇ ꯆꯠꯂꯨ ꯫"
+  },
+  {
+   "src": "mni_Mtei",
+   "tgt": "hin_Deva",
+   "input": "ꯏꯕꯨꯡꯉꯣ, ₹꯱꯰꯰ ꯄꯤꯒꯅꯤ꯫",
+   "output": "mni_Mtei hin_Deva ꯏꯕꯨꯡꯉꯣ , ₹100 ꯄꯤꯒꯅꯤ ꯫"
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, इथेच थांबवा.",
+   "output": "mar_Deva hin_Deva दादा , इथेच थांबवा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, हळू चालवा.",
+   "output": "mar_Deva hin_Deva दादा , हळू चालवा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, किती भाडं झालं?",
+   "output": "mar_Deva hin_Deva दादा , किती भाडं झालं ?"
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, 5 मिनिटं थांबा.",
+   "output": "mar_Deva hin_Deva दादा , 5 मिनिटं थांबा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, या रस्त्याने का जातोय?",
+   "output": "mar_Deva hin_Deva दादा , या रस्त्याने का जातोय ?"
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "नमस्कार दादा! मला तुमची भाषा येत नाही, म्हणून हा फोन आपल्यासाठी भाषांतर करेल. कृपया सहज, एका वेळी एक वाक्य बोला.",
+   "output": "mar_Deva hin_Deva नमस्कार दादा ! मला तुमची भाषा येत नाही , म्हणून हा फोन आपल्यासाठी भाषांतर करेल . कृपया सहज , एका वेळी एक वाक्य बोला ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "हो दादा, ठीक आहे.",
+   "output": "mar_Deva hin_Deva हो दादा , ठीक आहे ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "नाही दादा.",
+   "output": "mar_Deva hin_Deva नाही दादा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, हे जास्त आहे. थोडं कमी करा.",
+   "output": "mar_Deva hin_Deva दादा , हे जास्त आहे . थोडं कमी करा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, पुन्हा सांगा.",
+   "output": "mar_Deva hin_Deva दादा , पुन्हा सांगा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "पुढे डावीकडे वळा.",
+   "output": "mar_Deva hin_Deva पुढे डावीकडे वळा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "पुढे उजवीकडे वळा.",
+   "output": "mar_Deva hin_Deva पुढे उजवीकडे वळा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "सरळ चला.",
+   "output": "mar_Deva hin_Deva सरळ चला ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "पुढे यू-टर्न घ्या.",
+   "output": "mar_Deva hin_Deva पुढे यू - टर्न घ्या ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "धन्यवाद, दादा.",
+   "output": "mar_Deva hin_Deva धन्यवाद , दादा ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, Koramangala Forum Mall जवळ चला.",
+   "output": "mar_Deva hin_Deva दादा , Koramangala Forum Mall जवळ चला ."
+  },
+  {
+   "src": "mar_Deva",
+   "tgt": "hin_Deva",
+   "input": "दादा, ₹60 देतो. ठीक आहे?",
+   "output": "mar_Deva hin_Deva दादा , ₹60 देतो . ठीक आहे ?"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, यहीँ रोक्नुहोस्।",
+   "output": "npi_Deva hin_Deva दाइ , यहीँ रोक्नुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, बिस्तारै चलाउनुहोस्।",
+   "output": "npi_Deva hin_Deva दाइ , बिस्तारै चलाउनुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, भाडा कति भयो?",
+   "output": "npi_Deva hin_Deva दाइ , भाडा कति भयो ?"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, 5 मिनेट पर्खनुहोस्।",
+   "output": "npi_Deva hin_Deva दाइ , 5 मिनेट पर्खनुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, यो बाटोबाट किन जाँदै हुनुहुन्छ?",
+   "output": "npi_Deva hin_Deva दाइ , यो बाटोबाट किन जाँदै हुनुहुन्छ ?"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "नमस्ते दाइ! मलाई तपाईंको भाषा आउँदैन, त्यसैले यो फोनले हाम्रो लागि अनुवाद गर्छ। कृपया सहज रूपमा, एक-एक वाक्य बोल्नुहोस्।",
+   "output": "npi_Deva hin_Deva नमस्ते दाइ ! मलाई तपाईंको भाषा आउँदैन , त्यसैले यो फोनले हाम्रो लागि अनुवाद गर्छ । कृपया सहज रूपमा , एक - एक वाक्य बोल्नुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "हजुर दाइ, ठीक छ।",
+   "output": "npi_Deva hin_Deva हजुर दाइ , ठीक छ ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "होइन दाइ।",
+   "output": "npi_Deva hin_Deva होइन दाइ ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, यो धेरै भयो। अलि कम गर्नुहोस्।",
+   "output": "npi_Deva hin_Deva दाइ , यो धेरै भयो । अलि कम गर्नुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, फेरि भन्नुहोस्।",
+   "output": "npi_Deva hin_Deva दाइ , फेरि भन्नुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "अगाडि बायाँ मोड्नुहोस्।",
+   "output": "npi_Deva hin_Deva अगाडि बायाँ मोड्नुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "अगाडि दायाँ मोड्नुहोस्।",
+   "output": "npi_Deva hin_Deva अगाडि दायाँ मोड्नुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "सीधा जानुहोस्।",
+   "output": "npi_Deva hin_Deva सीधा जानुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "अगाडि यु-टर्न लिनुहोस्।",
+   "output": "npi_Deva hin_Deva अगाडि यु - टर्न लिनुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "धन्यवाद, दाइ।",
+   "output": "npi_Deva hin_Deva धन्यवाद , दाइ ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, Koramangala Forum Mall नजिक जानुहोस्।",
+   "output": "npi_Deva hin_Deva दाइ , Koramangala Forum Mall नजिक जानुहोस् ।"
+  },
+  {
+   "src": "npi_Deva",
+   "tgt": "hin_Deva",
+   "input": "दाइ, ₹१०० दिन्छु।",
+   "output": "npi_Deva hin_Deva दाइ , ₹100 दिन्छु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, ଏଠି ରଖନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva भाइ , एठि रखन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, ଧୀରେ ଚଲାନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva भाइ , धीरे चलान्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, କେତେ ଭଡ଼ା ହେଲା?",
+   "output": "ory_Orya hin_Deva भाइ , केते भड़ा हेला ?"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, 5 ମିନିଟ୍ ଅପେକ୍ଷା କରନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva भाइ , 5 मिनिट् अपेक्षा करन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, ଏହି ରାସ୍ତାରେ କାହିଁକି ଯାଉଛେ?",
+   "output": "ory_Orya hin_Deva भाइ , एहि रास्तारे काहिँकि याउछे ?"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ନମସ୍କାର ଭାଇ! ମୁଁ ଆପଣଙ୍କ ଭାଷା ଜାଣିନି, ତେଣୁ ଏହି ଫୋନ୍ ଆମ ପାଇଁ ଅନୁବାଦ କରିବ। ଦୟାକରି ସାଧାରଣ ଭାବେ, ଗୋଟିଏ ଗୋଟିଏ ବାକ୍ୟ କୁହନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva नमस्कार भाइ ! मुँ आपणङ्क भाषा जाणिनि , तेणु एहि फोन् आम पाइँ अनुबाद करिब । दय़ाकरि साधारण भाबे , गोटिए गोटिए बाक्य़ कुहन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ହଁ ଭାଇ, ଠିକ୍ ଅଛି।",
+   "output": "ory_Orya hin_Deva हँ भाइ , ठिक् अछि ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ନା ଭାଇ।",
+   "output": "ory_Orya hin_Deva ना भाइ ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, ଏହା ବେଶି ହେଲା। ଟିକେ କମ୍ କରନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva भाइ , एहा बेशि हेला । टिके कम् करन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, ପୁଣି କୁହନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva भाइ , पुणि कुहन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଆଗରେ ବାମକୁ ବୁଲନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva आगरे बामकु बुलन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଆଗରେ ଡାହାଣକୁ ବୁଲନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva आगरे डाहाणकु बुलन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ସିଧା ଯାଆନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva सिधा याआन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଆଗରେ ୟୁ-ଟର୍ନ ନିଅନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva आगरे य़ु - टर्न निअन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଧନ୍ୟବାଦ, ଭାଇ।",
+   "output": "ory_Orya hin_Deva धन्य़बाद , भाइ ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, Koramangala Forum Mall ପାଖକୁ ଚାଲନ୍ତୁ।",
+   "output": "ory_Orya hin_Deva भाइ , Koramangala Forum Mall पाखकु चालन्तु ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଭାଇ, ₹100 ଦେବି।",
+   "output": "ory_Orya hin_Deva भाइ , ₹100 देबि ।"
+  },
+  {
+   "src": "ory_Orya",
+   "tgt": "hin_Deva",
+   "input": "ଅା ଵ ୈ ଡ଼ ୼",
+   "output": "ory_Orya hin_Deva आ ब क़ ड़ ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, ਇੱਥੇ ਹੀ ਰੋਕ ਦਿਓ।",
+   "output": "pan_Guru hin_Deva पाजी , इੱथे ही रोक दिओ ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, ਹੌਲੀ ਚਲਾਓ।",
+   "output": "pan_Guru hin_Deva पाजी , हौली चलाओ ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, ਕਿੰਨਾ ਕਿਰਾਇਆ ਹੋਇਆ?",
+   "output": "pan_Guru hin_Deva पाजी , किੰना किराइआ होइआ ?"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, 5 ਮਿੰਟ ਰੁਕੋ।",
+   "output": "pan_Guru hin_Deva पाजी , 5 मिੰट रुको ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, ਇਸ ਰਸਤੇ ਕਿਉਂ ਜਾ ਰਹੇ ਹਾਂ?",
+   "output": "pan_Guru hin_Deva पाजी , इस रसते किउं जा रहे हां ?"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਪਾਜੀ! ਮੈਨੂੰ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਨਹੀਂ ਆਉਂਦੀ, ਇਸ ਲਈ ਇਹ ਫ਼ੋਨ ਸਾਡੇ ਲਈ ਅਨੁਵਾਦ ਕਰੇਗਾ। ਕਿਰਪਾ ਕਰਕੇ ਆਰਾਮ ਨਾਲ, ਇੱਕ-ਇੱਕ ਵਾਕ ਬੋਲੋ।",
+   "output": "pan_Guru hin_Deva सत स्री अकाल पाजी ! मैनूੰ तुहाडी भास़ा नहीं आउंदी , इस लई इह फ़ोन साडे लई अनुवाद करेगा । किरपा करके आराम नाल , इੱक - इੱक वाक बोलो ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਹਾਂ ਪਾਜੀ, ਠੀਕ ਹੈ।",
+   "output": "pan_Guru hin_Deva हां पाजी , ठीक है ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਨਹੀਂ ਪਾਜੀ।",
+   "output": "pan_Guru hin_Deva नहीं पाजी ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, ਇਹ ਜ਼ਿਆਦਾ ਹੈ। ਥੋੜ੍ਹਾ ਘੱਟ ਕਰੋ।",
+   "output": "pan_Guru hin_Deva पाजी , इह ज़िआदा है । थोड़्हा घੱट करो ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, ਫਿਰ ਤੋਂ ਦੱਸੋ।",
+   "output": "pan_Guru hin_Deva पाजी , फिर तों दੱसो ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਅੱਗੇ ਖੱਬੇ ਮੁੜੋ।",
+   "output": "pan_Guru hin_Deva अੱगे खੱबे मुड़ो ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਅੱਗੇ ਸੱਜੇ ਮੁੜੋ।",
+   "output": "pan_Guru hin_Deva अੱगे सੱजे मुड़ो ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਸਿੱਧੇ ਚੱਲੋ।",
+   "output": "pan_Guru hin_Deva सिੱधे चੱलो ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਅੱਗੇ ਯੂ-ਟਰਨ ਲਓ।",
+   "output": "pan_Guru hin_Deva अੱगे यू - टरन लओ ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਧੰਨਵਾਦ, ਪਾਜੀ।",
+   "output": "pan_Guru hin_Deva धੰनवाद , पाजी ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, Koramangala Forum Mall ਕੋਲ ਚੱਲੋ।",
+   "output": "pan_Guru hin_Deva पाजी , Koramangala Forum Mall कोल चੱलो ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਪਾਜੀ, ₹150 ਦਿਆਂਗਾ।",
+   "output": "pan_Guru hin_Deva पाजी , ₹150 दिआंगा ।"
+  },
+  {
+   "src": "pan_Guru",
+   "tgt": "hin_Deva",
+   "input": "ਅਾ ੲਿ ਲ਼ ਸ਼ ੤ ਰਾਮ:ਸ਼ਿਆਮ",
+   "output": "pan_Guru hin_Deva आ इ ल़ स़ । रामःस़िआम"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "भ्रातः, अत्रैव स्थापयतु।",
+   "output": "san_Deva hin_Deva भ्रातः , अत्रैव स्थापयतु ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "भ्रातः, मन्दं चालयतु।",
+   "output": "san_Deva hin_Deva भ्रातः , मन्दं चालयतु ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "भ्रातः, कियत् शुल्कम् अभवत्?",
+   "output": "san_Deva hin_Deva भ्रातः , कियत् शुल्कम् अभवत् ?"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "भ्रातः, 5 निमेषान् प्रतीक्षताम्।",
+   "output": "san_Deva hin_Deva भ्रातः , 5 निमेषान् प्रतीक्षताम् ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "भ्रातः, अनेन मार्गेण किमर्थं गच्छामः?",
+   "output": "san_Deva hin_Deva भ्रातः , अनेन मार्गेण किमर्थं गच्छामः ?"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "नमस्ते भ्रातः! अहं भवतः भाषां न जानामि, अतः एतत् दूरवाणीयन्त्रम् आवयोः कृते अनुवादं करिष्यति। कृपया सहजतया, एकैकं वाक्यं वदतु।",
+   "output": "san_Deva hin_Deva नमस्ते भ्रातः ! अहं भवतः भाषां न जानामि , अतः एतत् दूरवाणीयन्त्रम् आवयोः कृते अनुवादं करिष्यति । कृपया सहजतया , एकैकं वाक्यं वदतु ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "आम् भ्रातः, समीचीनम्।",
+   "output": "san_Deva hin_Deva आम् भ्रातः , समीचीनम् ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "न भ्रातः।",
+   "output": "san_Deva hin_Deva न भ्रातः ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "भ्रातः, एतत् अधिकम्। किञ्चित् न्यूनं करोतु।",
+   "output": "san_Deva hin_Deva भ्रातः , एतत् अधिकम् । किञ्चित् न्यूनं करोतु ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "भ्रातः, पुनः वदतु।",
+   "output": "san_Deva hin_Deva भ्रातः , पुनः वदतु ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "अग्रे वामतः परिवर्तताम्।",
+   "output": "san_Deva hin_Deva अग्रे वामतः परिवर्तताम् ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "अग्रे दक्षिणतः परिवर्तताम्।",
+   "output": "san_Deva hin_Deva अग्रे दक्षिणतः परिवर्तताम् ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "ऋजु गच्छतु।",
+   "output": "san_Deva hin_Deva ऋजु गच्छतु ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "अग्रे यू-टर्न करोतु।",
+   "output": "san_Deva hin_Deva अग्रे यू - टर्न करोतु ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "धन्यवादः, भ्रातः।",
+   "output": "san_Deva hin_Deva धन्यवादः , भ्रातः ।"
+  },
+  {
+   "src": "san_Deva",
+   "tgt": "hin_Deva",
+   "input": "भ्रातः, Koramangala Forum Mall समीपं गच्छतु।",
+   "output": "san_Deva hin_Deva भ्रातः , Koramangala Forum Mall समीपं गच्छतु ।"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, ᱱᱚᱸᱰᱮ ᱛᱷᱤᱨ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , ᱱᱚᱸᱰᱮ ᱛᱷᱤᱨ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, ᱫᱷᱤᱨᱮ ᱫᱷᱤᱨᱮ ᱪᱟᱞᱟᱣ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , ᱫᱷᱤᱨᱮ ᱫᱷᱤᱨᱮ ᱪᱟᱞᱟᱣ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, ᱵᱷᱟᱲᱟ ᱛᱤᱱᱟᱹᱜ ᱦᱩᱭᱮᱱᱟ?",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , ᱵᱷᱟᱲᱟ ᱛᱤᱱᱟᱹᱜ ᱦᱩᱭᱮᱱᱟ ?"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, 5 ᱴᱤᱯᱤᱡ ᱛᱟᱦᱮᱸᱱ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , 5 ᱴᱤᱯᱤᱡ ᱛᱟᱦᱮᱸᱱ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, ᱱᱚᱶᱟ ᱦᱚᱨ ᱛᱮ ᱪᱮᱫᱟᱜ ᱥᱮᱱ ᱠᱟᱱᱟᱞᱮ?",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , ᱱᱚᱶᱟ ᱦᱚᱨ ᱛᱮ ᱪᱮᱫᱟᱜ ᱥᱮᱱ ᱠᱟᱱᱟᱞᱮ ?"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱡᱚᱦᱟᱨ ᱫᱟᱫᱟ! ᱤᱧ ᱫᱚ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱧ ᱵᱟᱰᱟᱭᱟ, ᱚᱱᱟᱛᱮ ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱫᱚ ᱟᱵᱚ ᱞᱟᱹᱜᱤᱫ ᱛᱚᱨᱡᱚᱢᱟ ᱮᱫᱟᱭ ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ, ᱢᱤᱫ ᱢᱤᱫ ᱟᱹᱭᱟᱹᱛ ᱨᱚᱲ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱡᱚᱦᱟᱨ ᱫᱟᱫᱟ ! ᱤᱧ ᱫᱚ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱧ ᱵᱟᱰᱟᱭᱟ , ᱚᱱᱟᱛᱮ ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱫᱚ ᱟᱵᱚ ᱞᱟᱹᱜᱤᱫ ᱛᱚᱨᱡᱚᱢᱟ ᱮᱫᱟᱭ ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ , ᱢᱤᱫ ᱢᱤᱫ ᱟᱹᱭᱟᱹᱛ ᱨᱚᱲ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱦᱮᱸ ᱫᱟᱫᱟ, ᱴᱷᱤᱠ ᱜᱮᱭᱟ ᱾",
+   "output": "sat_Olck hin_Deva ᱦᱮᱸ ᱫᱟᱫᱟ , ᱴᱷᱤᱠ ᱜᱮᱭᱟ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱵᱟᱝ ᱫᱟᱫᱟ ᱾",
+   "output": "sat_Olck hin_Deva ᱵᱟᱝ ᱫᱟᱫᱟ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, ᱱᱚᱶᱟ ᱫᱚ ᱟᱹᱰᱤ ᱵᱟᱹᱲᱛᱤ ᱾ ᱦᱚᱲᱢᱚ ᱠᱚᱢ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , ᱱᱚᱶᱟ ᱫᱚ ᱟᱹᱰᱤ ᱵᱟᱹᱲᱛᱤ ᱾ ᱦᱚᱲᱢᱚ ᱠᱚᱢ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, ᱟᱨᱦᱚᱸ ᱢᱮᱱ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , ᱟᱨᱦᱚᱸ ᱢᱮᱱ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱞᱮᱝᱜᱟ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱢᱟᱲᱟᱝ ᱛᱮ ᱞᱮᱝᱜᱟ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱡᱚᱡᱚᱢ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱢᱟᱲᱟᱝ ᱛᱮ ᱡᱚᱡᱚᱢ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱥᱚᱡᱷᱮ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱥᱚᱡᱷᱮ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱭᱩ-ᱴᱟᱨᱱ ᱦᱟᱛᱟᱣ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱢᱟᱲᱟᱝ ᱛᱮ ᱭᱩ - ᱴᱟᱨᱱ ᱦᱟᱛᱟᱣ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱥᱟᱨᱦᱟᱣ, ᱫᱟᱫᱟ ᱾",
+   "output": "sat_Olck hin_Deva ᱥᱟᱨᱦᱟᱣ , ᱫᱟᱫᱟ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, Koramangala Forum Mall ᱴᱷᱮᱱ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , Koramangala Forum Mall ᱴᱷᱮᱱ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾"
+  },
+  {
+   "src": "sat_Olck",
+   "tgt": "hin_Deva",
+   "input": "ᱫᱟᱫᱟ, ₹᱕᱐ ᱮᱢ ᱟᱢ ᱾",
+   "output": "sat_Olck hin_Deva ᱫᱟᱫᱟ , ₹50 ᱮᱢ ᱟᱢ ᱾"
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، هتي ئي روڪيو.",
+   "output": "snd_Arab hin_Deva ادا ، ہتی ئی روڪیو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، آهستي هلايو.",
+   "output": "snd_Arab hin_Deva ادا ، آہستی ہلایو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، ڪيترو ڀاڙو ٿيو؟",
+   "output": "snd_Arab hin_Deva ادا ، ڪیترو ڀاڙو ٿیو ؟"
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، 5 منٽ ترسو.",
+   "output": "snd_Arab hin_Deva ادا ، 5 منٽ ترسو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، هن رستي کان ڇو پيا وڃو؟",
+   "output": "snd_Arab hin_Deva ادا ، ہن رستی کان ڇو پیا وڃو ؟"
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "السلام عليڪم ادا! مون کي توهان جي ٻولي نٿي اچي، تنهنڪري هي فون اسان لاءِ ترجمو ڪندو. مهرباني ڪري آرام سان، هڪ هڪ جملو ڳالهايو.",
+   "output": "snd_Arab hin_Deva السلام علیڪم ادا ! مون کی توہان جی ٻولی نٿی اچی ، تنہنڪری ہی فون اسان لاء ترجمو ڪندو . مہربانی ڪری آرام سان ، ہڪ ہڪ جملو ڳالہایو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ها ادا، ٺيڪ آهي.",
+   "output": "snd_Arab hin_Deva ہا ادا ، ٺیڪ آہی ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "نه ادا.",
+   "output": "snd_Arab hin_Deva نہ ادا ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، هي گهڻو آهي. ٿورو گهٽ ڪريو.",
+   "output": "snd_Arab hin_Deva ادا ، ہی گہڻو آہی . ٿورو گہٽ ڪریو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، وري چئو.",
+   "output": "snd_Arab hin_Deva ادا ، وری چئو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "اڳيان کاٻي پاسي مڙو.",
+   "output": "snd_Arab hin_Deva اڳیان کاٻی پاسی مڙو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "اڳيان ساڄي پاسي مڙو.",
+   "output": "snd_Arab hin_Deva اڳیان ساڄی پاسی مڙو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "سڌو هلو.",
+   "output": "snd_Arab hin_Deva سڌو ہلو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "اڳيان يو ٽرن وٺو.",
+   "output": "snd_Arab hin_Deva اڳیان یو ٽرن وٺو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "مهرباني، ادا.",
+   "output": "snd_Arab hin_Deva مہربانی ، ادا ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، Koramangala Forum Mall ويجهو هلو.",
+   "output": "snd_Arab hin_Deva ادا ، Koramangala Forum Mall ویجہو ہلو ."
+  },
+  {
+   "src": "snd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ادا، ₹200 ڏيندس.",
+   "output": "snd_Arab hin_Deva ادا ، ₹200 ڏیندس ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, இங்கே நிறுத்துங்கள்.",
+   "output": "tam_Taml eng_Latn अण्णा , इङ्के निऱुत्तुङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, மெதுவாகப் போங்கள்.",
+   "output": "tam_Taml eng_Latn अण्णा , मॆतुवाकप् पोङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, எவ்வளவு ஆச்சு?",
+   "output": "tam_Taml eng_Latn अण्णा , ऎव्वळवु आच्चु ?"
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, 5 நிமிடம் காத்திருங்கள்.",
+   "output": "tam_Taml eng_Latn अण्णा , 5 निमिटम् कात्तिरुङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, ஏன் இந்த வழியில் போகிறோம்?",
+   "output": "tam_Taml eng_Latn अण्णा , एऩ् इन्त वऴियिल् पोकिऱोम् ?"
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "வணக்கம் அண்ணா! எனக்கு உங்கள் மொழி தெரியாது, இந்த போன் நமக்காக மொழிபெயர்க்கும். தயவுசெய்து இயல்பாக, ஒவ்வொரு வாக்கியமாகப் பேசுங்கள்.",
+   "output": "tam_Taml eng_Latn वणक्कम् अण्णा ! ऎऩक्कु उङ्कळ् मॊऴि तॆरियातु , इन्त पोऩ् नमक्काक मॊऴिपॆयर्क्कुम् . तयवुचॆय्तु इयल्पाक , ऒव्वॊरु वाक्कियमाकप् पेचुङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "சரி அண்ணா.",
+   "output": "tam_Taml eng_Latn चरि अण्णा ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "இல்லை அண்ணா.",
+   "output": "tam_Taml eng_Latn इल्लै अण्णा ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, இது அதிகம். கொஞ்சம் குறைத்துக் கொள்ளுங்கள்.",
+   "output": "tam_Taml eng_Latn अण्णा , इतु अतिकम् . कॊञ्चम् कुऱैत्तुक् कॊळ्ळुङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, மீண்டும் சொல்லுங்கள்.",
+   "output": "tam_Taml eng_Latn अण्णा , मीण्टुम् चॊल्लुङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "முன்னால் இடது பக்கம் திரும்புங்கள்.",
+   "output": "tam_Taml eng_Latn मुऩ्ऩाल् इटतु पक्कम् तिरुम्पुङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "முன்னால் வலது பக்கம் திரும்புங்கள்.",
+   "output": "tam_Taml eng_Latn मुऩ्ऩाल् वलतु पक्कम् तिरुम्पुङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "நேராகப் போங்கள்.",
+   "output": "tam_Taml eng_Latn नेराकप् पोङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "முன்னால் யு-டர்ன் எடுங்கள்.",
+   "output": "tam_Taml eng_Latn मुऩ्ऩाल् यु - टर्ऩ् ऎटुङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "நன்றி, அண்ணா.",
+   "output": "tam_Taml eng_Latn नऩ्ऱि , अण्णा ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, Koramangala Forum Mall பக்கத்தில் போங்கள்.",
+   "output": "tam_Taml eng_Latn अण्णा , Koramangala Forum Mall पक्कत्तिल् पोङ्कळ् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "அண்ணா, ₹120 தான் தருவேன். 9.30க்கு போகணும்.",
+   "output": "tam_Taml eng_Latn अण्णा , ₹120 ताऩ् तरुवेऩ् . < ID1 > पोकणुम् ."
+  },
+  {
+   "src": "tam_Taml",
+   "tgt": "eng_Latn",
+   "input": "ஔ ொ ோ ௌ",
+   "output": "tam_Taml eng_Latn औ ॊ ो ौ"
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, ఇక్కడ ఆపండి.",
+   "output": "tel_Telu hin_Deva अन्ना , इक्कड आपंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, నెమ్మదిగా వెళ్ళండి.",
+   "output": "tel_Telu hin_Deva अन्ना , नॆम्मदिगा वॆळ्ळंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, ఎంత అయ్యింది?",
+   "output": "tel_Telu hin_Deva अन्ना , ऎंत अय्यिंदि ?"
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, 5 నిమిషాలు ఆగండి.",
+   "output": "tel_Telu hin_Deva अन्ना , 5 निमिषालु आगंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, ఈ దారిలో ఎందుకు వెళ్తున్నాం?",
+   "output": "tel_Telu hin_Deva अन्ना , ई दारिलो ऎंदुकु वॆळ्तुन्नां ?"
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "నమస్కారం అన్నా! నాకు మీ భాష రాదు, ఈ ఫోన్ మన కోసం అనువదిస్తుంది. దయచేసి మామూలుగా, ఒక్కో వాక్యం మాట్లాడండి.",
+   "output": "tel_Telu hin_Deva नमस्कारं अन्ना ! नाकु मी भाष रादु , ई फोन् मन कोसं अनुवदिस्तुंदि . दयचेसि मामूलुगा , ऒक्को वाक्यं माट्लाडंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "సరే అన్నా.",
+   "output": "tel_Telu hin_Deva सरे अन्ना ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "లేదు అన్నా.",
+   "output": "tel_Telu hin_Deva लेदु अन्ना ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, ఇది ఎక్కువ. కొంచెం తగ్గించండి.",
+   "output": "tel_Telu hin_Deva अन्ना , इदि ऎक्कुव . कॊंचॆं तग्गिंचंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, మళ్ళీ చెప్పండి.",
+   "output": "tel_Telu hin_Deva अन्ना , मळ्ळी चॆप्पंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "ముందు ఎడమవైపు తిరగండి.",
+   "output": "tel_Telu hin_Deva मुंदु ऎडमवैपु तिरगंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "ముందు కుడివైపు తిరగండి.",
+   "output": "tel_Telu hin_Deva मुंदु कुडिवैपु तिरगंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "నేరుగా వెళ్ళండి.",
+   "output": "tel_Telu hin_Deva नेरुगा वॆळ्ळंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "ముందు యు-టర్న్ తీసుకోండి.",
+   "output": "tel_Telu hin_Deva मुंदु यु - टर्न् तीसुकोंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "ధన్యవాదాలు, అన్నా.",
+   "output": "tel_Telu hin_Deva धन्यवादालु , अन्ना ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, Koramangala Forum Mall దగ్గరికి వెళ్ళండి.",
+   "output": "tel_Telu hin_Deva अन्ना , Koramangala Forum Mall दग्गरिकि वॆळ्ळंडि ."
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "అన్నా, ₹300 ఇస్తాను. సరేనా?",
+   "output": "tel_Telu hin_Deva अन्ना , ₹300 इस्तानु . सरेना ?"
+  },
+  {
+   "src": "tel_Telu",
+   "tgt": "hin_Deva",
+   "input": "ై ౧౨",
+   "output": "tel_Telu hin_Deva ै 12"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، یہیں روک دیجیے۔",
+   "output": "urd_Arab hin_Deva بھائی ، یہیں روک دیجیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، آہستہ چلائیے۔",
+   "output": "urd_Arab hin_Deva بھائی ، آہستہ چلائیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، کتنا کرایہ ہوا؟",
+   "output": "urd_Arab hin_Deva بھائی ، کتنا کرایہ ہوا ؟"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، 5 منٹ رکیے۔",
+   "output": "urd_Arab hin_Deva بھائی ، 5 منٹ رکیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، اس راستے سے کیوں جا رہے ہیں؟",
+   "output": "urd_Arab hin_Deva بھائی ، اس راستے سے کیوں جا رہے ہیں ؟"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "السلام علیکم بھائی! مجھے آپ کی زبان نہیں آتی، اس لیے یہ فون ہمارے لیے ترجمہ کرے گا۔ براہ کرم آرام سے، ایک ایک جملہ بولیے۔",
+   "output": "urd_Arab hin_Deva السلام علیکم بھائی ! مجھے آپ کی زبان نہیں آتی ، اس لیے یہ فون ہمارے لیے ترجمہ کرے گا ۔ براہ کرم آرام سے ، ایک ایک جملہ بولیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "جی بھائی، ٹھیک ہے۔",
+   "output": "urd_Arab hin_Deva جی بھائی ، ٹھیک ہے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "نہیں بھائی۔",
+   "output": "urd_Arab hin_Deva نہیں بھائی ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، یہ زیادہ ہے۔ تھوڑا کم کیجیے۔",
+   "output": "urd_Arab hin_Deva بھائی ، یہ زیادہ ہے ۔ تھوڑا کم کیجیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، پھر سے کہیے۔",
+   "output": "urd_Arab hin_Deva بھائی ، پھر سے کہیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "آگے بائیں مڑیے۔",
+   "output": "urd_Arab hin_Deva آگے بائیں مڑیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "آگے دائیں مڑیے۔",
+   "output": "urd_Arab hin_Deva آگے دائیں مڑیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "سیدھے چلیے۔",
+   "output": "urd_Arab hin_Deva سیدھے چلیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "آگے یو ٹرن لیجیے۔",
+   "output": "urd_Arab hin_Deva آگے یو ٹرن لیجیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "شکریہ، بھائی۔",
+   "output": "urd_Arab hin_Deva شکریہ ، بھائی ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، Koramangala Forum Mall کے پاس چلیے۔",
+   "output": "urd_Arab hin_Deva بھائی ، Koramangala Forum Mall کے پاس چلیے ۔"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "بھائی، ₹250 دوں گا۔ ٹھیک ہے؟",
+   "output": "urd_Arab hin_Deva بھائی ، ₹250 دوں گا ۔ ٹھیک ہے ؟"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "ﻣﯿﮟ 20سال سے یہاں ہوں،ٹھیک؟ Aliyaنے کہا",
+   "output": "urd_Arab hin_Deva میں 20 سال سے یہاں ہوں ، ٹھیک ؟ Aliya نے کہا"
+  },
+  {
+   "src": "urd_Arab",
+   "tgt": "hin_Deva",
+   "input": "شیرِ پنجاب ۱۲ بجے",
+   "output": "urd_Arab hin_Deva شیر پنجاب 12 بجے"
+  }
+ ],
+ "postprocess": [
+  {
+   "lang": "eng_Latn",
+   "input": "Please stop here .",
+   "output": "Please stop here.",
+   "source": "Please stop here."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Please go slowly .",
+   "output": "Please go slowly.",
+   "source": "Please go slowly."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "How much is the fare ?",
+   "output": "How much is the fare?",
+   "source": "How much is the fare?"
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Please wait 5 minutes .",
+   "output": "Please wait 5 minutes.",
+   "source": "Please wait 5 minutes."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Why are we going this way ?",
+   "output": "Why are we going this way?",
+   "source": "Why are we going this way?"
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Hello ! I don 't speak your language , so this phone translates for us . Please speak normally , one sentence at a time .",
+   "output": "Hello! I don't speak your language, so this phone translates for us. Please speak normally, one sentence at a time.",
+   "source": "Hello! I don't speak your language, so this phone translates for us. Please speak normally, one sentence at a time."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Yes , okay .",
+   "output": "Yes, okay.",
+   "source": "Yes, okay."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "No .",
+   "output": "No.",
+   "source": "No."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "That 's too much . Please make it a little less .",
+   "output": "That's too much. Please make it a little less.",
+   "source": "That's too much. Please make it a little less."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Please say that again .",
+   "output": "Please say that again.",
+   "source": "Please say that again."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Turn left ahead .",
+   "output": "Turn left ahead.",
+   "source": "Turn left ahead."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Turn right ahead .",
+   "output": "Turn right ahead.",
+   "source": "Turn right ahead."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Go straight ahead .",
+   "output": "Go straight ahead.",
+   "source": "Go straight ahead."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Take a U-turn ahead .",
+   "output": "Take a U-turn ahead.",
+   "source": "Take a U-turn ahead."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Thank you .",
+   "output": "Thank you.",
+   "source": "Thank you."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Please go near Koramangala Forum Mall .",
+   "output": "Please go near Koramangala Forum Mall.",
+   "source": "Please go near Koramangala Forum Mall."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Brother , I 'll pay ₹ 250 . OK ? Don 't go via the flyover .",
+   "output": "Brother, I'll pay ₹250. OK? Don't go via the flyover.",
+   "source": "Brother, I'll pay ₹250. OK?  Don't go via the flyover."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Mr. Rao 's car is at Gate No. 5 , near the U.S. consulate ( approx . 2 km ) .",
+   "output": "Mr. Rao's car is at Gate No. 5, near the U.S. consulate (approx. 2 km).",
+   "source": "Mr. Rao's car is at Gate No. 5, near the U.S. consulate (approx. 2 km)."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "My number is < ID2 > , email < ID1 >",
+   "output": "My number is 98-765-43210, email a.b@example.com",
+   "source": "My number is 98-765-43210, email a.b@example.com"
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Reach by < ID1 > ... ( quickly ) - it 's 25 % more ? No !",
+   "output": "Reach by 10:30... (quickly) - it's 25% more? No!",
+   "source": "Reach by 10:30... (quickly) - it's 25% more? No!"
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Koramangala Forum Mall | go straight , then ' left'",
+   "output": "Koramangala Forum Mall | go straight, then 'left'",
+   "source": "Koramangala Forum Mall | go straight, then 'left'"
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "\" Hurry \" - ' now ' - fine ...",
+   "output": "\"Hurry\" - 'now' - fine...",
+   "source": "“Hurry” – ‘now’ — fine…"
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "Visit < ID1 > < ID2 > < ID3 >",
+   "output": "Visit www.ridesaathi.in #ride @driver",
+   "source": "Visit www.ridesaathi.in #ride @driver"
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "1,500 rupees or 1500 ? 9 : 30 a.m.",
+   "output": "1,500 rupees or 1500? 9: 30 a.m.",
+   "source": "1,500 rupees or 1500? 9:30 a.m."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "We 're late , aren 't we ? I can 't wait .",
+   "output": "We're late, aren't we? I can't wait.",
+   "source": "We're late, aren't we? I can't wait."
+  },
+  {
+   "lang": "eng_Latn",
+   "input": "3.4 and 3 % , OK ? yes , go nº 5 ºC",
+   "output": "3.4 and 3%, OK? yes, go nº 5 ºC",
+   "source": "3 4 and 3 %, OK ? yes, go nº 5  ºC"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , इय़ाते ৰखक ।",
+   "output": "দাদা, ইয়াতে ৰখক।",
+   "source": "দাদা, ইয়াতে ৰখক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , लाहे लाहे चलाओक ।",
+   "output": "দাদা, লাহে লাহে চলাওক।",
+   "source": "দাদা, লাহে লাহে চলাওক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , भाड़ा किमान ह ' ल ?",
+   "output": "দাদা, ভাড়া কিমান হ 'ল?",
+   "source": "দাদা, ভাড়া কিমান হ'ল?"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , 5 मिनिट अपेक्षा कৰक ।",
+   "output": "দাদা, 5 মিনিট অপেক্ষা কৰক।",
+   "source": "দাদা, 5 মিনিট অপেক্ষা কৰক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , एइ बाटेৰे किय़ गै आछोँ ?",
+   "output": "দাদা, এই বাটেৰে কিয় গৈ আছোঁ?",
+   "source": "দাদা, এই বাটেৰে কিয় গৈ আছোঁ?"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "नमस्काৰ दादा ! मइ आपोनाৰ भाषा नाजानो , सेय़े एइ फोनटोৱे आमाৰ बाबे अनुबाद कৰिब । अनुग्ৰह कৰि स्बाभाৱिकभाৱे , एटा एटा बाक्यकै कओक ।",
+   "output": "নমস্কাৰ দাদা! মই আপোনাৰ ভাষা নাজানো, সেয়ে এই ফোনটোৱে আমাৰ বাবে অনুবাদ কৰিব। অনুগ্ৰহ কৰি স্বাভাৱিকভাৱে, এটা এটা বাক্যকৈ কওক।",
+   "source": "নমস্কাৰ দাদা! মই আপোনাৰ ভাষা নাজানো, সেয়ে এই ফোনটোৱে আমাৰ বাবে অনুবাদ কৰিব। অনুগ্ৰহ কৰি স্বাভাৱিকভাৱে, এটা এটা বাক্যকৈ কওক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "हय़ दादा , ठिक आछे ।",
+   "output": "হয় দাদা, ঠিক আছে।",
+   "source": "হয় দাদা, ঠিক আছে।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "नहय़ दादा ।",
+   "output": "নহয় দাদা।",
+   "source": "নহয় দাদা।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , एइटो बेछि ह ' ल । अलप कम कৰक ।",
+   "output": "দাদা, এইটো বেছি হ 'ল। অলপ কম কৰক।",
+   "source": "দাদা, এইটো বেছি হ'ল। অলপ কম কৰক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , आकौ कओक ।",
+   "output": "দাদা, আকৌ কওক।",
+   "source": "দাদা, আকৌ কওক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "आगत बाओँफाले घूৰक ।",
+   "output": "আগত বাওঁফালে ঘূৰক।",
+   "source": "আগত বাওঁফালে ঘূৰক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "आगत सोँफाले घूৰक ।",
+   "output": "আগত সোঁফালে ঘূৰক।",
+   "source": "আগত সোঁফালে ঘূৰক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "पोने पोने याओक ।",
+   "output": "পোনে পোনে যাওক।",
+   "source": "পোনে পোনে যাওক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "आगत इउ - टाৰ्ण लओक ।",
+   "output": "আগত ইউ-টাৰ্ণ লওক।",
+   "source": "আগত ইউ-টাৰ্ণ লওক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "धन्यबाद , दादा ।",
+   "output": "ধন্যবাদ, দাদা।",
+   "source": "ধন্যবাদ, দাদা।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , Koramangala Forum Mallৰ ओचৰलै याओक ।",
+   "output": "দাদা, Koramangala Forum Mallৰ ওচৰলৈ যাওক।",
+   "source": "দাদা, Koramangala Forum Mallৰ ওচৰলৈ যাওক।"
+  },
+  {
+   "lang": "asm_Beng",
+   "input": "दादा , ₹90 दिम ।",
+   "output": "দাদা, ₹90 দিম।",
+   "source": "দাদা, ₹৯০ দিম।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , एखाने थामान ।",
+   "output": "দাদা, এখানে থামান।",
+   "source": "দাদা, এখানে থামান।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , आस्ते चालान ।",
+   "output": "দাদা, আস্তে চালান।",
+   "source": "দাদা, আস্তে চালান।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , भाड़ा कत हलो ?",
+   "output": "দাদা, ভাড়া কত হলো?",
+   "source": "দাদা, ভাড়া কত হলো?"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , 5 मिनिट अपेक्षा करुन ।",
+   "output": "দাদা, 5 মিনিট অপেক্ষা করুন।",
+   "source": "দাদা, 5 মিনিট অপেক্ষা করুন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , एइ रास्ता दिय़े केन याच्छि ?",
+   "output": "দাদা, এই রাস্তা দিয়ে কেন যাচ্ছি?",
+   "source": "দাদা, এই রাস্তা দিয়ে কেন যাচ্ছি?"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "नमस्कार दादा ! आमि आपनार भाषा जानि ना , ताइ एइ फोन आमादेर जन्य अनुबाद करबे । दय़ा करे स्बाभाबिकभाबे , एकटा एकटा बाक्य बलुन ।",
+   "output": "নমস্কার দাদা! আমি আপনার ভাষা জানি না, তাই এই ফোন আমাদের জন্য অনুবাদ করবে। দয়া করে স্বাভাবিকভাবে, একটা একটা বাক্য বলুন।",
+   "source": "নমস্কার দাদা! আমি আপনার ভাষা জানি না, তাই এই ফোন আমাদের জন্য অনুবাদ করবে। দয়া করে স্বাভাবিকভাবে, একটা একটা বাক্য বলুন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "ह्याँ दादा , ठिक आछे ।",
+   "output": "হ্যাঁ দাদা, ঠিক আছে।",
+   "source": "হ্যাঁ দাদা, ঠিক আছে।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "ना दादा ।",
+   "output": "না দাদা।",
+   "source": "না দাদা।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , एटा बेशि हय़े गेल । एकटु कम करुन ।",
+   "output": "দাদা, এটা বেশি হয়ে গেল। একটু কম করুন।",
+   "source": "দাদা, এটা বেশি হয়ে গেল। একটু কম করুন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , आबार बलुन ।",
+   "output": "দাদা, আবার বলুন।",
+   "source": "দাদা, আবার বলুন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "सामने बाँ दिके घुरुन ।",
+   "output": "সামনে বাঁ দিকে ঘুরুন।",
+   "source": "সামনে বাঁ দিকে ঘুরুন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "सामने डान दिके घुरुन ।",
+   "output": "সামনে ডান দিকে ঘুরুন।",
+   "source": "সামনে ডান দিকে ঘুরুন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "सोजा चलुन ।",
+   "output": "সোজা চলুন।",
+   "source": "সোজা চলুন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "सामने इउ - टार्न निन ।",
+   "output": "সামনে ইউ-টার্ন নিন।",
+   "source": "সামনে ইউ-টার্ন নিন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "धन्यबाद , दादा ।",
+   "output": "ধন্যবাদ, দাদা।",
+   "source": "ধন্যবাদ, দাদা।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , Koramangala Forum Mall - एर काछे चलुन ।",
+   "output": "দাদা, Koramangala Forum Mall-এর কাছে চলুন।",
+   "source": "দাদা, Koramangala Forum Mall-এর কাছে চলুন।"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "दादा , ₹80 देब । ठिक आछे ?",
+   "output": "দাদা, ₹80 দেব। ঠিক আছে?",
+   "source": "দাদা, ₹80 দেব। ঠিক আছে?"
+  },
+  {
+   "lang": "ben_Beng",
+   "input": "ड़ ढ़ य़ । ो 123",
+   "output": "ড় ঢ় য়। ো 123",
+   "source": "ড় ঢ় য় ৷ ো ১২৩"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "आदा , बेयावनो थादो ।",
+   "output": "आदा, बेयावनो थादो।",
+   "source": "आदा, बेयावनो थादो।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "आदा , लासै लासै थां ।",
+   "output": "आदा, लासै लासै थां।",
+   "source": "आदा, लासै लासै थां।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "आदा , भाड़ा बेसेबां जादों ?",
+   "output": "आदा, भाड़ा बेसेबां जादों?",
+   "source": "आदा, भाड़ा बेसेबां जादों?"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "आदा , 5 मिनिट नेथो ।",
+   "output": "आदा, 5 मिनिट नेथो।",
+   "source": "आदा, 5 मिनिट नेथो।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "आदा , बे लामाजों मानो थांदों ?",
+   "output": "आदा, बे लामाजों मानो थांदों?",
+   "source": "आदा, बे लामाजों मानो थांदों?"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "खुलुमबाय आदा ! आं नोंथांनि राव मिथिया , बेनि थाखाय बे फोननाया जोंनि थाखाय राव सोलायगोन । अननानै , मोनसे मोनसे बाथ्रा बुङो ।",
+   "output": "खुलुमबाय आदा! आं नोंथांनि राव मिथिया, बेनि थाखाय बे फोननाया जोंनि थाखाय राव सोलायगोन। अननानै, मोनसे मोनसे बाथ्रा बुङो।",
+   "source": "खुलुमबाय आदा! आं नोंथांनि राव मिथिया, बेनि थाखाय बे फोननाया जोंनि थाखाय राव सोलायगोन। अननानै, मोनसे मोनसे बाथ्रा बुङो।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "नंगौ आदा , मोजां ।",
+   "output": "नंगौ आदा, मोजां।",
+   "source": "नंगौ आदा, मोजां।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "नङा आदा ।",
+   "output": "नङा आदा।",
+   "source": "नङा आदा।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "आदा , बेयो बांसिन जादों । एसे खम खालाम ।",
+   "output": "आदा, बेयो बांसिन जादों। एसे खम खालाम।",
+   "source": "आदा, बेयो बांसिन जादों। एसे खम खालाम।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "आदा , फिन बुङो ।",
+   "output": "आदा, फिन बुङो।",
+   "source": "आदा, फिन बुङो।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "सिगाङाव आगसि फारसे गिदिं ।",
+   "output": "सिगाङाव आगसि फारसे गिदिं।",
+   "source": "सिगाङाव आगसि फारसे गिदिं।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "सिगाङाव आगदा फारसे गिदिं ।",
+   "output": "सिगाङाव आगदा फारसे गिदिं।",
+   "source": "सिगाङाव आगदा फारसे गिदिं।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "सोजा थां ।",
+   "output": "सोजा थां।",
+   "source": "सोजा थां।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "सिगाङाव यू - टार्न ला ।",
+   "output": "सिगाङाव यू-टार्न ला।",
+   "source": "सिगाङाव यू-टार्न ला।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "सबाय , आदा ।",
+   "output": "सबाय, आदा।",
+   "source": "सबाय, आदा।"
+  },
+  {
+   "lang": "brx_Deva",
+   "input": "आदा , Koramangala Forum Mall नि खाथियाव थां ।",
+   "output": "आदा, Koramangala Forum Mall नि खाथियाव थां।",
+   "source": "आदा, Koramangala Forum Mall नि खाथियाव थां।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "भाई जी , इत्थें गै रोकी देओ ।",
+   "output": "भाई जी, इत्थें गै रोकी देओ।",
+   "source": "भाई जी, इत्थें गै रोकी देओ।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "भाई जी , होलें चलाओ ।",
+   "output": "भाई जी, होलें चलाओ।",
+   "source": "भाई जी, होलें चलाओ।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "भाई जी , किन्ना किराया होआ ?",
+   "output": "भाई जी, किन्ना किराया होआ?",
+   "source": "भाई जी, किन्ना किराया होआ?"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "भाई जी , 5 मिंट रुको ।",
+   "output": "भाई जी, 5 मिंट रुको।",
+   "source": "भाई जी, 5 मिंट रुको।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "भाई जी , इस रस्ते कैह् जा करदे ओ ?",
+   "output": "भाई जी, इस रस्ते कैह् जा करदे ओ?",
+   "source": "भाई जी, इस रस्ते कैह् जा करदे ओ?"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "नमस्ते भाई जी ! मिगी तुंदी भाशा नेईं औंदी , इस करी एह् फोन साढ़े आस्तै अनुवाद करग । किरपा करियै अराम कन्नै , इक - इक वाक्य बोलो ।",
+   "output": "नमस्ते भाई जी! मिगी तुंदी भाशा नेईं औंदी, इस करी एह् फोन साढ़े आस्तै अनुवाद करग। किरपा करियै अराम कन्नै, इक-इक वाक्य बोलो।",
+   "source": "नमस्ते भाई जी! मिगी तुंदी भाशा नेईं औंदी, इस करी एह् फोन साढ़े आस्तै अनुवाद करग। किरपा करियै अराम कन्नै, इक-इक वाक्य बोलो।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "हां भाई जी , ठीक ऐ ।",
+   "output": "हां भाई जी, ठीक ऐ।",
+   "source": "हां भाई जी, ठीक ऐ।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "नेईं भाई जी ।",
+   "output": "नेईं भाई जी।",
+   "source": "नेईं भाई जी।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "भाई जी , एह् मता ऐ । थोढ़ा घट्ट करो ।",
+   "output": "भाई जी, एह् मता ऐ। थोढ़ा घट्ट करो।",
+   "source": "भाई जी, एह् मता ऐ। थोढ़ा घट्ट करो।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "भाई जी , फ्ही बोलो ।",
+   "output": "भाई जी, फ्ही बोलो।",
+   "source": "भाई जी, फ्ही बोलो।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "अग्गें खब्बे मुड़ो ।",
+   "output": "अग्गें खब्बे मुड़ो।",
+   "source": "अग्गें खब्बे मुड़ो।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "अग्गें सज्जे मुड़ो ।",
+   "output": "अग्गें सज्जे मुड़ो।",
+   "source": "अग्गें सज्जे मुड़ो।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "सिद्धे चलो ।",
+   "output": "सिद्धे चलो।",
+   "source": "सिद्धे चलो।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "अग्गें यू - टर्न लैओ ।",
+   "output": "अग्गें यू-टर्न लैओ।",
+   "source": "अग्गें यू-टर्न लैओ।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "धन्नवाद , भाई जी ।",
+   "output": "धन्नवाद, भाई जी।",
+   "source": "धन्नवाद, भाई जी।"
+  },
+  {
+   "lang": "doi_Deva",
+   "input": "भाई जी , Koramangala Forum Mall कोल चलो ।",
+   "output": "भाई जी, Koramangala Forum Mall कोल चलो।",
+   "source": "भाई जी, Koramangala Forum Mall कोल चलो।"
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , अहीं ज ऊभी राखो .",
+   "output": "ભાઈ, અહીં જ ઊભી રાખો.",
+   "source": "ભાઈ, અહીં જ ઊભી રાખો."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , धीमे चलावो .",
+   "output": "ભાઈ, ધીમે ચલાવો.",
+   "source": "ભાઈ, ધીમે ચલાવો."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , केटलुं भाडुं थयुं ?",
+   "output": "ભાઈ, કેટલું ભાડું થયું?",
+   "source": "ભાઈ, કેટલું ભાડું થયું?"
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , 5 मिनिट राह जुओ .",
+   "output": "ભાઈ, 5 મિનિટ રાહ જુઓ.",
+   "source": "ભાઈ, 5 મિનિટ રાહ જુઓ."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , आ रस्ते केम जईए छीए ?",
+   "output": "ભાઈ, આ રસ્તે કેમ જઈએ છીએ?",
+   "source": "ભાઈ, આ રસ્તે કેમ જઈએ છીએ?"
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "नमस्ते भाई ! मने तमारी भाषा आवडती नथी , एटले आ फोन आपणा माटे अनुवाद करशे . कृपा करीने सहज रीते , एक समये एक वाक्य बोलो .",
+   "output": "નમસ્તે ભાઈ! મને તમારી ભાષા આવડતી નથી, એટલે આ ફોન આપણા માટે અનુવાદ કરશે. કૃપા કરીને સહજ રીતે, એક સમયે એક વાક્ય બોલો.",
+   "source": "નમસ્તે ભાઈ! મને તમારી ભાષા આવડતી નથી, એટલે આ ફોન આપણા માટે અનુવાદ કરશે. કૃપા કરીને સહજ રીતે, એક સમયે એક વાક્ય બોલો."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "हा भाई , बराबर .",
+   "output": "હા ભાઈ, બરાબર.",
+   "source": "હા ભાઈ, બરાબર."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "ना भाई .",
+   "output": "ના ભાઈ.",
+   "source": "ના ભાઈ."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , आ वधारे छे . थोडुं ओछुं करो .",
+   "output": "ભાઈ, આ વધારે છે. થોડું ઓછું કરો.",
+   "source": "ભાઈ, આ વધારે છે. થોડું ઓછું કરો."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , फरीथी कहो .",
+   "output": "ભાઈ, ફરીથી કહો.",
+   "source": "ભાઈ, ફરીથી કહો."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "आगळ डाबी बाजु वळो .",
+   "output": "આગળ ડાબી બાજુ વળો.",
+   "source": "આગળ ડાબી બાજુ વળો."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "आगळ जमणी बाजु वळो .",
+   "output": "આગળ જમણી બાજુ વળો.",
+   "source": "આગળ જમણી બાજુ વળો."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "सीधा जाओ .",
+   "output": "સીધા જાઓ.",
+   "source": "સીધા જાઓ."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "आगळ यु - टर्न लो .",
+   "output": "આગળ યુ-ટર્ન લો.",
+   "source": "આગળ યુ-ટર્ન લો."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "आभार , भाई .",
+   "output": "આભાર, ભાઈ.",
+   "source": "આભાર, ભાઈ."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , Koramangala Forum Mall पासे लई जाओ .",
+   "output": "ભાઈ, Koramangala Forum Mall પાસે લઈ જાઓ.",
+   "source": "ભાઈ, Koramangala Forum Mall પાસે લઈ જાઓ."
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "भाई , ₹70 आपीश . बराबर ?",
+   "output": "ભાઈ, ₹70 આપીશ. બરાબર?",
+   "source": "ભાઈ, ₹70 આપીશ. બરાબર?"
+  },
+  {
+   "lang": "guj_Gujr",
+   "input": "। रामःश्याम 15",
+   "output": "। રામઃશ્યામ 15",
+   "source": "૤ રામ:શ્યામ ૧૫"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , यहीं रोक दीजिए ।",
+   "output": "भैया, यहीं रोक दीजिए।",
+   "source": "भैया, यहीं रोक दीजिए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , धीरे चलाइए ।",
+   "output": "भैया, धीरे चलाइए।",
+   "source": "भैया, धीरे चलाइए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , कितना किराया हुआ ?",
+   "output": "भैया, कितना किराया हुआ?",
+   "source": "भैया, कितना किराया हुआ?"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , 5 मिनट रुकिए ।",
+   "output": "भैया, 5 मिनट रुकिए।",
+   "source": "भैया, 5 मिनट रुकिए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , इस रास्ते से क्यों जा रहे हैं ?",
+   "output": "भैया, इस रास्ते से क्यों जा रहे हैं?",
+   "source": "भैया, इस रास्ते से क्यों जा रहे हैं?"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "नमस्ते भैया ! मुझे आपकी भाषा नहीं आती , इसलिए यह फ़ोन हमारे लिए अनुवाद करेगा । कृपया आराम से , एक - एक वाक्य बोलिए ।",
+   "output": "नमस्ते भैया! मुझे आपकी भाषा नहीं आती, इसलिए यह फ़ोन हमारे लिए अनुवाद करेगा। कृपया आराम से, एक-एक वाक्य बोलिए।",
+   "source": "नमस्ते भैया! मुझे आपकी भाषा नहीं आती, इसलिए यह फ़ोन हमारे लिए अनुवाद करेगा। कृपया आराम से, एक-एक वाक्य बोलिए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "हाँ भैया , ठीक है ।",
+   "output": "हाँ भैया, ठीक है।",
+   "source": "हाँ भैया, ठीक है।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "नहीं भैया ।",
+   "output": "नहीं भैया।",
+   "source": "नहीं भैया।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , यह ज़्यादा है । थोड़ा कम कीजिए ।",
+   "output": "भैया, यह ज़्यादा है। थोड़ा कम कीजिए।",
+   "source": "भैया, यह ज़्यादा है। थोड़ा कम कीजिए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , फिर से बोलिए ।",
+   "output": "भैया, फिर से बोलिए।",
+   "source": "भैया, फिर से बोलिए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "आगे बाएँ मुड़िए ।",
+   "output": "आगे बाएँ मुड़िए।",
+   "source": "आगे बाएँ मुड़िए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "आगे दाएँ मुड़िए ।",
+   "output": "आगे दाएँ मुड़िए।",
+   "source": "आगे दाएँ मुड़िए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "सीधे चलिए ।",
+   "output": "सीधे चलिए।",
+   "source": "सीधे चलिए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "आगे यू - टर्न लीजिए ।",
+   "output": "आगे यू-टर्न लीजिए।",
+   "source": "आगे यू-टर्न लीजिए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "धन्यवाद , भैया ।",
+   "output": "धन्यवाद, भैया।",
+   "source": "धन्यवाद, भैया।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , Koramangala Forum Mall के पास चलिए ।",
+   "output": "भैया, Koramangala Forum Mall के पास चलिए।",
+   "source": "भैया, Koramangala Forum Mall के पास चलिए।"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , ₹250 दूंगा । ठीक है ?",
+   "output": "भैया, ₹250 दूंगा। ठीक है?",
+   "source": "भैया, ₹250 दूंगा।  ठीक है?"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , ₹250 दूंगा । 10 मिनट रुकिए",
+   "output": "भैया, ₹250 दूंगा। 10 मिनट रुकिए",
+   "source": "भैया, ₹२५० दूंगा। १० मिनट रुकिए"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "मेरा नंबर < ID2 > है , ईमेल < ID1 >",
+   "output": "मेरा नंबर 98-765-43210 है, ईमेल a.b@example.com",
+   "source": "मेरा नंबर 98-765-43210 है, ईमेल a.b@example.com"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "< ID1 > बजे तक पहुँचना है . . . ( जल्दी )",
+   "output": "10:30 बजे तक पहुँचना है... (जल्दी)",
+   "source": "10:30 बजे तक पहुँचना है... (जल्दी)"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "25 % ज़्यादा ? नहीं ! 2 - 3 मिनट लगेंगे",
+   "output": "25% ज़्यादा? नहीं! 2-3 मिनट लगेंगे",
+   "source": "25% ज़्यादा? नहीं!  2-3 मिनट लगेंगे"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "कोरमंगला फ़ोरम मॉल के पास । सीधे चलो",
+   "output": "कोरमंगला फ़ोरम मॉल के पास। सीधे चलो",
+   "source": "कोरमंगला फ़ोरम मॉल के पास | सीधे चलो"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "क़ख़ग़ज़ड़ढ़फ़य़ऩऱऴ क़ ख़",
+   "output": "क़ख़ग़ज़ड़ढ़फ़य़ऩऱऴ क़ ख़",
+   "source": "क़ख़ग़ज़ड़ढ़फ़य़ऩऱऴ क़ ख़"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "\" जल्दी \" - ' अभी ' - ठीक . . .",
+   "output": "\"जल्दी\"-'अभी'-ठीक...",
+   "source": "“जल्दी” – ‘अभी’ — ठीक…"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "रामःश्याम < ID1 > देखो < ID2 > < ID3 >",
+   "output": "रामःश्याम www.ridesaathi.in देखो #ride @driver",
+   "source": "राम:श्याम  www.ridesaathi.in देखो #ride @driver"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "3 4 और 3 %",
+   "output": "3 4 और 3%",
+   "source": "3 4 और 3 %"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "भैया , 9:30 बजे आना । A : ठीक",
+   "output": "भैया, 9:30 बजे आना। A: ठीक",
+   "source": "भैया, 9:30 बजे आना। A: ठीक"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "3.4 और 3 % , ठीक ? हाँ , चलो nº 5 ºC",
+   "output": "3.4 और 3%, ठीक? हाँ, चलो nº 5 ºC",
+   "source": "3 4 और 3 %, ठीक ? हाँ, चलो nº 5  ºC"
+  },
+  {
+   "lang": "hin_Deva",
+   "input": "क्ष त्र",
+   "output": "क्ष त्र",
+   "source": "‍क्‌ष​ त्र﻿"
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , इल्ले निल्लिसि .",
+   "output": "ಅಣ್ಣ, ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ.",
+   "source": "ಅಣ್ಣ, ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , निधानवागि होगि .",
+   "output": "ಅಣ್ಣ, ನಿಧಾನವಾಗಿ ಹೋಗಿ.",
+   "source": "ಅಣ್ಣ, ನಿಧಾನವಾಗಿ ಹೋಗಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , ऎष्टु आय्तु ?",
+   "output": "ಅಣ್ಣ, ಎಷ್ಟು ಆಯ್ತು?",
+   "source": "ಅಣ್ಣ, ಎಷ್ಟು ಆಯ್ತು?"
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , 5 निमिष कायिरि .",
+   "output": "ಅಣ್ಣ, 5 ನಿಮಿಷ ಕಾಯಿರಿ.",
+   "source": "ಅಣ್ಣ, 5 ನಿಮಿಷ ಕಾಯಿರಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , ई दारियल्लि याकॆ होग्तिद्दीरा ?",
+   "output": "ಅಣ್ಣ, ಈ ದಾರಿಯಲ್ಲಿ ಯಾಕೆ ಹೋಗ್ತಿದ್ದೀರಾ?",
+   "source": "ಅಣ್ಣ, ಈ ದಾರಿಯಲ್ಲಿ ಯಾಕೆ ಹೋಗ್ತಿದ್ದೀರಾ?"
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "नमस्कार अण्ण ! ननगॆ निम्म भाषॆ बरुवुदिल्ल , ई फोन् नमगागि अनुवाद माडुत्तदॆ . दयविट्टु सहजवागि , ऒंदॊंदे वाक्य मातनाडि .",
+   "output": "ನಮಸ್ಕಾರ ಅಣ್ಣ! ನನಗೆ ನಿಮ್ಮ ಭಾಷೆ ಬರುವುದಿಲ್ಲ, ಈ ಫೋನ್ ನಮಗಾಗಿ ಅನುವಾದ ಮಾಡುತ್ತದೆ. ದಯವಿಟ್ಟು ಸಹಜವಾಗಿ, ಒಂದೊಂದೇ ವಾಕ್ಯ ಮಾತನಾಡಿ.",
+   "source": "ನಮಸ್ಕಾರ ಅಣ್ಣ! ನನಗೆ ನಿಮ್ಮ ಭಾಷೆ ಬರುವುದಿಲ್ಲ, ಈ ಫೋನ್ ನಮಗಾಗಿ ಅನುವಾದ ಮಾಡುತ್ತದೆ. ದಯವಿಟ್ಟು ಸಹಜವಾಗಿ, ಒಂದೊಂದೇ ವಾಕ್ಯ ಮಾತನಾಡಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "हौदु अण्ण , सरि .",
+   "output": "ಹೌದು ಅಣ್ಣ, ಸರಿ.",
+   "source": "ಹೌದು ಅಣ್ಣ, ಸರಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "इल्ल अण्ण .",
+   "output": "ಇಲ್ಲ ಅಣ್ಣ.",
+   "source": "ಇಲ್ಲ ಅಣ್ಣ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , इदु जास्ति आय्तु . स्वल्प कडिमॆ माडि .",
+   "output": "ಅಣ್ಣ, ಇದು ಜಾಸ್ತಿ ಆಯ್ತು. ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ.",
+   "source": "ಅಣ್ಣ, ಇದು ಜಾಸ್ತಿ ಆಯ್ತು. ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , इन्नॊम्मॆ हेळि .",
+   "output": "ಅಣ್ಣ, ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.",
+   "source": "ಅಣ್ಣ, ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "मुंदॆ ऎडक्कॆ तिरुगि .",
+   "output": "ಮುಂದೆ ಎಡಕ್ಕೆ ತಿರುಗಿ.",
+   "source": "ಮುಂದೆ ಎಡಕ್ಕೆ ತಿರುಗಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "मुंदॆ बलक्कॆ तिरुगि .",
+   "output": "ಮುಂದೆ ಬಲಕ್ಕೆ ತಿರುಗಿ.",
+   "source": "ಮುಂದೆ ಬಲಕ್ಕೆ ತಿರುಗಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "नेरवागि होगि .",
+   "output": "ನೇರವಾಗಿ ಹೋಗಿ.",
+   "source": "ನೇರವಾಗಿ ಹೋಗಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "मुंदॆ यु - टर्न् तॆगॆदुकॊळ्ळि .",
+   "output": "ಮುಂದೆ ಯು-ಟರ್ನ್ ತೆಗೆದುಕೊಳ್ಳಿ.",
+   "source": "ಮುಂದೆ ಯು-ಟರ್ನ್ ತೆಗೆದುಕೊಳ್ಳಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "धन्यवादगळु , अण्ण .",
+   "output": "ಧನ್ಯವಾದಗಳು, ಅಣ್ಣ.",
+   "source": "ಧನ್ಯವಾದಗಳು, ಅಣ್ಣ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , Koramangala Forum Mall हत्तिर होगि .",
+   "output": "ಅಣ್ಣ, Koramangala Forum Mall ಹತ್ತಿರ ಹೋಗಿ.",
+   "source": "ಅಣ್ಣ, Koramangala Forum Mall ಹತ್ತಿರ ಹೋಗಿ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "अण्ण , ₹250 कॊड्तीनि . सरिना ?",
+   "output": "ಅಣ್ಣ, ₹250 ಕೊಡ್ತೀನಿ. ಸರಿನಾ?",
+   "source": "ಅಣ್ಣ, ₹250 ಕೊಡ್ತೀನಿ. ಸರಿನಾ?"
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "कॊरमंगल फोरं माल् हत्तिर इळिसि , 5 निमिष .",
+   "output": "ಕೊರಮಂಗಲ ಫೋರಂ ಮಾಲ್ ಹತ್ತಿರ ಇಳಿಸಿ, 5 ನಿಮಿಷ.",
+   "source": "ಕೊರಮಂಗಲ ಫೋರಂ ಮಾಲ್ ಹತ್ತಿರ ಇಳಿಸಿ, 5 ನಿಮಿಷ."
+  },
+  {
+   "lang": "kan_Knda",
+   "input": "ी े ै ॊ 10 रूपायि",
+   "output": "ೀ ೇ ೈ ೊ 10 ರೂಪಾಯಿ",
+   "source": "ೀ ೇ ೈ ೊ ೧೦ ರೂಪಾಯಿ"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، یتی ٹھہرٲوو ۔",
+   "output": "بٲے، یتی ٹھہرٲوو۔",
+   "source": "بٲے، یتی ٹھہرٲوِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، آہستہ چلٲوو ۔",
+   "output": "بٲے، آہستہ چلٲوو۔",
+   "source": "بٲے، آہستہ چلٲوِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، کوتاہ کرایہ گوٚو ؟",
+   "output": "بٲے، کوتاہ کرایہ گوٚو؟",
+   "source": "بٲے، کوتاہ کِرایہ گوٚو؟"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، 5 منٹ پرارو ۔",
+   "output": "بٲے، 5 منٹ پرارو۔",
+   "source": "بٲے، 5 مِنَٹ پرارِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، یتھ وتہ کیاز چھو گژھان ؟",
+   "output": "بٲے، یتھ وتہ کیاز چھو گژھان؟",
+   "source": "بٲے، یِتھ وَتہِ کیازِ چھِو گژھان؟"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "السلام علیکم بٲے ! بہٕ چھس نہٕ تہنٛز زبان زانان ، امہ مۄکھہٕ کر یہ فون سانہ خٲطرٕ ترجمہ ۔ مہربٲنی کٔرتھ آرامہٕ سان ، اکھ اکھ جملہ ونو ۔",
+   "output": "السلام علیکم بٲے! بہٕ چھس نہٕ تہنٛز زبان زانان، امہ مۄکھہٕ کر یہ فون سانہ خٲطرٕ ترجمہ۔ مہربٲنی کٔرتھ آرامہٕ سان، اکھ اکھ جملہ ونو۔",
+   "source": "السلام علیکم بٲے! بہٕ چھُس نہٕ تُہنٛز زَبان زانان، امہِ مۄکھہٕ کرِ یہِ فون سانہِ خٲطرٕ ترجمہ۔ مہربٲنی کٔرِتھ آرامہٕ سان، اکھ اکھ جُملہ ونِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "آ بٲے ، ٹھیک چھ ۔",
+   "output": "آ بٲے، ٹھیک چھ۔",
+   "source": "آ بٲے، ٹھیک چھُ۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "نہ بٲے ۔",
+   "output": "نہ بٲے۔",
+   "source": "نہ بٲے۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، یہ چھ زیادٕ ۔ کینٛہہ کم کٔرو ۔",
+   "output": "بٲے، یہ چھ زیادٕ۔ کینٛہہ کم کٔرو۔",
+   "source": "بٲے، یہِ چھُ زیادٕ۔ کینٛہہ کم کٔرِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، بییہ ونو ۔",
+   "output": "بٲے، بییہ ونو۔",
+   "source": "بٲے، بییہ ونِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "برونٛہہ کن کھور کن پھیرو ۔",
+   "output": "برونٛہہ کن کھور کن پھیرو۔",
+   "source": "برونٛہہ کُن کھوَرِ کُن پھیرِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "برونٛہہ کن دچھنہ کن پھیرو ۔",
+   "output": "برونٛہہ کن دچھنہ کن پھیرو۔",
+   "source": "برونٛہہ کُن دَچھِنہِ کُن پھیرِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "سیزٕ گژھو ۔",
+   "output": "سیزٕ گژھو۔",
+   "source": "سیزٕ گژھِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "برونٛہہ کن یو ٹرن ہیٚو ۔",
+   "output": "برونٛہہ کن یو ٹرن ہیٚو۔",
+   "source": "برونٛہہ کُن یو ٹرن ہیٚو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "شکریہ ، بٲے ۔",
+   "output": "شکریہ، بٲے۔",
+   "source": "شُکریہ، بٲے۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، Koramangala Forum Mall نزدیٖک گژھو ۔",
+   "output": "بٲے، Koramangala Forum Mall نزدیٖک گژھو۔",
+   "source": "بٲے، Koramangala Forum Mall نزدیٖک گژھِو۔"
+  },
+  {
+   "lang": "kas_Arab",
+   "input": "بٲے ، ₹100 دمہٕ ۔",
+   "output": "بٲے، ₹100 دمہٕ۔",
+   "source": "بٲے، ₹100 دِمہٕ۔"
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "भावा , हांगाच रावय .",
+   "output": "भावा, हांगाच रावय.",
+   "source": "भावा, हांगाच रावय."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "भावा , सावकाश चलय .",
+   "output": "भावा, सावकाश चलय.",
+   "source": "भावा, सावकाश चलय."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "भावा , भाडें कितलें जालें ?",
+   "output": "भावा, भाडें कितलें जालें?",
+   "source": "भावा, भाडें कितलें जालें?"
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "भावा , 5 मिनटां रावय .",
+   "output": "भावा, 5 मिनटां रावय.",
+   "source": "भावा, 5 मिनटां रावय."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "भावा , ह्या वाटेन कित्याक वतात ?",
+   "output": "भावा, ह्या वाटेन कित्याक वतात?",
+   "source": "भावा, ह्या वाटेन कित्याक वतात?"
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "नमस्कार भावा ! म्हाका तुमची भास येना , देखून हो फोन आमचे खातीर अणकार करतलो . उपकार करून सहज , एक - एक वाक्य उलयात .",
+   "output": "नमस्कार भावा! म्हाका तुमची भास येना, देखून हो फोन आमचे खातीर अणकार करतलो. उपकार करून सहज, एक-एक वाक्य उलयात.",
+   "source": "नमस्कार भावा! म्हाका तुमची भास येना, देखून हो फोन आमचे खातीर अणकार करतलो. उपकार करून सहज, एक-एक वाक्य उलयात."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "व्हय भावा , बरें .",
+   "output": "व्हय भावा, बरें.",
+   "source": "व्हय भावा, बरें."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "ना भावा .",
+   "output": "ना भावा.",
+   "source": "ना भावा."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "भावा , हें चड जालें . थोडें उणें कर .",
+   "output": "भावा, हें चड जालें. थोडें उणें कर.",
+   "source": "भावा, हें चड जालें. थोडें उणें कर."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "भावा , परत सांग .",
+   "output": "भावा, परत सांग.",
+   "source": "भावा, परत सांग."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "मुखार दाव्यान वळ .",
+   "output": "मुखार दाव्यान वळ.",
+   "source": "मुखार दाव्यान वळ."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "मुखार उजव्यान वळ .",
+   "output": "मुखार उजव्यान वळ.",
+   "source": "मुखार उजव्यान वळ."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "सरळ वच .",
+   "output": "सरळ वच.",
+   "source": "सरळ वच."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "मुखार यू - टर्न घे .",
+   "output": "मुखार यू-टर्न घे.",
+   "source": "मुखार यू-टर्न घे."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "देव बरें करूं , भावा .",
+   "output": "देव बरें करूं, भावा.",
+   "source": "देव बरें करूं, भावा."
+  },
+  {
+   "lang": "gom_Deva",
+   "input": "भावा , Koramangala Forum Mall लागीं वच .",
+   "output": "भावा, Koramangala Forum Mall लागीं वच.",
+   "source": "भावा, Koramangala Forum Mall लागीं वच."
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "भैया , एतहि रोकू ।",
+   "output": "भैया, एतहि रोकू।",
+   "source": "भैया, एतहि रोकू।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "भैया , धीरे चलाउ ।",
+   "output": "भैया, धीरे चलाउ।",
+   "source": "भैया, धीरे चलाउ।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "भैया , कतेक भाड़ा भेल ?",
+   "output": "भैया, कतेक भाड़ा भेल?",
+   "source": "भैया, कतेक भाड़ा भेल?"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "भैया , 5 मिनट रुकू ।",
+   "output": "भैया, 5 मिनट रुकू।",
+   "source": "भैया, 5 मिनट रुकू।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "भैया , एहि बाटे किएक जा रहल छी ?",
+   "output": "भैया, एहि बाटे किएक जा रहल छी?",
+   "source": "भैया, एहि बाटे किएक जा रहल छी?"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "प्रणाम भैया ! हमरा अहाँक भाषा नहि अबैत अछि , तेँ ई फोन हमरा सभक लेल अनुवाद करत । कृपया सहज रूपसँ , एक - एक वाक्य बाजू ।",
+   "output": "प्रणाम भैया! हमरा अहाँक भाषा नहि अबैत अछि, तेँ ई फोन हमरा सभक लेल अनुवाद करत। कृपया सहज रूपसँ, एक-एक वाक्य बाजू।",
+   "source": "प्रणाम भैया! हमरा अहाँक भाषा नहि अबैत अछि, तेँ ई फोन हमरा सभक लेल अनुवाद करत। कृपया सहज रूपसँ, एक-एक वाक्य बाजू।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "हँ भैया , ठीक अछि ।",
+   "output": "हँ भैया, ठीक अछि।",
+   "source": "हँ भैया, ठीक अछि।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "नहि भैया ।",
+   "output": "नहि भैया।",
+   "source": "नहि भैया।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "भैया , ई बेसी भेल । कनी कम करू ।",
+   "output": "भैया, ई बेसी भेल। कनी कम करू।",
+   "source": "भैया, ई बेसी भेल। कनी कम करू।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "भैया , फेर सँ बाजू ।",
+   "output": "भैया, फेर सँ बाजू।",
+   "source": "भैया, फेर सँ बाजू।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "आगाँ बामा दिस मुड़ू ।",
+   "output": "आगाँ बामा दिस मुड़ू।",
+   "source": "आगाँ बामा दिस मुड़ू।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "आगाँ दहिना दिस मुड़ू ।",
+   "output": "आगाँ दहिना दिस मुड़ू।",
+   "source": "आगाँ दहिना दिस मुड़ू।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "सोझे चलू ।",
+   "output": "सोझे चलू।",
+   "source": "सोझे चलू।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "आगाँ यू - टर्न लिअ ।",
+   "output": "आगाँ यू-टर्न लिअ।",
+   "source": "आगाँ यू-टर्न लिअ।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "धन्यवाद , भैया ।",
+   "output": "धन्यवाद, भैया।",
+   "source": "धन्यवाद, भैया।"
+  },
+  {
+   "lang": "mai_Deva",
+   "input": "भैया , Koramangala Forum Mall लग चलू ।",
+   "output": "भैया, Koramangala Forum Mall लग चलू।",
+   "source": "भैया, Koramangala Forum Mall लग चलू।"
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , इविटॆ निർत्तू .",
+   "output": "ചേട്ടാ, ഇവിടെ നിർത്തൂ.",
+   "source": "ചേട്ടാ, ഇവിടെ നിർത്തൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , पतुक्कॆ पोकू .",
+   "output": "ചേട്ടാ, പതുക്കെ പോകൂ.",
+   "source": "ചേട്ടാ, പതുക്കെ പോകൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , ऎत्र आयि ?",
+   "output": "ചേട്ടാ, എത്ര ആയി?",
+   "source": "ചേട്ടാ, എത്ര ആയി?"
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , 5 मिनिऱ्ऱ् कात्तिरिक्कू .",
+   "output": "ചേട്ടാ, 5 മിനിറ്റ് കാത്തിരിക്കൂ.",
+   "source": "ചേട്ടാ, 5 മിനിറ്റ് കാത്തിരിക്കൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , ऎन्तिना ई वऴि पोकुन्नत् ?",
+   "output": "ചേട്ടാ, എന്തിനാ ഈ വഴി പോകുന്നത്?",
+   "source": "ചേട്ടാ, എന്തിനാ ഈ വഴി പോകുന്നത്?"
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "नमस्कारं चेट्टा ! ऎनिक्क् निङ्ङळुटॆ भाष अऱियिल्ल , अतुकॊण्ट् ई फोൺ नमुक्कुवेण्टि विवർत्तनं चॆय्युं . दयवायि साधारणपोलॆ , ओरो वाक्यमायि संसारिक्कू .",
+   "output": "നമസ്കാരം ചേട്ടാ! എനിക്ക് നിങ്ങളുടെ ഭാഷ അറിയില്ല, അതുകൊണ്ട് ഈ ഫോൺ നമുക്കുവേണ്ടി വിവർത്തനം ചെയ്യും. ദയവായി സാധാരണപോലെ, ഓരോ വാക്യമായി സംസാരിക്കൂ.",
+   "source": "നമസ്കാരം ചേട്ടാ! എനിക്ക് നിങ്ങളുടെ ഭാഷ അറിയില്ല, അതുകൊണ്ട് ഈ ഫോൺ നമുക്കുവേണ്ടി വിവർത്തനം ചെയ്യും. ദയവായി സാധാരണപോലെ, ഓരോ വാക്യമായി സംസാരിക്കൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "शरि चेट्टा .",
+   "output": "ശരി ചേട്ടാ.",
+   "source": "ശരി ചേട്ടാ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "इल्ल चेट्टा .",
+   "output": "ഇല്ല ചേട്ടാ.",
+   "source": "ഇല്ല ചേട്ടാ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , इत् कूटुतलाण् . कुऱच्च् कुऱय्क्कू .",
+   "output": "ചേട്ടാ, ഇത് കൂടുതലാണ്. കുറച്ച് കുറയ്ക്കൂ.",
+   "source": "ചേട്ടാ, ഇത് കൂടുതലാണ്. കുറച്ച് കുറയ്ക്കൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , ऒन्नुकूटि पऱयू .",
+   "output": "ചേട്ടാ, ഒന്നുകൂടി പറയൂ.",
+   "source": "ചേട്ടാ, ഒന്നുകൂടി പറയൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "मुन्निൽ इटत्तोट्ट् तिरियू .",
+   "output": "മുന്നിൽ ഇടത്തോട്ട് തിരിയൂ.",
+   "source": "മുന്നിൽ ഇടത്തോട്ട് തിരിയൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "मुन्निൽ वलत्तोट्ट् तिरियू .",
+   "output": "മുന്നിൽ വലത്തോട്ട് തിരിയൂ.",
+   "source": "മുന്നിൽ വലത്തോട്ട് തിരിയൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "नेरॆ पोकू .",
+   "output": "നേരെ പോകൂ.",
+   "source": "നേരെ പോകൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "मुन्निൽ यु - टेൺ ऎटुक्कू .",
+   "output": "മുന്നിൽ യു-ടേൺ എടുക്കൂ.",
+   "source": "മുന്നിൽ യു-ടേൺ എടുക്കൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "नन्दि , चेट्टा .",
+   "output": "നന്ദി, ചേട്ടാ.",
+   "source": "നന്ദി, ചേട്ടാ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , Koramangala Forum Mall अटुत्तेक्क् पोकू .",
+   "output": "ചേട്ടാ, Koramangala Forum Mall അടുത്തേക്ക് പോകൂ.",
+   "source": "ചേട്ടാ, Koramangala Forum Mall അടുത്തേക്ക് പോകൂ."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "चेट्टा , ₹200 तरां .",
+   "output": "ചേട്ടാ, ₹200 തരാം.",
+   "source": "ചേട്ടാ, ₹200 തരാം."
+  },
+  {
+   "lang": "mal_Mlym",
+   "input": "ൺ ൻ ർ ौ ौ",
+   "output": "ൺ ൻ ർ ൌ ൌ",
+   "source": "ണ്‍ ന്‍ ര്‍ ൌ ൗ"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , ꯑꯁꯤꯗ ꯂꯦꯞꯈꯔꯣ ꯫",
+   "output": "ꯏꯕꯨꯡꯉꯣ, ꯑꯁꯤꯗ ꯂꯦꯞꯈꯔꯣ ꯫",
+   "source": "ꯏꯕꯨꯡꯉꯣ, ꯑꯁꯤꯗ ꯂꯦꯞꯈꯔꯣ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , ꯅꯦꯝꯅ ꯆꯠꯂꯨ ꯫",
+   "output": "ꯏꯕꯨꯡꯉꯣ, ꯅꯦꯝꯅ ꯆꯠꯂꯨ ꯫",
+   "source": "ꯏꯕꯨꯡꯉꯣ, ꯅꯦꯝꯅ ꯆꯠꯂꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , ꯁꯦꯜ ꯀꯌꯥ ꯑꯣꯏꯔꯦ ?",
+   "output": "ꯏꯕꯨꯡꯉꯣ, ꯁꯦꯜ ꯀꯌꯥ ꯑꯣꯏꯔꯦ?",
+   "source": "ꯏꯕꯨꯡꯉꯣ, ꯁꯦꯜ ꯀꯌꯥ ꯑꯣꯏꯔꯦ?"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , 5 ꯃꯤꯅꯤꯠ ꯉꯥꯏꯖꯔꯨ ꯫",
+   "output": "ꯏꯕꯨꯡꯉꯣ, 5 ꯃꯤꯅꯤꯠ ꯉꯥꯏꯖꯔꯨ ꯫",
+   "source": "ꯏꯕꯨꯡꯉꯣ, 5 ꯃꯤꯅꯤꯠ ꯉꯥꯏꯖꯔꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , ꯂꯝꯕꯤ ꯑꯁꯤꯅ ꯀꯔꯤꯒꯤ ꯆꯠꯂꯤꯕꯒꯦ ?",
+   "output": "ꯏꯕꯨꯡꯉꯣ, ꯂꯝꯕꯤ ꯑꯁꯤꯅ ꯀꯔꯤꯒꯤ ꯆꯠꯂꯤꯕꯒꯦ?",
+   "source": "ꯏꯕꯨꯡꯉꯣ, ꯂꯝꯕꯤ ꯑꯁꯤꯅ ꯀꯔꯤꯒꯤ ꯆꯠꯂꯤꯕꯒꯦ?"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯈꯨꯔꯨꯝꯖꯔꯤ ꯏꯕꯨꯡꯉꯣ ! ꯑꯩꯅ ꯅꯍꯥꯛꯀꯤ ꯂꯣꯜ ꯈꯉꯗꯦ , ꯃꯔꯝ ꯑꯗꯨꯅ ꯐꯣꯟ ꯑꯁꯤꯅ ꯑꯩꯈꯣꯏꯒꯤꯗꯃꯛ ꯍꯟꯗꯣꯛꯄꯤꯒꯅꯤ ꯫ ꯆꯥꯟꯕꯤꯗꯨꯅ , ꯋꯥꯍꯩ ꯑꯃ ꯑꯃ ꯍꯥꯏꯕꯤꯌꯨ ꯫",
+   "output": "ꯈꯨꯔꯨꯝꯖꯔꯤ ꯏꯕꯨꯡꯉꯣ! ꯑꯩꯅ ꯅꯍꯥꯛꯀꯤ ꯂꯣꯜ ꯈꯉꯗꯦ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯐꯣꯟ ꯑꯁꯤꯅ ꯑꯩꯈꯣꯏꯒꯤꯗꯃꯛ ꯍꯟꯗꯣꯛꯄꯤꯒꯅꯤ ꯫ ꯆꯥꯟꯕꯤꯗꯨꯅ, ꯋꯥꯍꯩ ꯑꯃ ꯑꯃ ꯍꯥꯏꯕꯤꯌꯨ ꯫",
+   "source": "ꯈꯨꯔꯨꯝꯖꯔꯤ ꯏꯕꯨꯡꯉꯣ! ꯑꯩꯅ ꯅꯍꯥꯛꯀꯤ ꯂꯣꯜ ꯈꯉꯗꯦ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯐꯣꯟ ꯑꯁꯤꯅ ꯑꯩꯈꯣꯏꯒꯤꯗꯃꯛ ꯍꯟꯗꯣꯛꯄꯤꯒꯅꯤ꯫ ꯆꯥꯟꯕꯤꯗꯨꯅ, ꯋꯥꯍꯩ ꯑꯃ ꯑꯃ ꯍꯥꯏꯕꯤꯌꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯍꯣꯏ ꯏꯕꯨꯡꯉꯣ , ꯌꯥꯔꯦ ꯫",
+   "output": "ꯍꯣꯏ ꯏꯕꯨꯡꯉꯣ, ꯌꯥꯔꯦ ꯫",
+   "source": "ꯍꯣꯏ ꯏꯕꯨꯡꯉꯣ, ꯌꯥꯔꯦ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯅꯠꯇꯦ ꯏꯕꯨꯡꯉꯣ ꯫",
+   "output": "ꯅꯠꯇꯦ ꯏꯕꯨꯡꯉꯣ ꯫",
+   "source": "ꯅꯠꯇꯦ ꯏꯕꯨꯡꯉꯣ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , ꯃꯁꯤ ꯍꯦꯟꯅ ꯌꯥꯝꯂꯦ ꯫ ꯈꯔ ꯍꯟꯊꯍꯟꯕꯤꯌꯨ ꯫",
+   "output": "ꯏꯕꯨꯡꯉꯣ, ꯃꯁꯤ ꯍꯦꯟꯅ ꯌꯥꯝꯂꯦ ꯫ ꯈꯔ ꯍꯟꯊꯍꯟꯕꯤꯌꯨ ꯫",
+   "source": "ꯏꯕꯨꯡꯉꯣ, ꯃꯁꯤ ꯍꯦꯟꯅ ꯌꯥꯝꯂꯦ꯫ ꯈꯔ ꯍꯟꯊꯍꯟꯕꯤꯌꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯥꯏꯕꯤꯌꯨ ꯫",
+   "output": "ꯏꯕꯨꯡꯉꯣ, ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯥꯏꯕꯤꯌꯨ ꯫",
+   "source": "ꯏꯕꯨꯡꯉꯣ, ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯥꯏꯕꯤꯌꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯃꯥꯡꯗ ꯑꯣꯏ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ ꯫",
+   "output": "ꯃꯥꯡꯗ ꯑꯣꯏ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ ꯫",
+   "source": "ꯃꯥꯡꯗ ꯑꯣꯏ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯃꯥꯡꯗ ꯌꯦꯠ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ ꯫",
+   "output": "ꯃꯥꯡꯗ ꯌꯦꯠ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ ꯫",
+   "source": "ꯃꯥꯡꯗ ꯌꯦꯠ ꯊꯪꯕ ꯃꯥꯏꯀꯩꯗ ꯆꯠꯂꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯆꯨꯝꯅ ꯆꯠꯂꯨ ꯫",
+   "output": "ꯆꯨꯝꯅ ꯆꯠꯂꯨ ꯫",
+   "source": "ꯆꯨꯝꯅ ꯆꯠꯂꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯃꯥꯡꯗ ꯌꯨ - ꯇꯔꯟ ꯂꯧꯕꯤꯌꯨ ꯫",
+   "output": "ꯃꯥꯡꯗ ꯌꯨ-ꯇꯔꯟ ꯂꯧꯕꯤꯌꯨ ꯫",
+   "source": "ꯃꯥꯡꯗ ꯌꯨ-ꯇꯔꯟ ꯂꯧꯕꯤꯌꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯊꯒꯠꯆꯔꯤ , ꯏꯕꯨꯡꯉꯣ ꯫",
+   "output": "ꯊꯒꯠꯆꯔꯤ, ꯏꯕꯨꯡꯉꯣ ꯫",
+   "source": "ꯊꯒꯠꯆꯔꯤ, ꯏꯕꯨꯡꯉꯣ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , Koramangala Forum Mall ꯃꯅꯥꯛꯇ ꯆꯠꯂꯨ ꯫",
+   "output": "ꯏꯕꯨꯡꯉꯣ, Koramangala Forum Mall ꯃꯅꯥꯛꯇ ꯆꯠꯂꯨ ꯫",
+   "source": "ꯏꯕꯨꯡꯉꯣ, Koramangala Forum Mall ꯃꯅꯥꯛꯇ ꯆꯠꯂꯨ꯫"
+  },
+  {
+   "lang": "mni_Mtei",
+   "input": "ꯏꯕꯨꯡꯉꯣ , ₹100 ꯄꯤꯒꯅꯤ ꯫",
+   "output": "ꯏꯕꯨꯡꯉꯣ, ₹100 ꯄꯤꯒꯅꯤ ꯫",
+   "source": "ꯏꯕꯨꯡꯉꯣ, ₹꯱꯰꯰ ꯄꯤꯒꯅꯤ꯫"
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , इथेच थांबवा .",
+   "output": "दादा, इथेच थांबवा.",
+   "source": "दादा, इथेच थांबवा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , हळू चालवा .",
+   "output": "दादा, हळू चालवा.",
+   "source": "दादा, हळू चालवा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , किती भाडं झालं ?",
+   "output": "दादा, किती भाडं झालं?",
+   "source": "दादा, किती भाडं झालं?"
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , 5 मिनिटं थांबा .",
+   "output": "दादा, 5 मिनिटं थांबा.",
+   "source": "दादा, 5 मिनिटं थांबा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , या रस्त्याने का जातोय ?",
+   "output": "दादा, या रस्त्याने का जातोय?",
+   "source": "दादा, या रस्त्याने का जातोय?"
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "नमस्कार दादा ! मला तुमची भाषा येत नाही , म्हणून हा फोन आपल्यासाठी भाषांतर करेल . कृपया सहज , एका वेळी एक वाक्य बोला .",
+   "output": "नमस्कार दादा! मला तुमची भाषा येत नाही, म्हणून हा फोन आपल्यासाठी भाषांतर करेल. कृपया सहज, एका वेळी एक वाक्य बोला.",
+   "source": "नमस्कार दादा! मला तुमची भाषा येत नाही, म्हणून हा फोन आपल्यासाठी भाषांतर करेल. कृपया सहज, एका वेळी एक वाक्य बोला."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "हो दादा , ठीक आहे .",
+   "output": "हो दादा, ठीक आहे.",
+   "source": "हो दादा, ठीक आहे."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "नाही दादा .",
+   "output": "नाही दादा.",
+   "source": "नाही दादा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , हे जास्त आहे . थोडं कमी करा .",
+   "output": "दादा, हे जास्त आहे. थोडं कमी करा.",
+   "source": "दादा, हे जास्त आहे. थोडं कमी करा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , पुन्हा सांगा .",
+   "output": "दादा, पुन्हा सांगा.",
+   "source": "दादा, पुन्हा सांगा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "पुढे डावीकडे वळा .",
+   "output": "पुढे डावीकडे वळा.",
+   "source": "पुढे डावीकडे वळा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "पुढे उजवीकडे वळा .",
+   "output": "पुढे उजवीकडे वळा.",
+   "source": "पुढे उजवीकडे वळा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "सरळ चला .",
+   "output": "सरळ चला.",
+   "source": "सरळ चला."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "पुढे यू - टर्न घ्या .",
+   "output": "पुढे यू-टर्न घ्या.",
+   "source": "पुढे यू-टर्न घ्या."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "धन्यवाद , दादा .",
+   "output": "धन्यवाद, दादा.",
+   "source": "धन्यवाद, दादा."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , Koramangala Forum Mall जवळ चला .",
+   "output": "दादा, Koramangala Forum Mall जवळ चला.",
+   "source": "दादा, Koramangala Forum Mall जवळ चला."
+  },
+  {
+   "lang": "mar_Deva",
+   "input": "दादा , ₹60 देतो . ठीक आहे ?",
+   "output": "दादा, ₹60 देतो. ठीक आहे?",
+   "source": "दादा, ₹60 देतो. ठीक आहे?"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , यहीँ रोक्नुहोस् ।",
+   "output": "दाइ, यहीँ रोक्नुहोस्।",
+   "source": "दाइ, यहीँ रोक्नुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , बिस्तारै चलाउनुहोस् ।",
+   "output": "दाइ, बिस्तारै चलाउनुहोस्।",
+   "source": "दाइ, बिस्तारै चलाउनुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , भाडा कति भयो ?",
+   "output": "दाइ, भाडा कति भयो?",
+   "source": "दाइ, भाडा कति भयो?"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , 5 मिनेट पर्खनुहोस् ।",
+   "output": "दाइ, 5 मिनेट पर्खनुहोस्।",
+   "source": "दाइ, 5 मिनेट पर्खनुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , यो बाटोबाट किन जाँदै हुनुहुन्छ ?",
+   "output": "दाइ, यो बाटोबाट किन जाँदै हुनुहुन्छ?",
+   "source": "दाइ, यो बाटोबाट किन जाँदै हुनुहुन्छ?"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "नमस्ते दाइ ! मलाई तपाईंको भाषा आउँदैन , त्यसैले यो फोनले हाम्रो लागि अनुवाद गर्छ । कृपया सहज रूपमा , एक - एक वाक्य बोल्नुहोस् ।",
+   "output": "नमस्ते दाइ! मलाई तपाईंको भाषा आउँदैन, त्यसैले यो फोनले हाम्रो लागि अनुवाद गर्छ। कृपया सहज रूपमा, एक-एक वाक्य बोल्नुहोस्।",
+   "source": "नमस्ते दाइ! मलाई तपाईंको भाषा आउँदैन, त्यसैले यो फोनले हाम्रो लागि अनुवाद गर्छ। कृपया सहज रूपमा, एक-एक वाक्य बोल्नुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "हजुर दाइ , ठीक छ ।",
+   "output": "हजुर दाइ, ठीक छ।",
+   "source": "हजुर दाइ, ठीक छ।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "होइन दाइ ।",
+   "output": "होइन दाइ।",
+   "source": "होइन दाइ।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , यो धेरै भयो । अलि कम गर्नुहोस् ।",
+   "output": "दाइ, यो धेरै भयो। अलि कम गर्नुहोस्।",
+   "source": "दाइ, यो धेरै भयो। अलि कम गर्नुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , फेरि भन्नुहोस् ।",
+   "output": "दाइ, फेरि भन्नुहोस्।",
+   "source": "दाइ, फेरि भन्नुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "अगाडि बायाँ मोड्नुहोस् ।",
+   "output": "अगाडि बायाँ मोड्नुहोस्।",
+   "source": "अगाडि बायाँ मोड्नुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "अगाडि दायाँ मोड्नुहोस् ।",
+   "output": "अगाडि दायाँ मोड्नुहोस्।",
+   "source": "अगाडि दायाँ मोड्नुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "सीधा जानुहोस् ।",
+   "output": "सीधा जानुहोस्।",
+   "source": "सीधा जानुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "अगाडि यु - टर्न लिनुहोस् ।",
+   "output": "अगाडि यु-टर्न लिनुहोस्।",
+   "source": "अगाडि यु-टर्न लिनुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "धन्यवाद , दाइ ।",
+   "output": "धन्यवाद, दाइ।",
+   "source": "धन्यवाद, दाइ।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , Koramangala Forum Mall नजिक जानुहोस् ।",
+   "output": "दाइ, Koramangala Forum Mall नजिक जानुहोस्।",
+   "source": "दाइ, Koramangala Forum Mall नजिक जानुहोस्।"
+  },
+  {
+   "lang": "npi_Deva",
+   "input": "दाइ , ₹100 दिन्छु ।",
+   "output": "दाइ, ₹100 दिन्छु।",
+   "source": "दाइ, ₹१०० दिन्छु।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , एठि रखन्तु ।",
+   "output": "ଭାଇ, ଏଠି ରଖନ୍ତୁ।",
+   "source": "ଭାଇ, ଏଠି ରଖନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , धीरे चलान्तु ।",
+   "output": "ଭାଇ, ଧୀରେ ଚଲାନ୍ତୁ।",
+   "source": "ଭାଇ, ଧୀରେ ଚଲାନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , केते भड़ा हेला ?",
+   "output": "ଭାଇ, କେତେ ଭଡ଼ା ହେଲା?",
+   "source": "ଭାଇ, କେତେ ଭଡ଼ା ହେଲା?"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , 5 मिनिट् अपेक्षा करन्तु ।",
+   "output": "ଭାଇ, 5 ମିନିଟ୍ ଅପେକ୍ଷା କରନ୍ତୁ।",
+   "source": "ଭାଇ, 5 ମିନିଟ୍ ଅପେକ୍ଷା କରନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , एहि रास्तारे काहिँकि याउछे ?",
+   "output": "ଭାଇ, ଏହି ରାସ୍ତାରେ କାହିଁକି ଯାଉଛେ?",
+   "source": "ଭାଇ, ଏହି ରାସ୍ତାରେ କାହିଁକି ଯାଉଛେ?"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "नमस्कार भाइ ! मुँ आपणङ्क भाषा जाणिनि , तेणु एहि फोन् आम पाइँ अनुबाद करिब । दय़ाकरि साधारण भाबे , गोटिए गोटिए बाक्य़ कुहन्तु ।",
+   "output": "ନମସ୍କାର ଭାଇ! ମୁଁ ଆପଣଙ୍କ ଭାଷା ଜାଣିନି, ତେଣୁ ଏହି ଫୋନ୍ ଆମ ପାଇଁ ଅନୁବାଦ କରିବ। ଦୟାକରି ସାଧାରଣ ଭାବେ, ଗୋଟିଏ ଗୋଟିଏ ବାକ୍ୟ କୁହନ୍ତୁ।",
+   "source": "ନମସ୍କାର ଭାଇ! ମୁଁ ଆପଣଙ୍କ ଭାଷା ଜାଣିନି, ତେଣୁ ଏହି ଫୋନ୍ ଆମ ପାଇଁ ଅନୁବାଦ କରିବ। ଦୟାକରି ସାଧାରଣ ଭାବେ, ଗୋଟିଏ ଗୋଟିଏ ବାକ୍ୟ କୁହନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "हँ भाइ , ठिक् अछि ।",
+   "output": "ହଁ ଭାଇ, ଠିକ୍ ଅଛି।",
+   "source": "ହଁ ଭାଇ, ଠିକ୍ ଅଛି।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "ना भाइ ।",
+   "output": "ନା ଭାଇ।",
+   "source": "ନା ଭାଇ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , एहा बेशि हेला । टिके कम् करन्तु ।",
+   "output": "ଭାଇ, ଏହା ବେଶି ହେଲା। ଟିକେ କମ୍ କରନ୍ତୁ।",
+   "source": "ଭାଇ, ଏହା ବେଶି ହେଲା। ଟିକେ କମ୍ କରନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , पुणि कुहन्तु ।",
+   "output": "ଭାଇ, ପୁଣି କୁହନ୍ତୁ।",
+   "source": "ଭାଇ, ପୁଣି କୁହନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "आगरे बामकु बुलन्तु ।",
+   "output": "ଆଗରେ ବାମକୁ ବୁଲନ୍ତୁ।",
+   "source": "ଆଗରେ ବାମକୁ ବୁଲନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "आगरे डाहाणकु बुलन्तु ।",
+   "output": "ଆଗରେ ଡାହାଣକୁ ବୁଲନ୍ତୁ।",
+   "source": "ଆଗରେ ଡାହାଣକୁ ବୁଲନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "सिधा याआन्तु ।",
+   "output": "ସିଧା ଯାଆନ୍ତୁ।",
+   "source": "ସିଧା ଯାଆନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "आगरे य़ु - टर्न निअन्तु ।",
+   "output": "ଆଗରେ ୟୁ-ଟର୍ନ ନିଅନ୍ତୁ।",
+   "source": "ଆଗରେ ୟୁ-ଟର୍ନ ନିଅନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "धन्य़बाद , भाइ ।",
+   "output": "ଧନ୍ୟବାଦ, ଭାଇ।",
+   "source": "ଧନ୍ୟବାଦ, ଭାଇ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , Koramangala Forum Mall पाखकु चालन्तु ।",
+   "output": "ଭାଇ, Koramangala Forum Mall ପାଖକୁ ଚାଲନ୍ତୁ।",
+   "source": "ଭାଇ, Koramangala Forum Mall ପାଖକୁ ଚାଲନ୍ତୁ।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "भाइ , ₹100 देबि ।",
+   "output": "ଭାଇ, ₹100 ଦେବି।",
+   "source": "ଭାଇ, ₹100 ଦେବି।"
+  },
+  {
+   "lang": "ory_Orya",
+   "input": "आ ब क़ ड़ ।",
+   "output": "ଆ ବ ୘ ଡ଼।",
+   "source": "ଅା ଵ ୈ ଡ଼ ୼"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , इੱथे ही रोक दिओ ।",
+   "output": "ਪਾਜੀ, ਇੱਥੇ ਹੀ ਰੋਕ ਦਿਓ।",
+   "source": "ਪਾਜੀ, ਇੱਥੇ ਹੀ ਰੋਕ ਦਿਓ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , हौली चलाओ ।",
+   "output": "ਪਾਜੀ, ਹੌਲੀ ਚਲਾਓ।",
+   "source": "ਪਾਜੀ, ਹੌਲੀ ਚਲਾਓ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , किੰना किराइआ होइआ ?",
+   "output": "ਪਾਜੀ, ਕਿੰਨਾ ਕਿਰਾਇਆ ਹੋਇਆ?",
+   "source": "ਪਾਜੀ, ਕਿੰਨਾ ਕਿਰਾਇਆ ਹੋਇਆ?"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , 5 मिੰट रुको ।",
+   "output": "ਪਾਜੀ, 5 ਮਿੰਟ ਰੁਕੋ।",
+   "source": "ਪਾਜੀ, 5 ਮਿੰਟ ਰੁਕੋ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , इस रसते किउं जा रहे हां ?",
+   "output": "ਪਾਜੀ, ਇਸ ਰਸਤੇ ਕਿਉਂ ਜਾ ਰਹੇ ਹਾਂ?",
+   "source": "ਪਾਜੀ, ਇਸ ਰਸਤੇ ਕਿਉਂ ਜਾ ਰਹੇ ਹਾਂ?"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "सत स्री अकाल पाजी ! मैनूੰ तुहाडी भास़ा नहीं आउंदी , इस लई इह फ़ोन साडे लई अनुवाद करेगा । किरपा करके आराम नाल , इੱक - इੱक वाक बोलो ।",
+   "output": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਪਾਜੀ! ਮੈਨੂੰ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਨਹੀਂ ਆਉਂਦੀ, ਇਸ ਲਈ ਇਹ ਫ਼ੋਨ ਸਾਡੇ ਲਈ ਅਨੁਵਾਦ ਕਰੇਗਾ। ਕਿਰਪਾ ਕਰਕੇ ਆਰਾਮ ਨਾਲ, ਇੱਕ-ਇੱਕ ਵਾਕ ਬੋਲੋ।",
+   "source": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਪਾਜੀ! ਮੈਨੂੰ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਨਹੀਂ ਆਉਂਦੀ, ਇਸ ਲਈ ਇਹ ਫ਼ੋਨ ਸਾਡੇ ਲਈ ਅਨੁਵਾਦ ਕਰੇਗਾ। ਕਿਰਪਾ ਕਰਕੇ ਆਰਾਮ ਨਾਲ, ਇੱਕ-ਇੱਕ ਵਾਕ ਬੋਲੋ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "हां पाजी , ठीक है ।",
+   "output": "ਹਾਂ ਪਾਜੀ, ਠੀਕ ਹੈ।",
+   "source": "ਹਾਂ ਪਾਜੀ, ਠੀਕ ਹੈ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "नहीं पाजी ।",
+   "output": "ਨਹੀਂ ਪਾਜੀ।",
+   "source": "ਨਹੀਂ ਪਾਜੀ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , इह ज़िआदा है । थोड़्हा घੱट करो ।",
+   "output": "ਪਾਜੀ, ਇਹ ਜ਼ਿਆਦਾ ਹੈ। ਥੋੜ੍ਹਾ ਘੱਟ ਕਰੋ।",
+   "source": "ਪਾਜੀ, ਇਹ ਜ਼ਿਆਦਾ ਹੈ। ਥੋੜ੍ਹਾ ਘੱਟ ਕਰੋ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , फिर तों दੱसो ।",
+   "output": "ਪਾਜੀ, ਫਿਰ ਤੋਂ ਦੱਸੋ।",
+   "source": "ਪਾਜੀ, ਫਿਰ ਤੋਂ ਦੱਸੋ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "अੱगे खੱबे मुड़ो ।",
+   "output": "ਅੱਗੇ ਖੱਬੇ ਮੁੜੋ।",
+   "source": "ਅੱਗੇ ਖੱਬੇ ਮੁੜੋ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "अੱगे सੱजे मुड़ो ।",
+   "output": "ਅੱਗੇ ਸੱਜੇ ਮੁੜੋ।",
+   "source": "ਅੱਗੇ ਸੱਜੇ ਮੁੜੋ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "सिੱधे चੱलो ।",
+   "output": "ਸਿੱਧੇ ਚੱਲੋ।",
+   "source": "ਸਿੱਧੇ ਚੱਲੋ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "अੱगे यू - टरन लओ ।",
+   "output": "ਅੱਗੇ ਯੂ-ਟਰਨ ਲਓ।",
+   "source": "ਅੱਗੇ ਯੂ-ਟਰਨ ਲਓ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "धੰनवाद , पाजी ।",
+   "output": "ਧੰਨਵਾਦ, ਪਾਜੀ।",
+   "source": "ਧੰਨਵਾਦ, ਪਾਜੀ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , Koramangala Forum Mall कोल चੱलो ।",
+   "output": "ਪਾਜੀ, Koramangala Forum Mall ਕੋਲ ਚੱਲੋ।",
+   "source": "ਪਾਜੀ, Koramangala Forum Mall ਕੋਲ ਚੱਲੋ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "पाजी , ₹150 दिआंगा ।",
+   "output": "ਪਾਜੀ, ₹150 ਦਿਆਂਗਾ।",
+   "source": "ਪਾਜੀ, ₹150 ਦਿਆਂਗਾ।"
+  },
+  {
+   "lang": "pan_Guru",
+   "input": "आ इ ल़ स़ । रामःस़िआम",
+   "output": "ਆ ਇ ਲ਼ ਸ਼। ਰਾਮਃਸ਼ਿਆਮ",
+   "source": "ਅਾ ੲਿ ਲ਼ ਸ਼ ੤ ਰਾਮ:ਸ਼ਿਆਮ"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "भ्रातः , अत्रैव स्थापयतु ।",
+   "output": "भ्रातः, अत्रैव स्थापयतु।",
+   "source": "भ्रातः, अत्रैव स्थापयतु।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "भ्रातः , मन्दं चालयतु ।",
+   "output": "भ्रातः, मन्दं चालयतु।",
+   "source": "भ्रातः, मन्दं चालयतु।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "भ्रातः , कियत् शुल्कम् अभवत् ?",
+   "output": "भ्रातः, कियत् शुल्कम् अभवत्?",
+   "source": "भ्रातः, कियत् शुल्कम् अभवत्?"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "भ्रातः , 5 निमेषान् प्रतीक्षताम् ।",
+   "output": "भ्रातः, 5 निमेषान् प्रतीक्षताम्।",
+   "source": "भ्रातः, 5 निमेषान् प्रतीक्षताम्।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "भ्रातः , अनेन मार्गेण किमर्थं गच्छामः ?",
+   "output": "भ्रातः, अनेन मार्गेण किमर्थं गच्छामः?",
+   "source": "भ्रातः, अनेन मार्गेण किमर्थं गच्छामः?"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "नमस्ते भ्रातः ! अहं भवतः भाषां न जानामि , अतः एतत् दूरवाणीयन्त्रम् आवयोः कृते अनुवादं करिष्यति । कृपया सहजतया , एकैकं वाक्यं वदतु ।",
+   "output": "नमस्ते भ्रातः! अहं भवतः भाषां न जानामि, अतः एतत् दूरवाणीयन्त्रम् आवयोः कृते अनुवादं करिष्यति। कृपया सहजतया, एकैकं वाक्यं वदतु।",
+   "source": "नमस्ते भ्रातः! अहं भवतः भाषां न जानामि, अतः एतत् दूरवाणीयन्त्रम् आवयोः कृते अनुवादं करिष्यति। कृपया सहजतया, एकैकं वाक्यं वदतु।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "आम् भ्रातः , समीचीनम् ।",
+   "output": "आम् भ्रातः, समीचीनम्।",
+   "source": "आम् भ्रातः, समीचीनम्।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "न भ्रातः ।",
+   "output": "न भ्रातः।",
+   "source": "न भ्रातः।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "भ्रातः , एतत् अधिकम् । किञ्चित् न्यूनं करोतु ।",
+   "output": "भ्रातः, एतत् अधिकम्। किञ्चित् न्यूनं करोतु।",
+   "source": "भ्रातः, एतत् अधिकम्। किञ्चित् न्यूनं करोतु।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "भ्रातः , पुनः वदतु ।",
+   "output": "भ्रातः, पुनः वदतु।",
+   "source": "भ्रातः, पुनः वदतु।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "अग्रे वामतः परिवर्तताम् ।",
+   "output": "अग्रे वामतः परिवर्तताम्।",
+   "source": "अग्रे वामतः परिवर्तताम्।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "अग्रे दक्षिणतः परिवर्तताम् ।",
+   "output": "अग्रे दक्षिणतः परिवर्तताम्।",
+   "source": "अग्रे दक्षिणतः परिवर्तताम्।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "ऋजु गच्छतु ।",
+   "output": "ऋजु गच्छतु।",
+   "source": "ऋजु गच्छतु।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "अग्रे यू - टर्न करोतु ।",
+   "output": "अग्रे यू-टर्न करोतु।",
+   "source": "अग्रे यू-टर्न करोतु।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "धन्यवादः , भ्रातः ।",
+   "output": "धन्यवादः, भ्रातः।",
+   "source": "धन्यवादः, भ्रातः।"
+  },
+  {
+   "lang": "san_Deva",
+   "input": "भ्रातः , Koramangala Forum Mall समीपं गच्छतु ।",
+   "output": "भ्रातः, Koramangala Forum Mall समीपं गच्छतु।",
+   "source": "भ्रातः, Koramangala Forum Mall समीपं गच्छतु।"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , ᱱᱚᱸᱰᱮ ᱛᱷᱤᱨ ᱢᱮ ᱾",
+   "output": "ᱫᱟᱫᱟ, ᱱᱚᱸᱰᱮ ᱛᱷᱤᱨ ᱢᱮ ᱾",
+   "source": "ᱫᱟᱫᱟ, ᱱᱚᱸᱰᱮ ᱛᱷᱤᱨ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , ᱫᱷᱤᱨᱮ ᱫᱷᱤᱨᱮ ᱪᱟᱞᱟᱣ ᱢᱮ ᱾",
+   "output": "ᱫᱟᱫᱟ, ᱫᱷᱤᱨᱮ ᱫᱷᱤᱨᱮ ᱪᱟᱞᱟᱣ ᱢᱮ ᱾",
+   "source": "ᱫᱟᱫᱟ, ᱫᱷᱤᱨᱮ ᱫᱷᱤᱨᱮ ᱪᱟᱞᱟᱣ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , ᱵᱷᱟᱲᱟ ᱛᱤᱱᱟᱹᱜ ᱦᱩᱭᱮᱱᱟ ?",
+   "output": "ᱫᱟᱫᱟ, ᱵᱷᱟᱲᱟ ᱛᱤᱱᱟᱹᱜ ᱦᱩᱭᱮᱱᱟ?",
+   "source": "ᱫᱟᱫᱟ, ᱵᱷᱟᱲᱟ ᱛᱤᱱᱟᱹᱜ ᱦᱩᱭᱮᱱᱟ?"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , 5 ᱴᱤᱯᱤᱡ ᱛᱟᱦᱮᱸᱱ ᱢᱮ ᱾",
+   "output": "ᱫᱟᱫᱟ, 5 ᱴᱤᱯᱤᱡ ᱛᱟᱦᱮᱸᱱ ᱢᱮ ᱾",
+   "source": "ᱫᱟᱫᱟ, 5 ᱴᱤᱯᱤᱡ ᱛᱟᱦᱮᱸᱱ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , ᱱᱚᱶᱟ ᱦᱚᱨ ᱛᱮ ᱪᱮᱫᱟᱜ ᱥᱮᱱ ᱠᱟᱱᱟᱞᱮ ?",
+   "output": "ᱫᱟᱫᱟ, ᱱᱚᱶᱟ ᱦᱚᱨ ᱛᱮ ᱪᱮᱫᱟᱜ ᱥᱮᱱ ᱠᱟᱱᱟᱞᱮ?",
+   "source": "ᱫᱟᱫᱟ, ᱱᱚᱶᱟ ᱦᱚᱨ ᱛᱮ ᱪᱮᱫᱟᱜ ᱥᱮᱱ ᱠᱟᱱᱟᱞᱮ?"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱡᱚᱦᱟᱨ ᱫᱟᱫᱟ ! ᱤᱧ ᱫᱚ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱧ ᱵᱟᱰᱟᱭᱟ , ᱚᱱᱟᱛᱮ ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱫᱚ ᱟᱵᱚ ᱞᱟᱹᱜᱤᱫ ᱛᱚᱨᱡᱚᱢᱟ ᱮᱫᱟᱭ ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ , ᱢᱤᱫ ᱢᱤᱫ ᱟᱹᱭᱟᱹᱛ ᱨᱚᱲ ᱢᱮ ᱾",
+   "output": "ᱡᱚᱦᱟᱨ ᱫᱟᱫᱟ! ᱤᱧ ᱫᱚ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱧ ᱵᱟᱰᱟᱭᱟ, ᱚᱱᱟᱛᱮ ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱫᱚ ᱟᱵᱚ ᱞᱟᱹᱜᱤᱫ ᱛᱚᱨᱡᱚᱢᱟ ᱮᱫᱟᱭ ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ, ᱢᱤᱫ ᱢᱤᱫ ᱟᱹᱭᱟᱹᱛ ᱨᱚᱲ ᱢᱮ ᱾",
+   "source": "ᱡᱚᱦᱟᱨ ᱫᱟᱫᱟ! ᱤᱧ ᱫᱚ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱧ ᱵᱟᱰᱟᱭᱟ, ᱚᱱᱟᱛᱮ ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱫᱚ ᱟᱵᱚ ᱞᱟᱹᱜᱤᱫ ᱛᱚᱨᱡᱚᱢᱟ ᱮᱫᱟᱭ ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ, ᱢᱤᱫ ᱢᱤᱫ ᱟᱹᱭᱟᱹᱛ ᱨᱚᱲ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱦᱮᱸ ᱫᱟᱫᱟ , ᱴᱷᱤᱠ ᱜᱮᱭᱟ ᱾",
+   "output": "ᱦᱮᱸ ᱫᱟᱫᱟ, ᱴᱷᱤᱠ ᱜᱮᱭᱟ ᱾",
+   "source": "ᱦᱮᱸ ᱫᱟᱫᱟ, ᱴᱷᱤᱠ ᱜᱮᱭᱟ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱵᱟᱝ ᱫᱟᱫᱟ ᱾",
+   "output": "ᱵᱟᱝ ᱫᱟᱫᱟ ᱾",
+   "source": "ᱵᱟᱝ ᱫᱟᱫᱟ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , ᱱᱚᱶᱟ ᱫᱚ ᱟᱹᱰᱤ ᱵᱟᱹᱲᱛᱤ ᱾ ᱦᱚᱲᱢᱚ ᱠᱚᱢ ᱢᱮ ᱾",
+   "output": "ᱫᱟᱫᱟ, ᱱᱚᱶᱟ ᱫᱚ ᱟᱹᱰᱤ ᱵᱟᱹᱲᱛᱤ ᱾ ᱦᱚᱲᱢᱚ ᱠᱚᱢ ᱢᱮ ᱾",
+   "source": "ᱫᱟᱫᱟ, ᱱᱚᱶᱟ ᱫᱚ ᱟᱹᱰᱤ ᱵᱟᱹᱲᱛᱤ ᱾ ᱦᱚᱲᱢᱚ ᱠᱚᱢ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , ᱟᱨᱦᱚᱸ ᱢᱮᱱ ᱢᱮ ᱾",
+   "output": "ᱫᱟᱫᱟ, ᱟᱨᱦᱚᱸ ᱢᱮᱱ ᱢᱮ ᱾",
+   "source": "ᱫᱟᱫᱟ, ᱟᱨᱦᱚᱸ ᱢᱮᱱ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱞᱮᱝᱜᱟ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾",
+   "output": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱞᱮᱝᱜᱟ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾",
+   "source": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱞᱮᱝᱜᱟ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱡᱚᱡᱚᱢ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾",
+   "output": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱡᱚᱡᱚᱢ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾",
+   "source": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱡᱚᱡᱚᱢ ᱥᱮᱫ ᱜᱩᱰᱤ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱥᱚᱡᱷᱮ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾",
+   "output": "ᱥᱚᱡᱷᱮ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾",
+   "source": "ᱥᱚᱡᱷᱮ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱭᱩ - ᱴᱟᱨᱱ ᱦᱟᱛᱟᱣ ᱢᱮ ᱾",
+   "output": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱭᱩ-ᱴᱟᱨᱱ ᱦᱟᱛᱟᱣ ᱢᱮ ᱾",
+   "source": "ᱢᱟᱲᱟᱝ ᱛᱮ ᱭᱩ-ᱴᱟᱨᱱ ᱦᱟᱛᱟᱣ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱥᱟᱨᱦᱟᱣ , ᱫᱟᱫᱟ ᱾",
+   "output": "ᱥᱟᱨᱦᱟᱣ, ᱫᱟᱫᱟ ᱾",
+   "source": "ᱥᱟᱨᱦᱟᱣ, ᱫᱟᱫᱟ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , Koramangala Forum Mall ᱴᱷᱮᱱ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾",
+   "output": "ᱫᱟᱫᱟ, Koramangala Forum Mall ᱴᱷᱮᱱ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾",
+   "source": "ᱫᱟᱫᱟ, Koramangala Forum Mall ᱴᱷᱮᱱ ᱪᱟᱞᱟᱜ ᱢᱮ ᱾"
+  },
+  {
+   "lang": "sat_Olck",
+   "input": "ᱫᱟᱫᱟ , ₹50 ᱮᱢ ᱟᱢ ᱾",
+   "output": "ᱫᱟᱫᱟ, ₹50 ᱮᱢ ᱟᱢ ᱾",
+   "source": "ᱫᱟᱫᱟ, ₹᱕᱐ ᱮᱢ ᱟᱢ ᱾"
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، ہتی ئی روڪیو .",
+   "output": "ادا، ہتی ئی روڪیو.",
+   "source": "ادا، هتي ئي روڪيو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، آہستی ہلایو .",
+   "output": "ادا، آہستی ہلایو.",
+   "source": "ادا، آهستي هلايو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، ڪیترو ڀاڙو ٿیو ؟",
+   "output": "ادا، ڪیترو ڀاڙو ٿیو؟",
+   "source": "ادا، ڪيترو ڀاڙو ٿيو؟"
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، 5 منٽ ترسو .",
+   "output": "ادا، 5 منٽ ترسو.",
+   "source": "ادا، 5 منٽ ترسو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، ہن رستی کان ڇو پیا وڃو ؟",
+   "output": "ادا، ہن رستی کان ڇو پیا وڃو؟",
+   "source": "ادا، هن رستي کان ڇو پيا وڃو؟"
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "السلام علیڪم ادا ! مون کی توہان جی ٻولی نٿی اچی ، تنہنڪری ہی فون اسان لاء ترجمو ڪندو . مہربانی ڪری آرام سان ، ہڪ ہڪ جملو ڳالہایو .",
+   "output": "السلام علیڪم ادا! مون کی توہان جی ٻولی نٿی اچی، تنہنڪری ہی فون اسان لاء ترجمو ڪندو. مہربانی ڪری آرام سان، ہڪ ہڪ جملو ڳالہایو.",
+   "source": "السلام عليڪم ادا! مون کي توهان جي ٻولي نٿي اچي، تنهنڪري هي فون اسان لاءِ ترجمو ڪندو. مهرباني ڪري آرام سان، هڪ هڪ جملو ڳالهايو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ہا ادا ، ٺیڪ آہی .",
+   "output": "ہا ادا، ٺیڪ آہی.",
+   "source": "ها ادا، ٺيڪ آهي."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "نہ ادا .",
+   "output": "نہ ادا.",
+   "source": "نه ادا."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، ہی گہڻو آہی . ٿورو گہٽ ڪریو .",
+   "output": "ادا، ہی گہڻو آہی. ٿورو گہٽ ڪریو.",
+   "source": "ادا، هي گهڻو آهي. ٿورو گهٽ ڪريو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، وری چئو .",
+   "output": "ادا، وری چئو.",
+   "source": "ادا، وري چئو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "اڳیان کاٻی پاسی مڙو .",
+   "output": "اڳیان کاٻی پاسی مڙو.",
+   "source": "اڳيان کاٻي پاسي مڙو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "اڳیان ساڄی پاسی مڙو .",
+   "output": "اڳیان ساڄی پاسی مڙو.",
+   "source": "اڳيان ساڄي پاسي مڙو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "سڌو ہلو .",
+   "output": "سڌو ہلو.",
+   "source": "سڌو هلو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "اڳیان یو ٽرن وٺو .",
+   "output": "اڳیان یو ٽرن وٺو.",
+   "source": "اڳيان يو ٽرن وٺو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "مہربانی ، ادا .",
+   "output": "مہربانی، ادا.",
+   "source": "مهرباني، ادا."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، Koramangala Forum Mall ویجہو ہلو .",
+   "output": "ادا، Koramangala Forum Mall ویجہو ہلو.",
+   "source": "ادا، Koramangala Forum Mall ويجهو هلو."
+  },
+  {
+   "lang": "snd_Arab",
+   "input": "ادا ، ₹200 ڏیندس .",
+   "output": "ادا، ₹200 ڏیندس.",
+   "source": "ادا، ₹200 ڏيندس."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , इङ्के निऱुत्तुङ्कळ् .",
+   "output": "அண்ணா, இங்கே நிறுத்துங்கள்.",
+   "source": "அண்ணா, இங்கே நிறுத்துங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , मॆतुवाकप् पोङ्कळ् .",
+   "output": "அண்ணா, மெதுவாகப் போங்கள்.",
+   "source": "அண்ணா, மெதுவாகப் போங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , ऎव्वळवु आच्चु ?",
+   "output": "அண்ணா, எவ்வளவு ஆச்சு?",
+   "source": "அண்ணா, எவ்வளவு ஆச்சு?"
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , 5 निमिटम् कात्तिरुङ्कळ् .",
+   "output": "அண்ணா, 5 நிமிடம் காத்திருங்கள்.",
+   "source": "அண்ணா, 5 நிமிடம் காத்திருங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , एऩ् इन्त वऴियिल् पोकिऱोम् ?",
+   "output": "அண்ணா, ஏன் இந்த வழியில் போகிறோம்?",
+   "source": "அண்ணா, ஏன் இந்த வழியில் போகிறோம்?"
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "वणक्कम् अण्णा ! ऎऩक्कु उङ्कळ् मॊऴि तॆरियातु , इन्त पोऩ् नमक्काक मॊऴिपॆयर्क्कुम् . तयवुचॆय्तु इयल्पाक , ऒव्वॊरु वाक्कियमाकप् पेचुङ्कळ् .",
+   "output": "வணக்கம் அண்ணா! எனக்கு உங்கள் மொழி தெரியாது, இந்த போன் நமக்காக மொழிபெயர்க்கும். தயவுசெய்து இயல்பாக, ஒவ்வொரு வாக்கியமாகப் பேசுங்கள்.",
+   "source": "வணக்கம் அண்ணா! எனக்கு உங்கள் மொழி தெரியாது, இந்த போன் நமக்காக மொழிபெயர்க்கும். தயவுசெய்து இயல்பாக, ஒவ்வொரு வாக்கியமாகப் பேசுங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "चरि अण्णा .",
+   "output": "சரி அண்ணா.",
+   "source": "சரி அண்ணா."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "इल्लै अण्णा .",
+   "output": "இல்லை அண்ணா.",
+   "source": "இல்லை அண்ணா."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , इतु अतिकम् . कॊञ्चम् कुऱैत्तुक् कॊळ्ळुङ्कळ् .",
+   "output": "அண்ணா, இது அதிகம். கொஞ்சம் குறைத்துக் கொள்ளுங்கள்.",
+   "source": "அண்ணா, இது அதிகம். கொஞ்சம் குறைத்துக் கொள்ளுங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , मीण्टुम् चॊल्लुङ्कळ् .",
+   "output": "அண்ணா, மீண்டும் சொல்லுங்கள்.",
+   "source": "அண்ணா, மீண்டும் சொல்லுங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "मुऩ्ऩाल् इटतु पक्कम् तिरुम्पुङ्कळ् .",
+   "output": "முன்னால் இடது பக்கம் திரும்புங்கள்.",
+   "source": "முன்னால் இடது பக்கம் திரும்புங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "मुऩ्ऩाल् वलतु पक्कम् तिरुम्पुङ्कळ् .",
+   "output": "முன்னால் வலது பக்கம் திரும்புங்கள்.",
+   "source": "முன்னால் வலது பக்கம் திரும்புங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "नेराकप् पोङ्कळ् .",
+   "output": "நேராகப் போங்கள்.",
+   "source": "நேராகப் போங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "मुऩ्ऩाल् यु - टर्ऩ् ऎटुङ्कळ् .",
+   "output": "முன்னால் யு-டர்ன் எடுங்கள்.",
+   "source": "முன்னால் யு-டர்ன் எடுங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "नऩ्ऱि , अण्णा .",
+   "output": "நன்றி, அண்ணா.",
+   "source": "நன்றி, அண்ணா."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , Koramangala Forum Mall पक्कत्तिल् पोङ्कळ् .",
+   "output": "அண்ணா, Koramangala Forum Mall பக்கத்தில் போங்கள்.",
+   "source": "அண்ணா, Koramangala Forum Mall பக்கத்தில் போங்கள்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "अण्णा , ₹120 ताऩ् तरुवेऩ् . < ID1 > पोकणुम् .",
+   "output": "அண்ணா, ₹120 தான் தருவேன். 9.30க்கு போகணும்.",
+   "source": "அண்ணா, ₹120 தான் தருவேன். 9.30க்கு போகணும்."
+  },
+  {
+   "lang": "tam_Taml",
+   "input": "औ ॊ ो ौ",
+   "output": "ஔ ொ ோ ௌ",
+   "source": "ஔ ொ ோ ௌ"
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , इक्कड आपंडि .",
+   "output": "అన్నా, ఇక్కడ ఆపండి.",
+   "source": "అన్నా, ఇక్కడ ఆపండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , नॆम्मदिगा वॆळ्ळंडि .",
+   "output": "అన్నా, నెమ్మదిగా వెళ్ళండి.",
+   "source": "అన్నా, నెమ్మదిగా వెళ్ళండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , ऎंत अय्यिंदि ?",
+   "output": "అన్నా, ఎంత అయ్యింది?",
+   "source": "అన్నా, ఎంత అయ్యింది?"
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , 5 निमिषालु आगंडि .",
+   "output": "అన్నా, 5 నిమిషాలు ఆగండి.",
+   "source": "అన్నా, 5 నిమిషాలు ఆగండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , ई दारिलो ऎंदुकु वॆळ्तुन्नां ?",
+   "output": "అన్నా, ఈ దారిలో ఎందుకు వెళ్తున్నాం?",
+   "source": "అన్నా, ఈ దారిలో ఎందుకు వెళ్తున్నాం?"
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "नमस्कारं अन्ना ! नाकु मी भाष रादु , ई फोन् मन कोसं अनुवदिस्तुंदि . दयचेसि मामूलुगा , ऒक्को वाक्यं माट्लाडंडि .",
+   "output": "నమస్కారం అన్నా! నాకు మీ భాష రాదు, ఈ ఫోన్ మన కోసం అనువదిస్తుంది. దయచేసి మామూలుగా, ఒక్కో వాక్యం మాట్లాడండి.",
+   "source": "నమస్కారం అన్నా! నాకు మీ భాష రాదు, ఈ ఫోన్ మన కోసం అనువదిస్తుంది. దయచేసి మామూలుగా, ఒక్కో వాక్యం మాట్లాడండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "सरे अन्ना .",
+   "output": "సరే అన్నా.",
+   "source": "సరే అన్నా."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "लेदु अन्ना .",
+   "output": "లేదు అన్నా.",
+   "source": "లేదు అన్నా."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , इदि ऎक्कुव . कॊंचॆं तग्गिंचंडि .",
+   "output": "అన్నా, ఇది ఎక్కువ. కొంచెం తగ్గించండి.",
+   "source": "అన్నా, ఇది ఎక్కువ. కొంచెం తగ్గించండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , मळ्ळी चॆप्पंडि .",
+   "output": "అన్నా, మళ్ళీ చెప్పండి.",
+   "source": "అన్నా, మళ్ళీ చెప్పండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "मुंदु ऎडमवैपु तिरगंडि .",
+   "output": "ముందు ఎడమవైపు తిరగండి.",
+   "source": "ముందు ఎడమవైపు తిరగండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "मुंदु कुडिवैपु तिरगंडि .",
+   "output": "ముందు కుడివైపు తిరగండి.",
+   "source": "ముందు కుడివైపు తిరగండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "नेरुगा वॆळ्ळंडि .",
+   "output": "నేరుగా వెళ్ళండి.",
+   "source": "నేరుగా వెళ్ళండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "मुंदु यु - टर्न् तीसुकोंडि .",
+   "output": "ముందు యు-టర్న్ తీసుకోండి.",
+   "source": "ముందు యు-టర్న్ తీసుకోండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "धन्यवादालु , अन्ना .",
+   "output": "ధన్యవాదాలు, అన్నా.",
+   "source": "ధన్యవాదాలు, అన్నా."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , Koramangala Forum Mall दग्गरिकि वॆळ्ळंडि .",
+   "output": "అన్నా, Koramangala Forum Mall దగ్గరికి వెళ్ళండి.",
+   "source": "అన్నా, Koramangala Forum Mall దగ్గరికి వెళ్ళండి."
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "अन्ना , ₹300 इस्तानु . सरेना ?",
+   "output": "అన్నా, ₹300 ఇస్తాను. సరేనా?",
+   "source": "అన్నా, ₹300 ఇస్తాను. సరేనా?"
+  },
+  {
+   "lang": "tel_Telu",
+   "input": "ै 12",
+   "output": "ై 12",
+   "source": "ై ౧౨"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، یہیں روک دیجیے ۔",
+   "output": "بھائی، یہیں روک دیجیے۔",
+   "source": "بھائی، یہیں روک دیجیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، آہستہ چلائیے ۔",
+   "output": "بھائی، آہستہ چلائیے۔",
+   "source": "بھائی، آہستہ چلائیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، کتنا کرایہ ہوا ؟",
+   "output": "بھائی، کتنا کرایہ ہوا؟",
+   "source": "بھائی، کتنا کرایہ ہوا؟"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، 5 منٹ رکیے ۔",
+   "output": "بھائی، 5 منٹ رکیے۔",
+   "source": "بھائی، 5 منٹ رکیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، اس راستے سے کیوں جا رہے ہیں ؟",
+   "output": "بھائی، اس راستے سے کیوں جا رہے ہیں؟",
+   "source": "بھائی، اس راستے سے کیوں جا رہے ہیں؟"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "السلام علیکم بھائی ! مجھے آپ کی زبان نہیں آتی ، اس لیے یہ فون ہمارے لیے ترجمہ کرے گا ۔ براہ کرم آرام سے ، ایک ایک جملہ بولیے ۔",
+   "output": "السلام علیکم بھائی! مجھے آپ کی زبان نہیں آتی، اس لیے یہ فون ہمارے لیے ترجمہ کرے گا۔ براہ کرم آرام سے، ایک ایک جملہ بولیے۔",
+   "source": "السلام علیکم بھائی! مجھے آپ کی زبان نہیں آتی، اس لیے یہ فون ہمارے لیے ترجمہ کرے گا۔ براہ کرم آرام سے، ایک ایک جملہ بولیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "جی بھائی ، ٹھیک ہے ۔",
+   "output": "جی بھائی، ٹھیک ہے۔",
+   "source": "جی بھائی، ٹھیک ہے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "نہیں بھائی ۔",
+   "output": "نہیں بھائی۔",
+   "source": "نہیں بھائی۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، یہ زیادہ ہے ۔ تھوڑا کم کیجیے ۔",
+   "output": "بھائی، یہ زیادہ ہے۔ تھوڑا کم کیجیے۔",
+   "source": "بھائی، یہ زیادہ ہے۔ تھوڑا کم کیجیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، پھر سے کہیے ۔",
+   "output": "بھائی، پھر سے کہیے۔",
+   "source": "بھائی، پھر سے کہیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "آگے بائیں مڑیے ۔",
+   "output": "آگے بائیں مڑیے۔",
+   "source": "آگے بائیں مڑیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "آگے دائیں مڑیے ۔",
+   "output": "آگے دائیں مڑیے۔",
+   "source": "آگے دائیں مڑیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "سیدھے چلیے ۔",
+   "output": "سیدھے چلیے۔",
+   "source": "سیدھے چلیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "آگے یو ٹرن لیجیے ۔",
+   "output": "آگے یو ٹرن لیجیے۔",
+   "source": "آگے یو ٹرن لیجیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "شکریہ ، بھائی ۔",
+   "output": "شکریہ، بھائی۔",
+   "source": "شکریہ، بھائی۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، Koramangala Forum Mall کے پاس چلیے ۔",
+   "output": "بھائی، Koramangala Forum Mall کے پاس چلیے۔",
+   "source": "بھائی، Koramangala Forum Mall کے پاس چلیے۔"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "بھائی ، ₹250 دوں گا ۔ ٹھیک ہے ؟",
+   "output": "بھائی، ₹250 دوں گا۔ ٹھیک ہے؟",
+   "source": "بھائی، ₹250 دوں گا۔ ٹھیک ہے؟"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "میں 20 سال سے یہاں ہوں ، ٹھیک ؟ Aliya نے کہا",
+   "output": "میں 20 سال سے یہاں ہوں، ٹھیک؟ Aliya نے کہا",
+   "source": "ﻣﯿﮟ 20سال سے یہاں ہوں،ٹھیک؟ Aliyaنے کہا"
+  },
+  {
+   "lang": "urd_Arab",
+   "input": "شیر پنجاب 12 بجے",
+   "output": "شیر پنجاب 12 بجے",
+   "source": "شیرِ پنجاب ۱۲ بجے"
+  }
+ ]
+}

@@ -14,7 +14,16 @@ class Base(DeclarativeBase):
     pass
 
 
+def _normalise_url(url: str) -> str:
+    """Hosts such as Render hand out postgres:// or postgresql:// URLs; use the psycopg 3 driver for both."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 def _make_engine(url: str) -> Engine:
+    url = _normalise_url(url)
     connect_args = {}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False

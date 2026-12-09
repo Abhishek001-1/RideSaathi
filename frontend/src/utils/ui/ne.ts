@@ -197,4 +197,13 @@ export const ne: Record<UIKey, string> = {
   triggerTest: "टेस्ट अलर्ट",
   markedSafe: "सुरक्षित भनी चिन्ह लगाइयो",
   locationUpdated: "{time} मा अपडेट",
+  offlineTranslation: "इन्टरनेटबिना अनुवाद",
+  offlineModelHint: "अनुवादक यो फोनमा डाउनलोड गर्नुहोस्, त्यसपछि इन्टरनेटबिना पनि कुराकानीको अनुवाद हुन्छ।",
+  offlinePackIndic: "भारतीय भाषाहरूबीच",
+  offlinePackEnglish: "अङ्ग्रेजी ↔ भारतीय भाषाहरू",
+  offlineDownload: "डाउनलोड गर्नुहोस् ({size})",
+  offlineDownloading: "डाउनलोड हुँदैछ… {pct}%",
+  offlineReady: "यो फोनमा तयार ({size})",
+  offlineRemove: "यो फोनबाट हटाउनुहोस्",
+  offlineWifiHint: "ठूलो फाइल: सके Wi-Fi प्रयोग गर्नुहोस्।",
 };

@@ -14,6 +14,7 @@ import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import { useOnline } from "../hooks/useOnline";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
+import { canTranslateOffline, translateOffline } from "../offline";
 import { useApp } from "../state/AppContext";
 import { localeOf, nativeName, t } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
@@ -80,6 +81,16 @@ export function Home() {
         });
         setPending({ said: text, result, error: result.unclear ? t("couldntHear", p.passenger_lang) : null });
       } catch (e) {
+        // No internet: translate on the device if the offline model is downloaded.
+        if (!(e instanceof ApiError) && (await canTranslateOffline(p.passenger_lang, p.driver_lang))) {
+          try {
+            const result = await translateOffline(text, p.passenger_lang, p.driver_lang);
+            setPending({ said: text, result, error: result.unclear ? t("couldntHear", p.passenger_lang) : null });
+            return;
+          } catch {
+            /* fall through to the no-connection message */
+          }
+        }
         setPending({ said: text, result: null, error: e instanceof ApiError ? e.message : t("noConnection", p.passenger_lang) });
       } finally {
         setTranslating(false);
