@@ -189,8 +189,9 @@ export function Home() {
         output_mode: p.output_mode,
       });
       navigate(`/ride/${ride.id}`);
-    } catch {
-      notify(ui("cantStartOffline"), "error");
+    } catch (e) {
+      // A server error isn't "offline": show what the server said.
+      notify(e instanceof ApiError ? e.message : ui("cantStartOffline"), "error");
     }
   };
 

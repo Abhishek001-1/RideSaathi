@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { api } from "../api/client";
+import { API_UNREACHABLE_EVENT, api } from "../api/client";
 import type { AppStatus, Profile } from "../api/types";
 import { applyDocumentLanguage, setEnglishScreens } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
@@ -77,15 +77,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
         .catch(() => {
           if (stop) return;
           setApiReachable(false);
+          window.clearTimeout(timer);
           timer = window.setTimeout(check, 15_000);
         });
     };
+    // Any request that can't reach the server (it went down, or Wi-Fi has no internet, which
+    // navigator.onLine doesn't notice) switches to offline mode until a check gets through.
+    const onUnreachable = () => {
+      if (stop) return;
+      setApiReachable(false);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(check, 15_000);
+    };
     check();
     window.addEventListener("online", check);
+    window.addEventListener(API_UNREACHABLE_EVENT, onUnreachable);
     return () => {
       stop = true;
       window.clearTimeout(timer);
       window.removeEventListener("online", check);
+      window.removeEventListener(API_UNREACHABLE_EVENT, onUnreachable);
     };
   }, []);
 

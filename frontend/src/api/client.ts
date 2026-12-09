@@ -36,6 +36,10 @@ export class ApiError extends Error {
 /** The server could not be reached (offline, timeout). */
 export class NetworkError extends Error {}
 
+/** Fired on window when a request can't reach the server, so the app can switch to offline mode. */
+export const API_UNREACHABLE_EVENT = "ridesaathi:api-unreachable";
+const reportUnreachable = () => window.dispatchEvent(new Event(API_UNREACHABLE_EVENT));
+
 async function request<T>(path: string, init: RequestInit = {}, timeoutMs = DEFAULT_TIMEOUT_MS): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
@@ -47,12 +51,15 @@ async function request<T>(path: string, init: RequestInit = {}, timeoutMs = DEFA
   try {
     response = await fetch(BASE + path, { ...init, headers, signal: controller.signal });
   } catch {
+    reportUnreachable();
     throw new NetworkError("Can't reach RideSaathi. Check your internet.");
   } finally {
     window.clearTimeout(timer);
   }
 
   if (!response.ok) {
+    // A gateway/proxy answering for a server that is down or asleep.
+    if (response.status === 502 || response.status === 503 || response.status === 504) reportUnreachable();
     let code = "http_error";
     let message = `Request failed (${response.status})`;
     try {
