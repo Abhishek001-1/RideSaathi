@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ApiError, api } from "../api/client";
+import { ApiError, NetworkError, OfflineModelMissing, api } from "../api/client";
 import type { LangCode, Message, OutputMode, QuickPhrase, ReplySuggestion, RouteStep, Speaker } from "../api/types";
 import { ChatBubble } from "../components/ChatBubble";
 import { DriverCard } from "../components/DriverCard";
@@ -255,7 +255,16 @@ export function Ride() {
           await speakOut(result.speak_text, result.speak_lang);
         }
       } catch (e) {
-        notify(e instanceof ApiError ? e.message : t("noConnection", passengerLang), "error");
+        // Say what actually went wrong: "no internet" alone hides a missing download or a crash.
+        const why =
+          e instanceof ApiError
+            ? e.message
+            : e instanceof OfflineModelMissing
+              ? offlineText(passengerLang, "translateNotDownloaded")
+              : e instanceof NetworkError
+                ? t("noConnection", passengerLang)
+                : offlineText(passengerLang, "translateFailed", { why: (e as Error)?.message ?? String(e) });
+        notify(why, "error");
       }
     },
     [conv, id, notify, passengerLang, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError, NetworkError, api } from "../api/client";
+import { ApiError, NetworkError, OfflineModelMissing, api } from "../api/client";
 import type { LangCode, Message, MessageInput, MessageResult, QuickPhrase, RideDetail } from "../api/types";
 import { canTranslateOffline, translateOffline } from "../offline";
 import { LOCAL_SEQ_START, isLocalRide, loadLocalRide, makeLocalMessage, saveLocalRide } from "../offline/localRides";
@@ -95,7 +95,10 @@ export function useRideConversation(rideId: string) {
     [upsert],
   );
 
-  /** A spoken or typed message translated on the device. Null if that isn't possible. */
+  /**
+   * A spoken or typed message translated on the device. Null when it isn't a message the device
+   * translates (quick phrases); throws OfflineModelMissing when the models aren't downloaded.
+   */
   const sendOffline = useCallback(
     async (input: MessageInput): Promise<MessageResult | null> => {
       const text = input.text?.trim();
@@ -103,7 +106,7 @@ export function useRideConversation(rideId: string) {
       const passenger = input.speaker === "passenger";
       const src = input.lang ?? (passenger ? ride.passenger_lang : ride.driver_lang);
       const tgt = passenger ? ride.driver_lang : ride.passenger_lang;
-      if (!(await canTranslateOffline(src, tgt))) return null;
+      if (!(await canTranslateOffline(src, tgt))) throw new OfflineModelMissing("Offline translation isn't downloaded");
       const r = await translateOffline(text, src, tgt);
       const message = localMessage({
         speaker: input.speaker,

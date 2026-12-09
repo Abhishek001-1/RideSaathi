@@ -9,7 +9,7 @@ import { Icon } from "./Icon";
 const TEXT = {
   en: {
     title: "Offline speech",
-    intro: "Understand speech with no internet, in 22 Indian languages (English isn't included). One-time download of about {mb} MB: use Wi-Fi.",
+    intro: "Understand speech with no internet, in English and 22 Indian languages. One-time download of about {mb} MB: use Wi-Fi.",
     download: "Download",
     cancel: "Cancel",
     ready: "Ready on this phone ({mb} MB)",
@@ -25,10 +25,12 @@ const TEXT = {
     weakPhone: "This phone has little memory, so offline speech may be slow or not work.",
     notDownloaded: "No internet. To keep talking offline, download Offline speech in Settings. Typing and quick phrases still work.",
     langNotOffline: "No internet, and {lang} can't be understood offline. Use typing or quick phrases.",
+    translateNotDownloaded: "No internet. To translate offline, download Offline translation in Settings. Quick phrases still work.",
+    translateFailed: "Couldn't translate on this phone: {why}",
   },
   hi: {
     title: "ऑफ़लाइन आवाज़",
-    intro: "बिना इंटरनेट के 22 भारतीय भाषाओं में बोली समझें (अंग्रेज़ी नहीं)। एक बार लगभग {mb} MB डाउनलोड: Wi-Fi इस्तेमाल करें।",
+    intro: "बिना इंटरनेट के अंग्रेज़ी और 22 भारतीय भाषाओं में बोली समझें। एक बार लगभग {mb} MB डाउनलोड: Wi-Fi इस्तेमाल करें।",
     download: "डाउनलोड करें",
     cancel: "रद्द करें",
     ready: "इस फ़ोन पर तैयार ({mb} MB)",
@@ -44,6 +46,8 @@ const TEXT = {
     weakPhone: "इस फ़ोन में मेमोरी कम है, इसलिए ऑफ़लाइन आवाज़ धीमी हो सकती है या न चले।",
     notDownloaded: "इंटरनेट नहीं है। बिना इंटरनेट बात करने के लिए Settings में ऑफ़लाइन आवाज़ डाउनलोड करें। टाइप करना और झटपट वाक्य अब भी चलते हैं।",
     langNotOffline: "इंटरनेट नहीं है, और {lang} ऑफ़लाइन नहीं समझी जाती। टाइप करें या झटपट वाक्य इस्तेमाल करें।",
+    translateNotDownloaded: "इंटरनेट नहीं है। बिना इंटरनेट अनुवाद के लिए Settings में ऑफ़लाइन अनुवाद डाउनलोड करें। झटपट वाक्य अब भी चलते हैं।",
+    translateFailed: "इस फ़ोन पर अनुवाद नहीं हो सका: {why}",
   },
 } as const;
 type Key = keyof (typeof TEXT)["en"];
@@ -56,7 +60,7 @@ export function offlineText(lang: LangCode, key: Key, vars: Record<string, strin
 export const offlineSpeechTitle = (lang: LangCode) => offlineText(lang, "title");
 
 const mb = (bytes: number) => String(Math.round(bytes / 1e6));
-const APPROX_BYTES = 650e6;
+const APPROX_BYTES = 800e6;
 
 /** Settings: download, test and remove the on-device speech model. */
 export function OfflineSpeech({ lang, testLang }: { lang: LangCode; testLang: LangCode }) {

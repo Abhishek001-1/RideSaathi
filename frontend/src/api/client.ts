@@ -36,6 +36,9 @@ export class ApiError extends Error {
 /** The server could not be reached (offline, timeout). */
 export class NetworkError extends Error {}
 
+/** No server, and the offline translation models for these languages aren't downloaded. */
+export class OfflineModelMissing extends NetworkError {}
+
 /** Fired on window when a request can't reach the server, so the app can switch to offline mode. */
 export const API_UNREACHABLE_EVENT = "ridesaathi:api-unreachable";
 const reportUnreachable = () => window.dispatchEvent(new Event(API_UNREACHABLE_EVENT));

@@ -33,7 +33,9 @@ async function load(cacheName: string, base: string): Promise<Engine> {
   const manifest = (await (await bytes("manifest.json")).json()) as SttManifest;
   const decoder = new Uint8Array(await (await bytes(manifest.files.decoder.path)).arrayBuffer());
   const encoder = new Uint8Array(await (await bytes(manifest.files.encoder.path)).arrayBuffer());
-  return createEngine(ort, manifest, encoder, decoder);
+  const english = manifest.files.english;
+  const loadEnglish = english ? async () => new Uint8Array(await (await bytes(english.path)).arrayBuffer()) : undefined;
+  return createEngine(ort, manifest, encoder, decoder, loadEnglish);
 }
 
 const message = (err: unknown) => String((err as Error)?.message ?? err);
