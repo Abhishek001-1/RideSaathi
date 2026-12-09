@@ -71,6 +71,8 @@ async function request<T>(path: string, init: RequestInit = {}, timeoutMs = DEFA
 const json = (body: unknown) => JSON.stringify(body);
 
 export const api = {
+  /** Quick reachability check (connectivity switching). */
+  health: () => request<{ status: string }>("/health", {}, 4_000),
   status: () => request<AppStatus>("/status"),
   languages: () => request<Language[]>("/languages"),
   locale: (lat: number, lng: number) => request<Locale>(`/locale?lat=${lat}&lng=${lng}`),

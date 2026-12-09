@@ -233,3 +233,6 @@ backend/data/
 *.db-shm
 # On-device translation model: ~0.4 GB, rebuilt by tools/offline-mt/export_indictrans2.py
 frontend/public/models/
+# Offline speech model (~600 MB): built by tools/offline-stt, hosted outside git
+frontend/public/models/
+tools/offline-stt/clips/

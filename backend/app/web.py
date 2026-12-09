@@ -15,6 +15,10 @@ _SECURITY_HEADERS = {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     # Mic and location are used by this app only.
     "Permissions-Policy": "microphone=(self), geolocation=(self), camera=()",
+    # Cross-origin isolation: lets offline speech-to-text use several CPU threads.
+    # "credentialless" still allows fonts and map tiles from other sites.
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Embedder-Policy": "credentialless",
 }
 # Updates to these must reach installed phones, so they are always revalidated.
 _NO_CACHE = {"index.html", "sw.js", "manifest.webmanifest"}
@@ -46,7 +50,8 @@ def mount_frontend(app: FastAPI, root: Path) -> None:
                     headers = {"Cache-Control": "no-cache"}
                 else:
                     headers = {}
-                media = "application/manifest+json" if candidate.suffix == ".webmanifest" else None
+                # .mjs must be JavaScript or browsers won't run it (offline speech's runtime).
+                media = {".webmanifest": "application/manifest+json", ".mjs": "text/javascript"}.get(candidate.suffix)
                 return FileResponse(candidate, headers=headers, media_type=media)
         # Single-page app: every other path is the app itself.
         return FileResponse(index, headers={"Cache-Control": "no-cache"})

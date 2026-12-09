@@ -3,11 +3,10 @@
  *   offline quick phrases and last Driver Card from local storage).
  * - Built assets and fonts: cache first (asset file names are content-hashed).
  * - /api: never cached here; conversations stay on the server, not in caches.
- * - rs-offline-* caches hold the on-device translation model (src/offline/modelStore.ts).
- *   The page manages them; an update of this worker must not delete them. Cache-first
- *   asset lookups search them too, which serves the translator's worker and runtime.
+ * - The offline speech model is stored by the app itself (src/offline/stt/store.ts), not here;
+ *   its runtime files live in /assets and are cached like any other asset.
  */
-const VERSION = "rs-v2";
+const VERSION = "rs-v2"; // v2: drops a .mjs cached with the wrong type before the nginx fix
 const SHELL = ["/", "/index.html", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -19,7 +18,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && !k.startsWith("rs-offline-")).map((k) => caches.delete(k))))
+      // Only our own old shells: other caches (e.g. the offline speech model, "rs-stt-*") are kept.
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("rs-v") && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
