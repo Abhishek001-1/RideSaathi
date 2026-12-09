@@ -9,7 +9,6 @@ import { Notice } from "../components/Notice";
 import { PhoneInput } from "../components/PhoneInput";
 import { SafeWordTest } from "../components/SafeWordTest";
 import { SetupGuide } from "../components/SetupGuide";
-import { VoiceEnroll } from "../components/VoiceEnroll";
 import { getPosition } from "../hooks/useGeolocation";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useApp } from "../state/AppContext";
@@ -26,11 +25,11 @@ import {
 } from "../utils/languages";
 import { normalizePhone } from "../utils/phone";
 
-type Step = 0 | 1 | 2 | 3 | 4;
-const LAST: Step = 4;
+type Step = 0 | 1 | 2 | 3;
+const LAST: Step = 3;
 
 /**
- * First launch: your language → driver language (from GPS) → about you → trusted contacts & safe word → voice.
+ * First launch: your language → driver language (from GPS) → about you → trusted contacts & safe word.
  * Voice/Text output isn't asked here: it starts as Text and is switched on the ride screen or in Settings.
  */
 export function Onboarding({ editing = false }: { editing?: boolean }) {
@@ -117,8 +116,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
     (step === 0 && passenger && (passenger !== OTHER || passengerLangName.trim())) ||
     (step === 1 && driver && driver !== passenger && (driver !== OTHER || driverLangName.trim())) ||
     (step === 2 && aboutValid) ||
-    (step === 3 && safeWordStrong(safeWord) && contactsValid) ||
-    step === 4;
+    (step === 3 && safeWordStrong(safeWord) && contactsValid);
 
   const buildProfile = (): Profile | null =>
     passenger && driver
@@ -326,13 +324,6 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
               </Link>
             )}
           </div>
-        </section>
-      )}
-
-      {step === 4 && passenger && (
-        <section className="form">
-          <h1>{ui("yourVoice")}</h1>
-          <VoiceEnroll lang={passenger} onBusy={setMicBusy} />
         </section>
       )}
 

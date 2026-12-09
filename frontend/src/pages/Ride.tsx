@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError, NetworkError, OfflineModelMissing, api } from "../api/client";
 import type { LangCode, Message, OutputMode, QuickPhrase, ReplySuggestion, RouteStep, Speaker } from "../api/types";
@@ -25,11 +25,10 @@ import { speechRecognitionSupported, useSpeechRecognition, type Utterance } from
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { useWakeLock } from "../hooks/useWakeLock";
 import { useVoiceMonitor } from "../hooks/useVoiceMonitor";
-import { addOther, classify, MIN_SPEECH_FRAMES, type OtherVoice } from "../audio/voiceprint";
-import { loadVoiceProfile } from "../components/VoiceEnroll";
+import { MIN_SPEECH_FRAMES } from "../audio/voiceprint";
 import { earphonesLikely, whatsappNumber } from "../utils/audioRoute";
 import { useApp } from "../state/AppContext";
-import { containsAnySafeWord, isRegional, localeOf, nativeName, t, textInLanguage, type UIKey } from "../utils/languages";
+import { containsAnySafeWord, isRegional, localeOf, nativeName, t, type UIKey } from "../utils/languages";
 import { isActiveAlert } from "../utils/sos";
 
 type SosTriggerKind = "safe_word" | "long_press";
@@ -275,9 +274,7 @@ export function Ride() {
     [conv, id, notify, passengerLang, positionRef, safeVariants, safeWord, speakOut, triggerSos, turn],
   );
 
-  // --- Voice: noise-suppressed mic, "is this speech?", and "whose voice is it?" ---
-  // The voiceprint lives on this phone only. Its owner is always the passenger.
-  const voiceProfile = useMemo(() => loadVoiceProfile(), []);
+  // --- Voice: noise-suppressed mic and "is this speech?" ---
   const [voiceOff, setVoiceOff] = useState(false);
   const sttSupported = speechRecognitionSupported();
   // Regional languages (Chhattisgarhi…): no browser recognises them, so on that speaker's turn
@@ -298,14 +295,9 @@ export function Ride() {
   /** This turn is heard sentence by sentence as WAV clips (server or on-device), not by the browser. */
   const clipTurn = regionalTurn || offlineLang !== null;
   const shouldListen = micOn && !tts.speaking && !conv.ended && sttSupported && !endSheet && !clipTurn;
-  // Chrome on Android can't hand its microphone to speech recognition, so there the
-  // analysis runs only for passengers who set up voice ID (and is watched for conflicts).
+  // Chrome on Android can't hand its microphone to speech recognition, so the analysis is off there.
   const isAndroid = /Android/i.test(navigator.userAgent);
-  const voice = useVoiceMonitor(
-    micOn && !conv.ended && sttSupported && !voiceOff && (!isAndroid || voiceProfile !== null),
-    shouldListen,
-  );
-  const driverVoice = useRef<OtherVoice | null>(null);
+  const voice = useVoiceMonitor(micOn && !conv.ended && sttSupported && !voiceOff && !isAndroid, shouldListen);
   const lastHeardAt = useRef(performance.now());
 
   const onUtterance = useCallback(
@@ -318,38 +310,14 @@ export function Ride() {
         return;
       }
       // Words "heard" in engine, rain or road noise with no actual speech: ignore.
-      // Whispered frames count as speech here. A whisper has no pitch, so it gets no voice
-      // sample, and the turn order (and the You | Driver switch) decide who said it.
+      // Whispered frames count as speech here. The turn order (and the You | Driver switch)
+      // decide who said it.
       if (seg && voice.warm() && seg.speechFrames + seg.whisperFrames < MIN_SPEECH_FRAMES) return;
 
-      let speaker: Speaker = turn;
-      let lang = turnLang;
-      if (voiceProfile && seg?.sample) {
-        const d = classify(voiceProfile, driverVoice.current, seg.sample);
-        // Learn the driver's voice: confident driver sentences, and sentences on the driver's
-        // turn that don't sound like the owner.
-        if ((d.speaker === "driver" && d.confident) || (turn === "driver" && d.speaker !== "passenger")) {
-          driverVoice.current = addOther(driverVoice.current, seg.sample);
-        }
-        if (d.confident && d.speaker && d.speaker !== turn) {
-          const whoLang = d.speaker === "passenger" ? passengerLang : driverLang;
-          if (textInLanguage(u.text, whoLang)) {
-            speaker = d.speaker;
-            lang = whoLang;
-          } else {
-            // It was the other person, recognised in the wrong language: never translate
-            // that. Ask them to repeat, and listen in their language next.
-            setTurn(d.speaker);
-            if (d.speaker === "passenger") notify(ui("youSpokeRepeat"));
-            else void handleText("", { speaker: "driver", lang: driverLang });
-            return;
-          }
-        }
-      }
-      void handleText(u.text, { lang, confidence: u.confidence, speaker });
+      void handleText(u.text, { lang: turnLang, confidence: u.confidence, speaker: turn });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [handleText, turn, turnLang, voice.state, voiceProfile, safeWord, safeVariants, passengerLang, driverLang],
+    [handleText, turn, turnLang, voice.state, safeWord, safeVariants],
   );
 
   const stt = useSpeechRecognition({
@@ -750,7 +718,6 @@ export function Ride() {
               <div className={`turn-status small ${micOn ? "live" : ""}`} aria-live="polite">
                 <span className="live-dot" aria-hidden="true" />
                 {statusText}
-                {voiceProfile && voice.state === "on" && <span className="voice-id-tag">· {ui("voiceIdOn")}</span>}
               </div>
               <div className="turn-seg" role="radiogroup" aria-label={ui("whoSpeaks")}>
                 {(["passenger", "driver"] as const).map((s) => {
