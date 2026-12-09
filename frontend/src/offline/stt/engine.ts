@@ -7,6 +7,8 @@ import { ctcDecode, decodeWav, featurize, type SttManifest, type Transcript } fr
 
 export interface Engine {
   transcribe(wav: ArrayBuffer, lang: string): Promise<Transcript>;
+  /** Load what `lang` needs now (English has its own model), so its first sentence isn't slow. */
+  prepare(lang: string): Promise<void>;
 }
 
 /**
@@ -26,14 +28,20 @@ export async function createEngine(
   const { io, features: fc } = manifest;
   let english: Promise<Ort.InferenceSession> | null = null;
 
+  function englishSession(): Promise<Ort.InferenceSession> {
+    if (!loadEnglish) return Promise.reject(new Error("Offline speech doesn't support en"));
+    english ??= loadEnglish()
+      .then((bytes) => ort.InferenceSession.create(bytes, opts))
+      .catch((err) => {
+        english = null;
+        throw err;
+      });
+    return english;
+  }
+
   async function transcribeEnglish(wav: ArrayBuffer): Promise<Transcript> {
     const en = manifest.english!;
-    if (!loadEnglish) throw new Error("Offline speech doesn't support en");
-    english ??= loadEnglish().then((bytes) => ort.InferenceSession.create(bytes, opts));
-    const session = await english.catch((err) => {
-      english = null;
-      throw err;
-    });
+    const session = await englishSession();
     const f = featurize(decodeWav(wav, fc.sample_rate), { ...fc, pad_mode: en.pad_mode });
     const length =
       en.io.length_type === "int64"
@@ -50,6 +58,9 @@ export async function createEngine(
   }
 
   return {
+    async prepare(lang) {
+      if (lang === "en" && manifest.english) await englishSession();
+    },
     async transcribe(wav, lang) {
       if (lang === "en" && manifest.english) return transcribeEnglish(wav);
       const vocab = manifest.languages[lang];

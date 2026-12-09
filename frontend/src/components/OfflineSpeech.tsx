@@ -74,7 +74,7 @@ export function OfflineSpeech({ lang, testLang }: { lang: LangCode; testLang: La
   const modelLang = stt.langFor(testLang);
   const lowMemory = ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) < 4;
 
-  const clips = useClipListener(testing && !busy, (wav) => {
+  const clips = useClipListener(testing, (wav) => {
     if (!modelLang) return;
     setBusy(true);
     const started = performance.now();
@@ -86,7 +86,7 @@ export function OfflineSpeech({ lang, testLang }: { lang: LangCode; testLang: La
         setBusy(false);
         setTesting(false);
       });
-  });
+  }, busy);
 
   const { model, engine } = stt;
   const installedVersion = model.status === "installed" ? model.version : "";

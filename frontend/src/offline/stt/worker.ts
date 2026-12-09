@@ -4,6 +4,7 @@
  *   → { type: "warm" }                                   ← { type: "warmed" } | { type: "warm-failed", message }
  *   → { type: "load", cache, base }                      ← { type: "loaded", ms } | { type: "error", message }
  *   → { type: "transcribe", id, wav: ArrayBuffer, lang }  ← { type: "result", id, text, confidence, ms }
+ *   → { type: "prepare", lang }                          (loads what lang needs; errors show up on transcribe)
  */
 import * as ort from "onnxruntime-web/wasm";
 import type { SttManifest } from "./core";
@@ -59,6 +60,8 @@ self.onmessage = async ({ data: msg }: MessageEvent) => {
       engine = null;
       post({ type: "error", message: message(err) });
     }
+  } else if (msg.type === "prepare") {
+    if (engine) await (await engine).prepare(msg.lang).catch(() => undefined);
   } else if (msg.type === "transcribe") {
     try {
       if (!engine) throw new Error("Offline speech model is not loaded");

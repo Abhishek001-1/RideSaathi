@@ -17,7 +17,7 @@ import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import { useClipListener } from "../hooks/useClipListener";
 import { useConnectivity } from "../hooks/useConnectivity";
 import { useOfflineStt } from "../hooks/useOfflineStt";
-import { warmTranslator } from "../offline";
+import { preloadTranslation, warmTranslator } from "../offline";
 import { offlineText } from "../components/OfflineSpeech";
 import { useWatchPosition } from "../hooks/useGeolocation";
 import { useRideConversation } from "../hooks/useRideConversation";
@@ -285,9 +285,13 @@ export function Ride() {
   // No internet: speech is written down on this phone instead (IndicConformer), sentence by
   // sentence, in every language the model knows. The model loads as soon as the connection drops.
   const online = useConnectivity(!conv.ended);
-  const offlineStt = useOfflineStt(!online && !conv.ended, !conv.ended);
+  const offlineStt = useOfflineStt(!online && !conv.ended, !conv.ended, [passengerLang, driverLang]);
   // Same for translation: its runtime starts now, while online, so it can start offline later.
   useEffect(() => (conv.ended ? undefined : warmTranslator()), [conv.ended]);
+  // Offline now: load both directions' translation models before the first sentence needs them.
+  useEffect(() => {
+    if (!online && !conv.ended) void preloadTranslation(passengerLang, driverLang).catch(() => undefined);
+  }, [online, conv.ended, passengerLang, driverLang]);
   const offlineLang = online ? null : offlineStt.langFor(turnLang);
   const regionalTurn = online && isRegional(turnLang) && Boolean(status?.regional_stt_enabled);
   // The mic pauses while the app is speaking so it doesn't hear itself.
@@ -428,9 +432,11 @@ export function Ride() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [handleText, notify, turn, turnLang, offlineLang],
   );
+  // The mic stays open for the whole turn; it only ignores sound while the app speaks or works.
   const clips = useClipListener(
-    micOn && clipTurn && !tts.speaking && !conv.ended && !endSheet && !transcribing && !conv.sending,
+    micOn && clipTurn && !conv.ended && !endSheet,
     (wav) => void onClip(wav),
+    tts.speaking || transcribing || conv.sending,
   );
 
   /** Fallback for browsers without speech recognition: record, then server STT auto-detects the language. */

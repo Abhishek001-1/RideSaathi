@@ -5,7 +5,7 @@
  */
 import type { LangCode, TranslateResult } from "../api/types";
 import { offlineRoute, type Step } from "./languages";
-import { WORKER_URL, getPackStatus, readyModels, refreshModelStatus } from "./modelStore";
+import { WORKER_URL, getPackStatus, readyModels, refreshModelStatus, type ModelId } from "./modelStore";
 import { offlineResult } from "./translator";
 import type { WorkerRequest, WorkerResponse } from "./worker";
 
@@ -67,11 +67,26 @@ function warmUp() {
 function scheduleIdle() {
   clearTimeout(idleTimer);
   idleTimer = setTimeout(() => {
-    if (pending.size) return scheduleIdle();
+    // Busy, or a ride is open: keep the models (a reload costs seconds, more on a phone).
+    if (pending.size || warmUsers > 0) return scheduleIdle();
     // Frees the models' memory; a ride still open gets a started runtime back.
     closeWorker();
     if (warmUsers > 0) warmUp();
   }, IDLE_MS);
+}
+
+/**
+ * Load the models a conversation between `a` and `b` needs, both directions, now (when the
+ * connection drops), so the first offline sentence isn't slowed by loading them.
+ */
+export async function preloadTranslation(a: LangCode, b: LangCode): Promise<void> {
+  const models = new Set<ModelId>();
+  for (const [src, tgt] of [[a, b], [b, a]] as const) for (const step of (await route(src, tgt)) ?? []) models.add(step.model);
+  for (const model of models) {
+    const id = nextId++;
+    warmIds.add(id); // answered like a warm-up: nothing waits on it
+    getWorker().postMessage({ id, preload: model } satisfies WorkerRequest);
+  }
 }
 
 /**

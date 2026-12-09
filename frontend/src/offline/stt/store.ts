@@ -309,6 +309,11 @@ export async function ready(): Promise<void> {
   if (engine !== "ready") throw new Error(startError || "Offline speech could not start on this phone");
 }
 
+/** Load what `lang` needs now (English has its own model), once the engine is loading or ready. */
+export function prepareLang(lang: LangCode): void {
+  if (worker && (engine === "loading" || engine === "ready")) worker.postMessage({ type: "prepare", lang });
+}
+
 /** Write down one WAV sentence in a model language (see modelLang in core.ts). */
 export async function transcribe(wav: Blob, lang: LangCode, timeoutMs = 60_000): Promise<Transcript> {
   await ready();

@@ -13,8 +13,14 @@ import { translateWith } from "./translator";
 import { setUpRuntime } from "./ortRuntime";
 import { warmUpRuntime } from "./warmUp";
 
-/** `src` and `tgt` are FLORES tags. `warm`: start the runtime only (no model), see warmUp.ts. */
-export type WorkerRequest = { id: number; model: ModelId; text: string; src: string; tgt: string } | { id: number; warm: true };
+/**
+ * `src` and `tgt` are FLORES tags. `warm`: start the runtime only (no model), see warmUp.ts.
+ * `preload`: load a model now, so the first sentence that needs it isn't slowed by the load.
+ */
+export type WorkerRequest =
+  | { id: number; model: ModelId; text: string; src: string; tgt: string }
+  | { id: number; warm: true }
+  | { id: number; preload: ModelId };
 export type WorkerResponse = { id: number; translation: string } | { id: number; error: string; name: string };
 
 declare const self: DedicatedWorkerGlobalScope;
@@ -81,6 +87,11 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
   // One translation at a time: the sessions are not re-entrant.
   queue = queue.then(async () => {
     try {
+      if ("preload" in req) {
+        await getModel(req.preload);
+        self.postMessage({ id, translation: "" } satisfies WorkerResponse);
+        return;
+      }
       if ("warm" in req) {
         await initRuntime();
         await warmUpRuntime(ort);

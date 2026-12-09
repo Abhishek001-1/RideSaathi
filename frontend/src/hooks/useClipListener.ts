@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Hands-free listening for languages no browser recognises (Chhattisgarhi, Bhojpuri…).
- * While `active`, the microphone is open and each sentence is cut out by loudness: it starts
- * when someone speaks and ends after a short pause. The sentence is handed over as a 16 kHz
- * mono WAV clip for the server to write down. The mic is released when not active.
+ * Hands-free listening for languages no browser recognises (Chhattisgarhi, Bhojpuri…) and for
+ * offline speech. While `active`, the microphone is open and each sentence is cut out by
+ * loudness: it starts when someone speaks and ends after a short pause. The sentence is handed
+ * over as a 16 kHz mono WAV clip. The mic is released when not active.
+ *
+ * `paused` (the app is speaking, or still handling the last sentence) keeps the mic open but
+ * ignores what it hears: reopening the mic for every sentence costs time and resets the noise level.
  */
 
 const RATE = 16_000;
 const PREROLL_MS = 400; // Kept from before speech starts, so the first syllable isn't cut.
-const END_SILENCE_MS = 1000; // A pause this long ends the sentence.
+const END_SILENCE_MS = 800; // A pause this long ends the sentence.
 const MIN_SPEECH_MS = 350; // Shorter bursts (a cough, a horn) are dropped.
 const MAX_CLIP_MS = 15_000;
 
@@ -61,12 +64,14 @@ export const clipListenerSupported = (): boolean =>
   !!navigator.mediaDevices?.getUserMedia &&
   ("AudioContext" in window || "webkitAudioContext" in window);
 
-export function useClipListener(active: boolean, onClip: (wav: Blob) => void) {
+export function useClipListener(active: boolean, onClip: (wav: Blob) => void, paused = false) {
   /** Someone is speaking right now (for the "hearing…" bubble). */
   const [hearing, setHearing] = useState(false);
   const [error, setError] = useState<"not-allowed" | null>(null);
   const onClipRef = useRef(onClip);
   onClipRef.current = onClip;
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
 
   useEffect(() => {
     if (!active || !clipListenerSupported()) return;
@@ -97,7 +102,11 @@ export function useClipListener(active: boolean, onClip: (wav: Blob) => void) {
       let speechMs = 0;
       let silenceMs = 0;
       let clipMs = 0;
-      let floor = 0.005; // Background noise level, learned while nobody speaks.
+      // Background noise level. It drops at once to a quieter frame and rises slowly, also while
+      // "speaking": in a room that is never quiet (fan, traffic) every frame would otherwise count
+      // as speech, and a sentence would only end at MAX_CLIP_MS.
+      let floor = 0.005;
+      let wasPaused = false;
 
       const finish = () => {
         if (speechMs >= MIN_SPEECH_MS) onClipRef.current(encodeWav(clip));
@@ -112,11 +121,24 @@ export function useClipListener(active: boolean, onClip: (wav: Blob) => void) {
         let sum = 0;
         for (let i = 0; i < input.length; i += 1) sum += input[i] * input[i];
         const rms = Math.sqrt(sum / input.length);
-        const loud = rms > Math.max(0.012, floor * 3);
+        floor = rms < floor ? rms : floor * (speaking ? 0.995 : 0.98) + rms * (speaking ? 0.005 : 0.02);
+        if (pausedRef.current) {
+          // Drop what is heard (the app's own voice, or speech while busy); start clean after.
+          if (!wasPaused && speaking) {
+            clip = [];
+            speaking = false;
+            speechMs = silenceMs = clipMs = 0;
+            setHearing(false);
+          }
+          wasPaused = true;
+          preroll.length = 0;
+          return;
+        }
+        wasPaused = false;
+        const loud = rms > Math.max(0.01, floor * 3);
         const frame = downsample(input, ctx!.sampleRate);
 
         if (!speaking) {
-          floor = loud ? floor : floor * 0.95 + rms * 0.05;
           preroll.push(frame);
           while (preroll.length * frameMs > PREROLL_MS) preroll.shift();
           if (loud) {
