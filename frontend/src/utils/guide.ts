@@ -541,6 +541,48 @@ export function anaCommandIn(text: string): "hold" | "start" | null {
   return null;
 }
 
+export type RideCommand = "hold" | "resume" | "voice" | "text" | "end";
+
+const RIDE_COMMANDS: [RideCommand, readonly string[]][] = [
+  ["end", [
+    "end", "stop", "finish", "end ride", "stop ride", "end the ride", "stop the ride",
+    "khatam", "khatm", "band", "bas", "samapt", "खत्म", "ख़त्म", "खतम", "बंद", "बस", "समाप्त",
+  ]],
+  ["hold", [
+    "hold", "hold on", "wait", "pause",
+    "ruko", "ruk", "ruk jao", "rukiye", "thehro", "theher", "रुको", "रुक", "रुक जाओ", "रुकिए", "ठहरो", "होल्ड",
+  ]],
+  ["resume", [
+    "resume", "start", "continue", "unpause", "wake up", "come back",
+    "chalu", "chaalu", "shuru", "suru", "chalo", "suno", "चालू", "शुरू", "चलो", "सुनो", "स्टार्ट", "रिज़्यूम", "रिज्यूम",
+  ]],
+  ["voice", ["voice", "voice mode", "speak mode", "awaaz", "awaz", "aawaz", "bolo", "आवाज़", "आवाज", "वॉइस", "वॉयस", "वाइस", "बोलो"]],
+  ["text", ["text", "text mode", "silent mode", "likho", "likh", "टेक्स्ट", "लिखो", "लिख"]],
+];
+const RIDE_FILLER = new Set([
+  "switch", "switch to", "go", "go to", "to", "please", "turn", "on", "mode", "the", "change", "ride",
+  "karo", "kar", "kar do", "do", "dijiye", "pe", "par", "mein", "safar", "ab", "zara",
+  "करो", "कर", "दो", "दीजिए", "पे", "पर", "में", "मोड", "राइड", "सफ़र", "सफर", "अब", "ज़रा", "स्विच",
+]);
+
+/** Ride commands (English and Hindi), always spoken after "Ana": "Ana hold", "Ana ruko", "Ana voice mode pe karo". */
+export function rideCommandIn(text: string): RideCommand | null {
+  const words = tokens(text);
+  for (let i = 0; i < words.length; i += 1) {
+    let after = -1;
+    if (ANA.has(words[i])) after = i + 1;
+    else if (i + 1 < words.length && ANA_PAIRS.has(`${words[i]} ${words[i + 1]}`)) after = i + 2;
+    if (after < 0) continue;
+    const rest = words.slice(after, after + 5).filter((w) => !RIDE_FILLER.has(w));
+    const next = rest.slice(0, 3).join(" ");
+    const first = rest[0] ?? "";
+    for (const [cmd, phrases] of RIDE_COMMANDS) {
+      if (has(first, phrases) || phrases.some((p) => p.includes(" ") && has(next, [p]))) return cmd;
+    }
+  }
+  return null;
+}
+
 // --- Ana's own voice in the microphone -------------------------------------------------------
 
 /** At most one letter apart (a recogniser's spelling of the same word), for words of 4+ letters. */

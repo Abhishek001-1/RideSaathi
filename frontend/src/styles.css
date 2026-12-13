@@ -1370,6 +1370,12 @@ label.check.english-screens .block {
   background: var(--ok);
   animation: blink 1.6s infinite;
 }
+.turn-status.held {
+  color: var(--warn, #b7791f);
+}
+.turn-status.held .live-dot {
+  background: var(--warn, #b7791f);
+}
 @keyframes blink {
   50% {
     opacity: 0.3;

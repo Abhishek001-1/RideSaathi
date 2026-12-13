@@ -30,6 +30,7 @@ import { earphonesLikely, whatsappNumber } from "../utils/audioRoute";
 import { useApp } from "../state/AppContext";
 import { containsAnySafeWord, isRegional, localeOf, nativeName, t, type UIKey } from "../utils/languages";
 import { isActiveAlert } from "../utils/sos";
+import { rideCommandIn, type RideCommand } from "../utils/guide";
 
 type SosTriggerKind = "safe_word" | "long_press";
 
@@ -59,6 +60,11 @@ export function Ride() {
   // Hands-free by default: the mic is on as soon as the ride opens and stays on.
   // It pauses itself while the app speaks; the mic button pauses/resumes it.
   const [micOn, setMicOn] = useState(true);
+  /** "Ana hold": the mic stays open but only "Ana …" commands and the safe word count. */
+  const [held, setHeld] = useState(false);
+  const heldRef = useRef(false);
+  heldRef.current = held;
+  const anaCommandRef = useRef<(cmd: RideCommand) => void>(() => undefined);
   const [sos, setSos] = useState<SosState>("none");
   const [endSheet, setEndSheet] = useState(false);
   const [sosSheet, setSosSheet] = useState(false);
@@ -220,6 +226,14 @@ export function Ride() {
         void triggerSos("safe_word");
         return;
       }
+      // "Ana …" commands: acted on silently, never translated or sent.
+      const cmd = rideCommandIn(text);
+      if (cmd) {
+        anaCommandRef.current(cmd);
+        return;
+      }
+      // On hold: everything else is ignored until "Ana resume".
+      if (heldRef.current) return;
       const pos = positionRef.current;
       try {
         const result = await conv.send({
@@ -504,6 +518,24 @@ export function Ride() {
     navigate(conv.local ? "/" : `/summary/${id}`);
   };
 
+  anaCommandRef.current = (cmd: RideCommand) => {
+    if (cmd === "end") {
+      notify("Ana: ending the ride");
+      void endRide();
+    } else if (cmd === "hold") {
+      tts.cancel();
+      setHeld(true);
+      notify("Ana: on hold — say “Ana resume” or “Ana chalu karo”");
+    } else if (cmd === "resume") {
+      setHeld(false);
+      setMicOn(true);
+      notify("Ana: listening again");
+    } else {
+      setMode(cmd);
+      notify(cmd === "voice" ? "Ana: voice mode on" : "Ana: text mode on");
+    }
+  };
+
   const undoEnd = async () => {
     try {
       await conv.resume();
@@ -575,7 +607,9 @@ export function Ride() {
   const replies =
     !conv.ended && lastMessage?.speaker === "driver" && !lastMessage.unclear ? lastMessage.suggestions ?? [] : [];
   const canUseRecorder = !stt.supported && recorder.supported && status?.stt_enabled;
-  const statusText = !micOn
+  const statusText = held
+    ? "On hold · say “Ana resume” / “Ana chalu karo”"
+    : !micOn
     ? ui("paused")
     : tts.speaking
       ? `${ui("speaking")}…`
@@ -678,7 +712,7 @@ export function Ride() {
             ))}
           </div>
         )}
-        {stt.interim && (
+        {stt.interim && !held && (
           <div className={`bubble-row ${turn === "passenger" ? "mine" : "theirs"}`}>
             <div className="bubble bubble-interim">{stt.interim}</div>
           </div>
@@ -715,7 +749,11 @@ export function Ride() {
 
           <div className="talk">
             <div className="turn-box">
-              <div className={`turn-status small ${micOn ? "live" : ""}`} aria-live="polite">
+              <div
+                className={`turn-status small ${micOn && !held ? "live" : ""} ${held ? "held" : ""}`}
+                aria-live="polite"
+                data-testid="ride-turn-status"
+              >
                 <span className="live-dot" aria-hidden="true" />
                 {statusText}
               </div>
@@ -740,9 +778,9 @@ export function Ride() {
             </div>
             {stt.supported || (clipTurn && clips.supported) ? (
               <MicButton
-                active={micOn}
-                onClick={() => setMicOn((v) => !v)}
-                label={micOn ? "Pause listening" : "Resume listening"}
+                active={micOn && !held}
+                onClick={() => (held ? setHeld(false) : setMicOn((v) => !v))}
+                label={micOn && !held ? "Pause listening" : "Resume listening"}
                 size="md"
               />
             ) : canUseRecorder ? (
