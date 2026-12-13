@@ -1971,11 +1971,10 @@ label.check.english-screens .block {
   border-radius: 50%;
   background: var(--primary-soft);
   cursor: pointer;
-  animation: intro-bob 2.4s ease-in-out infinite;
 }
 .intro-face {
-  font-size: 72px;
-  line-height: 1;
+  width: 116px;
+  height: 116px;
 }
 .intro-wave {
   position: absolute;
@@ -1984,10 +1983,6 @@ label.check.english-screens .block {
   font-size: 38px;
   transform-origin: 70% 80%;
   animation: intro-wave 1.6s ease-in-out infinite;
-}
-.intro-mascot.talking .intro-face {
-  display: inline-block;
-  animation: intro-talk 0.35s ease-in-out infinite alternate;
 }
 .intro-bubble {
   position: relative;
@@ -2022,23 +2017,13 @@ label.check.english-screens .block {
 .intro-go {
   min-width: 220px;
 }
-@keyframes intro-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
 @keyframes intro-wave {
   0%, 60%, 100% { transform: rotate(0); }
   15%, 45% { transform: rotate(18deg); }
   30% { transform: rotate(-10deg); }
 }
-@keyframes intro-talk {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .intro-mascot,
-  .intro-wave,
-  .intro-mascot.talking .intro-face {
+  .intro-wave {
     animation: none;
   }
 }
@@ -2063,11 +2048,10 @@ label.check.english-screens .block {
   height: 48px;
   border-radius: 50%;
   background: var(--primary-soft);
-  font-size: 28px;
-  line-height: 1;
 }
-.guide.talking .guide-face {
-  animation: intro-talk 0.35s ease-in-out infinite alternate;
+.guide-face .ana {
+  width: 46px;
+  height: 46px;
 }
 .guide-body {
   flex: 1;
@@ -2086,9 +2070,120 @@ label.check.english-screens .block {
 .guide-mute {
   font-size: 20px;
 }
+
+/* --- Ana, drawn (AnaFace) --------------------------------------------------------------
+   Parts animate with transform-box: fill-box, so each scales from its own edge. */
+.ana {
+  display: block;
+  overflow: visible;
+}
+.ana-body {
+  animation: ana-bob 2.4s ease-in-out infinite;
+}
+.ana-shadow {
+  fill: #000;
+  opacity: 0.12;
+}
+.ana-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  transition: transform 0.25s ease;
+  animation: ana-blink 4.2s infinite;
+}
+.ana-pupil {
+  transition: transform 0.25s ease;
+}
+.ana-mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(var(--mouth, 0.2));
+  opacity: 0;
+}
+.ana-smile {
+  transition: opacity 0.15s;
+}
+.ana-glow {
+  fill: var(--primary, #2e9e5b);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ana-zz {
+  fill: var(--muted, #888);
+  font: 700 14px/1 system-ui, sans-serif;
+  opacity: 0;
+}
+
+/* Talking: the grille opens with her voice (--mouth), or loops when that can't be measured. */
+.ana-talking .ana-mouth {
+  opacity: 1;
+}
+.ana-talking .ana-smile {
+  opacity: 0;
+}
+.ana-talking.ana-loop .ana-mouth {
+  animation: ana-chatter 0.32s ease-in-out infinite alternate;
+}
+
+/* Listening: eyes look up, a soft glow; brighter while words are coming in. */
+.ana-listening .ana-pupil,
+.ana-hearing .ana-pupil {
+  transform: translateY(-3.5px);
+}
+.ana-listening .ana-glow {
+  opacity: 0.14;
+  animation: ana-glow 1.8s ease-in-out infinite;
+}
+.ana-hearing .ana-glow {
+  opacity: 0.3;
+}
+
+/* On hold: sleepy, half-closed eyes, a slow bob and a drifting "z". */
+.ana-held .ana-lid {
+  animation: none;
+  transform: scaleY(0.55);
+}
+.ana-held .ana-pupil {
+  transform: translateY(2px);
+}
+.ana-held .ana-body {
+  animation-duration: 4s;
+}
+.ana-held .ana-zz {
+  animation: ana-zz 2.6s ease-in-out infinite;
+}
+
+@keyframes ana-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes ana-blink {
+  0%, 93%, 100% { transform: scaleY(0); }
+  96% { transform: scaleY(1); }
+}
+@keyframes ana-chatter {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(0.9); }
+}
+@keyframes ana-glow {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.22; }
+}
+@keyframes ana-zz {
+  0% { opacity: 0; transform: translate(0, 4px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -8px); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .guide.talking .guide-face {
+  .ana-body,
+  .ana-lid,
+  .ana-listening .ana-glow,
+  .ana-held .ana-zz {
     animation: none;
+  }
+  .ana-talking.ana-loop .ana-mouth {
+    animation: none;
+    transform: scaleY(0.5);
   }
 }
 

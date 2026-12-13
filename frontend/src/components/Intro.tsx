@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { prefetchVoice } from "../audio/guideVoice";
 import { setAnaHeld, setMascotMuted, useAnaHeld, useMascotMuted, useMascotVoice } from "../audio/mascot";
+import { AnaFace } from "./AnaFace";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { anaCommandIn, commandIn, guideLine } from "../utils/guide";
 
@@ -21,7 +22,6 @@ export function Intro({ onDone }: { onDone: () => void }) {
   const muted = useMascotMuted();
   const held = useAnaHeld();
   const talking = mascot.speaking;
-  const greeted = useRef(false);
 
   const sayHi = () => {
     if (muted) setMascotMuted(false);
@@ -29,13 +29,13 @@ export function Intro({ onDone }: { onDone: () => void }) {
     mascot.say(LINE, "en", undefined, CLIP);
   };
 
-  // Say hello as soon as the screen opens.
+  // Say hello as soon as the screen opens. Stopped when it closes: in development React opens
+  // it twice, and the second time must say it (a "said it already" flag would leave it silent).
   useEffect(() => {
-    if (greeted.current) return;
-    greeted.current = true;
     // The setup guide's first question, ready by the time they tap "Let's get started".
     prefetchVoice([guideLine("askLang", "en")], "en");
     mascot.say(LINE, "en", undefined, CLIP);
+    return mascot.hush;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -106,7 +106,10 @@ export function Intro({ onDone }: { onDone: () => void }) {
         onClick={sayHi}
         aria-label="Hear Ana say hello"
       >
-        <span className="intro-face" aria-hidden="true">🛺</span>
+        <AnaFace
+          className="intro-face"
+          mood={held ? "held" : talking ? "talking" : stt.listening ? (interim ? "hearing" : "listening") : "idle"}
+        />
         <span className="intro-wave" aria-hidden="true">👋</span>
       </button>
       <button type="button" className="intro-bubble" onClick={sayHi}>

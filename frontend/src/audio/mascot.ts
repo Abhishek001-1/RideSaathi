@@ -66,6 +66,67 @@ export function useAnaHeld(): boolean {
   );
 }
 
+// --- How loud she is right now (for her mouth) ---------------------------------------------
+
+/** Loudness frames per second in a clip's envelope. */
+const ENV_RATE = 40;
+const envelopes = new Map<string, Promise<Float32Array | null>>();
+
+/**
+ * How loud a clip is over time, 0..1 per frame: decoded on the side, so the clip itself still
+ * plays straight to the speakers (and the browser's echo cancellation still knows it's hers).
+ */
+function envelopeOf(url: string): Promise<Float32Array | null> {
+  let env = envelopes.get(url);
+  if (!env) {
+    env = (async () => {
+      if (typeof OfflineAudioContext === "undefined") return null;
+      const bytes = await (await fetch(url)).arrayBuffer();
+      const audio = await new OfflineAudioContext(1, 1, 22050).decodeAudioData(bytes);
+      const data = audio.getChannelData(0);
+      const step = Math.max(1, Math.round(audio.sampleRate / ENV_RATE));
+      const frames = new Float32Array(Math.ceil(data.length / step));
+      for (let f = 0; f < frames.length; f++) {
+        let sum = 0;
+        const end = Math.min(data.length, (f + 1) * step);
+        for (let i = f * step; i < end; i++) sum += data[i] * data[i];
+        frames[f] = Math.sqrt(sum / Math.max(1, end - f * step));
+      }
+      // Loud for her = 1: scale by a near-peak frame, so one click doesn't make the rest tiny.
+      const sorted = Array.from(frames).filter((v) => v > 0).sort((a, b) => a - b);
+      const peak = sorted[Math.floor(sorted.length * 0.95)] || 1;
+      for (let f = 0; f < frames.length; f++) {
+        const v = Math.min(1, frames[f] / peak);
+        frames[f] = v < 0.08 ? 0 : Math.sqrt(v);
+      }
+      return frames;
+    })().catch(() => null);
+    envelopes.set(url, env);
+  }
+  return env;
+}
+
+/** The clip she's playing now, and its loudness once worked out. */
+let playing: { clip: HTMLAudioElement; env: Float32Array | null } | null = null;
+
+/**
+ * How wide her mouth should be now, 0..1, from how loud her voice is at this moment; null when
+ * it can't be known (the phone's voice, or the clip still being measured): the mouth then loops.
+ */
+export function anaMouthLevel(): number | null {
+  if (!playing?.env || playing.clip.paused) return null;
+  const f = Math.floor(playing.clip.currentTime * ENV_RATE);
+  return playing.env[Math.min(f, playing.env.length - 1)] ?? 0;
+}
+
+function measure(clip: HTMLAudioElement, url: string) {
+  const now = { clip, env: null as Float32Array | null };
+  playing = now;
+  void envelopeOf(url).then((env) => {
+    now.env = env;
+  });
+}
+
 // --- Speaking ----------------------------------------------------------------------------
 
 export function useMascotVoice() {
@@ -80,6 +141,7 @@ export function useMascotVoice() {
 
   const stopClip = () => {
     clipRef.current?.pause();
+    if (playing?.clip === clipRef.current) playing = null;
     clipRef.current = null;
   };
 
@@ -159,6 +221,7 @@ export function useMascotVoice() {
       if (!url) return viaPhone();
       const clip = new Audio(url);
       clipRef.current = clip;
+      measure(clip, url);
       let waitingForTap = false;
       clip.onended = end;
       clip.onerror = viaPhone;

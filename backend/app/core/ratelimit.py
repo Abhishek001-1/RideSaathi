@@ -31,6 +31,7 @@ _RULES: list[tuple[str, re.Pattern[str], str]] = [
     ("POST", re.compile(r"^/api/translate$"), "ai"),
     ("POST", re.compile(r"^/api/stt$"), "ai"),
     ("POST", re.compile(r"^/api/voice$"), "ai"),
+    ("POST", re.compile(r"^/api/guide/understand$"), "ai"),
     ("POST", re.compile(r"^/api/rides/[^/]+/messages(/[^/]+/retranslate)?$"), "ai"),
     ("POST", re.compile(r"^/api/sos$"), "sos"),
 ]

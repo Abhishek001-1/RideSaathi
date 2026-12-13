@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LangCode } from "../api/types";
-import { anaCommandIn, commandIn, guideLine, guideSpeaks, talksOver, withoutEcho } from "./guide";
+import { anaCommandIn, commandIn, guideLine, guideSpeaks, nameIn, talksOver, withoutEcho } from "./guide";
 import { LANGUAGES } from "./languages";
 
 describe("anaCommandIn", () => {
@@ -59,7 +59,7 @@ describe("anaCommandIn", () => {
     "askLang", "notCaughtLang", "gotLang", "gotLangEnglish", "askDriver", "driverGuess", "driverSame", "driverGot",
     "notCaught", "askName", "confirm", "sayAgain", "askPhone", "badPhone", "heard", "badStart", "askContact",
     "askContactPhone", "ownNumber", "askSafe", "askNewSafe", "safeShort", "testSafe", "needThis", "pageDone",
-    "askVoice", "bye",
+    "askVoice", "bye", "metYou", "thanks", "safeSet", "notCaught2", "noProblem",
   ] as const;
   const VARS = { lang: "Kannada", city: "Bengaluru", value: "Ana", name: "Ana", digits: "9 8 7", word: "blue umbrella", button: "Test" };
   const langs = LANGUAGES.map((l) => l.code as LangCode).filter((code) => guideSpeaks(code));
@@ -125,5 +125,20 @@ describe("talksOver", () => {
   });
   it.each(["", "the", "um", "Nidhi"])("%j alone is not enough to cut her off", (t) => {
     expect(talksOver(t)).toBe(false);
+  });
+});
+
+describe("nameIn (the app's own understanding, when the AI can't help)", () => {
+  it.each([
+    ["Nidhi", "Nidhi"],
+    ["nidhi sharma", "Nidhi Sharma"],
+    ["My name is aniket sharma", "Aniket Sharma"],
+    ["मेरा नाम अनिकेत है", "अनिकेत"],
+    ["hi so I'm Nidhi and my number is 98765 43210", "Nidhi"],
+    ["okay my name is Ravi, and I live in Pune", "Ravi"],
+    ["this is Anand", "Anand"],
+    ["I am Priya 98765", "Priya"],
+  ])("%j → %j", (said, name) => {
+    expect(nameIn(said)).toBe(name);
   });
 });

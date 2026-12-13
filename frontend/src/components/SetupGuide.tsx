@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { Contact, LangCode } from "../api/types";
+import { understand, type Understanding } from "../api/understand";
 import { cloudVoiceFor, prefetchVoice } from "../audio/guideVoice";
-import { setAnaHeld, setMascotMuted, useAnaHeld, useMascotMuted, useMascotVoice } from "../audio/mascot";
+import { isAnaHeld, setAnaHeld, setMascotMuted, useAnaHeld, useMascotMuted, useMascotVoice } from "../audio/mascot";
+import { AnaFace } from "./AnaFace";
 import { useEchoFreeMic } from "../hooks/useEchoFreeMic";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
@@ -95,6 +97,27 @@ export function SetupGuide(props: Props) {
   const echoOf = useRef<string | null>(null);
   /** When she last finished a line (her voice's tail can still be in the next result). */
   const endedAt = useRef(0);
+  /** Waiting for the AI to understand an answer. */
+  const [thinking, setThinking] = useState(false);
+  const thinkingRef = useRef(false);
+  /** The AI failed: until then, the app's own understanding only (no waiting on it). */
+  const aiOffUntil = useRef(0);
+  /**
+   * Said just before the next question ("Nice to meet you, Nidhi!"): answers are taken without
+   * asking "is that right?" (only phone numbers are read back for a yes).
+   */
+  const ack = useRef<string[]>([]);
+  /** The answers just taken that way: a "no" to the next question undoes them. */
+  const unconfirmed = useRef<{ step: number; undo: () => void } | null>(null);
+  /** This step was reached by going back: when it's complete, wait for "next" instead of moving on. */
+  const cameBack = useRef(false);
+  const prevStep = useRef(props.step);
+  /** "Didn't catch that" alternates between two wordings. */
+  const misses = useRef(0);
+  const missKey = (): LineKey => (misses.current++ % 2 ? "notCaught2" : "notCaught");
+  /** The contacts as just changed (two changes in one go mustn't undo each other). */
+  const contactsNow = useRef(props.contacts);
+  contactsNow.current = props.contacts;
   const [line, setLine] = useState("");
   const [replan, setReplan] = useState(0);
   const again = () => setReplan((n) => n + 1);
@@ -136,7 +159,9 @@ export function SetupGuide(props: Props) {
   /** Say a question, then listen for its answer. */
   const askFor = (text: string, lang: LangCode, next: Ask) => {
     lastAsk.current = { text, lang, ask: next };
-    say(text, lang, () => setAsk(next));
+    const lead = ack.current.join(" ");
+    ack.current = [];
+    say(lead ? `${lead} ${text}` : text, lang, () => setAsk(next));
   };
 
   /** Ask whatever the current step still needs. */
@@ -157,7 +182,10 @@ export function SetupGuide(props: Props) {
       case 2:
         if (!p.name.trim()) return askFor(line("askName"), lang, { kind: "field", field: "name" });
         if (!normalizePhone(p.phone)) return askFor(line("askPhone"), lang, { kind: "field", field: "phone" });
-        return askFor(line("pageDone"), lang, { kind: "next" });
+        // Done: straight on to the next page ("Thanks, Nidhi! Who should I alert…").
+        if (cameBack.current) return askFor(line("pageDone"), lang, { kind: "next" });
+        if (!ack.current.length) ack.current.push(line("thanks", { name: p.name.trim() }));
+        return goNext();
       case 3: {
         const contact = p.contacts[0];
         if (!contactSkipped.current && !contact?.name.trim()) {
@@ -169,7 +197,8 @@ export function SetupGuide(props: Props) {
         if (!safeWordKept.current) {
           return askFor(line("askSafe", { word: p.safeWord }), lang, { kind: "field", field: "safeWord" });
         }
-        if (used) return askFor(line("pageDone"), lang, { kind: "next" });
+        // The safe-word test is done: all set.
+        if (used) return goNext();
         return askFor(line("testSafe", { button: t("testSafeWord", p.passenger ?? "en") }), lang, { kind: "next" });
       }
       default:
@@ -183,6 +212,10 @@ export function SetupGuide(props: Props) {
   // waits for the GPS lookup, so it can suggest the driver's language.
   const waitingForCity = props.step === 1 && props.locating;
   useEffect(() => {
+    if (props.step !== prevStep.current) {
+      cameBack.current = props.step < prevStep.current;
+      prevStep.current = props.step;
+    }
     if (!waitingForCity) planRef.current();
   }, [props.step, waitingForCity, replan]);
 
@@ -246,14 +279,20 @@ export function SetupGuide(props: Props) {
       if (last) askFor(`${guideLine("needThis", lang)} ${last.text}`, last.lang, last.ask);
       return;
     }
-    if (p.step >= p.lastStep) say(guideLine("bye", lang), lang, () => latest.current.finish());
+    if (p.step >= p.lastStep) {
+      const name = p.name.trim();
+      const bye = guideLine("bye", lang);
+      // "Nidhi, all set!": mid-sentence now, so no capital (scripts without capitals are unchanged).
+      say(name ? `${name}, ${bye[0].toLowerCase()}${bye.slice(1)}` : bye, lang, () => latest.current.finish());
+    }
     else p.goNext();
   };
 
   const setContact = (patch: Partial<Contact>) => {
-    const p = latest.current;
-    const contact = p.contacts[0] ?? { name: "", phone: "" };
-    p.setContacts([{ ...contact, ...patch }, ...p.contacts.slice(1)]);
+    const list = contactsNow.current;
+    const next = [{ ...(list[0] ?? { name: "", phone: "" }), ...patch }, ...list.slice(1)];
+    contactsNow.current = next;
+    latest.current.setContacts(next);
   };
 
   /** Put a heard value in its field (so it shows on screen), then read it back for a yes/no. */
@@ -266,10 +305,19 @@ export function SetupGuide(props: Props) {
 
     if (field === "name" || field === "contactName") {
       const name = nameIn(text);
-      if (!name) return retry("notCaught");
-      if (field === "name") p.setName(name);
-      else setContact({ name });
-      return confirm(name);
+      if (!name) return retry(missKey());
+      // Taken without "is that right?": she says it back in passing, and goes on.
+      if (field === "name") {
+        const before = p.name;
+        p.setName(name);
+        ack.current.unshift(guideLine("metYou", lang, { name }));
+        took(() => latest.current.setName(before));
+      } else {
+        const before = contactsNow.current[0]?.name ?? "";
+        setContact({ name }); // the next question says it: "What's Sunita's number?"
+        took(() => setContact({ name: before }));
+      }
+      return again();
     }
     if (field === "phone" || field === "contactPhone") {
       const heard = phoneIn(text);
@@ -292,8 +340,28 @@ export function SetupGuide(props: Props) {
     }
     const word = normalize(text);
     if (!safeWordStrong(word)) return retry("safeShort");
+    const before = p.safeWord;
     p.setSafeWord(word);
-    return confirm(word);
+    safeWordKept.current = true;
+    ack.current.push(guideLine("safeSet", lang, { word }));
+    took(() => {
+      latest.current.setSafeWord(before);
+      safeWordKept.current = false;
+    });
+    return again();
+  };
+
+  /** An answer taken without asking: "no" to the next question undoes it (and any taken with it). */
+  const took = (undo: () => void) => {
+    const step = latest.current.step;
+    const earlier = unconfirmed.current?.step === step ? unconfirmed.current.undo : null;
+    unconfirmed.current = {
+      step,
+      undo: () => {
+        undo();
+        earlier?.();
+      },
+    };
   };
 
   /** Empty a field the passenger said was heard wrong. */
@@ -312,7 +380,7 @@ export function SetupGuide(props: Props) {
     const code = languageIn(text, p.passenger);
     if (!code) {
       const own = !!p.passenger && languageIn(text) === p.passenger;
-      return askFor(guideLine(own ? "driverSame" : "notCaught", lang), lang, { kind: "driverLang" });
+      return askFor(guideLine(own ? "driverSame" : missKey(), lang), lang, { kind: "driverLang" });
     }
     p.setDriver(code);
     say(guideLine("driverGot", lang, { lang: langByCode(code).name }), lang, () => latest.current.goNext());
@@ -328,6 +396,8 @@ export function SetupGuide(props: Props) {
     if (!heard || anaCommand(heard)) return;
     // On hold, only "Ana start" counts.
     if (held || !text) return;
+    // Still working out the last answer: one at a time.
+    if (thinkingRef.current) return;
     // Said over her (and not only her own voice coming back): she stops, and this is the answer
     // to the question she was asking.
     if (mascotRef.current.speaking) {
@@ -336,6 +406,107 @@ export function SetupGuide(props: Props) {
     }
     const ask = askRef.current;
     if (!ask) return;
+    respond(text, ask);
+  };
+
+  /** Simple enough to understand here, at once, without asking the AI (and waiting for it)? */
+  const simple = (text: string, ask: Ask): boolean => {
+    if (commandIn(text)) return true;
+    const words = text.split(/\s+/).filter(Boolean).length;
+    switch (ask.kind) {
+      case "passengerLang":
+      case "driverLang":
+        return words <= 3 && !!languageIn(text);
+      case "driverGuess":
+        return words <= 3 && (!!languageIn(text) || !!yesNo(text));
+      case "confirm":
+      case "next":
+        return !!yesNo(text);
+      case "field":
+        if (ask.field === "phone" || ask.field === "contactPhone") return checkPhone(phoneIn(text)).ok;
+        if (ask.field === "safeWord") return !!yesNo(text) || words <= 3;
+        // A name on its own ("Nidhi Sharma"); longer sentences may hold more than the name.
+        return words <= 3 && !/\p{N}/u.test(text) && !yesNo(text);
+    }
+  };
+
+  /** Answer what was said: by the app's own rules when simple, else by the AI (rules if it can't). */
+  const respond = (text: string, ask: Ask) => {
+    if (simple(text, ask) || Date.now() < aiOffUntil.current) return byRules(text, ask);
+    const lang = langFor(latest.current.passenger);
+    thinkingRef.current = true;
+    setThinking(true);
+    const question = lastAsk.current?.text ?? line;
+    void understand(text, { kind: ask.kind, field: "field" in ask ? ask.field : undefined }, question, lang).then((u) => {
+      thinkingRef.current = false;
+      setThinking(false);
+      // Moved on meanwhile (tapped Next, "Ana hold"): this answer is for a question no longer asked.
+      if (askRef.current !== ask || isAnaHeld()) return;
+      if (!u) {
+        // No AI right now: the rules, and don't wait on it again for a while.
+        aiOffUntil.current = Date.now() + 30_000;
+        return byRules(text, ask);
+      }
+      fromAI(u, text, ask);
+    });
+  };
+
+  /** Act on what the AI understood. */
+  const fromAI = (u: Understanding, text: string, ask: Ask) => {
+    const p = latest.current;
+    const lang = langFor(p.passenger);
+    const COMMAND_WORDS = { next: "next", back: "back", repeat: "repeat", skip: "skip", start_ride: "start ride", "": "" };
+    if (u.intent === "command" && u.command) return byRules(COMMAND_WORDS[u.command], ask);
+    if (u.intent === "yes" || u.intent === "no") return byRules(u.intent, ask);
+    if (u.intent === "offtopic" || u.intent === "unclear") {
+      // Said plainly: this isn't what she needs, and the question again.
+      return askFor(u.reply || guideLine(missKey(), lang), lang, ask);
+    }
+    const v = u.values;
+    // A language, for the question about it.
+    if (ask.kind === "passengerLang" && v.passengerLang) return byRules(langByCode(v.passengerLang as LangCode).name, ask);
+    if ((ask.kind === "driverLang" || ask.kind === "driverGuess") && v.driverLang && v.driverLang !== p.passenger) {
+      return byRules(langByCode(v.driverLang as LangCode).name, ask);
+    }
+    const asked = "field" in ask ? ask.field : null;
+    // Everything else said goes in its box too ("I'm Nidhi, my number is …"): Ana won't ask for it.
+    let filled = false;
+    for (const field of ["name", "phone", "contactName", "contactPhone"] as const) {
+      const value = v[field];
+      if (!value || field === asked) continue;
+      if (field === "phone" || field === "contactPhone") {
+        const check = checkPhone(value);
+        if (!check.ok || !check.phone || (field === "contactPhone" && check.phone === normalizePhone(p.phone))) continue;
+        // Not asked for: said back in passing ("I heard 9 8 7…"), so a wrong digit is noticed.
+        ack.current.push(guideLine("heard", lang, { digits: spokenPhone(check.phone) }));
+        if (field === "phone") {
+          const before = p.phone;
+          p.setPhone(localPhone(check.phone));
+          took(() => latest.current.setPhone(before));
+        } else {
+          const before = contactsNow.current[0]?.phone ?? "";
+          setContact({ phone: localPhone(check.phone) });
+          took(() => setContact({ phone: before }));
+        }
+      } else if (field === "name") {
+        const before = p.name;
+        p.setName(value);
+        ack.current.unshift(guideLine("metYou", lang, { name: value }));
+        took(() => latest.current.setName(before));
+      } else {
+        const before = contactsNow.current[0]?.name ?? "";
+        setContact({ name: value });
+        took(() => setContact({ name: before }));
+      }
+      filled = true;
+    }
+    if (asked && v[asked]) return fill(asked, v[asked]);
+    if (filled) return again(); // asks for what's still missing
+    return byRules(text, ask);
+  };
+
+  /** The app's own understanding: commands, languages, yes/no, names and numbers. */
+  const byRules = (text: string, ask: Ask) => {
     const p = latest.current;
     const lang = langFor(p.passenger);
     const command = commandIn(text);
@@ -357,6 +528,16 @@ export function SetupGuide(props: Props) {
     if (command === "skip" && ask.kind === "field" && (ask.field === "contactName" || ask.field === "contactPhone")) {
       contactSkipped.current = true;
       setContact({ name: "", phone: "" });
+      return again();
+    }
+
+    // "No" to the question after answers taken without asking: they were wrong. Ask again.
+    const fix = unconfirmed.current;
+    const yesNoQuestion = ask.kind === "confirm" || (ask.kind === "field" && ask.field === "safeWord");
+    if (answer === "no" && fix && fix.step === p.step && !yesNoQuestion) {
+      unconfirmed.current = null;
+      fix.undo();
+      ack.current.push(guideLine("noProblem", lang));
       return again();
     }
 
@@ -499,6 +680,7 @@ export function SetupGuide(props: Props) {
 
   let status = "";
   if (held) status = "😴 Ana is on hold: say “Ana start”";
+  else if (thinking) status = "🤔 …";
   else if (speaking) status = "🔊 Talk any time, or say “Ana hold”";
   else if (muted && !stt.listening) status = "🔇 Ana is muted";
   else if (props.micBusy) status = "";
@@ -509,7 +691,19 @@ export function SetupGuide(props: Props) {
   return (
     <div className={`guide${speaking ? " talking" : ""}`} role="status" aria-live="polite">
       <span className="guide-face" aria-hidden="true">
-        🛺
+        <AnaFace
+          mood={
+            held
+              ? "held"
+              : speaking
+                ? "talking"
+                : stt.listening && !props.micBusy
+                  ? stt.interim
+                    ? "hearing"
+                    : "listening"
+                  : "idle"
+          }
+        />
       </span>
       <div className="guide-body">
         <div className="guide-line">{line}</div>

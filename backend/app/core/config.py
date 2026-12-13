@@ -68,6 +68,15 @@ class Settings(BaseSettings):
     cloud_voice: bool = True
     cloud_voice_timeout_seconds: float = 8.0
 
+    # --- Ana understanding free speech during voice setup (Gemini and Grok/Groq, raced) ---
+    # Short: past this the app understands the answer itself, so the conversation never stalls.
+    guide_ai_timeout_seconds: float = 2.5
+    # Grok/Groq goes first (the faster); Gemini is asked too when it fails or hasn't answered
+    # in this long. Asking both every time would use up free quotas twice as fast.
+    guide_ai_backup_after_seconds: float = 0.9
+    # Grok/Groq model for this; empty: the translation one (small models misread who is who).
+    guide_ai_model: str = ""
+
     # --- Translation quality thresholds ---------------------------------------
     low_confidence_threshold: float = Field(default=0.6, ge=0.0, le=1.0)
     unclear_stt_threshold: float = Field(default=0.45, ge=0.0, le=1.0)
@@ -162,6 +171,10 @@ class Settings(BaseSettings):
         if self.grok_model.strip():
             return self.grok_model.strip()
         return "openai/gpt-oss-120b" if self.grok_is_groq else "grok-4-fast-non-reasoning"
+
+    @property
+    def guide_ai_grok_model(self) -> str:
+        return self.guide_ai_model.strip() or self.grok_chat_model
 
     @property
     def translation_provider(self) -> str:
