@@ -407,7 +407,7 @@ const NO = [
   "ಇಲ್ಲ", "ಬೇಡ", "இல்லை", "வேண்டாம்", "కాదు", "లేదు", "వద్దు", "না", "ના", "નહીં", "ഇല്ല", "വേണ്ട", "ਨਹੀਂ", "نہیں", "غلط",
 ];
 const NEXT = [
-  "next", "continue", "done", "finish", "finished", "start", "get started", "lets go", "let's go", "aage", "agla", "ho gaya",
+  "next", "continue", "done", "finish", "finished", "start", "aage", "agla", "ho gaya",
   "आगे", "अगला", "नेक्स्ट", "हो गया", "पुढे", "झालं", "झाले",
   "ಮುಂದೆ", "ಮುಂದಿನ", "ಮುಗಿಯಿತು", "அடுத்து", "அடுத்தது", "முடிந்தது", "తదుపరి", "తర్వాత", "అయిపోయింది",
   "পরের", "পরবর্তী", "হয়ে গেছে", "આગળ", "થઈ ગયું", "അടുത്തത്", "കഴിഞ്ഞു", "ਅੱਗੇ", "ਹੋ ਗਿਆ", "آگے", "ہو گیا",
@@ -426,40 +426,14 @@ const SKIP = [
   "skip", "later", "chhodo", "स्किप", "छोड़ो", "छोड़िए", "बाद में", "ಸ್ಕಿಪ್", "ಬಿಡಿ", "ஸ்கிப்", "விடுங்கள்",
   "స్కిప్", "వదిలేయండి", "স্কিপ", "বাদ দিন", "વગળા", "છોડો", "സ്കിപ്പ്", "ഒഴിവാക്കൂ", "ਸਕਿੱਪ", "ਛੱਡੋ", "اسکِپ", "اسکپ", "چھوڑو",
 ];
-const QUIET = [
-  "quiet", "be quiet", "mute", "mute yourself", "silence", "silent", "stop talking", "chup", "चुप", "चुप रहो", "शांत",
-  "साइलेंस", "म्यूट",
-];
-/** Stop the line the mascot is saying now (it then listens as usual). */
-const STOP = ["stop", "mascot stop", "saathi stop", "ruko", "रुको", "रुकिए", "स्टॉप", "ನಿಲ್ಲಿಸು", "நிறுத்து", "ఆపు", "থামো", "થોભો", "നിർത്തൂ", "ਰੁਕੋ", "رکو"];
-const UNMUTE = ["unmute", "talk to me", "speak again", "voice on", "अनम्यूट", "बोलो"];
-const START_RIDE = [
-  "start ride", "start the ride", "start a ride", "start my ride", "ride start", "begin ride", "ride shuru", "ride shuru karo",
-  "राइड शुरू", "राइड शुरू करो", "राइड स्टार्ट", "स्टार्ट राइड", "सफ़र शुरू", "सफर शुरू", "सवारी शुरू",
-];
+const QUIET = ["quiet", "be quiet", "mute", "stop talking", "chup", "चुप", "चुप रहो", "शांत"];
 
-export type Command = "next" | "back" | "repeat" | "skip" | "quiet" | "stop" | "unmute" | "startRide";
-
-/** "Start ride" in a short sentence ("please start the ride"), anywhere in the app. */
-export const isStartRide = (text: string): boolean => tokens(text).length <= 5 && has(text, START_RIDE);
-
-/**
- * While the mascot is talking the microphone also hears the mascot, so sentences run long: only
- * "stop" and "silence" are listened for then, wherever they come in the sentence.
- */
-export function interruptIn(text: string): "stop" | "quiet" | null {
-  if (has(text, QUIET)) return "quiet";
-  if (has(text, STOP)) return "stop";
-  return null;
-}
+export type Command = "next" | "back" | "repeat" | "skip" | "quiet";
 
 /** A short spoken command ("next", "आगे", "ಮತ್ತೆ"…), or null. Longer sentences are answers, not commands. */
 export function commandIn(text: string): Command | null {
-  if (isStartRide(text)) return "startRide";
   if (tokens(text).length > 3) return null;
-  if (has(text, UNMUTE)) return "unmute";
   if (has(text, QUIET)) return "quiet";
-  if (has(text, STOP)) return "stop";
   if (has(text, REPEAT)) return "repeat";
   if (has(text, BACK)) return "back";
   if (has(text, SKIP)) return "skip";
