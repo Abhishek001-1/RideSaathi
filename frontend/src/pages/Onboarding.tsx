@@ -138,14 +138,15 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
         }
       : null;
 
-  const finish = async () => {
+  /** `startRide`: "start ride" was said, so the home screen opens a ride straight away. */
+  const finish = async (startRide = false) => {
     const p = buildProfile();
     if (!p) return;
     setSaving(true);
     await saveProfile(p);
     setSaving(false);
     if (editing) notify("Settings saved");
-    navigate("/");
+    navigate("/", startRide ? { state: { startRide: true } } : undefined);
   };
 
   /** Save the contact first (the server reads it), then log a test alert. */
@@ -209,7 +210,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
           setSafeWord={changeSafeWord}
           goNext={() => setStep((s) => Math.min(LAST, s + 1) as Step)}
           goBack={() => setStep((s) => Math.max(0, s - 1) as Step)}
-          finish={() => void finish()}
+          finish={(startRide) => void finish(startRide)}
         />
       )}
 
@@ -338,7 +339,7 @@ export function Onboarding({ editing = false }: { editing?: boolean }) {
             {ui("next")}
           </button>
         ) : (
-          <button type="button" className="btn btn-primary" disabled={saving} onClick={finish}>
+          <button type="button" className="btn btn-primary" disabled={saving} onClick={() => void finish()}>
             {editing ? ui("save") : ui("start")}
           </button>
         )}

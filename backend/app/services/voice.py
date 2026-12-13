@@ -25,7 +25,8 @@ class Voice:
 # phone speaks it.
 _YOUNG = {"pitch": "+45Hz", "rate": "+6%"}
 VOICES: dict[str, Voice] = {
-    "en": Voice("en-US-AnaNeural"),
+    # As in the hello clip (frontend/public/intro-hi.mp3), so the mascot sounds the same throughout.
+    "en": Voice("en-US-AnaNeural", rate="+8%"),
     "hi": Voice("hi-IN-SwaraNeural", **_YOUNG),
     "kn": Voice("kn-IN-SapnaNeural", **_YOUNG),
     "ta": Voice("ta-IN-PallaviNeural", **_YOUNG),
