@@ -1,0 +1,386 @@
+<title>RideSaathi Architecture</title>
+<meta name="claude:search" content="A technical overview of the RideSaathi ride-translation app for demos. It shows the speech-to-translation pipeline as a route of stations you can switch between online, regional-language and offline modes, plus the phone, server and cloud architecture, the AI provider chain, the SOS flow and the tech stack. Styled like an auto-rickshaw in yellow, black and green; a system diagram and architecture explainer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500&family=Noto+Sans+Kannada:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product demo shown to judges and engineers
+   IDEA an Indian auto-rickshaw route: a sentence rides from the mic to the speaker through stations
+   PICTURE the route line with 7 stations, switchable Online / Regional / Offline, a token travelling it
+   COLOUR auto yellow field, black ink, meter green for online, saffron for offline, red for SOS
+   TYPE Archivo 800 + Inter, Noto for Hindi and Kannada samples
+   LAYOUT laptop: title + figures across the top of a yellow band, route full width below; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12120e);--ink:light-dark(#141410,#f4f1e4);--mute:light-dark(#5b5a52,#b2ae9c);--line:light-dark(#e4e1d4,#33322a);--panel:light-dark(#f7f6f0,#1c1c16);--yel:#ffd21f;--yelink:#141410;--hero:light-dark(#ffd21f,#1d1b0f);--heroink:light-dark(#141410,#ffd21f);--grn:light-dark(#0b7a4b,#3fcf8e);--sat:light-dark(#d9600b,#ff9a3d);--red:light-dark(#d42a1f,#ff6a5c);--blu:light-dark(#2a52be,#8aa8ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:8px}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin-bottom:28px}
+.hero{background:var(--hero);color:var(--heroink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
+.top p{font-size:18px;max-width:46ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px}
+.fg{border-top:3px solid currentColor;padding-top:8px}
+.fg b{display:block;font:800 clamp(30px,3.6vw,42px)/1 Archivo,sans-serif;white-space:nowrap}
+.fg span{font-size:14px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 18px}
+.modes button{font:600 15px Inter,sans-serif;padding:10px 18px;min-height:44px;border-radius:999px;border:2px solid var(--heroink);background:transparent;color:var(--heroink);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--heroink);color:var(--hero)}
+.modes button:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+.route{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding-top:34px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:12px;height:8px;border-radius:4px;background:var(--rc,var(--grn))}
+.tok{position:absolute;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--heroink);animation:ride 7s linear infinite}
+@keyframes ride{from{left:4%}to{left:calc(96% - 20px)}}
+.st{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 12px 16px;box-shadow:0 1px 0 var(--line)}
+.st::before{content:"";position:absolute;top:-30px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);border:4px solid var(--rc,var(--grn))}
+.st .n{font:700 13px Inter,sans-serif;color:var(--mute)}
+.st h3{font-size:16px;margin:4px 0 6px}
+.st .t{font-weight:600;font-size:15px;line-height:1.3;color:var(--rc,var(--grn))}
+.st .d{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+.where{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--panel);margin-top:8px}
+.chat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.bub{background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink);border-radius:14px;padding:12px 16px;font-size:15px}
+.bub .w{font-size:13px;color:var(--mute)}
+.bub .o{font-family:"Noto Sans Devanagari","Noto Sans Kannada",Inter,sans-serif;font-size:17px}
+.bub .x{font-family:"Noto Sans Kannada","Noto Sans Devanagari",Inter,sans-serif;font-size:17px;font-weight:600;color:var(--grn)}
+.note{font-size:13px;margin-top:10px;opacity:.8}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.zone{border-radius:16px;padding:20px;background:var(--panel);border-top:6px solid var(--zc)}
+.zone h3{margin-bottom:4px}
+.zone .sub{font-size:14px;color:var(--mute);margin-bottom:14px}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item b{display:block;font-size:15px}
+.item span{font-size:14px;color:var(--mute)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.lk{font-size:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+.lk b{display:block;font-size:15px}
+.chain{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:8px 0 20px}
+.lnk{flex:1 1 150px;padding:14px 16px 14px 24px;background:var(--panel);border:1px solid var(--line);margin-right:-1px;position:relative}
+.lnk:first-child{border-radius:14px 0 0 14px;padding-left:16px}
+.lnk:last-child{border-radius:0 14px 14px 0}
+.lnk .k{font-size:13px;color:var(--mute)}
+.lnk b{display:block;font:700 17px Archivo,sans-serif}
+.lnk.on{background:var(--yel);color:var(--yelink);border-color:var(--yel)}
+.lnk.on .k{color:#3d3b30}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+ul.g{margin:0;padding-left:20px}
+ul.g li{margin:6px 0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{border-left:4px solid var(--sc,var(--ink));padding:4px 0 4px 14px}
+.step b{display:block;font:700 17px Archivo,sans-serif;margin-bottom:4px}
+.step p{font-size:14px;color:var(--mute)}
+.sos{background:light-dark(#fff1ef,#2a1513);border-radius:18px;padding:24px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.tl div{background:var(--bg);border-radius:12px;padding:14px;font-size:14px;border-top:4px solid var(--red)}
+.tl b{display:block;font-size:15px;margin-bottom:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.ok{color:var(--grn);font-weight:700;white-space:nowrap}
+.no{color:var(--red);font-weight:700;white-space:nowrap}
+.mid{color:var(--sat);font-weight:700;white-space:nowrap}
+.stack-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk h3{font-size:15px;color:var(--mute);font-family:Inter,sans-serif;font-weight:600;margin-bottom:8px}
+.chip{display:inline-block;padding:4px 10px;margin:0 6px 6px 0;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+mark{background:color-mix(in srgb,var(--yel) 60%,transparent);color:inherit;padding:0 3px;border-radius:3px}
+.grp{margin-top:36px}
+.grp>h3{font-size:22px;margin-bottom:4px}
+.grp>p{color:var(--mute);margin-bottom:14px;max-width:70ch}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.mc{background:var(--panel);border-radius:14px;padding:18px;border-top:5px solid var(--mc,var(--ink));display:flex;flex-direction:column;gap:8px}
+.mc h4{font:800 18px/1.15 Archivo,sans-serif;letter-spacing:-.01em;margin:0}
+.mc .by{font-size:13px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.tags .net{border-color:var(--grn);color:var(--grn)}
+.tags .offl{border-color:var(--sat);color:var(--sat)}
+.mc .when{font-size:14px}
+.mc .when b{font-weight:600}
+.mc ol{margin:0;padding-left:20px;font-size:14px;color:var(--mute)}
+.mc ol li{margin:3px 0}
+.mc .key{font-size:14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.flows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.flow{border-radius:16px;padding:22px;background:var(--bg);border:2px solid var(--fc)}
+.flow h3{margin-bottom:4px}
+.flow>p{font-size:14px;color:var(--mute);margin-bottom:12px}
+.flow ol{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{counter-increment:f;position:relative;padding:8px 0 8px 40px;border-top:1px solid var(--line);font-size:15px}
+.flow li::before{content:counter(f);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--fc);color:var(--bg);font:700 13px/26px Inter,sans-serif;text-align:center}
+.flow li span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.flows{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.route{grid-template-columns:repeat(4,minmax(0,1fr))}.route::before,.tok{display:none}.st::before{display:none}.route{padding-top:0}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.stack-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top,.two,.zones,.links,.chat{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:28px}.route::before{display:block;left:9px;right:auto;top:8px;bottom:8px;width:6px;height:auto}.st::before{display:block;left:-27px;top:16px;margin-left:0}.steps{grid-template-columns:minmax(0,1fr)}.stack-g{grid-template-columns:minmax(0,1fr)}.lnk{flex-basis:100%;border-radius:0!important;margin:0 0 -1px 0;padding-left:16px}.lnk:first-child{border-radius:14px 14px 0 0!important}.lnk:last-child{border-radius:0 0 14px 14px!important}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.tok{animation:none;left:4%}}
+</style>
+
+<section class="band hero">
+  <div class="in">
+    <div class="top">
+      <div>
+        <h1>RideSaathi</h1>
+        <p>A voice interpreter for the back seat. The passenger and the driver each speak their own language, the phone translates both ways, and a silent safe word raises SOS.</p>
+      </div>
+      <div class="figs">
+        <div class="fg"><b>43</b><span>languages: 23 official, 20 regional</span></div>
+        <div class="fg"><b>5</b><span>translation engines in a fallback chain</span></div>
+        <div class="fg"><b>3</b><span>AI models that run on the phone</span></div>
+        <div class="fg"><b>0</b><span>logins: anonymous device id</span></div>
+      </div>
+    </div>
+
+    <div class="modes" role="group" aria-label="Pipeline mode">
+      <button type="button" id="m-on" data-m="on" aria-pressed="true">Online</button>
+      <button type="button" id="m-reg" data-m="reg" aria-pressed="false">Regional language</button>
+      <button type="button" id="m-off" data-m="off" aria-pressed="false">Offline</button>
+    </div>
+    <div class="route" id="route"><span class="tok" aria-hidden="true"></span></div>
+
+    <div class="chat">
+      <div class="bub"><div class="w">Passenger, Hindi → driver hears Kannada</div><div class="o">थोड़ा जल्दी चलिए, 200 रुपये देंगे</div><div class="x" id="c1">ಸ್ವಲ್ಪ ಬೇಗ ಹೋಗಿ, 200 ರೂಪಾಯಿ ಕೊಡುತ್ತೇನೆ</div></div>
+      <div class="bub"><div class="w">Driver, Kannada → passenger hears Hindi</div><div class="o">ಸರಿ ಮೇಡಂ, ಟ್ರಾಫಿಕ್ ಜಾಸ್ತಿ ಇದೆ</div><div class="x">ठीक है मैडम, ट्रैफिक बहुत है</div></div>
+    </div>
+    <p class="note">Example sentences. The number guard checks that “200” survives every translation.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Three layers: phone, server, cloud</h2>
+    <p class="lede">The phone listens and speaks. The server translates, stores rides and sends alerts. Cloud APIs supply the large models and messaging. When the connection drops, the phone does it all with downloaded models.</p>
+    <div class="zones" id="zones"></div>
+    <div class="links">
+      <div class="lk"><b>Phone ↔ Server</b>REST over HTTPS at <code>/api</code>, every call tagged with <code>X-Device-Id</code>, rate-limited per device and per address.</div>
+      <div class="lk"><b>Server → Cloud</b>Each provider has a timeout; one that is busy, over quota or down hands over to the next.</div>
+      <div class="lk"><b>Hugging Face → Phone</b>One-time model download, every file checked with SHA-256, kept in Cache Storage.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Every model, and how it processes</h2>
+    <p class="lede">16 models and engines, grouped by the job they do. Green tags need internet, orange ones run with none. The highlighted line is the one to remember.</p>
+    <div id="models"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="in">
+    <h2>One message, step by step</h2>
+    <p class="lede">What happens between the end of a sentence and the translation being spoken, online on the server and offline on the phone.</p>
+    <div class="flows">
+      <div class="flow" style="--fc:var(--grn)">
+        <h3>Online: on the server</h3>
+        <p><code>POST /api/rides/{id}/messages</code></p>
+        <ol id="flow-on"></ol>
+      </div>
+      <div class="flow" style="--fc:var(--sat)">
+        <h3>Offline: on the phone</h3>
+        <p>Web Workers with onnxruntime-web</p>
+        <ol id="flow-off"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Translation never depends on one provider</h2>
+    <p class="lede">The first engine that answers wins. Fixed phrases skip AI entirely, so they're instant and free.</p>
+    <div class="chain" id="chain"></div>
+    <div class="two">
+      <div>
+        <h3>What every AI engine returns, as JSON</h3>
+        <ul class="g">
+          <li>The translation and the detected language</li>
+          <li>A confidence score and an “unclear” flag</li>
+          <li>Landmarks and rupee amounts it found</li>
+          <li>Suggested replies for the passenger, in the same request</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Guards in code, not in the model</h3>
+        <ul class="g">
+          <li><b>Numbers:</b> if a fare or number changes, confidence drops to 0.4 and the app warns</li>
+          <li><b>Landmarks:</b> place names must survive, or confidence drops to 0.55</li>
+          <li><b>Script:</b> stray Devanagari in another script is cleaned up</li>
+          <li><b>Unclear speech</b> is never guessed: the app asks to repeat</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>The passenger's journey</h2>
+    <p class="lede">From first launch to the end of the ride. No account, no typing needed.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in sos">
+    <h2>SOS stays silent to the driver</h2>
+    <p>Raised by saying the safe word on either person's turn, holding the shield for 2 seconds, or typing the word. It is checked on the phone and again on the server, and is never translated, shown or spoken.</p>
+    <div class="tl">
+      <div><b>1. Location</b>GPS sent at once, then every 30 s</div>
+      <div><b>2. Messages</b>Twilio SMS and WhatsApp to trusted contacts, with a live map link</div>
+      <div><b>3. Calls</b>Twilio Voice: “press 1 to confirm”, retry, then the next contact</div>
+      <div><b>4. Tracking</b>Contacts watch a live OpenStreetMap page until “I'm safe”</div>
+    </div>
+    <p class="note">Without internet, the phone opens a ready SMS or WhatsApp with a map pin to send by hand.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="in two">
+    <div>
+      <h2>What works with no internet</h2>
+      <p class="lede">After a one-time download in Settings. Rides started offline live only on the phone.</p>
+    </div>
+    <div class="scroll"><table id="off"><thead><tr><th>Feature</th><th>Offline</th><th>How</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Tech stack</h2>
+    <p class="lede">Every model and tool in the app, and where it runs.</p>
+    <div class="stack-g" id="stack"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="in">RideSaathi. Hosted on Render (Docker + Postgres), run locally with Docker Compose. Full detail in ARCHITECTURE.md and USER_FLOW.md.</div></footer>
+
+<script>
+{
+const ST=[
+  {h:"Listen",w:"Phone",on:["Mic + noise gate","Noise suppression; own pitch + 300–3400 Hz speech gate drops horns and engine hum"]},
+  {h:"Speech → text",on:["Web Speech API","Chrome / Edge, 23 official languages","Phone → Google"],reg:["Gemini audio","Clip sent to the server; Gemini writes Chhattisgarhi, Bhojpuri… as spoken","Server → Google"],off:["IndicConformer + Parakeet","600M (22 languages) + 110M English, int8 ONNX in a worker","Phone"]},
+  {h:"Sentence end",w:"Phone",on:["1.2 s of silence","No new words from the recogniser"],reg:["0.8 s pause in loudness","The clip is cut and sent"],off:["0.8 s pause in loudness","The clip is cut and sent"]},
+  {h:"Safe word",on:["Phone + server","Matched before anything is translated","Phone + server"],off:["Phone only","Opens a ready SMS if there is no data","Phone"]},
+  {h:"Translate",on:["Phrasebook → Claude → Grok → Gemini → Groq","First one that answers wins","Server → Cloud"],reg:["Claude → Grok → Gemini → Groq","Phrasebook falls back to the closest official language","Server → Cloud"],off:["IndicTrans2","3 distilled int8 models, direct or via English","Phone"]},
+  {h:"Guards",on:["Numbers, landmarks, script","Low confidence shows an amber warning","Server"],off:["Number guard","Ported to TypeScript","Phone"]},
+  {h:"Speak",on:["Phone voice → edge-tts","Microsoft neural voices when the phone has none","Phone / Server"],off:["Phone voice only","Text stays on screen if no voice","Phone"]}
+];
+const COL={on:"var(--grn)",reg:"var(--blu)",off:"var(--sat)"};
+const route=document.getElementById("route");
+const tok=route.querySelector(".tok");
+function show(m){
+  route.style.setProperty("--rc",COL[m]);
+  document.getElementById("c1").style.color=COL[m];
+  route.innerHTML="";route.appendChild(tok);
+  ST.forEach((s,i)=>{
+    const v=s[m]||s.on;
+    const el=document.createElement("div");el.className="st";
+    el.innerHTML=`<div class="n">${i+1}</div><h3>${s.h}</h3><div class="t"></div><div class="d"></div><span class="where"></span>`;
+    el.querySelector(".t").textContent=v[0];
+    el.querySelector(".d").textContent=v[1]||"";
+    el.querySelector(".where").textContent=v[2]||s.w||"Phone";
+    route.appendChild(el);
+  });
+  document.querySelectorAll(".modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+}
+document.querySelectorAll(".modes button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.m)));
+show("on");
+
+const Z=[
+  {h:"Phone",s:"Browser or installed PWA",c:"var(--yel)",i:[["React + TypeScript (Vite)","Pages: Home, Ride, Summary, History, Settings, SOS log"],["Web Speech API + speechSynthesis","Listening and speaking with the phone's own engines"],["On-device workers","IndicConformer, Parakeet and IndicTrans2 on onnxruntime-web"],["Service worker + Cache Storage","App shell and models available offline"],["GPS, Wake Lock, localStorage","Location for SOS, screen stays on, local rides"]]},
+  {h:"Server",s:"FastAPI on Python 3.12",c:"var(--grn)",i:[["Translation service","Phrasebook, provider chain and safety guards"],["Speech-to-text","Gemini for regional languages, Whisper for other browsers"],["edge-tts","Voices for languages the phone can't speak"],["SOS dispatcher","Alerts, calls, retries, live tracking links"],["SQLAlchemy","SQLite locally, Postgres on Render"]]},
+  {h:"Cloud",s:"External APIs, each optional",c:"var(--blu)",i:[["Anthropic Claude","claude-opus-5-5, structured JSON"],["xAI Grok / Groq","grok-4-fast, gpt-oss-120b, whisper-large-v3"],["Google Gemini","flash-lite, with fallback models"],["Twilio","SMS, WhatsApp and voice calls"],["Hugging Face, OpenStreetMap","Offline model files, tracking map tiles"]]}
+];
+document.getElementById("zones").innerHTML=Z.map(z=>`<div class="zone" style="--zc:${z.c}"><h3>${z.h}</h3><div class="sub">${z.s}</div>${z.i.map(x=>`<div class="item"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`).join("");
+
+const G="var(--grn)",O="var(--sat)",B="var(--blu)",Y="var(--yel)",R="var(--red)";
+const MG=[
+  {h:"Listening: speech → text",p:"Four ways to turn speech into text. The app picks one by language, browser and connection.",c:G,m:[
+    {n:"Web Speech API",by:"Built into Chrome and Edge, run by Google",t:["Phone → Google","net:Online","No key"],w:"Official languages, online, in Chrome or Edge",s:["Recogniser set to the language, e.g. hi-IN, kn-IN","Words stream back while the person speaks","1.2 s with no new words ends the sentence"],k:"<mark>Free and instant</mark>, but it needs internet and a Chromium browser"},
+    {n:"Gemini audio",by:"Google, gemini-flash-lite-latest",t:["Server → Google","net:Online","GEMINI_API_KEY"],w:"Regional languages no browser recognises: Chhattisgarhi, Bhojpuri, Kumaoni…",s:["Phone cuts a 16 kHz mono WAV at a 0.8 s pause","Server asks Gemini to write exactly what was said, in that language, not converted to Hindi","Answer is JSON: text + language actually spoken","A busy or over-quota model hands over to the next"],k:"<mark>The only path that turns regional speech into text</mark>"},
+    {n:"Whisper",by:"Groq whisper-large-v3 (live demo) or OpenAI whisper-1",t:["Server → Groq","net:Online","STT_API_KEY"],w:"Browsers without speech recognition, like Firefox",s:["Tap to record, then upload","Closest official language sent as a hint (Kumaoni → Hindi)","Returns text and the detected language"],k:"The detected language <mark>decides who spoke</mark>: driver or passenger"},
+    {n:"IndicConformer 600M",by:"AI4Bharat, MIT licence, int8 ONNX, CTC",t:["Phone","offl:Offline","~600 MB"],w:"Any of 22 Indian languages when the server can't be reached",s:["Audio features computed in TypeScript, checked against the model's own preprocessor","Encoder runs in a Web Worker on onnxruntime-web","Greedy CTC decoding with a vocabulary per language","Loaded only when the ride goes offline, freed 20 s after"],k:"<mark>Speech recognition with zero network</mark>"},
+    {n:"Parakeet TDT-CTC 110M",by:"NVIDIA, CC-BY-4.0, int8 ONNX",t:["Phone","offl:Offline","~130 MB"],w:"English while offline",s:["Same features and greedy CTC as IndicConformer","Shipped in the same download","Loaded into memory only when English is first needed"],k:"Only added to the download if <mark>every test clip is within 10% character error</mark>"}
+  ]},
+  {h:"Translating",p:"Online, the server tries each engine in turn. Offline, the phone translates on its own.",c:Y,m:[
+    {n:"Phrasebook",by:"Hand-written, no model",t:["Server","No key"],w:"Quick phrases, replies, navigation turns, destination sentences",s:["15 phrases written in all 23 official languages","Exact match after removing case, punctuation and spacing","Destination patterns in 13 languages fill “Please go near {place}”"],k:"<mark>Exact match only, so it never mistranslates</mark>. Confidence 1.0"},
+    {n:"Claude",by:"Anthropic, claude-opus-5-5, effort low",t:["Server → Anthropic","net:Online","ANTHROPIC_API_KEY"],w:"Free-form speech, first choice when its key is set",s:["Cached system prompt, structured JSON output","Gets the ride so far as context","One call returns translation, confidence, landmarks, amounts and reply suggestions"],k:"<mark>Best on code-mixed speech</mark> like Hinglish"},
+    {n:"Grok",by:"xAI, grok-4-fast-non-reasoning",t:["Server → xAI","net:Online","GROK_API_KEY xai-…"],w:"When there is no Claude key; goes before Gemini",s:["Same prompt and JSON schema as Claude","URL and model chosen from the key's prefix"],k:"One setting serves <mark>both Grok and Groq</mark>"},
+    {n:"Gemini",by:"Google, flash-lite-latest → flash-latest → 3.5-flash-lite",t:["Server → Google","net:Online","GEMINI_API_KEY"],w:"The free engine on the live demo",s:["Same JSON fields as Claude","Busy, slow or over quota: the next model is tried","An error answer passes the sentence to Groq"],k:"<mark>Free tier</mark>, with three models to fall back on"},
+    {n:"Groq",by:"openai/gpt-oss-120b, reasoning effort low",t:["Server → Groq","net:Online","GROK_API_KEY gsk_…"],w:"Backup only when Gemini is busy or out of quota",s:["OpenAI-compatible chat API","Same JSON schema"],k:"Kept last because it <mark>gets Kannada numbers and places wrong more often</mark>; the guards catch it"},
+    {n:"IndicTrans2 distilled",by:"AI4Bharat, MIT licence, three int8 ONNX models",t:["Phone","offl:Offline","indic-indic 320M","en-indic 200M","indic-en 200M"],w:"Server unreachable, or a ride started offline",s:["IndicProcessor preprocess → SentencePiece tokens","Encoder → greedy decoder with KV cache → postprocess","Indian ↔ Indian goes through English if only the English pack is there","Preloaded for both directions when the connection drops"],k:"The whole pipeline is <mark>ported to TypeScript and checked against Python test vectors</mark>. Confidence 0.8 direct, 0.7 via English"}
+  ]},
+  {h:"Speaking: text → speech",p:"The phone's voice first; the server fills gaps.",c:B,m:[
+    {n:"Phone voices",by:"speechSynthesis, the phone's built-in engine",t:["Phone","offl:Offline possible"],w:"Whenever the phone has a voice for the language",s:["Voice found by exact locale first","A voice can be picked per language in Settings","Mic pauses while it speaks"],k:"<mark>Free, instant</mark>, and offline with Android voice packs"},
+    {n:"edge-tts",by:"Microsoft neural voices, e.g. kn-IN-SapnaNeural",t:["Server → Microsoft","net:Online","No key"],w:"The phone has no voice for the language (often Gujarati, Odia, Malayalam)",s:["Phone posts the text to /api/voice","Server streams an MP3 back","Female and male voice in 10 languages","Recent clips cached in memory"],k:"<mark>Fills the gaps</mark> in phones' voice coverage"}
+  ]},
+  {h:"Our own processing, no ML model",p:"Signal processing and rules written for this app.",c:R,m:[
+    {n:"Speech / noise gate",by:"FFT, autocorrelation, MFCC in TypeScript",t:["Phone","offl:Offline"],w:"Every short frame of microphone audio",s:["Pitch between 70 and 400 Hz: a voice","At least 35% of energy in 300–3400 Hz: vowels, not engine hum","8 dB louder than a background level that keeps adapting","Whispers: 30% in band and 6 dB above background"],k:"<mark>Horns, engine hum and rain never become a sentence</mark>"},
+    {n:"Safe-word matcher",by:"Word-order match plus recorded variants",t:["Phone + server","offl:Offline"],w:"Every transcript and typed message, on either person's turn",s:["2+ words, next to each other, in order","Variants the phone mis-heard during the test also count","Checked on the phone, then again on the server"],k:"<mark>Never translated, shown or spoken</mark>, so the driver can't tell"},
+    {n:"onnxruntime-web",by:"Microsoft ONNX Runtime for the browser",t:["Phone","offl:Offline","~15 MB"],w:"Runs all on-device models",s:["Runtime .mjs and .wasm cached and loaded from a blob URL","A 72-byte warm-up model starts it early while online","COOP + COEP headers enable multi-threaded WebAssembly","Every model file checked by SHA-256; manifest stored last"],k:"<mark>A cache with a manifest is always complete</mark>"}
+  ]}
+];
+const tag=x=>{const [c,v]=x.includes(":")?x.split(":"):["",x];return `<span class="${c}">${v}</span>`};
+document.getElementById("models").innerHTML=MG.map(g=>`<div class="grp"><h3>${g.h}</h3><p>${g.p}</p><div class="mgrid">${g.m.map(m=>`<div class="mc" style="--mc:${g.c}"><h4>${m.n}</h4><div class="by">${m.by}</div><div class="tags">${m.t.map(tag).join("")}</div><div class="when"><b>Used when:</b> ${m.w}</div><ol>${m.s.map(x=>`<li>${x}</li>`).join("")}</ol><div class="key">${m.k}</div></div>`).join("")}</div></div>`).join("");
+
+const FON=[
+  ["Request arrives","Tagged with X-Device-Id; rate limit 120 per minute per device"],
+  ["Safe-word check","A match raises SOS; the sentence is <mark>never translated</mark>"],
+  ["Same language?","Passed through unchanged, confidence 1.0"],
+  ["Phrasebook","Exact match: instant answer, no AI"],
+  ["AI chain","Claude → Grok → Gemini → Groq; each has a timeout and a busy one hands over"],
+  ["Guards","Numbers kept (else 0.4), landmarks kept (else 0.55), script cleaned"],
+  ["“Stop here”","From the passenger, ends the ride (can be undone)"],
+  ["Reply suggestions","From the AI, or phrasebook rules; any whose numbers change are dropped"],
+  ["Saved and returned","Stored in Postgres; <mark>confidence below 0.6 shows an amber border</mark>"]
+];
+const FOFF=[
+  ["Connection lost","navigator.onLine plus a /api/health ping every 15 s; Wi-Fi with no internet counts as offline"],
+  ["Clip cut","Loudness listener ends the sentence at a 0.8 s pause, 16 kHz WAV"],
+  ["IndicConformer / Parakeet","Speech to text in a worker"],
+  ["Safe-word check","On the phone; SOS opens a ready SMS with a map pin"],
+  ["IndicTrans2","Translation in a worker, direct or via English"],
+  ["Number guard","Ported to TypeScript, caps confidence at 0.4"],
+  ["Saved locally","Kept in localStorage as a local ride, <mark>never sent to the server</mark>"],
+  ["Spoken","Phone voice only; otherwise the text stays on screen"],
+  ["Mid-ride drop","A request that fails with a network error <mark>falls back to the phone automatically</mark>"]
+];
+const fl=a=>a.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("");
+document.getElementById("flow-on").innerHTML=fl(FON);
+document.getElementById("flow-off").innerHTML=fl(FOFF);
+
+const CH=[["Instant, no AI","Phrasebook",1],["Best quality","Claude"],["If xAI key","Grok"],["Free tier","Gemini"],["Backup","Groq"]];
+document.getElementById("chain").innerHTML=CH.map(c=>`<div class="lnk${c[2]?" on":""}"><span class="k">${c[0]}</span><b>${c[1]}</b></div>`).join("");
+
+const SP=[
+  ["Set up","Pick your language and the driver's (GPS suggests it), add trusted contacts, choose and test a safe word.","var(--yel)"],
+  ["Say where","“Mujhe Forum Mall jaana hai.” A full-screen Driver Card shows it in Kannada.","var(--grn)"],
+  ["Talk","Turns alternate passenger → driver. Voice mode speaks; Text mode lets the driver read the screen.","var(--grn)"],
+  ["Stay safe","Safe word, shield or typed word sends a silent alert with live location.","var(--red)"],
+  ["Look back","Ride summary, phrases you learned, history you can delete.","var(--blu)"]
+];
+document.getElementById("steps").innerHTML=SP.map((s,i)=>`<div class="step" style="--sc:${s[2]}"><b>${i+1}. ${s[0]}</b><p>${s[1]}</p></div>`).join("");
+
+const OF=[["App opens and starts a ride","ok","Service worker; ride kept on the phone"],["Speech to text","ok","IndicConformer + Parakeet"],["Free-form translation","ok","IndicTrans2, regional via fallback"],["Quick phrases, last Driver Card","ok","Cached on the phone"],["Speaking translations","mid","Only if the phone has an offline voice"],["Safe word","mid","Detected; sending needs mobile signal"],["Reply suggestions, landmark guard","no","Server only for now"],["Tracking map","no","Needs the server and map tiles"]];
+const L={ok:"Yes",mid:"Partly",no:"No"};
+document.querySelector("#off tbody").innerHTML=OF.map(r=>`<tr><td>${r[0]}</td><td class="${r[1]}">${L[r[1]]}</td><td>${r[2]}</td></tr>`).join("");
+
+const SK=[
+  ["Frontend",["React 18","TypeScript","Vite","PWA + service worker","Leaflet","onnxruntime-web","Web Workers"]],
+  ["Backend",["FastAPI","Python 3.12","Pydantic settings","SQLAlchemy","httpx","edge-tts","Rate limiter"]],
+  ["AI models",["Claude","Grok","Gemini","Groq gpt-oss-120b","Whisper","IndicConformer 600M","Parakeet 110M","IndicTrans2"]],
+  ["Infra",["Docker","Docker Compose + nginx","Render","Postgres","SQLite","Twilio","Hugging Face"]]
+];
+document.getElementById("stack").innerHTML=SK.map(s=>`<div class="sk"><h3>${s[0]}</h3>${s[1].map(c=>`<span class="chip">${c}</span>`).join("")}</div>`).join("");
+}
+</script>

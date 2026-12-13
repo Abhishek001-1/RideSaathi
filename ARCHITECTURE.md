@@ -37,7 +37,7 @@ flowchart LR
         CLAUDE["Anthropic Claude<br/>claude-opus-5-5"]
         GROK["xAI Grok / Groq<br/>(OpenAI-compatible)"]
         GEM["Google Gemini<br/>flash-lite"]
-        WHISPER["Whisper-compatible STT<br/>(OpenAI whisper-1)"]
+        WHISPER["Whisper-compatible STT<br/>(Groq whisper-large-v3 /<br/>OpenAI whisper-1)"]
         EDGE["Microsoft Edge TTS"]
         TWILIO["Twilio<br/>SMS · WhatsApp · Calls"]
         OSM["OpenStreetMap tiles"]
@@ -57,6 +57,7 @@ flowchart LR
     STT --> WHISPER
     API --> TTS --> EDGE
     API --> SOS --> TWILIO
+    TWILIO -. press-1 callback .-> API
     API --> DB
     UI --> BTTS
     GPS --> UI
@@ -108,21 +109,74 @@ sequenceDiagram
     Ph->>P: Speak translation (phone voice, or edge-tts if phone has none)
 ```
 
+### 2.1 The same message as numbered steps
+
+**Online, on the server** (`POST /api/rides/{id}/messages`):
+
+| # | Step | Detail |
+|---|---|---|
+| 1 | Request arrives | Tagged with `X-Device-Id`; rate limit 120 per minute per device |
+| 2 | Safe-word check | A match raises SOS; the sentence is **never translated** |
+| 3 | Same language? | Passed through unchanged, confidence 1.0 |
+| 4 | Phrasebook | Exact match (case, punctuation and spacing ignored): instant answer, no AI |
+| 5 | AI chain | Claude → Grok → Gemini → Groq; each has a timeout, and a busy one hands over to the next |
+| 6 | Guards | Numbers kept (else confidence 0.4), landmarks kept (else 0.55), script cleaned |
+| 7 | "Stop here" | From the passenger, ends the ride (can be undone) |
+| 8 | Reply suggestions | From the AI, or phrasebook rules; any whose numbers change are dropped |
+| 9 | Saved and returned | Stored in the database; **confidence below 0.6 shows an amber border** |
+
+**Offline, on the phone** (Web Workers with onnxruntime-web):
+
+| # | Step | Detail |
+|---|---|---|
+| 1 | Connection lost | `navigator.onLine` plus a `/api/health` ping every 15 s; Wi-Fi with no internet counts as offline |
+| 2 | Clip cut | Loudness listener ends the sentence at a 0.8 s pause, 16 kHz mono WAV |
+| 3 | Speech to text | IndicConformer (22 languages) or Parakeet (English) in a worker |
+| 4 | Safe-word check | On the phone; SOS opens a ready SMS with a map pin |
+| 5 | Translation | IndicTrans2 in a worker, direct or via English |
+| 6 | Number guard | Ported to TypeScript, caps confidence at 0.4 |
+| 7 | Saved locally | Kept in `localStorage` as a local ride, **never sent to the server** |
+| 8 | Spoken | Phone voice only; otherwise the text stays on screen |
+| 9 | Mid-ride drop | A request that fails with a network error **falls back to the phone automatically** |
+
 ---
 
 ## 3. Which model or tool is used where
+
+### 3.0 All models at a glance
+
+16 models and engines. "Key point" is the one thing to remember about each.
+
+| Job | Model / engine | By, licence, size | Runs | Needs internet | Key point |
+|---|---|---|---|---|---|
+| Listen | Web Speech API | Chrome / Edge (Google) | Phone → Google | Yes | Free and instant, but needs internet and a Chromium browser |
+| Listen | Gemini audio | Google, `gemini-flash-lite-latest` | Server → Google | Yes | The only path that turns regional speech (Chhattisgarhi, Kumaoni…) into text |
+| Listen | Whisper | Groq `whisper-large-v3` / OpenAI `whisper-1` | Server → Groq / OpenAI | Yes | The detected language decides who spoke |
+| Listen | IndicConformer | AI4Bharat, MIT, 600M int8, ~600 MB in memory | Phone | No | Speech recognition with zero network, 22 languages |
+| Listen | Parakeet TDT-CTC | NVIDIA, CC-BY-4.0, 110M int8, ~130 MB | Phone | No | Only shipped because every test clip is within 10% character error |
+| Translate | Phrasebook | Hand-written, no model | Server | No | Exact match only, so it never mistranslates (confidence 1.0) |
+| Translate | Claude | Anthropic, `claude-opus-5-5`, effort `low` | Server → Anthropic | Yes | Best on code-mixed speech like Hinglish |
+| Translate | Grok | xAI, `grok-4-fast-non-reasoning` | Server → xAI | Yes | One setting (`GROK_API_KEY`) serves both Grok and Groq |
+| Translate | Gemini | Google, flash-lite → flash → 3.5-flash-lite | Server → Google | Yes | Free tier, three models to fall back on |
+| Translate | Groq | `openai/gpt-oss-120b`, reasoning `low` | Server → Groq | Yes | Last, because it gets Kannada numbers and places wrong more often |
+| Translate | IndicTrans2 distilled | AI4Bharat, MIT, 320M + 200M + 200M int8 | Phone | No | Pipeline ported to TypeScript and checked against Python test vectors |
+| Speak | Phone voices | `speechSynthesis` | Phone | Depends on the phone | Free, instant, offline with Android voice packs |
+| Speak | edge-tts | Microsoft neural voices, 10 languages × female/male | Server → Microsoft | Yes | Fills gaps in phones' voice coverage (Gujarati, Odia, Malayalam) |
+| Own code | Speech / noise gate | FFT, autocorrelation, MFCC in TypeScript | Phone | No | Horns, engine hum and rain never become a sentence |
+| Own code | Safe-word matcher | Word order + recorded variants | Phone + server | No | Never translated, shown or spoken |
+| Runtime | onnxruntime-web | Microsoft, ~15 MB | Phone | No (after download) | Every file SHA-256 checked; a cache with a manifest is always complete |
 
 ### 3.1 Listening (speech → text)
 
 | Step | Tool / model | Runs | Online? | When it is used | Code |
 |---|---|---|---|---|---|
 | Mic capture | `getUserMedia` with `noiseSuppression`, `echoCancellation`, `autoGainControl` | Phone | No | Always | [useVoiceMonitor.ts](frontend/src/hooks/useVoiceMonitor.ts), [useAudioRecorder.ts](frontend/src/hooks/useAudioRecorder.ts) |
-| Speech/noise gate | Own DSP: pitch + speech-band energy (300–3400 Hz) + loudness above background; whispers counted too | Phone | No | Drops "sentences" heard in horns, engine hum and rain. Off on Android Chrome (it can't share the mic with recognition) and switched off automatically if it blocks recognition | [voiceprint.ts](frontend/src/audio/voiceprint.ts), [useVoiceMonitor.ts](frontend/src/hooks/useVoiceMonitor.ts) |
+| Speech/noise gate | Own DSP on every frame: pitch 70–400 Hz (autocorrelation), at least 35% of energy in 300–3400 Hz, and 8 dB above a background level that keeps adapting (drops at once, rises slowly). Whispers: no pitch needed, 30% in band and 6 dB above background | Phone | No | Drops "sentences" heard in horns, engine hum and rain. Off on Android Chrome (it can't share the mic with recognition) and switched off automatically if it blocks recognition | [voiceprint.ts](frontend/src/audio/voiceprint.ts), [useVoiceMonitor.ts](frontend/src/hooks/useVoiceMonitor.ts) |
 | Connectivity check | `navigator.onLine` **plus** a `GET /api/health` ping every 15 s | Phone | — | Decides online vs offline path (Wi-Fi without internet counts as offline) | [useConnectivity.ts](frontend/src/hooks/useConnectivity.ts) |
 | **Main STT** | **Web Speech API** (`SpeechRecognition`) | Phone → **Google servers** (Chrome) | **Yes** | The 23 official languages, in Chrome/Edge, while online | [useSpeechRecognition.ts](frontend/src/hooks/useSpeechRecognition.ts) |
-| Sentence end | 1.2 s silence timer (browser STT); 1 s pause in loudness (clip listener) | Phone | No | Always | `useSpeechRecognition.ts`, [useClipListener.ts](frontend/src/hooks/useClipListener.ts) |
+| Sentence end | 1.2 s silence timer (browser STT); 0.8 s pause in loudness (clip listener, `END_SILENCE_MS`) | Phone | No | Always | `useSpeechRecognition.ts`, [useClipListener.ts](frontend/src/hooks/useClipListener.ts) |
 | **Regional STT** | **Google Gemini** (audio in, text out in the regional language), tries fallback models on 404/429/5xx | Server → Google | **Yes** | Chhattisgarhi, Bhojpuri, Kumaoni and other regional languages no browser recognises (needs `GEMINI_API_KEY`) | [stt.py](backend/app/services/stt.py), [useClipListener.ts](frontend/src/hooks/useClipListener.ts) |
-| **Fallback STT** | **Whisper-compatible API** (default OpenAI `whisper-1`) | Server → OpenAI | **Yes** | Browsers without built-in recognition (tap to record; needs `STT_API_KEY`); also auto-detects the language | [stt.py](backend/app/services/stt.py) |
+| **Fallback STT** | **Whisper-compatible API**: default OpenAI `whisper-1`; the live demo uses Groq `whisper-large-v3` (`STT_API_URL`, `STT_MODEL`) | Server → OpenAI / Groq | **Yes** | Browsers without built-in recognition (tap to record; needs `STT_API_KEY`); also auto-detects the language. Regional languages go to Gemini first when its key is set | [stt.py](backend/app/services/stt.py) |
 | **Offline STT (Indian)** | **IndicConformer 600M** (AI4Bharat, MIT), int8, CTC, onnxruntime-web in a worker | Phone | No | Server unreachable and the model downloaded (Settings → Offline speech): 22 languages; regional languages use their fallback | [offline/stt/](frontend/src/offline/stt), [useOfflineStt.ts](frontend/src/hooks/useOfflineStt.ts), [tools/offline-stt](tools/offline-stt) |
 | **Offline STT (English)** | **NVIDIA Parakeet TDT-CTC 110M** (CC-BY-4.0), CTC branch, int8, same features + greedy CTC as IndicConformer | Phone | No | English while offline. Shipped in the same download; loaded into memory only when English is first needed (~130 MB) | [offline/stt/engine.ts](frontend/src/offline/stt/engine.ts), [add_english.py](tools/offline-stt/add_english.py) |
 
@@ -157,7 +211,7 @@ answers with an error notice and a Grok/Groq key is set, Grok/Groq is tried as w
 
 | # | Provider | Model | Runs | Online? | What it handles | Code |
 |---|---|---|---|---|---|---|
-| 1 | **Offline phrasebook** | Rules + regex, no model | Server | No | Quick phrases, destination sentences ("Mujhe Forum Mall ke paas jaana hai" → "Please go near Forum Mall"), navigation turns | [offline_provider.py](backend/app/services/translation/offline_provider.py), [phrasebook.py](backend/app/data/phrasebook.py) |
+| 1 | **Offline phrasebook** | Rules + regex, no model. 15 phrases in all 23 official languages, matched exactly (case, punctuation, spacing and digit style ignored; different wording goes to the AI). Destination patterns in 13 languages | Server | No | Quick phrases, replies, destination sentences ("Mujhe Forum Mall ke paas jaana hai" → "Please go near Forum Mall", confidence 0.75), navigation turns | [offline_provider.py](backend/app/services/translation/offline_provider.py), [phrasebook.py](backend/app/data/phrasebook.py) |
 | 2 | **Anthropic Claude** | `claude-opus-5-5`, effort `low`, structured JSON output, cached system prompt | Server → Anthropic | **Yes** | Free-form, code-mixed speech; reply suggestions in the same request | [anthropic_provider.py](backend/app/services/translation/anthropic_provider.py) |
 | 3 | **xAI Grok** | `grok-4-fast-non-reasoning` (key `xai-…`), JSON-schema output, same prompt as Claude | Server → xAI | **Yes** | Same as Claude, when there is no Claude key | [grok_provider.py](backend/app/services/translation/grok_provider.py) |
 | 4 | **Google Gemini** | `gemini-flash-lite-latest`, falling back to `gemini-flash-latest` and `gemini-3.5-flash-lite` | Server → Google | **Yes** | Same as Claude (the free key on Render) | [gemini_provider.py](backend/app/services/translation/gemini_provider.py) |
@@ -205,8 +259,9 @@ Used when the server can't be reached, and always for a local-only ride (section
 
 | Step | Tool / model | Runs | Online? | When it is used | Code |
 |---|---|---|---|---|---|
+| Output mode | **Voice** speaks every translation. **Text** speaks nothing automatically (the driver reads the screen), unless "speak my words to the driver" is on; quick phrases, replies, turns and ▶ always speak | Phone | No | Switch on the Ride screen and in Settings | [OutputToggle.tsx](frontend/src/components/OutputToggle.tsx), [Ride.tsx](frontend/src/pages/Ride.tsx) (`speakOut`) |
 | **Main TTS** | **`speechSynthesis`** (the phone's own voices) | Phone | Depends on the phone (Android voice packs can be offline) | Whenever the phone has a voice for the language | [useSpeechSynthesis.ts](frontend/src/hooks/useSpeechSynthesis.ts) |
-| **Fallback TTS** | **edge-tts** (Microsoft neural voices, e.g. `kn-IN-SapnaNeural`, `hi-IN-MadhurNeural`), female/male, ride style | Server → Microsoft | **Yes** | The phone has no voice for the language (often Gujarati) | [voice.py](backend/app/services/voice.py), `POST /api/voice` |
+| **Fallback TTS** | **edge-tts** (Microsoft neural voices, e.g. `kn-IN-SapnaNeural`, `hi-IN-MadhurNeural`), female/male in 10 languages (en, hi, kn, ta, te, bn, mr, gu, ml, ur), returned as MP3, recent clips cached in memory | Server → Microsoft | **Yes** | The phone has no voice for the language (often Gujarati, Odia, Malayalam) | [voice.py](backend/app/services/voice.py), `POST /api/voice` |
 | Setup guide voice | edge-tts with pitch raised (mascot voice); `CLOUD_VOICE=false` uses the phone voice | Server → Microsoft | **Yes** | Onboarding guide only | [guideVoice.ts](frontend/src/audio/guideVoice.ts) |
 | Earphone check | Quiet spoken confirmations only when earphones seem connected | Phone | No | Discreet feedback (e.g. SOS) | [audioRoute.ts](frontend/src/utils/audioRoute.ts) |
 | Intro clip | Pre-recorded `intro-hi.mp3` | Phone | No | First launch | [frontend/public](frontend/public) |
@@ -218,7 +273,9 @@ The mic pauses while the app is speaking so it doesn't hear itself.
 | Step | Tool | Runs | Online? | Code |
 |---|---|---|---|---|
 | Safe-word detection | Strict match (2+ words, in order, plus saved variants) on every transcript or typed message, **whoever's turn it is**. Checked on the phone and again on the server; never translated, shown or spoken | Phone + server | No (but needs STT) | [Ride.tsx](frontend/src/pages/Ride.tsx), [sos.ts](frontend/src/utils/sos.ts), [rides.py](backend/app/services/rides.py) |
-| Safe-word test | Settings practice screen | Phone | No | [SafeWordTest.tsx](frontend/src/components/SafeWordTest.tsx) |
+| Safe-word test | Practice screen in setup and Settings; the phone's own mis-hearings of the word are saved as variants | Phone | No | [SafeWordTest.tsx](frontend/src/components/SafeWordTest.tsx) |
+| Test alert | "Send test alert" in setup checks that contacts receive messages | Server → Twilio | **Yes** | [Onboarding.tsx](frontend/src/pages/Onboarding.tsx) |
+| Safe-word peek | Key button shows the safe word for a few seconds, hidden at once if the app goes to the background | Phone | No | [SafeWordPeek.tsx](frontend/src/components/SafeWordPeek.tsx) |
 | Hold shield 2 s | Long-press | Phone | No | [SafetyShield.tsx](frontend/src/components/SafetyShield.tsx) |
 | Location | Browser Geolocation API, refreshed every 30 s during an alert | Phone | No (GPS) | [useGeolocation.ts](frontend/src/hooks/useGeolocation.ts) |
 | Alert SMS + WhatsApp | **Twilio REST API**; an open alert is reused rather than sent twice | Server → Twilio | **Yes** | [messaging.py](backend/app/services/messaging.py), [sos.py](backend/app/services/sos.py), [sos_alerts.py](backend/app/services/sos_alerts.py) |
@@ -382,12 +439,16 @@ Route files: [backend/app/api/routes/](backend/app/api/routes).
 | `ANTHROPIC_API_KEY` | Claude translation + replies | Grok, Gemini or Groq, else phrasebook only |
 | `GROK_API_KEY` | `xai-…`: Grok (before Gemini). `gsk_…`: Groq (backup after Gemini) | Skipped |
 | `GEMINI_API_KEY` | Gemini translation + replies, regional-language STT | Regional languages use the Hindi recogniser |
-| `STT_API_KEY` | Whisper STT for browsers without Web Speech | Browser STT only |
+| `STT_API_KEY` (+ `STT_API_URL`, `STT_MODEL`) | Whisper STT for browsers without Web Speech (OpenAI or Groq) | Browser STT only |
 | `TWILIO_*` | Real SMS, WhatsApp and calls | Logged only |
 | `PUBLIC_BASE_URL` (Render: `RENDER_EXTERNAL_URL`) | Live map link and "press 1" in alerts | Map pin; an answered call counts as confirmed |
 | `DATABASE_URL` | Postgres or another SQLite path | `sqlite:///./data/ridesaathi.db` |
 | `VITE_OFFLINE_MODEL_URL`, `VITE_OFFLINE_STT_URL` (build time) | Where phones download offline models | `/models/...` on the same server |
 | `CLOUD_VOICE` | edge-tts guide voice (default on) | Phone voice |
+
+On Render, `PORT`, `RENDER_EXTERNAL_URL` and (with the blueprint) `DATABASE_URL` are filled in automatically;
+`STATIC_DIR` and `ENVIRONMENT` are set in the Dockerfile. `CORS_ORIGINS` isn't needed there because the app
+and the API share one address. The `VITE_*` values are read at build time, so changing them needs a redeploy.
 
 ---
 
