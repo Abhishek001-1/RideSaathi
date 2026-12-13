@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ApiError, NetworkError, api } from "../api/client";
 import type { LangCode, QuickPhrase, TranslateResult } from "../api/types";
 import { ActiveAlertBanner } from "../components/ActiveAlertBanner";
@@ -17,6 +17,7 @@ import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import { canTranslateOffline, translateOffline } from "../offline";
 import { LOCAL_SEQ_START, createLocalRide, makeLocalMessage } from "../offline/localRides";
 import { useApp } from "../state/AppContext";
+import { isStartRide } from "../utils/guide";
 import { localeOf, nativeName, t } from "../utils/languages";
 import { KEYS, storage } from "../utils/storage";
 
@@ -36,6 +37,7 @@ interface Card {
 export function Home() {
   const { profile, saveProfile, status, apiReachable, notify } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
   const online = useOnline();
   const tts = useSpeechSynthesis();
   const recorder = useAudioRecorder();
@@ -45,6 +47,12 @@ export function Home() {
   const [card, setCard] = useState<Card | null>(null);
   const [starting, setStarting] = useState(false);
   const [pickDriverLang, setPickDriverLang] = useState(false);
+  /** The mic button was tapped: the next sentence is the destination. Otherwise the microphone
+   *  only listens for "start ride". */
+  const [capturing, setCapturing] = useState(false);
+  const capturingRef = useRef(false);
+  capturingRef.current = capturing;
+  const startingRide = useRef(false);
 
   const p = profile!;
   const ui = (key: Parameters<typeof t>[0], vars?: Record<string, string>) => t(key, p.passenger_lang, vars);
@@ -102,7 +110,14 @@ export function Home() {
 
   const onUtterance = useCallback(
     (u: Utterance) => {
-      stt.stop();
+      // "Start ride", said any time on this screen: straight to the ride's translation screen.
+      if (isStartRide(u.text)) {
+        setCapturing(false);
+        void startRideRef.current();
+        return;
+      }
+      if (!capturingRef.current) return;
+      setCapturing(false);
       if (u.confidence > 0 && u.confidence < 0.45) {
         setPending({ said: u.text, result: null, error: t("couldntHear", p.passenger_lang) });
         return;
@@ -117,10 +132,13 @@ export function Home() {
 
   const toggleMic = async () => {
     if (stt.supported) {
-      if (stt.listening) stt.stop();
+      if (capturing) setCapturing(false);
       else {
         setPending(null);
+        // A fresh sentence: nothing heard before the tap counts.
+        stt.stop();
         stt.start();
+        setCapturing(true);
       }
       return;
     }
@@ -199,6 +217,9 @@ export function Home() {
   };
 
   const startWithoutDestination = async () => {
+    if (startingRide.current) return;
+    startingRide.current = true;
+    tts.cancel();
     try {
       if (offline) throw new NetworkError("offline");
       const ride = await api.createRide(rideFields());
@@ -208,8 +229,29 @@ export function Home() {
       if (e instanceof ApiError) notify(e.message, "error");
       // No server: start the ride on this phone only.
       else navigate(`/ride/${createLocalRide(rideFields()).id}`);
+    } finally {
+      startingRide.current = false;
     }
   };
+  const startRideRef = useRef(startWithoutDestination);
+  startRideRef.current = startWithoutDestination;
+
+  // Hands-free: listen for "start ride" whenever this screen is up (not over the driver card,
+  // and not while our own voice is speaking to the driver).
+  const { start: sttStart, stop: sttStop, supported: sttSupported } = stt;
+  const handsFree = sttSupported && !card && !tts.speaking && stt.error !== "not-allowed";
+  useEffect(() => {
+    if (handsFree) sttStart();
+    else sttStop();
+  }, [handsFree, sttStart, sttStop]);
+
+  // "Start ride" said at the end of setup.
+  useEffect(() => {
+    if (!(location.state as { startRide?: boolean } | null)?.startRide) return;
+    navigate(location.pathname, { replace: true, state: null });
+    void startWithoutDestination();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const changeDriverLang = async (code: LangCode) => {
     setPickDriverLang(false);
@@ -220,7 +262,7 @@ export function Home() {
     }
   };
 
-  const listening = stt.listening || recorder.recording;
+  const listening = (stt.listening && capturing) || recorder.recording;
   const micAvailable = stt.supported || (recorder.supported && status?.stt_enabled);
 
   if (card) {
@@ -300,7 +342,12 @@ export function Home() {
         <p className="hero-hint" lang={p.passenger_lang} aria-live="polite">
           {translating ? `${ui("translating")}…` : listening ? `${ui("listening")}…` : ui("tapToSpeak")}
         </p>
-        {stt.interim && <p className="interim">{stt.interim}</p>}
+        {capturing && stt.interim && <p className="interim">{stt.interim}</p>}
+        {!capturing && !pending && stt.listening && (
+          <p className="muted small">
+            🎤 {p.passenger_lang === "hi" && !p.english_screens ? "राइड शुरू करने के लिए “राइड शुरू” बोलिए" : "Say “start ride” to begin"}
+          </p>
+        )}
         {stt.error === "not-allowed" && <Notice tone="error">{ui("micBlocked")}</Notice>}
         {!micAvailable && <Notice tone="warn">{ui("noSpeechSupport")}</Notice>}
         {recorder.error && <Notice tone="error">{recorder.error}</Notice>}

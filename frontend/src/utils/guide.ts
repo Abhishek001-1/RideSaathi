@@ -407,7 +407,7 @@ const NO = [
   "ಇಲ್ಲ", "ಬೇಡ", "இல்லை", "வேண்டாம்", "కాదు", "లేదు", "వద్దు", "না", "ના", "નહીં", "ഇല്ല", "വേണ്ട", "ਨਹੀਂ", "نہیں", "غلط",
 ];
 const NEXT = [
-  "next", "continue", "done", "finish", "finished", "start", "aage", "agla", "ho gaya",
+  "next", "continue", "done", "finish", "finished", "start", "get started", "lets go", "let's go", "aage", "agla", "ho gaya",
   "आगे", "अगला", "नेक्स्ट", "हो गया", "पुढे", "झालं", "झाले",
   "ಮುಂದೆ", "ಮುಂದಿನ", "ಮುಗಿಯಿತು", "அடுத்து", "அடுத்தது", "முடிந்தது", "తదుపరి", "తర్వాత", "అయిపోయింది",
   "পরের", "পরবর্তী", "হয়ে গেছে", "આગળ", "થઈ ગયું", "അടുത്തത്", "കഴിഞ്ഞു", "ਅੱਗੇ", "ਹੋ ਗਿਆ", "آگے", "ہو گیا",
@@ -426,14 +426,134 @@ const SKIP = [
   "skip", "later", "chhodo", "स्किप", "छोड़ो", "छोड़िए", "बाद में", "ಸ್ಕಿಪ್", "ಬಿಡಿ", "ஸ்கிப்", "விடுங்கள்",
   "స్కిప్", "వదిలేయండి", "স্কিপ", "বাদ দিন", "વગળા", "છોડો", "സ്കിപ്പ്", "ഒഴിവാക്കൂ", "ਸਕਿੱਪ", "ਛੱਡੋ", "اسکِپ", "اسکپ", "چھوڑو",
 ];
-const QUIET = ["quiet", "be quiet", "mute", "stop talking", "chup", "चुप", "चुप रहो", "शांत"];
+/**
+ * "Ana", the way speech recognisers write it: misspellings and near-misses in English, and the
+ * name in the scripts of the languages the guide talks in.
+ */
+const ANA = new Set([
+  "ana", "anna", "aana", "anaa", "annah", "ahna", "anah", "ena", "enna", "hana", "hanna", "hannah",
+  "अना", "आना", "एना", "अन्ना", "अनाह", "ऐना",
+  "ಅನಾ", "ಆನಾ", "ಅನ್ನಾ", "அனா", "ஆனா", "அன்னா", "అనా", "ఆనా", "అన్నా", "আনা", "অনা", "আন্না",
+  "અના", "આના", "અન્ના", "അന", "അനാ", "ആന", "അന്ന", "ਅਨਾ", "ਆਨਾ", "ਅੰਨਾ", "انا", "آنا", "اینا", "انّا",
+]);
+/** Two-word mishearings of "Ana" ("and a hold"). */
+const ANA_PAIRS = new Set(["and a", "an a", "on a", "ah na", "a na"]);
+/** "Ana hold": she goes quiet and only listens for "Ana start". */
+const HOLD = [
+  "hold", "hold on", "wait", "pause", "ruko", "होल्ड", "रुको", "रुकिए", "रुक जाओ", "ठहरो",
+  "ಹೋಲ್ಡ್", "ನಿಲ್ಲಿಸು", "ஹோல்ட்", "நிறுத்து", "హోల్డ్", "ఆగు", "ఆపు", "হোল্ড", "থামো",
+  "હોલ્ડ", "થોભો", "ഹോൾഡ്", "നിർത്തൂ", "ਹੋਲਡ", "ਰੁਕੋ", "ہولڈ", "رکو",
+];
+/** "Ana start": she wakes up and carries on. */
+const RESUME = [
+  "start", "resume", "wake up", "continue", "come back", "स्टार्ट", "शुरू", "चालू",
+  "ಸ್ಟಾರ್ಟ್", "ஸ்டார்ட்", "స్టార్ట్", "স্টার্ট", "સ્ટાર્ટ", "സ്റ്റാർട്ട്", "ਸਟਾਰਟ", "اسٹارٹ", "سٹارٹ",
+];
+/** Recognisers often write "Ana hold" as "on hold". */
+const ON_HOLD = ["on hold", "ऑन होल्ड", "आन होल्ड"];
+const START_RIDE = [
+  "start ride", "start the ride", "start a ride", "start my ride", "ride start", "begin ride", "ride shuru", "ride shuru karo",
+  "राइड शुरू", "राइड शुरू करो", "राइड स्टार्ट", "स्टार्ट राइड", "सफ़र शुरू", "सफर शुरू", "सवारी शुरू",
+];
 
-export type Command = "next" | "back" | "repeat" | "skip" | "quiet";
+export type Command = "next" | "back" | "repeat" | "skip" | "startRide";
+
+/** "Start ride" in a short sentence ("please start the ride"), anywhere in the app. */
+export const isStartRide = (text: string): boolean => tokens(text).length <= 5 && has(text, START_RIDE);
+
+/**
+ * "Ana hold" / "Ana start", anywhere in what was heard: while Ana talks, the microphone hears her
+ * too, so the sentence can be long. Her name must come just before the word ("Ana, please hold"),
+ * so a "start" or "wait" said to anyone else doesn't count. "Ana, start the ride" is not "Ana start".
+ */
+export function anaCommandIn(text: string): "hold" | "start" | null {
+  const words = tokens(text);
+  for (let i = 0; i < words.length; i += 1) {
+    let after = -1;
+    if (ANA.has(words[i])) after = i + 1;
+    else if (i + 1 < words.length && ANA_PAIRS.has(`${words[i]} ${words[i + 1]}`)) after = i + 2;
+    if (after < 0) continue;
+    const next = words.slice(after, after + 3).join(" ");
+    if (has(next, HOLD)) return "hold";
+    if (has(next, RESUME) && !has(text, START_RIDE)) return "start";
+  }
+  if (words.length <= 3 && has(text, ON_HOLD)) return "hold";
+  return null;
+}
+
+// --- Ana's own voice in the microphone -------------------------------------------------------
+
+/** At most one letter apart (a recogniser's spelling of the same word), for words of 4+ letters. */
+function sameWord(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i += 1;
+  // One letter changed, added or dropped at i: the rest must match.
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+
+/** Two letters apart at most: close enough once a run of her words has begun ("naam" for "name"). */
+function closeWord(a: string, b: string): boolean {
+  if (sameWord(a, b)) return true;
+  if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 2) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = row;
+  }
+  return prev[b.length] <= 2;
+}
+
+/**
+ * What was heard, without Ana's own line coming back through the speakers: every run of two or
+ * more words that follows her line word for word is taken out ("what's your name nidhi" while she
+ * asked "What's your name?" → "nidhi"). Single words stay, so a "yes" said over "Say yes to keep
+ * it" still counts. The passenger's own words are kept as they were said.
+ */
+export function withoutEcho(heard: string, spoken: string): string {
+  const raw = heard.trim().split(/\s+/).filter(Boolean);
+  const h = raw.map((w) => normalize(w));
+  const s = spoken.split(/\s+/).map((w) => normalize(w)).filter(Boolean);
+  const drop = h.map((w) => !w); // punctuation on its own goes too
+  for (let i = 0; i < h.length; ) {
+    if (!h[i]) {
+      i += 1;
+      continue;
+    }
+    let best = 0;
+    for (let j = 0; j < s.length; j += 1) {
+      let k = 0;
+      // A run starts on two near-exact words; once begun, a roughly heard word carries it on.
+      while (i + k < h.length && j + k < s.length && (k < 2 ? sameWord : closeWord)(h[i + k], s[j + k])) k += 1;
+      best = Math.max(best, k);
+    }
+    if (best >= 2) {
+      for (let k = 0; k < best; k += 1) drop[i + k] = true;
+      i += best;
+    } else i += 1;
+  }
+  return raw.filter((_, i) => !drop[i]).join(" ");
+}
+
+/**
+ * Heard while Ana talks (her own words already taken out): is it the passenger talking over her?
+ * Two words or more, or one that is clearly an answer (a language, yes/no, a digit, a command).
+ */
+export function talksOver(rest: string): boolean {
+  const words = tokens(rest);
+  if (words.length >= 2) return true;
+  if (!words.length) return false;
+  return !!(languageIn(rest) || yesNo(rest) || commandIn(rest) || /\p{N}/u.test(rest));
+}
 
 /** A short spoken command ("next", "आगे", "ಮತ್ತೆ"…), or null. Longer sentences are answers, not commands. */
 export function commandIn(text: string): Command | null {
+  if (isStartRide(text)) return "startRide";
   if (tokens(text).length > 3) return null;
-  if (has(text, QUIET)) return "quiet";
   if (has(text, REPEAT)) return "repeat";
   if (has(text, BACK)) return "back";
   if (has(text, SKIP)) return "skip";

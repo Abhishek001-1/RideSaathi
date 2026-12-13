@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Contact, LangCode } from "../api/types";
-import { cloudVoiceFor, prefetchVoice, voiceClip } from "../audio/guideVoice";
+import { cloudVoiceFor, prefetchVoice } from "../audio/guideVoice";
+import { setAnaHeld, setMascotMuted, useAnaHeld, useMascotMuted, useMascotVoice } from "../audio/mascot";
+import { useEchoFreeMic } from "../hooks/useEchoFreeMic";
 import { useSpeechRecognition, type Utterance } from "../hooks/useSpeechRecognition";
-import { useSpeechSynthesis, type VoicePref } from "../hooks/useSpeechSynthesis";
+import { useSpeechSynthesis } from "../hooks/useSpeechSynthesis";
 import {
+  anaCommandIn,
   commandIn,
   fixedLines,
   gotLangLines,
@@ -13,6 +16,8 @@ import {
   nameIn,
   phoneIn,
   spokenPhone,
+  talksOver,
+  withoutEcho,
   yesNo,
 } from "../utils/guide";
 import { OTHER, langByCode, localeOf, normalize, safeWordStrong, t, uiLang } from "../utils/languages";
@@ -54,23 +59,42 @@ interface Props {
   setSafeWord: (word: string) => void;
   goNext: () => void;
   goBack: () => void;
-  finish: () => void;
+  /** `startRide`: they said "start ride", so open a ride straight away instead of the home screen. */
+  finish: (startRide?: boolean) => void;
 }
 
-// Only when the cute voice can't be had: the phone's highest, brightest voice.
-const KID_VOICE: VoicePref = { style: "female", chosen: {} };
-
 /**
- * First launch only: a cute voice talks the passenger through setup, in English until they pick
- * their language and in that language after. Every question can be answered by voice, or by
- * tapping and typing as before. It never listens while it is talking, and the mute button
- * (or saying "quiet") silences it.
+ * First launch only: Ana talks the passenger through setup, in English until they pick their
+ * language and in that language after. Every question can be answered by voice, or by tapping
+ * and typing as before. "Ana hold" puts her on hold: she goes quiet and listens only for
+ * "Ana start", which wakes her and asks the current question again. The mute button silences
+ * her voice, and spoken answers still work.
+ *
+ * The microphone stays on throughout. The passenger can talk over her: she stops at once and
+ * what they say is the answer to her question. Her own voice coming back through the speakers
+ * is cancelled by the browser (useEchoFreeMic), and whatever still gets through is taken out
+ * of what was heard (withoutEcho).
  */
 export function SetupGuide(props: Props) {
   const tts = useSpeechSynthesis();
-  const [muted, setMuted] = useState(false);
-  const [speaking, setSpeaking] = useState(false);
-  const [ask, setAsk] = useState<Ask | null>(null);
+  const mascot = useMascotVoice();
+  const muted = useMascotMuted();
+  const held = useAnaHeld();
+  const setMuted = (next: boolean | ((m: boolean) => boolean)) =>
+    setMascotMuted(typeof next === "function" ? next(muted) : next);
+  const speaking = mascot.speaking;
+  const [ask, setAskState] = useState<Ask | null>(null);
+  // Read by speech handlers in the same moment it is set (talking over her ends the line and
+  // sets the question being answered, then the answer is handled straight away).
+  const askRef = useRef<Ask | null>(null);
+  const setAsk = (next: Ask | null) => {
+    askRef.current = next;
+    setAskState(next);
+  };
+  /** The line Ana was saying while the sentence being heard began: taken out of it as echo. */
+  const echoOf = useRef<string | null>(null);
+  /** When she last finished a line (her voice's tail can still be in the next result). */
+  const endedAt = useRef(0);
   const [line, setLine] = useState("");
   const [replan, setReplan] = useState(0);
   const again = () => setReplan((n) => n + 1);
@@ -80,9 +104,8 @@ export function SetupGuide(props: Props) {
   latest.current = props;
   const ttsRef = useRef(tts);
   ttsRef.current = tts;
-  const mutedRef = useRef(muted);
-  mutedRef.current = muted;
-  const sayId = useRef(0);
+  const mascotRef = useRef(mascot);
+  mascotRef.current = mascot;
   const lastAsk = useRef<{ text: string; lang: LangCode; ask: Ask } | null>(null);
   const contactSkipped = useRef(false);
   const safeWordKept = useRef(false);
@@ -101,75 +124,13 @@ export function SetupGuide(props: Props) {
     return screen;
   };
 
-  /** The cute-voice clip playing now. */
-  const clipRef = useRef<HTMLAudioElement | null>(null);
-  const stopClip = () => {
-    clipRef.current?.pause();
-    clipRef.current = null;
-  };
+  const hush = () => mascotRef.current.hush();
 
-  const hush = () => {
-    sayId.current += 1;
-    stopClip();
-    ttsRef.current.cancel();
-    setSpeaking(false);
-  };
-
-  /** Say a line in the cute voice (the phone's voice if that can't be had), then run `after`. */
+  /** Say a line in Ana's voice, then run `after`. */
   const say = (text: string, lang: LangCode, after?: () => void) => {
-    const id = ++sayId.current;
-    stopClip();
-    ttsRef.current.cancel();
     setAsk(null);
     setLine(text);
-    const cloud = cloudVoiceFor(lang);
-    if (mutedRef.current || (!cloud && !ttsRef.current.supported)) {
-      setSpeaking(false);
-      after?.();
-      return;
-    }
-    const current = () => id === sayId.current;
-    let ended = false;
-    let fellBack = false;
-    let timer = 0;
-    const end = () => {
-      if (ended || !current()) return;
-      ended = true;
-      window.clearTimeout(timer);
-      clipRef.current = null;
-      setSpeaking(false);
-      after?.();
-    };
-    // Players don't always report the end: never wait forever.
-    const giveUpAfter = (ms: number) => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(end, ms);
-    };
-    const viaPhone = () => {
-      if (!current() || ended || fellBack) return;
-      fellBack = true;
-      clipRef.current = null;
-      if (!ttsRef.current.supported) return end();
-      giveUpAfter(2500 + text.length * 120);
-      ttsRef.current.speak(text, localeOf(lang), { pref: KID_VOICE, pitch: lang === "en" ? 1.5 : 1.3, rate: 1, onEnd: end });
-    };
-    setSpeaking(true);
-    if (!cloud) return viaPhone();
-
-    giveUpAfter(7000); // fetching the clip
-    void voiceClip(text, lang).then((url) => {
-      if (!current() || ended) return;
-      if (!url) return viaPhone();
-      const clip = new Audio(url);
-      clipRef.current = clip;
-      clip.onended = end;
-      clip.onerror = viaPhone;
-      clip.onloadedmetadata = () => {
-        if (Number.isFinite(clip.duration)) giveUpAfter(clip.duration * 1000 + 2000);
-      };
-      giveUpAfter(20_000);
-      clip.play().catch(viaPhone);
-    });
+    mascotRef.current.say(text, lang, after);
   };
 
   /** Say a question, then listen for its answer. */
@@ -225,17 +186,35 @@ export function SetupGuide(props: Props) {
     if (!waitingForCity) planRef.current();
   }, [props.step, waitingForCity, replan]);
 
-  // Mute stops it mid-sentence; unmuting says the current question again.
+  // Mute stops it mid-sentence (useMascotVoice), and it keeps listening; unmuting says the
+  // current question again.
   const firstMute = useRef(true);
   useEffect(() => {
     if (firstMute.current) {
       firstMute.current = false;
       return;
     }
-    if (muted) hush();
-    else again();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!muted) again();
   }, [muted]);
+
+  // "Ana hold" stops her mid-sentence (useMascotVoice); "Ana start" asks the current question again.
+  const wasHeld = useRef(held);
+  useEffect(() => {
+    if (wasHeld.current && !held) again();
+    wasHeld.current = held;
+  }, [held]);
+
+  /** "Ana hold" / "Ana start" (true when the words were one of these). Awake and audible, "Ana start" says the question again. */
+  const anaCommand = (text: string): boolean => {
+    const ana = anaCommandIn(text);
+    if (ana === "hold") setAnaHeld(true);
+    if (ana === "start") {
+      if (muted) setMuted(false);
+      if (held) setAnaHeld(false);
+      else if (!muted) again();
+    }
+    return ana !== null;
+  };
 
   // The safe-word test or voice enrolment takes the mic: don't talk into its recording. When it
   // is done, carry on from there.
@@ -249,15 +228,6 @@ export function SetupGuide(props: Props) {
     wasBusy.current = props.micBusy;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.micBusy]);
-
-  // Stop talking when setup ends.
-  useEffect(
-    () => () => {
-      clipRef.current?.pause();
-      ttsRef.current.cancel();
-    },
-    [],
-  );
 
   // Fetch the cute voice's lines before they're needed: on the first step, the "got it" line of
   // every language (said the moment one is picked); after that, the passenger's language.
@@ -348,15 +318,37 @@ export function SetupGuide(props: Props) {
     say(guideLine("driverGot", lang, { lang: langByCode(code).name }), lang, () => latest.current.goNext());
   };
 
+  /** What was heard, without the echo of the line Ana was saying when it began. */
+  const ownWords = (heard: string): string => (echoOf.current ? withoutEcho(heard, echoOf.current) : heard).trim();
+
   const onUtterance = (u: Utterance) => {
-    const text = u.text.trim();
-    if (!ask || !text) return;
+    const heard = u.text.trim();
+    const text = ownWords(heard);
+    echoOf.current = null; // the next sentence starts fresh
+    if (!heard || anaCommand(heard)) return;
+    // On hold, only "Ana start" counts.
+    if (held || !text) return;
+    // Said over her (and not only her own voice coming back): she stops, and this is the answer
+    // to the question she was asking.
+    if (mascotRef.current.speaking) {
+      if (!talksOver(text)) return;
+      mascotRef.current.skip();
+    }
+    const ask = askRef.current;
+    if (!ask) return;
     const p = latest.current;
     const lang = langFor(p.passenger);
     const command = commandIn(text);
     const answer = yesNo(text);
 
-    if (command === "quiet") return setMuted(true);
+    if (command === "startRide") {
+      // Set up already: straight to the ride, no goodbye line.
+      if (p.step >= p.lastStep && p.canNext) {
+        hush();
+        return p.finish(true);
+      }
+      return goNext();
+    }
     if (command === "repeat" && lastAsk.current) {
       const last = lastAsk.current;
       return askFor(last.text, last.lang, last.ask);
@@ -443,23 +435,76 @@ export function SetupGuide(props: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [asked, typed]);
 
-  // Listen only for an open question, and never over our own voice or another mic user.
+  /**
+   * A clear one-word answer ends the sentence at once, without waiting for the pause: a language
+   * when one is asked for, yes/no when that's the question, "Ana hold" / "Ana start".
+   */
+  const endsSentence = (heard: string): boolean => {
+    if (anaCommandIn(heard)) return true;
+    const ask = askRef.current;
+    if (!ask || held || mascotRef.current.speaking) return false;
+    const text = ownWords(heard);
+    if (!text) return false;
+    if (ask.kind === "passengerLang" || ask.kind === "driverLang") return !!languageIn(text);
+    if (ask.kind === "confirm" || ask.kind === "driverGuess" || ask.kind === "next") return !!yesNo(text);
+    return false;
+  };
+
+  // The microphone stays on all through setup (not while the safe-word test has it), so nothing
+  // said is lost between Ana's lines.
   const locale = props.step === 0 || !props.passenger ? "en-IN" : localeOf(props.passenger);
-  const stt = useSpeechRecognition({ locale, onUtterance });
-  const listen = !!ask && !muted && !speaking && !props.micBusy && stt.supported;
-  const { start, stop } = stt;
+  const micTrack = useEchoFreeMic(!props.micBusy);
+  // A short pause ends a sentence; a longer one while a phone number is said, as people pause
+  // between groups of digits.
+  const saysNumber = ask?.kind === "field" && (ask.field === "phone" || ask.field === "contactPhone");
+  const stt = useSpeechRecognition({
+    locale,
+    onUtterance,
+    audioTrack: micTrack,
+    silenceMs: saysNumber ? 1100 : 700,
+    endsSentence,
+  });
+  const listen = !props.micBusy && stt.supported;
+  const { start, stop, interim } = stt;
   useEffect(() => {
     if (listen) start();
     else stop();
   }, [listen, start, stop]);
 
+  // Heard while she talks (or just after: her voice's tail): note her line, so it is taken out of
+  // the sentence. The passenger talking over her stops her at once, mid-word; the sentence goes
+  // on, and is the answer.
+  useEffect(() => {
+    if (!interim) return;
+    const ana = anaCommandIn(interim);
+    // "Ana hold" / "Ana start": act on it at once, not after the pause that ends the sentence.
+    if (ana && (ana === "hold") !== held) {
+      stop(); // forget the half-heard sentence, so it isn't taken as an answer
+      start();
+      echoOf.current = null;
+      anaCommand(interim);
+      return;
+    }
+    if (held) return;
+    if (!echoOf.current && (speaking || Date.now() - endedAt.current < 1000)) echoOf.current = line;
+    if (speaking && talksOver(ownWords(interim))) mascotRef.current.skip();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [interim]);
+
+  const wasSpeaking = useRef(speaking);
+  useEffect(() => {
+    if (wasSpeaking.current && !speaking) endedAt.current = Date.now();
+    wasSpeaking.current = speaking;
+  }, [speaking]);
+
   let status = "";
-  if (muted) status = "🔇 Voice guide is off";
-  else if (speaking) status = "🔊 …";
+  if (held) status = "😴 Ana is on hold: say “Ana start”";
+  else if (speaking) status = "🔊 Talk any time, or say “Ana hold”";
+  else if (muted && !stt.listening) status = "🔇 Ana is muted";
   else if (props.micBusy) status = "";
   else if (!stt.supported) status = "Tap to answer (this browser can't hear spoken answers)";
   else if (stt.error === "not-allowed" || stt.error === "audio-capture") status = "🎤 Microphone blocked: tap to answer";
-  else if (stt.listening) status = `🎤 ${stt.interim ? `“${stt.interim}”` : "…"}`;
+  else if (stt.listening) status = `${muted ? "🔇 " : ""}🎤 ${stt.interim ? `“${stt.interim}”` : "…"}`;
 
   return (
     <div className={`guide${speaking ? " talking" : ""}`} role="status" aria-live="polite">
@@ -474,8 +519,8 @@ export function SetupGuide(props: Props) {
         type="button"
         className="icon-btn guide-mute"
         aria-pressed={muted}
-        aria-label={muted ? "Turn the voice guide on" : "Mute the voice guide"}
-        title={muted ? "Turn the voice guide on" : "Mute the voice guide"}
+        aria-label={muted ? "Unmute Ana" : "Mute Ana"}
+        title={muted ? "Unmute Ana" : "Mute Ana"}
         onClick={() => setMuted((m) => !m)}
       >
         {muted ? "🔇" : "🔊"}

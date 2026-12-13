@@ -58,14 +58,26 @@ interface Options {
   hideInterim?: (text: string) => boolean;
   /** Our own (noise-suppressed) microphone track, used where the browser accepts one. */
   audioTrack?: MediaStreamTrack | null;
+  /**
+   * Called with the finished words so far: true ends the sentence at once, without waiting for
+   * the pause (a clear one-word answer like "Hindi" or "yes").
+   */
+  endsSentence?: (text: string) => boolean;
 }
 
 /**
- * Continuous listening that cuts speech into sentences at a 1.2 s pause.
+ * Continuous listening that cuts speech into sentences at a pause (1.2 s unless told otherwise).
  * The browser recogniser is restarted after every sentence (and whenever it
  * stops on its own) so each sentence is delivered exactly once.
  */
-export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hideInterim, audioTrack = null }: Options) {
+export function useSpeechRecognition({
+  locale,
+  silenceMs = 1200,
+  onUtterance,
+  hideInterim,
+  audioTrack = null,
+  endsSentence,
+}: Options) {
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState("");
   const [error, setError] = useState<RecognitionError>(null);
@@ -85,6 +97,11 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
   hideRef.current = hideInterim;
   const trackRef = useRef(audioTrack);
   trackRef.current = audioTrack;
+  // Read when each result arrives, so they can change without restarting the recogniser.
+  const silenceRef = useRef(silenceMs);
+  silenceRef.current = silenceMs;
+  const endsRef = useRef(endsSentence);
+  endsRef.current = endsSentence;
 
   /** Start on our noise-suppressed track when possible, else the browser's own microphone. */
   const begin = (rec: Recognizer) => {
@@ -160,7 +177,11 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
       const shown = joinSentence(pieces, interimRef.current);
       setInterim(hideRef.current?.(shown) ? "…" : shown);
       clearTimer();
-      timerRef.current = window.setTimeout(flush, silenceMs);
+      if (!interimRef.current && pieces.length && endsRef.current?.(shown)) {
+        flush();
+        return;
+      }
+      timerRef.current = window.setTimeout(flush, silenceRef.current);
     };
 
     rec.onerror = (event) => {
@@ -203,7 +224,7 @@ export function useSpeechRecognition({ locale, silenceMs = 1200, onUtterance, hi
     } catch {
       setListening(false);
     }
-  }, [flush, locale, silenceMs]);
+  }, [flush, locale]);
 
   const start = useCallback(() => {
     wantRef.current = true;
